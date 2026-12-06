@@ -36,6 +36,9 @@
       --radius-sm: 6px;
       --radius-md: 10px;
       --radius-lg: 14px;
+      --left-pane-w: 276px;
+      --right-pane-w: 310px;
+      --topbar-h: 56px;
     }
 
     *, *::before, *::after {
@@ -52,12 +55,12 @@
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
-      min-height: 100vh;
+      height: 100%;
     }
 
     /* Scrollbar Styling */
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: var(--bg-base); }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
     ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
 
@@ -70,49 +73,66 @@
     .text-muted { color: var(--text-muted); }
     .text-secondary { color: var(--text-secondary); }
 
-    /* Layout Container */
-    .app-shell {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0 16px 80px;
+    /* ==========================================================================
+       3-COLUMN DUAL SIDE-PANE WORKSPACE SHELL
+       ========================================================================== */
+    .workspace-shell {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+      background: var(--bg-base);
     }
 
-    /* ==========================================================================
-       TOP HEADER & READINESS HUD
-       ========================================================================== */
-    .top-header {
+    /* LEFT PRIMARY NAVIGATION SIDEBAR */
+    .left-sidebar {
+      width: var(--left-pane-w);
+      flex-shrink: 0;
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
       position: sticky;
       top: 0;
-      z-index: 40;
-      background: rgba(5, 5, 5, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 14px 0;
-      margin-bottom: 20px;
+      z-index: 50;
+      transition: width 0.22s ease, transform 0.22s ease;
+      overflow: hidden;
     }
 
-    .header-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0 16px;
+    .left-sidebar.collapsed {
+      width: 0;
+      border-right-color: transparent;
+    }
+
+    .sidebar-inner {
+      width: var(--left-pane-w);
+      height: 100%;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 14px 12px 20px;
+    }
+
+    .sidebar-brand {
+      display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
+      padding: 4px 6px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 12px;
     }
 
-    .brand {
+    .brand-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .brand-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: var(--radius-md);
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
       background: var(--accent-cyan-dim);
       border: 1px solid var(--accent-cyan-border);
       display: flex;
@@ -120,56 +140,44 @@
       justify-content: center;
       color: var(--accent-cyan);
       font-family: var(--font-mono);
-      font-weight: 700;
-      font-size: 14px;
-      letter-spacing: -0.5px;
+      font-weight: 800;
+      font-size: 12px;
       flex-shrink: 0;
     }
 
-    .brand-title h1 {
-      font-size: 16px;
+    .brand-name {
+      font-family: var(--font-mono);
+      font-size: 13px;
       font-weight: 700;
       letter-spacing: -0.02em;
       color: var(--text-primary);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .exam-code-pill {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      padding: 2px 7px;
-      border-radius: 4px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-strong);
-      color: var(--accent-cyan);
     }
 
     .brand-sub {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--text-muted);
     }
 
-    .hud-stats {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
+    /* Readiness HUD inside Left Sidebar */
+    .sidebar-hud {
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      margin-bottom: 14px;
     }
 
-    .readiness-box {
+    .hud-row {
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      padding: 6px 12px;
-      border-radius: var(--radius-md);
+      font-size: 11px;
+      font-family: var(--font-mono);
+      margin-bottom: 6px;
     }
 
     .readiness-bar-wrap {
-      width: 90px;
+      width: 100%;
       height: 6px;
       background: var(--bg-elevated);
       border-radius: 99px;
@@ -183,13 +191,331 @@
       transition: width 0.4s ease;
     }
 
-    .header-actions {
+    /* Sidebar Navigation Groups & Items */
+    .nav-group-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      padding: 10px 8px 5px;
+    }
+
+    .side-nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.14s ease;
+      margin-bottom: 2px;
+    }
+
+    .side-nav-item:hover {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    .side-nav-item.active {
+      background: var(--accent-cyan-dim);
+      border-color: var(--accent-cyan-border);
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .side-nav-item.active .nav-icon {
+      color: var(--accent-cyan);
+    }
+
+    .nav-item-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .nav-icon {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      width: 18px;
+      text-align: center;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .nav-badge {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 1px 6px;
+      border-radius: 99px;
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .side-nav-item.active .nav-badge {
+      color: var(--accent-cyan);
+      border-color: var(--accent-cyan-border);
+    }
+
+    /* Nested Quick-Jump Sub-links inside Left Sidebar */
+    .side-subnav {
+      margin: 2px 0 6px 14px;
+      padding-left: 10px;
+      border-left: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .side-sub-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 12px;
+      padding: 5px 8px;
+      border-radius: 4px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      transition: all 0.12s;
+    }
+
+    .side-sub-btn:hover {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    .side-sub-btn.active {
+      color: var(--accent-cyan);
+      background: rgba(0, 229, 255, 0.06);
+      font-weight: 600;
+    }
+
+    /* CENTER COLUMN (TOP HEADER + MAIN STAGE) */
+    .center-column {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .streamlined-topbar {
+      height: var(--topbar-h);
+      position: sticky;
+      top: 0;
+      z-index: 35;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .icon-toggle-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+
+    .icon-toggle-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--accent-cyan);
+    }
+
+    .icon-toggle-btn.active {
+      color: var(--accent-cyan);
+      background: var(--accent-cyan-dim);
+      border-color: var(--accent-cyan-border);
+    }
+
+    .breadcrumb-trail {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .breadcrumb-sep {
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .breadcrumb-current {
+      color: var(--text-primary);
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-right {
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-shrink: 0;
     }
 
-    /* Buttons */
+    .main-viewport {
+      flex: 1;
+      max-width: 980px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 22px 20px 80px;
+    }
+
+    /* RIGHT CONTEXTUAL INSPECTOR SIDE PANE */
+    .right-inspector {
+      width: var(--right-pane-w);
+      flex-shrink: 0;
+      background: var(--bg-surface);
+      border-left: 1px solid var(--border-subtle);
+      height: 100vh;
+      position: sticky;
+      top: 0;
+      z-index: 45;
+      transition: width 0.22s ease, transform 0.22s ease;
+      overflow: hidden;
+    }
+
+    .right-inspector.collapsed {
+      width: 0;
+      border-left-color: transparent;
+    }
+
+    .inspector-inner {
+      width: var(--right-pane-w);
+      height: 100%;
+      overflow-y: auto;
+      padding: 16px 14px 24px;
+    }
+
+    .inspector-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .inspector-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-cyan);
+    }
+
+    .inspector-card {
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .inspector-card-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Mobile Drawer Backdrop */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 42;
+    }
+
+    @media (max-width: 1120px) {
+      .right-inspector {
+        position: fixed;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        box-shadow: -10px 0 30px rgba(0,0,0,0.8);
+      }
+      .right-inspector.collapsed {
+        transform: translateX(100%);
+        width: var(--right-pane-w);
+      }
+    }
+
+    @media (max-width: 860px) {
+      .left-sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        box-shadow: 10px 0 30px rgba(0,0,0,0.8);
+      }
+      .left-sidebar.collapsed {
+        transform: translateX(-100%);
+        width: var(--left-pane-w);
+      }
+    }
+
+    /* ==========================================================================
+       SHARED BUTTONS, PILLS & CARDS
+       ========================================================================== */
+    .exam-code-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--accent-cyan);
+    }
+
     .btn {
       display: inline-flex;
       align-items: center;
@@ -225,72 +551,14 @@
     }
     .btn-emerald:hover { background: rgba(16, 185, 129, 0.2); border-color: var(--accent-emerald); }
 
+    .btn-rose {
+      background: var(--accent-rose-dim);
+      border-color: rgba(244, 63, 94, 0.35);
+      color: var(--accent-rose);
+    }
+
     .btn-sm { padding: 5px 10px; font-size: 12px; min-height: 30px; }
 
-    /* ==========================================================================
-       PRIMARY NAVIGATION TABS
-       ========================================================================== */
-    .nav-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      padding: 6px;
-      border-radius: var(--radius-lg);
-      margin-bottom: 24px;
-    }
-
-    @media (max-width: 700px) {
-      .nav-tabs { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    .nav-tab {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--text-secondary);
-      padding: 10px 12px;
-      border-radius: var(--radius-md);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: all 0.15s ease;
-    }
-
-    .nav-tab:hover {
-      color: var(--text-primary);
-      background: var(--bg-elevated);
-    }
-
-    .nav-tab.active {
-      background: var(--bg-elevated);
-      border-color: var(--accent-cyan-border);
-      color: var(--accent-cyan);
-      box-shadow: 0 0 0 1px rgba(0, 229, 255, 0.08);
-    }
-
-    .tab-badge {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      padding: 1px 6px;
-      border-radius: 99px;
-      background: var(--bg-base);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-    }
-
-    .nav-tab.active .tab-badge {
-      color: var(--accent-cyan);
-      border-color: var(--accent-cyan-border);
-    }
-
-    /* ==========================================================================
-       CARDS, PANELS & DOMAIN WEIGHTS BAR
-       ========================================================================== */
     .card {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
@@ -309,45 +577,8 @@
     }
 
     .card-title {
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .domain-pills {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
-      margin-bottom: 20px;
-    }
-
-    @media (max-width: 900px) {
-      .domain-pills { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 480px) {
-      .domain-pills { grid-template-columns: 1fr; }
-    }
-
-    .domain-pill {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 10px 12px;
-    }
-
-    .domain-pill-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11px;
-      font-family: var(--font-mono);
-      color: var(--accent-cyan);
-      margin-bottom: 4px;
-    }
-
-    .domain-pill-name {
-      font-size: 12px;
-      font-weight: 600;
       color: var(--text-primary);
     }
 
@@ -358,13 +589,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin: 24px 0 12px;
+      margin: 22px 0 10px;
       padding-bottom: 8px;
       border-bottom: 1px solid var(--border-subtle);
     }
 
     .phase-title {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -385,7 +616,7 @@
     }
 
     .week-summary {
-      padding: 14px 16px;
+      padding: 13px 15px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -435,11 +666,12 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-shrink: 0;
     }
 
     .week-body {
       display: none;
-      padding: 16px;
+      padding: 14px 16px;
       border-top: 1px solid var(--border-subtle);
       background: var(--bg-base);
     }
@@ -451,7 +683,6 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      margin-top: 10px;
     }
 
     .task-item {
@@ -496,73 +727,8 @@
     }
 
     /* ==========================================================================
-       MODULE 2: STUDY SECTIONS (ZERO-TO-HERO LESSONS)
+       MODULE 2: STUDY LESSONS VIEWER (Full-Width Clean Reading Stage)
        ========================================================================== */
-    .study-layout {
-      display: grid;
-      grid-template-columns: 310px 1fr;
-      gap: 20px;
-      align-items: start;
-    }
-
-    @media (max-width: 900px) {
-      .study-layout { grid-template-columns: 1fr; }
-    }
-
-    .lesson-sidebar {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 12px;
-      max-height: 78vh;
-      overflow-y: auto;
-    }
-
-    .lesson-group-title {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      text-transform: uppercase;
-      color: var(--accent-cyan);
-      padding: 10px 8px 6px;
-      letter-spacing: 0.05em;
-    }
-
-    .lesson-nav-btn {
-      width: 100%;
-      text-align: left;
-      background: transparent;
-      border: 1px solid transparent;
-      padding: 9px 10px;
-      border-radius: var(--radius-sm);
-      color: var(--text-secondary);
-      font-size: 13px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 3px;
-    }
-
-    .lesson-nav-btn:hover { background: var(--bg-elevated); color: var(--text-primary); }
-
-    .lesson-nav-btn.active {
-      background: var(--accent-cyan-dim);
-      border-color: var(--accent-cyan-border);
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-
-    .lesson-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--border-strong);
-      flex-shrink: 0;
-    }
-
-    .lesson-dot.done { background: var(--accent-emerald); }
-
     .lesson-viewer {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
@@ -572,7 +738,7 @@
 
     .lesson-content h2 {
       font-size: 21px;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       color: var(--text-primary);
     }
 
@@ -662,20 +828,20 @@
     table.data-table tr:hover td { background: rgba(255, 255, 255, 0.02); }
 
     /* ==========================================================================
-       MODULE 3: PRACTICE EXAM ENGINE
+       MODULE 3: PRACTICE EXAM ENGINE & INSPECTOR QUESTION GRID
        ========================================================================== */
     .exam-setup-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-      margin-bottom: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
     }
 
     .mode-card {
       background: var(--bg-elevated);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-md);
-      padding: 18px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -771,16 +937,43 @@
       border: 1px solid var(--border-strong);
     }
 
+    /* Inspector Question Navigator Grid */
+    .q-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .q-grid-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 0;
+      border-radius: 5px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      cursor: pointer;
+      text-align: center;
+      position: relative;
+    }
+
+    .q-grid-btn:hover { border-color: var(--accent-cyan); color: var(--text-primary); }
+    .q-grid-btn.current { box-shadow: 0 0 0 2px var(--accent-cyan); color: var(--text-primary); }
+    .q-grid-btn.answered { background: var(--accent-emerald-dim); border-color: var(--accent-emerald-border); color: var(--accent-emerald); }
+    .q-grid-btn.flagged { border-color: var(--accent-amber); color: var(--accent-amber); }
+    .q-grid-btn.flagged::after {
+      content: '★';
+      position: absolute;
+      top: -3px;
+      right: 2px;
+      font-size: 8px;
+      color: var(--accent-amber);
+    }
+
     /* ==========================================================================
        MODULE 4: SUBNETTING LAB, FLASHCARDS & CRAM SHEETS
        ========================================================================== */
-    .sub-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
     .subnet-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -823,7 +1016,7 @@
       background: var(--bg-elevated);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-lg);
-      min-height: 250px;
+      min-height: 260px;
       padding: 28px 24px;
       display: flex;
       flex-direction: column;
@@ -855,6 +1048,44 @@
       color: var(--text-muted);
     }
 
+    /* Global Search Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(4px);
+      z-index: 90;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 60px 16px 20px;
+    }
+
+    .search-modal {
+      width: 100%;
+      max-width: 620px;
+      background: var(--bg-surface);
+      border: 1px solid var(--accent-cyan-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.85);
+    }
+
+    .search-results-list {
+      max-height: 360px;
+      overflow-y: auto;
+      padding: 8px;
+    }
+
+    .search-hit {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .search-hit:hover { background: var(--bg-elevated); }
+
     /* Toast Notification */
     .toast {
       position: fixed;
@@ -876,361 +1107,432 @@
 </head>
 <body>
 
-  <!-- STICKY HEADER & READINESS HUD -->
-  <header class="top-header">
-    <div class="header-inner">
-      <div class="brand">
-        <div class="brand-badge">N+09</div>
-        <div class="brand-title">
-          <h1>Net+ Command Center <span class="exam-code-pill">N10-009</span></h1>
-          <div class="brand-sub">90-Day Zero-to-Pass Study &amp; Exam Engine • Passing Score: 720/900</div>
-        </div>
-      </div>
+  <div class="workspace-shell">
+    <!-- MOBILE BACKDROP FOR DRAWERS -->
+    <div class="drawer-backdrop" id="drawer-backdrop" onclick="closeMobileDrawers()"></div>
 
-      <div class="hud-stats">
-        <div class="readiness-box" title="Combined Roadmap, Lessons & Practice Exam Readiness">
-          <div>
-            <div style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono);">EXAM READINESS</div>
-            <div style="font-size:13px;font-weight:700;color:var(--accent-emerald);" id="hud-readiness-text">0%</div>
+    <!-- ======================================================================
+         1. LEFT PRIMARY NAVIGATION SIDEBAR
+         ====================================================================== -->
+    <aside class="left-sidebar" id="left-sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-inner">
+        <div class="sidebar-brand">
+          <div class="brand-left">
+            <div class="brand-badge">N+09</div>
+            <div>
+              <div class="brand-name">NET+ N10-009 // CMD</div>
+              <div class="brand-sub">90-Day Zero-to-Pass</div>
+            </div>
+          </div>
+          <button class="icon-toggle-btn" style="width:28px;height:28px;font-size:12px;" onclick="toggleLeftPane()" title="Collapse Sidebar">«</button>
+        </div>
+
+        <!-- Exam Readiness HUD Widget -->
+        <div class="sidebar-hud">
+          <div class="hud-row">
+            <span class="text-muted">EXAM READINESS</span>
+            <span class="text-emerald" style="font-weight:700;" id="hud-readiness-text">0%</span>
           </div>
           <div class="readiness-bar-wrap">
             <div class="readiness-bar-fill" id="hud-readiness-bar"></div>
           </div>
-        </div>
-
-        <div class="header-actions">
-          <button class="btn btn-sm" onclick="exportProgress()" title="Download JSON backup">Export</button>
-          <button class="btn btn-sm" onclick="triggerImport()" title="Restore JSON backup">Import</button>
-          <input type="file" id="import-file-input" accept=".json" class="hidden" onchange="importProgress(event)" />
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <main class="app-shell">
-    <!-- N10-009 OFFICIAL DOMAIN WEIGHTS STRIP -->
-    <section class="domain-pills" aria-label="N10-009 Exam Domain Weights">
-      <div class="domain-pill">
-        <div class="domain-pill-top"><span>DOMAIN 1.0</span><span>23%</span></div>
-        <div class="domain-pill-name">Networking Concepts</div>
-      </div>
-      <div class="domain-pill">
-        <div class="domain-pill-top"><span>DOMAIN 2.0</span><span>20%</span></div>
-        <div class="domain-pill-name">Network Implementation</div>
-      </div>
-      <div class="domain-pill">
-        <div class="domain-pill-top"><span>DOMAIN 3.0</span><span>19%</span></div>
-        <div class="domain-pill-name">Network Operations</div>
-      </div>
-      <div class="domain-pill">
-        <div class="domain-pill-top"><span>DOMAIN 4.0</span><span>14%</span></div>
-        <div class="domain-pill-name">Network Security</div>
-      </div>
-      <div class="domain-pill">
-        <div class="domain-pill-top"><span>DOMAIN 5.0</span><span>24%</span></div>
-        <div class="domain-pill-name">Network Troubleshooting</div>
-      </div>
-    </section>
-
-    <!-- PRIMARY MODULE NAVIGATION -->
-    <nav class="nav-tabs" role="tablist">
-      <button class="nav-tab active" data-tab="roadmap" onclick="switchTab('roadmap')">
-        <span>1. 90-Day Roadmap</span>
-        <span class="tab-badge" id="badge-roadmap">0/12 Wks</span>
-      </button>
-      <button class="nav-tab" data-tab="study" onclick="switchTab('study')">
-        <span>2. Study Lessons</span>
-        <span class="tab-badge" id="badge-lessons">0/16</span>
-      </button>
-      <button class="nav-tab" data-tab="exam" onclick="switchTab('exam')">
-        <span>3. Practice Exams</span>
-        <span class="tab-badge" id="badge-exams">Best: --</span>
-      </button>
-      <button class="nav-tab" data-tab="labs" onclick="switchTab('labs')">
-        <span>4. Labs &amp; Cram</span>
-        <span class="tab-badge" id="badge-streak">Streak: 0</span>
-      </button>
-    </nav>
-
-    <!-- ======================================================================
-         TAB 1: 90-DAY ROADMAP (12-WEEK ZERO-TO-PASS PLAN)
-         ====================================================================== -->
-    <section id="tab-roadmap">
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">12-Week Zero-Experience to Certified Execution Plan</h2>
-            <p class="text-secondary" style="font-size:13px;margin-top:4px;">
-              Designed for 60–90 minutes/day. Check off daily/weekly objectives as you complete them. Every week links directly to Study Lessons and Labs.
-            </p>
-          </div>
-          <div style="display:flex;gap:8px;">
-            <button class="btn btn-sm" onclick="toggleAllWeeks(true)">Expand All</button>
-            <button class="btn btn-sm" onclick="toggleAllWeeks(false)">Collapse All</button>
+          <div class="hud-row" style="margin-top:6px;margin-bottom:0;font-size:10px;color:var(--text-muted);">
+            <span>Target: 720 / 900</span>
+            <span id="hud-best-score">Best: --</span>
           </div>
         </div>
-        <div id="roadmap-container"></div>
+
+        <!-- GROUP 1: OVERVIEW & PLAN -->
+        <div class="nav-group-label">Overview &amp; Plan</div>
+        <button class="side-nav-item active" data-view="roadmap" onclick="switchView('roadmap')">
+          <span class="nav-item-left">
+            <span class="nav-icon">01</span>
+            <span>90-Day Roadmap</span>
+          </span>
+          <span class="nav-badge" id="badge-roadmap">Wk 1</span>
+        </button>
+        <div class="side-subnav" id="subnav-roadmap">
+          <button class="side-sub-btn" onclick="jumpToPhase(0)">Phase 1: Foundations (W1–4)</button>
+          <button class="side-sub-btn" onclick="jumpToPhase(1)">Phase 2: Ops &amp; Sec (W5–8)</button>
+          <button class="side-sub-btn" onclick="jumpToPhase(2)">Phase 3: Mastery (W9–12)</button>
+        </div>
+
+        <!-- GROUP 2: CORE LEARNING -->
+        <div class="nav-group-label">Core Learning</div>
+        <button class="side-nav-item" data-view="study" onclick="switchView('study')">
+          <span class="nav-item-left">
+            <span class="nav-icon">02</span>
+            <span>Study Modules (16)</span>
+          </span>
+          <span class="nav-badge" id="badge-lessons">0/16</span>
+        </button>
+        <div class="side-subnav hidden" id="subnav-study"></div>
+
+        <!-- GROUP 3: TESTING & DRILLS -->
+        <div class="nav-group-label">Testing &amp; Drills</div>
+        <button class="side-nav-item" data-view="exam" onclick="switchView('exam')">
+          <span class="nav-item-left">
+            <span class="nav-icon">03</span>
+            <span>Practice Exams (55 Qs)</span>
+          </span>
+          <span class="nav-badge" id="badge-exams">--</span>
+        </button>
+        <button class="side-nav-item" data-view="subnet" onclick="switchView('subnet')">
+          <span class="nav-item-left">
+            <span class="nav-icon">04</span>
+            <span>Subnetting Lab</span>
+          </span>
+          <span class="nav-badge" id="badge-streak">0🔥</span>
+        </button>
+        <button class="side-nav-item" data-view="flashcards" onclick="switchView('flashcards')">
+          <span class="nav-item-left">
+            <span class="nav-icon">05</span>
+            <span>Flashcards (42)</span>
+          </span>
+          <span class="nav-badge" id="badge-fc">0/42</span>
+        </button>
+
+        <!-- GROUP 4: REFERENCE & DATA -->
+        <div class="nav-group-label">Reference &amp; Data</div>
+        <button class="side-nav-item" data-view="cram" onclick="switchView('cram')">
+          <span class="nav-item-left">
+            <span class="nav-icon">06</span>
+            <span>Cram Sheets &amp; Ports</span>
+          </span>
+        </button>
+        <button class="side-nav-item" data-view="backup" onclick="switchView('backup')">
+          <span class="nav-item-left">
+            <span class="nav-icon">07</span>
+            <span>Backup / Reset</span>
+          </span>
+        </button>
       </div>
-    </section>
+    </aside>
 
     <!-- ======================================================================
-         TAB 2: STUDY SECTIONS (ZERO-TO-HERO INTERACTIVE LESSONS)
+         2. CENTER COLUMN (STREAMLINED TOPBAR + MAIN VIEWPORT)
          ====================================================================== -->
-    <section id="tab-study" class="hidden">
-      <div class="study-layout">
-        <aside class="lesson-sidebar" id="lesson-sidebar"></aside>
-        <article class="lesson-viewer" id="lesson-viewer"></article>
-      </div>
-    </section>
+    <div class="center-column">
+      <header class="streamlined-topbar">
+        <div class="topbar-left">
+          <button class="icon-toggle-btn active" id="btn-toggle-left" onclick="toggleLeftPane()" title="Toggle Navigation Sidebar">☰</button>
+          <nav class="breadcrumb-trail" aria-label="Breadcrumb">
+            <span class="mono text-cyan" style="font-size:12px;">N10-009</span>
+            <span class="breadcrumb-sep">/</span>
+            <span class="breadcrumb-current" id="topbar-breadcrumb">90-Day Roadmap</span>
+          </nav>
+        </div>
 
-    <!-- ======================================================================
-         TAB 3: PRACTICE EXAM ENGINE
-         ====================================================================== -->
-    <section id="tab-exam" class="hidden">
-      <!-- Exam Launcher -->
-      <div id="exam-launcher">
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <h2 class="card-title">CompTIA Network+ (N10-009) Practice Exam Engine</h2>
-              <p class="text-secondary" style="font-size:13px;margin-top:4px;">
-                55 verified scenario, CLI, and troubleshooting questions weighted across all 5 N10-009 domains. Passing target: <span class="mono text-emerald">720 / 900</span> (~80%).
-              </p>
-            </div>
-          </div>
+        <div class="topbar-right">
+          <button class="btn btn-sm" onclick="openSearchModal()" title="Search Lessons, Ports & Cram Sheets">
+            <span class="mono text-cyan">⌕</span>
+            <span>Quick Search</span>
+          </button>
+          <button class="icon-toggle-btn active" id="btn-toggle-right" onclick="toggleRightPane()" title="Toggle Contextual Inspector Pane">◫</button>
+        </div>
+      </header>
 
-          <div class="exam-setup-grid">
-            <div class="mode-card">
+      <main class="main-viewport">
+        <!-- VIEW 1: 90-DAY ROADMAP -->
+        <section id="view-roadmap">
+          <div class="card">
+            <div class="card-header">
               <div>
-                <div class="mono text-cyan" style="font-size:12px;margin-bottom:4px;">MODE A • REALISTIC SIMULATION</div>
-                <h3 style="font-size:16px;margin-bottom:6px;">Timed Mock Exam (30 Questions)</h3>
-                <p class="text-secondary" style="font-size:13px;">
-                  Simulates real exam pressure with a 35-minute countdown timer, question flagging, scaled 100–900 scoring, and a full domain breakdown report at the end.
+                <h1 class="card-title">12-Week Zero-Experience to Certified Execution Plan</h1>
+                <p class="text-secondary" style="font-size:13px;margin-top:4px;">
+                  Designed for 60–90 minutes/day. Check off weekly milestones as you progress from zero experience to passing N10-009.
                 </p>
               </div>
-              <button class="btn btn-cyan" onclick="startExam('sim', 'ALL', 30)">Start Simulated Exam</button>
+              <div style="display:flex;gap:8px;">
+                <button class="btn btn-sm" onclick="toggleAllWeeks(true)">Expand All</button>
+                <button class="btn btn-sm" onclick="toggleAllWeeks(false)">Collapse All</button>
+              </div>
             </div>
+            <div id="roadmap-container"></div>
+          </div>
+        </section>
 
-            <div class="mode-card">
+        <!-- VIEW 2: STUDY MODULES (16 LESSONS) -->
+        <section id="view-study" class="hidden">
+          <article class="lesson-viewer" id="lesson-viewer"></article>
+        </section>
+
+        <!-- VIEW 3: PRACTICE EXAMS (55 Qs) -->
+        <section id="view-exam" class="hidden">
+          <!-- Exam Launcher -->
+          <div id="exam-launcher">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">CompTIA Network+ (N10-009) Practice Exam Engine</h2>
+                  <p class="text-secondary" style="font-size:13px;margin-top:4px;">
+                    55 verified scenario, CLI, and troubleshooting questions weighted across all 5 N10-009 domains. Passing target: <span class="mono text-emerald">720 / 900</span> (~80%).
+                  </p>
+                </div>
+              </div>
+
+              <div class="exam-setup-grid">
+                <div class="mode-card">
+                  <div>
+                    <div class="mono text-cyan" style="font-size:12px;margin-bottom:4px;">MODE A • REALISTIC SIMULATION</div>
+                    <h3 style="font-size:16px;margin-bottom:6px;">Timed Mock Exam (30 Questions)</h3>
+                    <p class="text-secondary" style="font-size:13px;">
+                      Simulates real exam pressure with a 35-minute countdown timer, live question navigator grid in the right inspector, scaled 100–900 scoring, and domain breakdown.
+                    </p>
+                  </div>
+                  <button class="btn btn-cyan" onclick="startExam('sim', 'ALL', 30)">Start Simulated Exam</button>
+                </div>
+
+                <div class="mode-card">
+                  <div>
+                    <div class="mono text-emerald" style="font-size:12px;margin-bottom:4px;">MODE B • FULL MARATHON</div>
+                    <h3 style="font-size:16px;margin-bottom:6px;">Full 55-Question Bank Assessment</h3>
+                    <p class="text-secondary" style="font-size:13px;">
+                      Tests every single question in the N10-009 bank under a 60-minute timer to verify mastery across every objective before booking your Pearson VUE exam.
+                    </p>
+                  </div>
+                  <button class="btn btn-emerald" onclick="startExam('sim', 'ALL', 55)">Start 55-Question Marathon</button>
+                </div>
+
+                <div class="mode-card">
+                  <div>
+                    <div class="mono text-amber" style="font-size:12px;margin-bottom:4px;">MODE C • INSTANT TUTOR FEEDBACK</div>
+                    <h3 style="font-size:16px;margin-bottom:6px;">Domain Drill Mode</h3>
+                    <p class="text-secondary" style="font-size:13px;margin-bottom:10px;">
+                      Immediate grading after every question with deep explanations of why the right answer works and why each distractor fails.
+                    </p>
+                    <select id="drill-domain-select" class="input-field" style="font-family:var(--font-sans);font-size:13px;">
+                      <option value="ALL">All Domains (Mixed 15 Questions)</option>
+                      <option value="1.0">Domain 1.0 — Networking Concepts (23%)</option>
+                      <option value="2.0">Domain 2.0 — Network Implementation (20%)</option>
+                      <option value="3.0">Domain 3.0 — Network Operations (19%)</option>
+                      <option value="4.0">Domain 4.0 — Network Security (14%)</option>
+                      <option value="5.0">Domain 5.0 — Network Troubleshooting (24%)</option>
+                    </select>
+                  </div>
+                  <button class="btn" onclick="startDrill()">Start Domain Drill</button>
+                </div>
+              </div>
+
+              <!-- Exam History -->
+              <div id="exam-history-box" class="hidden" style="margin-top:16px;">
+                <h3 style="font-size:14px;margin-bottom:8px;color:var(--text-secondary);">Recent Exam Attempts</h3>
+                <div class="data-table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Date</th>
+                        <th>Mode</th>
+                        <th>Raw Score</th>
+                        <th>Scaled (100–900)</th>
+                        <th>Result</th>
+                      </tr>
+                    </thead>
+                    <tbody id="exam-history-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Exam Runner -->
+          <div id="exam-runner" class="hidden">
+            <div class="question-box">
+              <div class="q-header">
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                  <span class="exam-code-pill" id="q-counter">Question 1 of 30</span>
+                  <span class="mono text-secondary" style="font-size:12px;" id="q-domain-label">Domain 1.0</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="mono text-cyan" style="font-size:14px;font-weight:700;" id="exam-timer">35:00</span>
+                  <button class="btn btn-sm" id="flag-q-btn" onclick="toggleFlagQuestion()">Flag for Review</button>
+                  <button class="btn btn-sm" onclick="quitExam()">Quit</button>
+                </div>
+              </div>
+
+              <div class="q-prompt" id="q-prompt-text"></div>
+              <div id="q-cli-block" class="code-block hidden"></div>
+              <div class="options-list" id="q-options-list"></div>
+
+              <div id="q-explanation-box" class="explanation-box hidden"></div>
+
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:10px;flex-wrap:wrap;">
+                <button class="btn" id="q-prev-btn" onclick="prevQuestion()">Previous</button>
+                <div style="display:flex;gap:8px;">
+                  <button class="btn btn-cyan" id="q-next-btn" onclick="nextQuestion()">Next Question</button>
+                  <button class="btn btn-emerald hidden" id="q-finish-btn" onclick="finishExam()">Submit &amp; Score Exam</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Exam Results Report -->
+          <div id="exam-results" class="hidden"></div>
+        </section>
+
+        <!-- VIEW 4: SUBNETTING LAB -->
+        <section id="view-subnet" class="hidden">
+          <div class="card">
+            <div class="card-header">
               <div>
-                <div class="mono text-emerald" style="font-size:12px;margin-bottom:4px;">MODE B • FULL MARATHON</div>
-                <h3 style="font-size:16px;margin-bottom:6px;">Full 55-Question Bank Assessment</h3>
-                <p class="text-secondary" style="font-size:13px;">
-                  Tests every single question in the N10-009 bank under a 60-minute timer to verify mastery across every objective before booking your Pearson VUE exam.
+                <h2 class="card-title">Interactive IPv4 Subnetting &amp; CIDR Trainer</h2>
+                <p class="text-secondary" style="font-size:13px;margin-top:4px;">
+                  Master Network ID, Broadcast Address, First/Last Usable Host, and Subnet Mask. Use the CIDR Cheat Sheet in the Right Inspector while practicing.
                 </p>
               </div>
-              <button class="btn btn-emerald" onclick="startExam('sim', 'ALL', 55)">Start 55-Question Marathon</button>
-            </div>
-
-            <div class="mode-card">
-              <div>
-                <div class="mono text-amber" style="font-size:12px;margin-bottom:4px;">MODE C • INSTANT TUTOR FEEDBACK</div>
-                <h3 style="font-size:16px;margin-bottom:6px;">Domain Drill Mode</h3>
-                <p class="text-secondary" style="font-size:13px;margin-bottom:10px;">
-                  Immediate grading after every question with deep explanations of why the right answer works and why each distractor fails.
-                </p>
-                <select id="drill-domain-select" class="input-field" style="font-family:var(--font-sans);font-size:13px;">
-                  <option value="ALL">All Domains (Mixed 15 Questions)</option>
-                  <option value="1.0">Domain 1.0 — Networking Concepts (23%)</option>
-                  <option value="2.0">Domain 2.0 — Network Implementation (20%)</option>
-                  <option value="3.0">Domain 3.0 — Network Operations (19%)</option>
-                  <option value="4.0">Domain 4.0 — Network Security (14%)</option>
-                  <option value="5.0">Domain 5.0 — Network Troubleshooting (24%)</option>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <select id="subnet-difficulty" class="input-field" style="width:auto;padding:6px 10px;font-size:12px;" onchange="generateSubnetProblem()">
+                  <option value="classc">Beginner (/24 to /30)</option>
+                  <option value="mixed" selected>Exam Level (/17 to /30)</option>
+                  <option value="all">Full Range (/8 to /30)</option>
                 </select>
+                <button class="btn btn-cyan btn-sm" onclick="generateSubnetProblem()">New IP</button>
               </div>
-              <button class="btn" onclick="startDrill()">Start Domain Drill</button>
+            </div>
+
+            <div style="background:var(--bg-base);border:1px solid var(--border-strong);border-radius:var(--radius-md);padding:16px;margin-bottom:16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+              <div>
+                <div class="mono text-muted" style="font-size:11px;">TARGET HOST IPv4 ADDRESS / CIDR</div>
+                <div class="mono text-cyan" style="font-size:24px;font-weight:700;" id="subnet-target-ip">192.168.10.77 /26</div>
+              </div>
+              <div class="mono text-secondary" style="font-size:12px;">
+                Block Size = 256 − Interesting Octet
+              </div>
+            </div>
+
+            <div class="subnet-grid">
+              <div class="input-group">
+                <label for="ans-mask">Subnet Mask (Dotted Decimal)</label>
+                <input type="text" id="ans-mask" class="input-field" placeholder="e.g. 255.255.255.192" autocomplete="off" />
+              </div>
+              <div class="input-group">
+                <label for="ans-netid">Network ID</label>
+                <input type="text" id="ans-netid" class="input-field" placeholder="e.g. 192.168.10.64" autocomplete="off" />
+              </div>
+              <div class="input-group">
+                <label for="ans-first">First Usable Host IP</label>
+                <input type="text" id="ans-first" class="input-field" placeholder="e.g. 192.168.10.65" autocomplete="off" />
+              </div>
+              <div class="input-group">
+                <label for="ans-last">Last Usable Host IP</label>
+                <input type="text" id="ans-last" class="input-field" placeholder="e.g. 192.168.10.126" autocomplete="off" />
+              </div>
+              <div class="input-group">
+                <label for="ans-bcast">Broadcast Address</label>
+                <input type="text" id="ans-bcast" class="input-field" placeholder="e.g. 192.168.10.127" autocomplete="off" />
+              </div>
+              <div class="input-group">
+                <label for="ans-hosts">Usable Hosts Count</label>
+                <input type="text" id="ans-hosts" class="input-field" placeholder="e.g. 62" autocomplete="off" />
+              </div>
+            </div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn btn-emerald" onclick="checkSubnetAnswer()">Check Answers</button>
+              <button class="btn" onclick="revealSubnetSolution()">Show Step-by-Step Breakdown</button>
+            </div>
+
+            <div id="subnet-feedback" class="explanation-box hidden"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: FLASHCARDS (42) -->
+        <section id="view-flashcards" class="hidden">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Active-Recall Flashcards (N10-009 High-Yield)</h2>
+                <p class="text-secondary" style="font-size:13px;margin-top:4px;">
+                  Click card to flip. Filter decks by Domain 1.0–5.0 or Mastery status in the Right Inspector.
+                </p>
+              </div>
+              <button class="btn btn-sm" onclick="shuffleFlashcards()">Shuffle Deck</button>
+            </div>
+
+            <div class="flashcard-stage">
+              <div class="flashcard" id="flashcard-box" onclick="flipFlashcard()">
+                <span class="fc-tag" id="fc-category">PORTS &amp; PROTOCOLS</span>
+                <span class="fc-side-badge" id="fc-side">FRONT • CLICK TO FLIP</span>
+                <div id="fc-text" style="font-size:20px;font-weight:700;max-width:540px;"></div>
+                <div id="fc-subtext" class="mono text-secondary" style="font-size:13px;margin-top:10px;"></div>
+              </div>
+            </div>
+
+            <div style="display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;">
+              <button class="btn" onclick="prevFlashcard()">Previous</button>
+              <button class="btn" style="border-color:var(--accent-amber);color:var(--accent-amber);" onclick="markFlashcard(false)">Review Again</button>
+              <button class="btn btn-emerald" onclick="markFlashcard(true)">Mark Mastered</button>
+              <button class="btn" onclick="nextFlashcard()">Next</button>
+            </div>
+            <div class="mono text-muted" style="text-align:center;font-size:12px;margin-top:12px;" id="fc-progress-label">
+              Card 1 of 42 • Mastered: 0/42
             </div>
           </div>
+        </section>
 
-          <!-- Exam History -->
-          <div id="exam-history-box" class="hidden" style="margin-top:16px;">
-            <h3 style="font-size:14px;margin-bottom:8px;color:var(--text-secondary);">Recent Exam Attempts</h3>
-            <div class="data-table-wrap">
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>Date</th>
-                    <th>Mode</th>
-                    <th>Raw Score</th>
-                    <th>Scaled (100–900)</th>
-                    <th>Result</th>
-                  </tr>
-                </thead>
-                <tbody id="exam-history-tbody"></tbody>
-              </table>
+        <!-- VIEW 6: CRAM SHEETS & PORTS -->
+        <section id="view-cram" class="hidden">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">N10-009 Master Cram Sheets &amp; Ports</h2>
+                <p class="text-secondary" style="font-size:13px;margin-top:4px;">
+                  Instant lookup tables for Ports, Cabling, Wireless, Security, and CompTIA's 7-Step Troubleshooting Methodology.
+                </p>
+              </div>
+              <input type="text" id="cram-search" class="input-field" style="max-width:260px;" placeholder="Filter tables (e.g. 443, Cat6A)..." oninput="filterCramTables()" />
+            </div>
+            <div id="cram-tables-container"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 7: BACKUP / RESET -->
+        <section id="view-backup" class="hidden">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Progress Backup, Restore &amp; Reset</h2>
+                <p class="text-secondary" style="font-size:13px;margin-top:4px;">
+                  Your roadmap progress, lesson completions, scratchpad notes, flashcard mastery, and exam history are stored locally in your browser.
+                </p>
+              </div>
+            </div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;">
+              <button class="btn btn-cyan" onclick="exportProgress()">Download JSON Backup</button>
+              <button class="btn" onclick="triggerImport()">Restore from JSON Backup</button>
+              <button class="btn btn-rose" id="btn-reset-confirm" onclick="handleResetProgress()">Reset All Study Progress</button>
+              <input type="file" id="import-file-input" accept=".json" class="hidden" onchange="importProgress(event)" />
             </div>
           </div>
-        </div>
-      </div>
-
-      <!-- Active Exam Runner -->
-      <div id="exam-runner" class="hidden">
-        <div class="question-box">
-          <div class="q-header">
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-              <span class="exam-code-pill" id="q-counter">Question 1 of 30</span>
-              <span class="mono text-secondary" style="font-size:12px;" id="q-domain-label">Domain 1.0</span>
-            </div>
-            <div style="display:flex;align-items:center;gap:10px;">
-              <span class="mono text-cyan" style="font-size:14px;font-weight:700;" id="exam-timer">35:00</span>
-              <button class="btn btn-sm" id="flag-q-btn" onclick="toggleFlagQuestion()">Flag for Review</button>
-              <button class="btn btn-sm" onclick="quitExam()">Quit</button>
-            </div>
-          </div>
-
-          <div class="q-prompt" id="q-prompt-text"></div>
-          <div id="q-cli-block" class="code-block hidden"></div>
-          <div class="options-list" id="q-options-list"></div>
-
-          <div id="q-explanation-box" class="explanation-box hidden"></div>
-
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:10px;flex-wrap:wrap;">
-            <button class="btn" id="q-prev-btn" onclick="prevQuestion()">Previous</button>
-            <div style="display:flex;gap:8px;">
-              <button class="btn btn-cyan" id="q-next-btn" onclick="nextQuestion()">Next Question</button>
-              <button class="btn btn-emerald hidden" id="q-finish-btn" onclick="finishExam()">Submit &amp; Score Exam</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Exam Results Report -->
-      <div id="exam-results" class="hidden"></div>
-    </section>
+        </section>
+      </main>
+    </div>
 
     <!-- ======================================================================
-         TAB 4: COMPREHENSIVE REVIEW & INTERACTIVE LABS
+         3. RIGHT CONTEXTUAL INSPECTOR SIDE PANE
          ====================================================================== -->
-    <section id="tab-labs" class="hidden">
-      <div class="sub-tabs">
-        <button class="btn btn-cyan" id="subtab-btn-subnet" onclick="switchLabSubtab('subnet')">IPv4 Subnetting &amp; CIDR Trainer</button>
-        <button class="btn" id="subtab-btn-flashcards" onclick="switchLabSubtab('flashcards')">Active-Recall Flashcards (42)</button>
-        <button class="btn" id="subtab-btn-cram" onclick="switchLabSubtab('cram')">N10-009 Quick-Reference Cram Sheets</button>
+    <aside class="right-inspector" id="right-inspector" aria-label="Contextual Inspector">
+      <div class="inspector-inner">
+        <div class="inspector-header">
+          <span class="inspector-title" id="inspector-header-title">ROADMAP INSPECTOR</span>
+          <button class="icon-toggle-btn" style="width:26px;height:26px;font-size:12px;" onclick="toggleRightPane()" title="Close Inspector">×</button>
+        </div>
+        <div id="inspector-body"></div>
       </div>
+    </aside>
+  </div>
 
-      <!-- SUB-TAB A: SUBNETTING TRAINER -->
-      <div id="lab-subnet" class="card">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">Interactive IPv4 Subnetting &amp; CIDR Trainer</h2>
-            <p class="text-secondary" style="font-size:13px;margin-top:4px;">
-              Master Network ID, Broadcast Address, First/Last Usable Host, and Subnet Mask using the Magic Number method.
-            </p>
-          </div>
-          <div style="display:flex;align-items:center;gap:10px;">
-            <span class="exam-code-pill" id="subnet-streak-pill">Current Streak: 0 | Best: 0</span>
-            <select id="subnet-difficulty" class="input-field" style="width:auto;padding:6px 10px;font-size:12px;" onchange="generateSubnetProblem()">
-              <option value="classc">Beginner (/24 to /30)</option>
-              <option value="mixed" selected>Exam Level (/17 to /30)</option>
-              <option value="all">Full Range (/8 to /30)</option>
-            </select>
-            <button class="btn btn-cyan btn-sm" onclick="generateSubnetProblem()">New IP</button>
-          </div>
-        </div>
-
-        <div style="background:var(--bg-base);border:1px solid var(--border-strong);border-radius:var(--radius-md);padding:16px;margin-bottom:16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
-          <div>
-            <div class="mono text-muted" style="font-size:11px;">TARGET HOST IPv4 ADDRESS / CIDR</div>
-            <div class="mono text-cyan" style="font-size:24px;font-weight:700;" id="subnet-target-ip">192.168.10.77 /26</div>
-          </div>
-          <div class="mono text-secondary" style="font-size:12px;">
-            Tip: Block Size = 256 − Interesting Octet
-          </div>
-        </div>
-
-        <div class="subnet-grid">
-          <div class="input-group">
-            <label for="ans-mask">Subnet Mask (Dotted Decimal)</label>
-            <input type="text" id="ans-mask" class="input-field" placeholder="e.g. 255.255.255.192" autocomplete="off" />
-          </div>
-          <div class="input-group">
-            <label for="ans-netid">Network ID</label>
-            <input type="text" id="ans-netid" class="input-field" placeholder="e.g. 192.168.10.64" autocomplete="off" />
-          </div>
-          <div class="input-group">
-            <label for="ans-first">First Usable Host IP</label>
-            <input type="text" id="ans-first" class="input-field" placeholder="e.g. 192.168.10.65" autocomplete="off" />
-          </div>
-          <div class="input-group">
-            <label for="ans-last">Last Usable Host IP</label>
-            <input type="text" id="ans-last" class="input-field" placeholder="e.g. 192.168.10.126" autocomplete="off" />
-          </div>
-          <div class="input-group">
-            <label for="ans-bcast">Broadcast Address</label>
-            <input type="text" id="ans-bcast" class="input-field" placeholder="e.g. 192.168.10.127" autocomplete="off" />
-          </div>
-          <div class="input-group">
-            <label for="ans-hosts">Usable Hosts Count</label>
-            <input type="text" id="ans-hosts" class="input-field" placeholder="e.g. 62" autocomplete="off" />
-          </div>
-        </div>
-
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <button class="btn btn-emerald" onclick="checkSubnetAnswer()">Check Answers</button>
-          <button class="btn" onclick="revealSubnetSolution()">Show Step-by-Step Breakdown</button>
-        </div>
-
-        <div id="subnet-feedback" class="explanation-box hidden"></div>
+  <!-- GLOBAL QUICK SEARCH MODAL -->
+  <div class="modal-overlay hidden" id="search-modal" onclick="if(event.target===this) closeSearchModal()">
+    <div class="search-modal">
+      <div style="padding:12px;border-bottom:1px solid var(--border-subtle);display:flex;gap:8px;align-items:center;">
+        <span class="mono text-cyan">⌕</span>
+        <input type="text" id="global-search-input" class="input-field" style="border:none;background:transparent;padding:4px;" placeholder="Search 16 lessons, 42 flashcards, ports, acronyms..." oninput="runGlobalSearch()" />
+        <button class="btn btn-sm" onclick="closeSearchModal()">ESC</button>
       </div>
-
-      <!-- SUB-TAB B: ACTIVE-RECALL FLASHCARDS -->
-      <div id="lab-flashcards" class="card hidden">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">Active-Recall Flashcards (N10-009 High-Yield)</h2>
-            <p class="text-secondary" style="font-size:13px;margin-top:4px;">
-              Click card to flip. Sort cards into "Mastered" or "Review Again" to focus on weak spots.
-            </p>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-            <select id="fc-filter" class="input-field" style="width:auto;padding:6px 10px;font-size:12px;" onchange="filterFlashcards()">
-              <option value="ALL">All Cards (42)</option>
-              <option value="UNMASTERED">Needs Review Only</option>
-              <option value="Ports">Ports &amp; Protocols</option>
-              <option value="OSI">OSI &amp; Architecture</option>
-              <option value="Media">Cabling &amp; Wireless</option>
-              <option value="Acronyms">N10-009 Acronyms &amp; Security</option>
-            </select>
-            <button class="btn btn-sm" onclick="shuffleFlashcards()">Shuffle</button>
-          </div>
-        </div>
-
-        <div class="flashcard-stage">
-          <div class="flashcard" id="flashcard-box" onclick="flipFlashcard()">
-            <span class="fc-tag" id="fc-category">PORTS &amp; PROTOCOLS</span>
-            <span class="fc-side-badge" id="fc-side">FRONT • CLICK TO FLIP</span>
-            <div id="fc-text" style="font-size:20px;font-weight:700;max-width:540px;"></div>
-            <div id="fc-subtext" class="mono text-secondary" style="font-size:13px;margin-top:10px;"></div>
-          </div>
-        </div>
-
-        <div style="display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;">
-          <button class="btn" onclick="prevFlashcard()">Previous</button>
-          <button class="btn" style="border-color:var(--accent-amber);color:var(--accent-amber);" onclick="markFlashcard(false)">Review Again</button>
-          <button class="btn btn-emerald" onclick="markFlashcard(true)">Mark Mastered</button>
-          <button class="btn" onclick="nextFlashcard()">Next</button>
-        </div>
-        <div class="mono text-muted" style="text-align:center;font-size:12px;margin-top:12px;" id="fc-progress-label">
-          Card 1 of 42 • Mastered: 0/42
-        </div>
-      </div>
-
-      <!-- SUB-TAB C: CRAM SHEETS -->
-      <div id="lab-cram" class="card hidden">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">N10-009 Master Cram Sheets</h2>
-            <p class="text-secondary" style="font-size:13px;margin-top:4px;">
-              Instant lookup tables for Ports, Ethernet/Fiber Cabling, Wi-Fi Standards, and CompTIA's 7-Step Troubleshooting Methodology.
-            </p>
-          </div>
-          <input type="text" id="cram-search" class="input-field" style="max-width:260px;" placeholder="Filter tables (e.g. 443, Cat6A, OS)..." oninput="filterCramTables()" />
-        </div>
-
-        <div id="cram-tables-container"></div>
-      </div>
-    </section>
-  </main>
+      <div class="search-results-list" id="global-search-results"></div>
+    </div>
+  </div>
 
   <div class="toast" id="toast"></div>
 
@@ -1238,27 +1540,39 @@
     /* ==========================================================================
        1. APPLICATION STATE & PERSISTENCE (localStorage + JSON Export/Import)
        ========================================================================== */
-    const STORAGE_KEY = 'netplus_n10_009_cmd_center_v1';
+    const STORAGE_KEY = 'netplus_n10_009_cmd_center_v2';
 
     const DEFAULT_STATE = {
+      activeView: 'roadmap',
+      leftPaneOpen: window.innerWidth > 860,
+      rightPaneOpen: window.innerWidth > 1120,
       completedTasks: {},      // { "w1-t1": true }
       openWeeks: { 1: true },  // { 1: true }
       completedLessons: {},    // { "L01": true }
       activeLessonId: 'L01',
+      lessonNotes: {},         // { "L01": "user notes..." }
       examHistory: [],         // [{ date, mode, raw, total, scaled, passed }]
       subnetStreak: 0,
       subnetBest: 0,
-      masteredCards: {}        // { "FC01": true }
+      masteredCards: {},       // { "FC01": true }
+      fcSessionCorrect: 0,
+      fcSessionTotal: 0,
+      studySecondsToday: 0
     };
 
     let state = loadState();
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('netplus_n10_009_cmd_center_v1');
         if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
         const parsed = JSON.parse(raw);
-        return { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...parsed };
+        return {
+          ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+          ...parsed,
+          leftPaneOpen: window.innerWidth > 860,
+          rightPaneOpen: window.innerWidth > 1120
+        };
       } catch (e) {
         return JSON.parse(JSON.stringify(DEFAULT_STATE));
       }
@@ -1267,9 +1581,7 @@
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        // Fallback silently if storage quota exceeded
-      }
+      } catch (e) {}
       updateHUD();
     }
 
@@ -1312,6 +1624,7 @@
             renderLessons();
             renderExamHistory();
             filterFlashcards();
+            renderInspector();
             showToast('Backup restored successfully!');
           }
         } catch (err) {
@@ -1320,6 +1633,32 @@
       };
       reader.readAsText(file);
       event.target.value = '';
+    }
+
+    let resetArmed = false;
+    function handleResetProgress() {
+      const btn = document.getElementById('btn-reset-confirm');
+      if (!resetArmed) {
+        resetArmed = true;
+        btn.textContent = 'Click Again to Confirm Full Reset';
+        setTimeout(() => {
+          resetArmed = false;
+          if (btn) btn.textContent = 'Reset All Study Progress';
+        }, 4000);
+        return;
+      }
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem('netplus_n10_009_cmd_center_v1');
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      resetArmed = false;
+      btn.textContent = 'Reset All Study Progress';
+      saveState();
+      renderRoadmap();
+      renderLessons();
+      renderExamHistory();
+      filterFlashcards();
+      renderInspector();
+      showToast('All study progress has been reset.');
     }
 
     /* ==========================================================================
@@ -1349,7 +1688,7 @@
             tasks: [
               { id: 'w2-t1', text: 'Complete Lesson 04: Copper Ethernet Cabling, Standards (1000BASE-T, 10GBASE-T) & Connectors' },
               { id: 'w2-t2', text: 'Complete Lesson 05: Fiber Optics (SMF vs MMF, LC/SC/ST/MPO), Transceivers & MDF/IDF Rack Design' },
-              { id: 'w2-t3', text: 'Drill Flashcards (Media category) until you can recall Cat6 vs Cat6A and SMF vs MMF distances cold' }
+              { id: 'w2-t3', text: 'Drill Flashcards (Domain 1.0/2.0) until you can recall Cat6 vs Cat6A and SMF vs MMF distances cold' }
             ]
           },
           {
@@ -1467,7 +1806,7 @@
             domain: 'Certification Target: 720+/900',
             focus: 'Final polish without burnout. Locking in ports, acronyms, subnetting cheat table, and exam-day strategy.',
             tasks: [
-              { id: 'w12-t1', text: 'Review all 4 Quick-Reference Cram Sheets (Ports, Cabling, Wi-Fi, 7-Step Troubleshooting)' },
+              { id: 'w12-t1', text: 'Review all Cram Sheets (Ports, Cabling, Wi-Fi, Routing/Switching, 7-Step Troubleshooting)' },
               { id: 'w12-t2', text: 'Score 780+ (Scaled) on a final Simulated Exam to establish a comfortable buffer above 720' },
               { id: 'w12-t3', text: 'Exam Day Strategy: Flag PBQs first, knock out multiple-choice cleanly, then solve PBQs with remaining time!' }
             ]
@@ -1477,29 +1816,28 @@
     ];
 
     /* ==========================================================================
-       3. STUDY LESSONS DATA (16 COMPREHENSIVE ZERO-TO-HERO LESSONS)
+       3. STUDY LESSONS DATA (16 COMPREHENSIVE ZERO-TO-HERO LESSONS + METADATA)
        ========================================================================== */
     const LESSONS_DATA = [
       {
-        id: 'L01',
+        id: 'L01', domainCode: '1.0',
         domain: 'Domain 1.0 • Concepts (23%)',
         title: '01. Zero-to-Hero: Packets, MAC, IP & Core Devices',
+        toc: ['1. The Three Core Identifiers', '2. Core Hardware Devices', 'Exam Alert: Hubs vs Switches'],
+        keyTerms: ['MAC (48-bit Hex, L2)', 'IPv4/IPv6 (Logical, L3)', 'Ports (0–65535, L4)', 'Switch vs Router', 'Collision vs Broadcast Domain'],
         content: `
           <h2>01. Zero-to-Hero: How Devices Talk on a Network</h2>
           <p>If you are starting with zero IT experience, start here. Every network on Earth—from your home Wi-Fi to global cloud data centers—exists to move data from one device to another reliably.</p>
-          
           <div class="callout-analogy">
             <strong>Real-World Analogy (The Postal System):</strong><br/>
             Think of your <strong>IP Address</strong> as your street address (it changes if you move houses/networks), and your <strong>MAC Address</strong> as your Social Security Number or fingerprint (burned into your network card at the factory).
           </div>
-
           <h3>1. The Three Core Identifiers</h3>
           <ul>
             <li><strong>MAC Address (Layer 2 / Physical):</strong> A 48-bit (6-byte) hexadecimal identifier like <span class="mono text-cyan">00:1A:2B:3C:4D:5E</span>. Used by <strong>switches</strong> to deliver frames inside a local network (LAN).</li>
             <li><strong>IP Address (Layer 3 / Logical):</strong> A hierarchical address like <span class="mono text-cyan">192.168.1.25</span> (IPv4) or <span class="mono text-cyan">2001:db8::1</span> (IPv6). Used by <strong>routers</strong> to forward packets between different networks.</li>
             <li><strong>Port Number (Layer 4 / Transport):</strong> A number from <span class="mono">0–65535</span> that identifies which specific application/service on a computer should receive the data (e.g., port <span class="mono">443</span> for HTTPS web traffic).</li>
           </ul>
-
           <h3>2. Core Hardware Devices</h3>
           <ul>
             <li><strong>Switch (Layer 2):</strong> Connects devices inside the same Local Area Network (LAN). Learns MAC addresses and forwards traffic <em>only</em> to the specific destination port.</li>
@@ -1507,30 +1845,24 @@
             <li><strong>Access Point / AP (Layer 2):</strong> Bridges wireless Wi-Fi devices onto a wired Ethernet switch.</li>
             <li><strong>Firewall (Layer 3–7):</strong> Inspects traffic and blocks or allows packets based on security rules (ACLs) and connection state.</li>
           </ul>
-
           <div class="callout-exam">
             <strong>EXAM ALERT:</strong> A <strong>Hub</strong> (legacy Layer 1 device) blindly repeats electrical signals out of every port, creating one giant <em>collision domain</em>. A <strong>Switch</strong> creates a separate collision domain on every single port, while a <strong>Router</strong> separates <em>broadcast domains</em>.
           </div>
         `
       },
       {
-        id: 'L02',
+        id: 'L02', domainCode: '1.0',
         domain: 'Domain 1.0 • Concepts (23%)',
         title: '02. The OSI 7-Layer Model & Encapsulation',
+        toc: ['OSI 7-Layer Reference Table', 'Encapsulation vs. Decapsulation', 'Exam Alert: ARP Layer Classification'],
+        keyTerms: ['L7 Application', 'L4 Segment/Datagram', 'L3 Packet (IP)', 'L2 Frame (MAC/ARP)', 'L1 Bits', 'Encapsulation'],
         content: `
           <h2>02. The OSI 7-Layer Model &amp; Encapsulation</h2>
           <p>The <strong>Open Systems Interconnection (OSI)</strong> model divides network communication into 7 logical layers. CompTIA Network+ tests your ability to identify what happens at each layer and troubleshoot issues layer-by-layer.</p>
-
           <div class="data-table-wrap">
             <table class="data-table">
               <thead>
-                <tr>
-                  <th>Layer</th>
-                  <th>Name</th>
-                  <th>PDU (Data Unit)</th>
-                  <th>Key Protocols / Concepts</th>
-                  <th>Devices</th>
-                </tr>
+                <tr><th>Layer</th><th>Name</th><th>PDU (Data Unit)</th><th>Key Protocols / Concepts</th><th>Devices</th></tr>
               </thead>
               <tbody>
                 <tr><td class="mono text-cyan">Layer 7</td><td><strong>Application</strong></td><td>Data</td><td>HTTP/S, DNS, DHCP, SMTP, SSH, SNMP</td><td>NGFW, Proxy, WAF</td></tr>
@@ -1543,24 +1875,23 @@
               </tbody>
             </table>
           </div>
-
           <h3>Encapsulation vs. Decapsulation</h3>
           <p>When sending data down the stack (Layer 7 &rarr; Layer 1), each layer wraps the data with its own header (and Layer 2 adds a trailer/FCS). Memory mnemonic from Layer 7 down: <strong>"All People Seem To Need Data Processing"</strong>.</p>
           <p>PDU Mnemonic (Layer 4 down to 1): <strong>"Some People Fear Birthdays"</strong> (Segment, Packet, Frame, Bits).</p>
-
           <div class="callout-exam">
             <strong>EXAM ALERT:</strong> ARP (Address Resolution Protocol) resolves a known Layer 3 IPv4 address into an unknown Layer 2 MAC address. Because it operates directly inside Ethernet frames without an IP header, CompTIA classifies <strong>ARP as Layer 2</strong>.
           </div>
         `
       },
       {
-        id: 'L03',
+        id: 'L03', domainCode: '1.0',
         domain: 'Domain 1.0 • Concepts (23%)',
         title: '03. Network Topologies & Modern Traffic Flows',
+        toc: ['Physical & Logical Topologies', 'Spine-and-Leaf Architecture', 'North-South vs East-West Flows'],
+        keyTerms: ['Full Mesh: n(n-1)/2', 'Spine-and-Leaf', 'Three-Tier (Core/Dist/Access)', 'North-South Traffic', 'East-West Traffic'],
         content: `
           <h2>03. Network Topologies &amp; Modern Traffic Flows</h2>
           <p>Network topology refers to both the physical cable layout and the logical path data takes across devices.</p>
-
           <h3>Physical &amp; Logical Topologies</h3>
           <ul>
             <li><strong>Star / Hub-and-Spoke:</strong> All endpoints connect to a central switch. Easy to troubleshoot; single point of failure if the central switch dies.</li>
@@ -1568,7 +1899,6 @@
             <li><strong>Spine-and-Leaf (Data Center Architecture):</strong> Every Leaf switch (Top-of-Rack) connects to every Spine switch in a full-mesh bipartite graph. Eliminates Spanning Tree blocking and guarantees predictable low latency.</li>
             <li><strong>Three-Tier Hierarchical Model:</strong> Core (high-speed backbone) &rarr; Distribution/Aggregation (routing/ACLs) &rarr; Access (user endpoints/PoE).</li>
           </ul>
-
           <h3>Traffic Flow Directions (N10-009 Objective)</h3>
           <ul>
             <li><strong>North-South Traffic:</strong> Client-to-server traffic entering or leaving the data center/LAN (e.g., a user browsing a website on the internet).</li>
@@ -1577,22 +1907,18 @@
         `
       },
       {
-        id: 'L04',
+        id: 'L04', domainCode: '1.0',
         domain: 'Domain 1.0 & 2.0 • Media',
         title: '04. Copper Ethernet Cabling, Pinouts & Standards',
+        toc: ['Twisted Pair Categories (Cat5e–Cat8)', 'Plenum vs. Riser Fire Ratings', 'T568A/B Pinouts & Connectors'],
+        keyTerms: ['Cat6 (55m @ 10G)', 'Cat6A (100m @ 10G)', 'Cat8 (30m @ 40G)', 'CMP (Plenum)', 'CMR (Riser)', 'Auto-MDIX', 'RJ45 / RJ11'],
         content: `
           <h2>04. Copper Ethernet Cabling, Pinouts &amp; Standards</h2>
           <p>Unshielded Twisted Pair (UTP) and Shielded Twisted Pair (STP) copper cables twist pairs of copper wires together to cancel out Electromagnetic Interference (EMI) and Crosstalk.</p>
-
           <div class="data-table-wrap">
             <table class="data-table">
               <thead>
-                <tr>
-                  <th>Category</th>
-                  <th>Max Speed</th>
-                  <th>Max Distance</th>
-                  <th>Standard / Notes</th>
-                </tr>
+                <tr><th>Category</th><th>Max Speed</th><th>Max Distance</th><th>Standard / Notes</th></tr>
               </thead>
               <tbody>
                 <tr><td class="mono">Cat 5e</td><td>1 Gbps</td><td>100 meters</td><td>1000BASE-T; uses all 4 pairs</td></tr>
@@ -1602,13 +1928,11 @@
               </tbody>
             </table>
           </div>
-
           <h3>Plenum vs. Riser Fire Ratings</h3>
           <ul>
             <li><strong>Plenum (CMP):</strong> Fire-retardant jacket (Teflon/FEP) that emits low toxic smoke. Required in air-handling spaces (above drop ceilings, under raised floors).</li>
             <li><strong>Riser (CMR):</strong> Used in vertical shafts between floors. Less expensive than Plenum, cannot be used in air plenums.</li>
           </ul>
-
           <h3>T568A vs. T568B &amp; Connectors</h3>
           <ul>
             <li><strong>Straight-Through Cable:</strong> Same standard on both ends (T568B to T568B). Connects different devices (PC to Switch).</li>
@@ -1618,19 +1942,19 @@
         `
       },
       {
-        id: 'L05',
+        id: 'L05', domainCode: '2.0',
         domain: 'Domain 1.0 & 2.0 • Media',
         title: '05. Fiber Optics, Transceivers & MDF / IDF Design',
+        toc: ['Single-Mode vs. Multimode Fiber', 'Connectors & Transceivers', 'MDF & IDF Closets'],
+        keyTerms: ['SMF (9µm, Laser, Yellow)', 'MMF (50µm, LED, Aqua)', 'LC / SC / ST / MPO', 'SFP+ (10G) / QSFP28 (100G)', 'APC (Green) vs UPC (Blue)'],
         content: `
           <h2>05. Fiber Optics, Transceivers &amp; MDF / IDF Design</h2>
           <p>Fiber optic cables transmit pulses of light rather than electricity, making them completely immune to EMI and capable of multi-kilometer distances.</p>
-
           <h3>Single-Mode Fiber (SMF) vs. Multimode Fiber (MMF)</h3>
           <ul>
             <li><strong>Single-Mode Fiber (SMF):</strong> Narrow <strong>8–10 micron</strong> core, uses a <strong>Laser</strong> light source, usually <strong>Yellow</strong> jacket. Travels kilometers (e.g., 10GBASE-LR up to 10 km).</li>
             <li><strong>Multimode Fiber (MMF):</strong> Wider <strong>50 or 62.5 micron</strong> core, uses <strong>LED / VCSEL</strong> light sources, <strong>Orange</strong> (OM1/OM2) or <strong>Aqua</strong> (OM3/OM4) jacket. Used inside buildings up to 300–550m (e.g., 10GBASE-SR).</li>
           </ul>
-
           <h3>Connectors &amp; Transceivers</h3>
           <ul>
             <li><strong>LC (Lucent Connector):</strong> Small form-factor square duplex connector—most common in modern switches/SFPs.</li>
@@ -1640,26 +1964,25 @@
             <li><strong>Transceivers:</strong> <strong>SFP</strong> (1 Gbps), <strong>SFP+</strong> (10 Gbps), <strong>SFP28</strong> (25 Gbps), <strong>QSFP+</strong> (40 Gbps), <strong>QSFP28</strong> (100 Gbps).</li>
             <li><strong>APC vs. UPC:</strong> <strong>APC</strong> (Green) has an 8-degree angled polish to minimize back-reflection; <strong>UPC</strong> (Blue) has a flat/dome polish. Never mate APC to UPC!</li>
           </ul>
-
           <h3>MDF &amp; IDF Closets</h3>
           <p><strong>MDF (Main Distribution Frame):</strong> The primary server room / demarcation point where the ISP enters the building.<br/>
           <strong>IDF (Intermediate Distribution Frame):</strong> Secondary wiring closets on each floor connected back to the MDF via high-speed fiber backbone uplinks.</p>
         `
       },
       {
-        id: 'L06',
+        id: 'L06', domainCode: '1.0',
         domain: 'Domain 1.0 • Concepts (23%)',
         title: '06. TCP vs. UDP & Mandatory Exam Ports',
+        toc: ['TCP vs. UDP Handshake & Reliability', 'Mandatory Exam Ports Table'],
+        keyTerms: ['TCP 3-Way Handshake', 'Ports 20/21, 22, 23, 25', 'DNS 53, DHCP 67/68, TFTP 69', 'HTTP 80, HTTPS 443, NTP 123', 'SNMP 161/162, LDAP 389, SMB 445, RDP 3389'],
         content: `
           <h2>06. TCP vs. UDP &amp; Mandatory Exam Ports</h2>
           <p>At Layer 4 (Transport), applications choose between reliability (TCP) or raw speed (UDP).</p>
-
           <h3>TCP vs. UDP</h3>
           <ul>
             <li><strong>TCP (Transmission Control Protocol):</strong> Connection-oriented. Uses a <strong>3-Way Handshake (SYN &rarr; SYN-ACK &rarr; ACK)</strong>, sequence numbers, acknowledgments, and windowing/flow control. Used for web, email, file transfers.</li>
             <li><strong>UDP (User Datagram Protocol):</strong> Connectionless ("fire and forget"). Low overhead, no retransmissions. Used for DNS queries, DHCP, VoIP, live video streaming, and SNMP.</li>
           </ul>
-
           <div class="data-table-wrap">
             <table class="data-table">
               <thead>
@@ -1687,12 +2010,13 @@
         `
       },
       {
-        id: 'L07',
+        id: 'L07', domainCode: '1.0',
         domain: 'Domain 1.0 • Concepts (23%)',
         title: '07. Core Services: DHCP, DNS & Time Sync (NTP)',
+        toc: ['1. DHCP DORA & IP Helper', '2. DNS Record Types', 'Exam Alert: Diagnosing DNS'],
+        keyTerms: ['DHCP DORA', 'IP Helper / DHCP Relay', 'A / AAAA / CNAME / MX / PTR', 'TXT (SPF, DKIM, DMARC)', 'NTP (UDP 123)'],
         content: `
           <h2>07. Core Services: DHCP, DNS &amp; Time Sync</h2>
-          
           <h3>1. DHCP (Dynamic Host Configuration Protocol)</h3>
           <p>DHCP automatically leases IP addresses, subnet masks, default gateways, and DNS server IPs. Remember the 4-step <strong>DORA</strong> broadcast/unicast sequence:</p>
           <ol style="margin-left:20px;color:var(--text-secondary);margin-bottom:12px;">
@@ -1702,7 +2026,6 @@
             <li><strong>Acknowledge (ACK):</strong> Server finalizes the lease and sends options (Gateway, DNS).</li>
           </ol>
           <p><strong>IP Helper / DHCP Relay:</strong> Because routers block broadcasts by default, a router interface must be configured with an <span class="mono">ip helper-address</span> to forward DHCP broadcasts as unicasts to a centralized DHCP server on another subnet.</p>
-
           <h3>2. DNS (Domain Name System) Record Types</h3>
           <ul>
             <li><strong>A Record:</strong> Maps a hostname to an <strong>IPv4</strong> address (<span class="mono">www.example.com &rarr; 93.184.216.34</span>).</li>
@@ -1712,20 +2035,20 @@
             <li><strong>PTR:</strong> Pointer record for Reverse DNS lookups (IP &rarr; Hostname).</li>
             <li><strong>TXT:</strong> Arbitrary text used for domain verification and email security (<strong>SPF, DKIM, DMARC</strong>).</li>
           </ul>
-
           <div class="callout-exam">
             <strong>EXAM ALERT:</strong> If a user can ping <span class="mono">8.8.8.8</span> by IP address, but cannot open <span class="mono">www.google.com</span> in a browser, Layer 1–3 connectivity is working—your culprit is almost always <strong>DNS</strong>!
           </div>
         `
       },
       {
-        id: 'L08',
+        id: 'L08', domainCode: '1.0',
         domain: 'Domain 1.0 • Concepts (23%)',
         title: '08. IPv4 Addressing & Magic-Number Subnetting',
+        toc: ['RFC 1918 Private IPv4 Ranges', 'Magic Number Subnetting Formula', 'Worked /26 Example'],
+        keyTerms: ['10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16', 'APIPA 169.254.0.0/16', '2^(host_bits) - 2'],
         content: `
           <h2>08. IPv4 Addressing &amp; Magic-Number Subnetting</h2>
           <p>An IPv4 address is 32 bits long, divided into four 8-bit octets (0–255). A <strong>Subnet Mask</strong> separates the Network portion (1s in binary) from the Host portion (0s in binary).</p>
-
           <h3>RFC 1918 Private IPv4 Ranges (Non-Routable on Public Internet)</h3>
           <ul>
             <li><strong>Class A Private:</strong> <span class="mono text-cyan">10.0.0.0 – 10.255.255.255</span> (<span class="mono">10.0.0.0/8</span>)</li>
@@ -1734,7 +2057,6 @@
             <li><strong>APIPA (Link-Local):</strong> <span class="mono text-amber">169.254.0.0/16</span> — self-assigned when DHCP fails!</li>
             <li><strong>Loopback:</strong> <span class="mono">127.0.0.0/8</span> (<span class="mono">127.0.0.1</span>) — tests local TCP/IP stack.</li>
           </ul>
-
           <h3>The 3-Step Magic Number Subnetting Formula</h3>
           <div class="code-block">CIDR Reference (Last Octet):
 /24 = .0   (Block 256, 254 hosts)  | /28 = .240 (Block 16, 14 hosts)
@@ -1748,13 +2070,14 @@ Formula for Usable Hosts = 2^(host_bits) - 2
         `
       },
       {
-        id: 'L09',
+        id: 'L09', domainCode: '1.0',
         domain: 'Domain 1.0 • Concepts (23%)',
         title: '09. IPv6 Addressing, SLAAC & Transition Tech',
+        toc: ['Key IPv6 Address Prefixes', 'IPv6 Compression Rules & SLAAC'],
+        keyTerms: ['Global Unicast 2000::/3', 'Unique Local fc00::/7', 'Link-Local fe80::/10', 'Loopback ::1/128', 'SLAAC & EUI-64'],
         content: `
           <h2>09. IPv6 Addressing, SLAAC &amp; Transition Tech</h2>
           <p>IPv6 solves IPv4 exhaustion using <strong>128-bit</strong> addresses written in eight 16-bit hexadecimal groups separated by colons (e.g., <span class="mono">2001:0db8:85a3:0000:0000:8a2e:0370:7334</span>). No broadcasts exist in IPv6 (replaced by Multicast and Anycast).</p>
-
           <h3>Key IPv6 Address Prefixes</h3>
           <ul>
             <li><strong>Global Unicast (<span class="mono text-cyan">2000::/3</span>):</strong> Publicly routable internet addresses (analogous to public IPv4).</li>
@@ -1763,7 +2086,6 @@ Formula for Usable Hosts = 2^(host_bits) - 2
             <li><strong>Loopback (<span class="mono text-cyan">::1/128</span>):</strong> Equivalent to <span class="mono">127.0.0.1</span>.</li>
             <li><strong>Multicast (<span class="mono text-cyan">ff00::/8</span>):</strong> One-to-many delivery (<span class="mono">ff02::1</span> = all nodes, <span class="mono">ff02::2</span> = all routers).</li>
           </ul>
-
           <h3>IPv6 Compression Rules &amp; SLAAC</h3>
           <ul>
             <li><strong>Rule 1:</strong> Omit leading zeros in any 16-bit block (<span class="mono">0db8 &rarr; db8</span>).</li>
@@ -1773,13 +2095,14 @@ Formula for Usable Hosts = 2^(host_bits) - 2
         `
       },
       {
-        id: 'L10',
+        id: 'L10', domainCode: '2.0',
         domain: 'Domain 2.0 • Implementation (20%)',
         title: '10. Switching, VLANs, 802.1Q Trunks, STP & PoE',
+        toc: ['VLANs & 802.1Q Trunking', 'Spanning Tree Protocol (STP)', 'LACP & PoE Standards'],
+        keyTerms: ['802.1Q VLAN Tagging', 'Native VLAN', 'STP (802.1D / RSTP)', 'LACP (802.3ad)', 'PoE 802.3af/at/bt'],
         content: `
           <h2>10. Switching, VLANs, 802.1Q Trunks, STP &amp; PoE</h2>
           <p>Enterprise switches segment networks logically and prevent Layer 2 switching loops.</p>
-
           <h3>VLANs &amp; 802.1Q Trunking</h3>
           <ul>
             <li><strong>VLAN (Virtual LAN):</strong> Logically isolates broadcast domains on the same physical switch (e.g., VLAN 10 = Sales, VLAN 20 = Voice, VLAN 99 = Management).</li>
@@ -1787,10 +2110,8 @@ Formula for Usable Hosts = 2^(host_bits) - 2
             <li><strong>Trunk Port (IEEE 802.1Q):</strong> Carries traffic for multiple VLANs between switches or to a router by inserting a 4-byte <strong>802.1Q VLAN Tag</strong> into the Ethernet frame.</li>
             <li><strong>Native VLAN:</strong> The single VLAN on an 802.1Q trunk left <em>untagged</em> (default VLAN 1; best practice is to change it to an unused VLAN).</li>
           </ul>
-
           <h3>Spanning Tree Protocol (STP - 802.1D / RSTP - 802.1w)</h3>
           <p>Redundant switch links create catastrophic Layer 2 broadcast storms because Ethernet frames have no TTL field. <strong>STP</strong> elects a <strong>Root Bridge</strong> (lowest Bridge ID = Priority + MAC) and places redundant ports into a <em>Blocking/Discarding</em> state until an active link fails.</p>
-
           <h3>Link Aggregation (LACP) &amp; Power over Ethernet (PoE)</h3>
           <ul>
             <li><strong>LACP (IEEE 802.3ad):</strong> Bundles multiple physical switch ports into one logical high-bandwidth, redundant channel (EtherChannel/Port-Channel).</li>
@@ -1799,13 +2120,14 @@ Formula for Usable Hosts = 2^(host_bits) - 2
         `
       },
       {
-        id: 'L11',
+        id: 'L11', domainCode: '2.0',
         domain: 'Domain 2.0 • Implementation (20%)',
         title: '11. Routing Protocols, Metrics, AD & FHRP',
+        toc: ['Route Selection & AD Table', 'First Hop Redundancy Protocols (FHRP) & PAT'],
+        keyTerms: ['Longest Prefix Match', 'AD: Connected=0, Static=1, eBGP=20, EIGRP=90, OSPF=110', 'FHRP (HSRP/VRRP)', 'NAT / PAT'],
         content: `
           <h2>11. Routing Protocols, Metrics, AD &amp; FHRP</h2>
           <p>Routers select the best path to a destination network using three criteria in order: <strong>1) Longest Prefix Match</strong> (most specific subnet mask, e.g., /26 beats /24), <strong>2) Administrative Distance (AD)</strong> (trustworthiness of the routing source), and <strong>3) Metric</strong>.</p>
-
           <div class="data-table-wrap">
             <table class="data-table">
               <thead>
@@ -1821,20 +2143,20 @@ Formula for Usable Hosts = 2^(host_bits) - 2
               </tbody>
             </table>
           </div>
-
           <h3>First Hop Redundancy Protocols (FHRP)</h3>
           <p>If a network's default gateway router dies, hosts lose internet access. <strong>FHRPs (HSRP, VRRP, GLBP)</strong> pair two or more physical routers behind a single <strong>Virtual IP (VIP)</strong> and Virtual MAC address. If the Active router fails, the Standby router takes over seamlessly.</p>
           <p><strong>NAT / PAT:</strong> <strong>PAT (Port Address Translation / NAT Overload)</strong> allows thousands of internal RFC 1918 private hosts to share a single public IPv4 address by tracking unique source port numbers.</p>
         `
       },
       {
-        id: 'L12',
+        id: 'L12', domainCode: '2.0',
         domain: 'Domain 2.0 • Implementation (20%)',
         title: '12. Wireless Networking (802.11 Standards & Security)',
+        toc: ['802.11 Standards Comparison', 'Channels, Encryption & Enterprise Auth'],
+        keyTerms: ['CSMA/CA', '802.11ax (Wi-Fi 6/6E)', '802.11be (Wi-Fi 7)', '2.4 GHz Channels 1, 6, 11', 'WPA3-SAE & 802.1X'],
         content: `
           <h2>12. Wireless Networking (802.11 Standards &amp; Security)</h2>
           <p>Wi-Fi uses half-duplex radio frequencies and <strong>CSMA/CA</strong> (Carrier Sense Multiple Access with Collision Avoidance) to prevent wireless collisions.</p>
-
           <div class="data-table-wrap">
             <table class="data-table">
               <thead>
@@ -1850,7 +2172,6 @@ Formula for Usable Hosts = 2^(host_bits) - 2
               </tbody>
             </table>
           </div>
-
           <h3>Channels, Encryption &amp; Deployment</h3>
           <ul>
             <li><strong>2.4 GHz Non-Overlapping Channels:</strong> Only <strong>Channels 1, 6, and 11</strong> do not overlap in North America!</li>
@@ -1861,20 +2182,20 @@ Formula for Usable Hosts = 2^(host_bits) - 2
         `
       },
       {
-        id: 'L13',
+        id: 'L13', domainCode: '1.0',
         domain: 'Domain 1.0 • Modern Architectures',
         title: '13. Cloud, SDN, SD-WAN, VxLAN & IaC (N10-009 Focus)',
+        toc: ['SDN Planes & APIs', 'SD-WAN, VxLAN, NFV & IaC'],
+        keyTerms: ['Control vs Data Plane', 'Southbound (OpenFlow) vs Northbound (REST)', 'SD-WAN', 'VxLAN (UDP 4789, 24-bit VNI)', 'NFV & IaC'],
         content: `
           <h2>13. Cloud, SDN, SD-WAN, VxLAN &amp; IaC</h2>
           <p>CompTIA Network+ N10-009 places heavy emphasis on virtualized and software-defined networks.</p>
-
           <h3>SDN (Software-Defined Networking) Planes</h3>
           <ul>
             <li><strong>Data / Forwarding Plane:</strong> Hardware ASICs that forward packets at line rate based on flow tables.</li>
             <li><strong>Control Plane:</strong> Centralized SDN Controller ("the brain") that calculates routes and pushes policies down via <strong>Southbound APIs</strong> (e.g., OpenFlow, NETCONF).</li>
             <li><strong>Management / Application Plane:</strong> Dashboards and automation scripts communicating with the controller via <strong>Northbound APIs</strong> (REST APIs).</li>
           </ul>
-
           <h3>SD-WAN, VxLAN &amp; NFV</h3>
           <ul>
             <li><strong>SD-WAN:</strong> Intelligently routes branch office traffic across multiple WAN links (MPLS, Broadband, 5G) based on application awareness, latency, and jitter.</li>
@@ -1885,12 +2206,13 @@ Formula for Usable Hosts = 2^(host_bits) - 2
         `
       },
       {
-        id: 'L14',
+        id: 'L14', domainCode: '3.0',
         domain: 'Domain 3.0 • Operations (19%)',
         title: '14. Network Operations: Monitoring, HA & DR',
+        toc: ['Telemetry & Monitoring Protocols', 'Availability & Disaster Recovery Metrics'],
+        keyTerms: ['SNMPv3 (authPriv)', 'Syslog (Severity 0–7)', 'NetFlow / IPFIX', 'SPAN vs Hardware TAP', 'RPO vs RTO / MTBF vs MTTR'],
         content: `
           <h2>14. Network Operations: Monitoring, HA &amp; Disaster Recovery</h2>
-
           <h3>Telemetry &amp; Monitoring Protocols</h3>
           <ul>
             <li><strong>SNMPv3:</strong> Monitors device health via MIBs/OIDs. Unlike SNMPv1/v2c (cleartext community strings), <strong>SNMPv3</strong> adds authentication and AES encryption (<em>authPriv</em>).</li>
@@ -1898,7 +2220,6 @@ Formula for Usable Hosts = 2^(host_bits) - 2
             <li><strong>NetFlow / sFlow / IPFIX:</strong> Captures flow metadata (who talked to whom, bytes transferred, ports) to analyze bandwidth utilization and detect anomalies.</li>
             <li><strong>Port Mirroring (SPAN) vs. Network TAP:</strong> SPAN copies switch port traffic to an analyzer (may drop packets under heavy load); a physical hardware <strong>TAP</strong> passively splits optical/copper signals without packet loss.</li>
           </ul>
-
           <h3>Availability &amp; Disaster Recovery Metrics</h3>
           <ul>
             <li><strong>MTBF (Mean Time Between Failures):</strong> Average uptime between hardware failures (higher = better).</li>
@@ -1909,12 +2230,13 @@ Formula for Usable Hosts = 2^(host_bits) - 2
         `
       },
       {
-        id: 'L15',
+        id: 'L15', domainCode: '4.0',
         domain: 'Domain 4.0 • Security (14%)',
         title: '15. Network Security: Zero Trust, SASE, NAC & Attacks',
+        toc: ['Modern Security Frameworks', 'Layer 2 Attacks & Switch Defenses'],
+        keyTerms: ['Zero Trust (ZTA)', 'SASE & SSE', '802.1X NAC', 'RADIUS (UDP) vs TACACS+ (TCP)', 'DHCP Snooping & DAI'],
         content: `
           <h2>15. Network Security: Zero Trust, SASE, NAC &amp; Attacks</h2>
-
           <h3>Modern Security Frameworks (N10-009 Key Concepts)</h3>
           <ul>
             <li><strong>Zero Trust Architecture (ZTA):</strong> "Never trust, always verify." Eliminates implicit trust based on physical LAN location; enforces continuous authentication, microsegmentation, and least privilege.</li>
@@ -1922,7 +2244,6 @@ Formula for Usable Hosts = 2^(host_bits) - 2
             <li><strong>802.1X NAC (Network Access Control):</strong> Port-based authentication using <strong>EAP</strong>. Requires a <em>Supplicant</em> (client), <em>Authenticator</em> (switch/AP), and <em>Authentication Server</em> (RADIUS). Unauthenticated devices are placed in a Remediation/Quarantine VLAN.</li>
             <li><strong>RADIUS vs. TACACS+:</strong> <strong>RADIUS</strong> uses UDP (1812/1813), encrypts only the password, and is standard for Wi-Fi/VPN access. <strong>TACACS+</strong> uses TCP (49), encrypts the <em>entire</em> payload, separates AAA, and is preferred for router/switch CLI device administration.</li>
           </ul>
-
           <h3>Layer 2 Attacks &amp; Switch Defenses</h3>
           <ul>
             <li><strong>DHCP Starvation / Rogue DHCP Server:</strong> Mitigated by <strong>DHCP Snooping</strong> (blocks DHCP Offer/ACK messages from untrusted access ports).</li>
@@ -1932,13 +2253,14 @@ Formula for Usable Hosts = 2^(host_bits) - 2
         `
       },
       {
-        id: 'L16',
+        id: 'L16', domainCode: '5.0',
         domain: 'Domain 5.0 • Troubleshooting (24%)',
         title: '16. CompTIA 7-Step Troubleshooting & CLI Diagnostics',
+        toc: ['CompTIA 7-Step Methodology', 'Essential CLI Diagnostic Tools', 'Exam Alert: Production Change Control'],
+        keyTerms: ['7 Steps Exact Sequence', 'ping / tracert', 'nslookup / dig', 'netstat -ano / ss -tulnp', 'arp -a / tcpdump'],
         content: `
           <h2>16. CompTIA 7-Step Troubleshooting &amp; CLI Diagnostics</h2>
           <p>Domain 5.0 is <strong>24% of your exam</strong>. CompTIA strictly grades questions on the exact sequence of its 7-step methodology:</p>
-
           <div class="code-block">1. Identify the problem (Gather info, question users, identify symptoms, determine if anything changed)
 2. Establish a theory of probable cause (Question the obvious; consider top-to-bottom or bottom-to-top OSI)
 3. Test the theory to determine cause (If confirmed -> go to Step 4; if NOT confirmed -> re-establish new theory)
@@ -1946,7 +2268,6 @@ Formula for Usable Hosts = 2^(host_bits) - 2
 5. Implement the solution or escalate as necessary
 6. Verify full system functionality and, if applicable, implement preventive measures
 7. Document findings, actions, outcomes, and lessons learned</div>
-
           <h3>Essential Command-Line Diagnostic Tools</h3>
           <ul>
             <li><span class="mono text-cyan">ping</span>: Uses ICMP Echo Request/Reply to test Layer 3 reachability and round-trip latency.</li>
@@ -1957,7 +2278,6 @@ Formula for Usable Hosts = 2^(host_bits) - 2
             <li><span class="mono text-cyan">ipconfig /all</span> (Windows) / <span class="mono text-cyan">ip addr</span> &amp; <span class="mono text-cyan">ip route</span> (Linux): Inspects IP, mask, default gateway, DNS servers, and local routing table.</li>
             <li><span class="mono text-cyan">tcpdump</span> / <strong>Wireshark</strong>: Captures and inspects raw packet headers and payloads.</li>
           </ul>
-
           <div class="callout-exam">
             <strong>EXAM ALERT:</strong> Before making any change to a production router or switch during troubleshooting (Step 5), ALWAYS verify potential impact (Step 4) and schedule maintenance if the fix could disrupt active users!
           </div>
@@ -2483,58 +2803,60 @@ Formula for Usable Hosts = 2^(host_bits) - 2
     ];
 
     /* ==========================================================================
-       5. ACTIVE-RECALL FLASHCARDS (42 HIGH-YIELD CARDS)
+       5. ACTIVE-RECALL FLASHCARDS (42 HIGH-YIELD CARDS WITH DOMAIN TAGS)
        ========================================================================== */
     const FLASHCARDS_DATA = [
-      { id: 'FC01', cat: 'Ports', front: 'TCP Ports 20 & 21', back: 'FTP (File Transfer Protocol) — Port 20 = Data, Port 21 = Control. Unencrypted.' },
-      { id: 'FC02', cat: 'Ports', front: 'TCP Port 22', back: 'SSH / SCP / SFTP — Encrypted remote terminal access and secure file transfer.' },
-      { id: 'FC03', cat: 'Ports', front: 'TCP Port 23', back: 'Telnet — Cleartext/unencrypted remote CLI access (legacy/insecure).' },
-      { id: 'FC04', cat: 'Ports', front: 'TCP Port 25 & 587', back: 'SMTP (25) & SMTP Submission (587) — Outgoing/server-to-server email routing.' },
-      { id: 'FC05', cat: 'Ports', front: 'TCP / UDP Port 53', back: 'DNS — UDP 53 for standard name queries; TCP 53 for zone transfers & large DNSSEC responses.' },
-      { id: 'FC06', cat: 'Ports', front: 'UDP Ports 67 & 68', back: 'DHCP — Port 67 = DHCP Server, Port 68 = DHCP Client (DORA process).' },
-      { id: 'FC07', cat: 'Ports', front: 'UDP Port 69', back: 'TFTP (Trivial FTP) — Lightweight unauthenticated file transfer used for PXE network booting.' },
-      { id: 'FC08', cat: 'Ports', front: 'TCP Ports 80 & 443', back: 'HTTP (80) & HTTPS (443) — Web traffic; HTTPS uses TLS encryption.' },
-      { id: 'FC09', cat: 'Ports', front: 'UDP Port 123', back: 'NTP (Network Time Protocol) — Synchronizes system clocks across routers, switches, and servers.' },
-      { id: 'FC10', cat: 'Ports', front: 'UDP Ports 161 & 162', back: 'SNMP — Port 161 = Manager polling/queries; Port 162 = Unsolicited agent Traps/alerts.' },
-      { id: 'FC11', cat: 'Ports', front: 'TCP Ports 389 & 636', back: 'LDAP (389) & LDAPS (636) — Directory services queries (e.g., Active Directory).' },
-      { id: 'FC12', cat: 'Ports', front: 'TCP Port 445', back: 'SMB / CIFS — Windows file sharing, printer sharing, and network shares.' },
-      { id: 'FC13', cat: 'Ports', front: 'UDP Port 514 (TCP 6514)', back: 'Syslog (514) & Syslog over TLS (6514) — Centralized event log collection.' },
-      { id: 'FC14', cat: 'Ports', front: 'TCP / UDP Port 3389', back: 'RDP (Remote Desktop Protocol) — Graphical remote session to Windows hosts.' },
-      { id: 'FC15', cat: 'OSI', front: 'OSI Layer 1 (Physical)', back: 'PDU: Bits. Devices: Hub, Repeater, Media Converter, Cables, Fiber, Wi-Fi RF.' },
-      { id: 'FC16', cat: 'OSI', front: 'OSI Layer 2 (Data Link)', back: 'PDU: Frame. Devices: Switch, Bridge, NIC, AP. Protocols: Ethernet, MAC, 802.1Q VLAN, STP, ARP.' },
-      { id: 'FC17', cat: 'OSI', front: 'OSI Layer 3 (Network)', back: 'PDU: Packet. Devices: Router, Layer 3 Switch. Protocols: IPv4, IPv6, ICMP, OSPF, BGP, IPsec.' },
-      { id: 'FC18', cat: 'OSI', front: 'OSI Layer 4 (Transport)', back: 'PDU: Segment (TCP) / Datagram (UDP). Handles end-to-end delivery, ports, windowing, 3-way handshake.' },
-      { id: 'FC19', cat: 'OSI', front: 'Administrative Distances (AD)', back: 'Connected=0, Static=1, eBGP=20, EIGRP=90, OSPF=110, RIP=120. (Lower AD = more trusted).' },
-      { id: 'FC20', cat: 'OSI', front: 'RFC 1918 Private IPv4 Ranges', back: '10.0.0.0/8 | 172.16.0.0/12 (172.16–172.31) | 192.168.0.0/16.' },
-      { id: 'FC21', cat: 'OSI', front: '169.254.0.0/16 (APIPA)', back: 'Automatic Private IP Addressing — Link-local IP self-assigned when DHCP fails.' },
-      { id: 'FC22', cat: 'OSI', front: 'IPv6 Prefix: fe80::/10', back: 'IPv6 Link-Local Address — Auto-configured on every IPv6 interface; non-routable off the local link.' },
-      { id: 'FC23', cat: 'OSI', front: 'IPv6 Prefix: 2000::/3 & fc00::/7', back: '2000::/3 = Global Unicast (public Internet). fc00::/7 (fd00::/8) = Unique Local (private internal).' },
-      { id: 'FC24', cat: 'Media', front: 'Cat 6 vs. Cat 6A Max Distance', back: 'Cat 6 = 10 Gbps up to 55 meters (100m at 1G). Cat 6A = 10 Gbps up to full 100 meters.' },
-      { id: 'FC25', cat: 'Media', front: 'Single-Mode (SMF) vs. Multimode (MMF)', back: 'SMF = 8–10µm core, Laser, Yellow jacket, km distances. MMF = 50/62.5µm core, LED/VCSEL, Orange/Aqua, <550m.' },
-      { id: 'FC26', cat: 'Media', front: 'APC vs. UPC Fiber Connectors', back: 'APC (Green) = 8° angled polish (low back-reflection). UPC (Blue) = flat/dome polish. Never mix!' },
-      { id: 'FC27', cat: 'Media', front: 'PoE Wattage Standards', back: '802.3af (PoE) = 15.4W | 802.3at (PoE+) = 30W | 802.3bt (PoE++) = 60W (Type 3) / 100W (Type 4).' },
-      { id: 'FC28', cat: 'Media', front: 'Wi-Fi 6 / 6E (802.11ax) vs Wi-Fi 7 (802.11be)', back: '802.11ax adds OFDMA & 6 GHz band (6E). 802.11be adds 320 MHz channels & Multi-Link Operation (MLO).' },
-      { id: 'FC29', cat: 'Media', front: '2.4 GHz Non-Overlapping Channels', back: 'Channels 1, 6, and 11 (North America).' },
-      { id: 'FC30', cat: 'Media', front: 'TDR vs. OTDR', back: 'TDR = Time Domain Reflectometer (copper cable fault distance). OTDR = Optical TDR (fiber break/splice distance).' },
-      { id: 'FC31', cat: 'Acronyms', front: 'VxLAN (Virtual Extensible LAN)', back: 'Encapsulates Layer 2 Ethernet frames inside Layer 4 UDP (port 4789) using a 24-bit VNI (16M segments).' },
-      { id: 'FC32', cat: 'Acronyms', front: 'SD-WAN', back: 'Software-Defined WAN — Dynamically steers branch traffic across MPLS, broadband, and 5G based on SLA/latency.' },
-      { id: 'FC33', cat: 'Acronyms', front: 'SASE & SSE', back: 'Secure Access Service Edge (SASE) = SD-WAN + Security Service Edge (SSE: SWG, CASB, FWaaS, ZTNA).' },
-      { id: 'FC34', cat: 'Acronyms', front: 'Zero Trust Architecture (ZTA)', back: '"Never trust, always verify" — Eliminates implicit LAN trust; enforces identity verification & microsegmentation.' },
-      { id: 'FC35', cat: 'Acronyms', front: 'RADIUS vs. TACACS+', back: 'RADIUS = UDP 1812/1813, encrypts password only (Wi-Fi/VPN). TACACS+ = TCP 49, encrypts full packet (CLI admin).' },
-      { id: 'FC36', cat: 'Acronyms', front: 'DHCP Snooping & DAI', back: 'DHCP Snooping blocks rogue DHCP servers; Dynamic ARP Inspection (DAI) uses that binding table to stop ARP spoofing.' },
-      { id: 'FC37', cat: 'Acronyms', front: 'RPO vs. RTO', back: 'RPO = Max acceptable data loss (time since last backup). RTO = Max acceptable downtime to restore service.' },
-      { id: 'FC38', cat: 'Acronyms', front: 'MTBF vs. MTTR', back: 'MTBF = Mean Time Between Failures (reliability). MTTR = Mean Time to Repair (recovery speed).' },
-      { id: 'FC39', cat: 'Acronyms', front: 'FHRP (HSRP / VRRP)', back: 'First Hop Redundancy Protocol — Shares a Virtual IP (VIP) default gateway across active/standby routers.' },
-      { id: 'FC40', cat: 'Acronyms', front: 'LACP (IEEE 802.3ad)', back: 'Link Aggregation Control Protocol — Combines multiple physical links into one logical high-speed redundant channel.' },
-      { id: 'FC41', cat: 'Acronyms', front: 'MDF vs. IDF', back: 'MDF = Main Distribution Frame (primary server room/ISP demarc). IDF = Intermediate Distribution Frame (floor closet).' },
-      { id: 'FC42', cat: 'Acronyms', front: 'CompTIA 7 Troubleshooting Steps', back: '1.Identify 2.Theory 3.Test Theory 4.Plan of Action 5.Implement 6.Verify Functionality 7.Document.' }
+      { id: 'FC01', domain: '1.0', cat: 'Ports', front: 'TCP Ports 20 & 21', back: 'FTP (File Transfer Protocol) — Port 20 = Data, Port 21 = Control. Unencrypted.' },
+      { id: 'FC02', domain: '1.0', cat: 'Ports', front: 'TCP Port 22', back: 'SSH / SCP / SFTP — Encrypted remote terminal access and secure file transfer.' },
+      { id: 'FC03', domain: '1.0', cat: 'Ports', front: 'TCP Port 23', back: 'Telnet — Cleartext/unencrypted remote CLI access (legacy/insecure).' },
+      { id: 'FC04', domain: '1.0', cat: 'Ports', front: 'TCP Port 25 & 587', back: 'SMTP (25) & SMTP Submission (587) — Outgoing/server-to-server email routing.' },
+      { id: 'FC05', domain: '1.0', cat: 'Ports', front: 'TCP / UDP Port 53', back: 'DNS — UDP 53 for standard name queries; TCP 53 for zone transfers & large DNSSEC responses.' },
+      { id: 'FC06', domain: '1.0', cat: 'Ports', front: 'UDP Ports 67 & 68', back: 'DHCP — Port 67 = DHCP Server, Port 68 = DHCP Client (DORA process).' },
+      { id: 'FC07', domain: '1.0', cat: 'Ports', front: 'UDP Port 69', back: 'TFTP (Trivial FTP) — Lightweight unauthenticated file transfer used for PXE network booting.' },
+      { id: 'FC08', domain: '1.0', cat: 'Ports', front: 'TCP Ports 80 & 443', back: 'HTTP (80) & HTTPS (443) — Web traffic; HTTPS uses TLS encryption.' },
+      { id: 'FC09', domain: '1.0', cat: 'Ports', front: 'UDP Port 123', back: 'NTP (Network Time Protocol) — Synchronizes system clocks across routers, switches, and servers.' },
+      { id: 'FC10', domain: '3.0', cat: 'Ports', front: 'UDP Ports 161 & 162', back: 'SNMP — Port 161 = Manager polling/queries; Port 162 = Unsolicited agent Traps/alerts.' },
+      { id: 'FC11', domain: '4.0', cat: 'Ports', front: 'TCP Ports 389 & 636', back: 'LDAP (389) & LDAPS (636) — Directory services queries (e.g., Active Directory).' },
+      { id: 'FC12', domain: '1.0', cat: 'Ports', front: 'TCP Port 445', back: 'SMB / CIFS — Windows file sharing, printer sharing, and network shares.' },
+      { id: 'FC13', domain: '3.0', cat: 'Ports', front: 'UDP Port 514 (TCP 6514)', back: 'Syslog (514) & Syslog over TLS (6514) — Centralized event log collection.' },
+      { id: 'FC14', domain: '1.0', cat: 'Ports', front: 'TCP / UDP Port 3389', back: 'RDP (Remote Desktop Protocol) — Graphical remote session to Windows hosts.' },
+      { id: 'FC15', domain: '1.0', cat: 'OSI', front: 'OSI Layer 1 (Physical)', back: 'PDU: Bits. Devices: Hub, Repeater, Media Converter, Cables, Fiber, Wi-Fi RF.' },
+      { id: 'FC16', domain: '1.0', cat: 'OSI', front: 'OSI Layer 2 (Data Link)', back: 'PDU: Frame. Devices: Switch, Bridge, NIC, AP. Protocols: Ethernet, MAC, 802.1Q VLAN, STP, ARP.' },
+      { id: 'FC17', domain: '1.0', cat: 'OSI', front: 'OSI Layer 3 (Network)', back: 'PDU: Packet. Devices: Router, Layer 3 Switch. Protocols: IPv4, IPv6, ICMP, OSPF, BGP, IPsec.' },
+      { id: 'FC18', domain: '1.0', cat: 'OSI', front: 'OSI Layer 4 (Transport)', back: 'PDU: Segment (TCP) / Datagram (UDP). Handles end-to-end delivery, ports, windowing, 3-way handshake.' },
+      { id: 'FC19', domain: '2.0', cat: 'OSI', front: 'Administrative Distances (AD)', back: 'Connected=0, Static=1, eBGP=20, EIGRP=90, OSPF=110, RIP=120. (Lower AD = more trusted).' },
+      { id: 'FC20', domain: '1.0', cat: 'OSI', front: 'RFC 1918 Private IPv4 Ranges', back: '10.0.0.0/8 | 172.16.0.0/12 (172.16–172.31) | 192.168.0.0/16.' },
+      { id: 'FC21', domain: '1.0', cat: 'OSI', front: '169.254.0.0/16 (APIPA)', back: 'Automatic Private IP Addressing — Link-local IP self-assigned when DHCP fails.' },
+      { id: 'FC22', domain: '1.0', cat: 'OSI', front: 'IPv6 Prefix: fe80::/10', back: 'IPv6 Link-Local Address — Auto-configured on every IPv6 interface; non-routable off the local link.' },
+      { id: 'FC23', domain: '1.0', cat: 'OSI', front: 'IPv6 Prefix: 2000::/3 & fc00::/7', back: '2000::/3 = Global Unicast (public Internet). fc00::/7 (fd00::/8) = Unique Local (private internal).' },
+      { id: 'FC24', domain: '1.0', cat: 'Media', front: 'Cat 6 vs. Cat 6A Max Distance', back: 'Cat 6 = 10 Gbps up to 55 meters (100m at 1G). Cat 6A = 10 Gbps up to full 100 meters.' },
+      { id: 'FC25', domain: '1.0', cat: 'Media', front: 'Single-Mode (SMF) vs. Multimode (MMF)', back: 'SMF = 8–10µm core, Laser, Yellow jacket, km distances. MMF = 50/62.5µm core, LED/VCSEL, Orange/Aqua, <550m.' },
+      { id: 'FC26', domain: '2.0', cat: 'Media', front: 'APC vs. UPC Fiber Connectors', back: 'APC (Green) = 8° angled polish (low back-reflection). UPC (Blue) = flat/dome polish. Never mix!' },
+      { id: 'FC27', domain: '2.0', cat: 'Media', front: 'PoE Wattage Standards', back: '802.3af (PoE) = 15.4W | 802.3at (PoE+) = 30W | 802.3bt (PoE++) = 60W (Type 3) / 100W (Type 4).' },
+      { id: 'FC28', domain: '2.0', cat: 'Media', front: 'Wi-Fi 6 / 6E (802.11ax) vs Wi-Fi 7 (802.11be)', back: '802.11ax adds OFDMA & 6 GHz band (6E). 802.11be adds 320 MHz channels & Multi-Link Operation (MLO).' },
+      { id: 'FC29', domain: '2.0', cat: 'Media', front: '2.4 GHz Non-Overlapping Channels', back: 'Channels 1, 6, and 11 (North America).' },
+      { id: 'FC30', domain: '5.0', cat: 'Media', front: 'TDR vs. OTDR', back: 'TDR = Time Domain Reflectometer (copper cable fault distance). OTDR = Optical TDR (fiber break/splice distance).' },
+      { id: 'FC31', domain: '1.0', cat: 'Acronyms', front: 'VxLAN (Virtual Extensible LAN)', back: 'Encapsulates Layer 2 Ethernet frames inside Layer 4 UDP (port 4789) using a 24-bit VNI (16M segments).' },
+      { id: 'FC32', domain: '1.0', cat: 'Acronyms', front: 'SD-WAN', back: 'Software-Defined WAN — Dynamically steers branch traffic across MPLS, broadband, and 5G based on SLA/latency.' },
+      { id: 'FC33', domain: '4.0', cat: 'Acronyms', front: 'SASE & SSE', back: 'Secure Access Service Edge (SASE) = SD-WAN + Security Service Edge (SSE: SWG, CASB, FWaaS, ZTNA).' },
+      { id: 'FC34', domain: '4.0', cat: 'Acronyms', front: 'Zero Trust Architecture (ZTA)', back: '"Never trust, always verify" — Eliminates implicit LAN trust; enforces identity verification & microsegmentation.' },
+      { id: 'FC35', domain: '4.0', cat: 'Acronyms', front: 'RADIUS vs. TACACS+', back: 'RADIUS = UDP 1812/1813, encrypts password only (Wi-Fi/VPN). TACACS+ = TCP 49, encrypts full packet (CLI admin).' },
+      { id: 'FC36', domain: '4.0', cat: 'Acronyms', front: 'DHCP Snooping & DAI', back: 'DHCP Snooping blocks rogue DHCP servers; Dynamic ARP Inspection (DAI) uses that binding table to stop ARP spoofing.' },
+      { id: 'FC37', domain: '3.0', cat: 'Acronyms', front: 'RPO vs. RTO', back: 'RPO = Max acceptable data loss (time since last backup). RTO = Max acceptable downtime to restore service.' },
+      { id: 'FC38', domain: '3.0', cat: 'Acronyms', front: 'MTBF vs. MTTR', back: 'MTBF = Mean Time Between Failures (reliability). MTTR = Mean Time to Repair (recovery speed).' },
+      { id: 'FC39', domain: '2.0', cat: 'Acronyms', front: 'FHRP (HSRP / VRRP)', back: 'First Hop Redundancy Protocol — Shares a Virtual IP (VIP) default gateway across active/standby routers.' },
+      { id: 'FC40', domain: '2.0', cat: 'Acronyms', front: 'LACP (IEEE 802.3ad)', back: 'Link Aggregation Control Protocol — Combines multiple physical links into one logical high-speed redundant channel.' },
+      { id: 'FC41', domain: '2.0', cat: 'Acronyms', front: 'MDF vs. IDF', back: 'MDF = Main Distribution Frame (primary server room/ISP demarc). IDF = Intermediate Distribution Frame (floor closet).' },
+      { id: 'FC42', domain: '5.0', cat: 'Acronyms', front: 'CompTIA 7 Troubleshooting Steps', back: '1.Identify 2.Theory 3.Test Theory 4.Plan of Action 5.Implement 6.Verify Functionality 7.Document.' }
     ];
 
     /* ==========================================================================
-       6. CRAM SHEETS DATA
+       6. CRAM SHEETS DATA (5 STRUCTURED CATEGORIES FOR RIGHT INSPECTOR JUMP)
        ========================================================================== */
     const CRAM_SHEETS = [
       {
+        id: 'cram-ports',
+        shortTitle: 'Ports & Protocols',
         title: '1. Essential Ports & Protocols Cheat Sheet',
         headers: ['Port(s)', 'Transport', 'Protocol', 'Security / Key Exam Notes'],
         rows: [
@@ -2557,23 +2879,54 @@ Formula for Usable Hosts = 2^(host_bits) - 2
         ]
       },
       {
-        title: '2. Ethernet Copper, Fiber & Wireless Specifications',
-        headers: ['Standard / Medium', 'Speed', 'Max Distance', 'Key Exam Details'],
+        id: 'cram-cables',
+        shortTitle: 'OSI & Cables',
+        title: '2. OSI Layers, Copper Ethernet & Fiber Optics',
+        headers: ['Standard / Layer', 'Spec / PDU', 'Max Distance', 'Key Exam Details'],
         rows: [
+          ['OSI L7–L5', 'Data', 'Host Layers', 'L7 App, L6 Presentation (TLS), L5 Session'],
+          ['OSI L4–L1', 'Seg / Pkt / Frm / Bit', 'Media Layers', 'L4 TCP/UDP, L3 IP/Router, L2 MAC/Switch, L1 Cable'],
           ['Cat 5e (1000BASE-T)', '1 Gbps', '100 m', 'Uses all 4 twisted pairs; RJ45'],
           ['Cat 6 (10GBASE-T)', '10 Gbps', '55 m (10G) / 100 m (1G)', 'Reduced distance at 10G due to alien crosstalk'],
           ['Cat 6A (10GBASE-T)', '10 Gbps', '100 m', 'Full 100m 10G support; thicker jacket'],
           ['Cat 8 (40GBASE-T)', '25 / 40 Gbps', '30 m', 'Short Top-of-Rack data center patch runs'],
           ['MMF OM3/OM4 (10GBASE-SR)', '10 Gbps', '300 m / 400 m', 'Aqua jacket, 50µm core, LED/VCSEL, LC connector'],
-          ['SMF OS2 (10GBASE-LR)', '10 Gbps', '10 km', 'Yellow jacket, 9µm core, Laser, LC connector'],
-          ['802.11n (Wi-Fi 4)', '600 Mbps', '2.4 & 5 GHz', 'Introduced MIMO & 40 MHz channel bonding'],
-          ['802.11ac (Wi-Fi 5)', '6.9 Gbps', '5 GHz only', 'Downlink MU-MIMO, up to 160 MHz channels'],
-          ['802.11ax (Wi-Fi 6 / 6E)', '9.6 Gbps', '2.4, 5 & 6 GHz', 'OFDMA, bidirectional MU-MIMO, WPA3'],
-          ['802.11be (Wi-Fi 7)', '46 Gbps', '2.4, 5 & 6 GHz', '320 MHz channels, Multi-Link Operation (MLO)']
+          ['SMF OS2 (10GBASE-LR)', '10 Gbps', '10 km', 'Yellow jacket, 9µm core, Laser, LC connector']
         ]
       },
       {
-        title: '3. CompTIA 7-Step Troubleshooting & CLI Command Matrix',
+        id: 'cram-routing',
+        shortTitle: 'Routing & Switching',
+        title: '3. Routing Administrative Distances, Switching & PoE',
+        headers: ['Protocol / Feature', 'Metric / AD', 'Standard', 'Key Exam Details'],
+        rows: [
+          ['Directly Connected / Static', 'AD 0 / AD 1', 'Local', 'Longest Prefix Match always evaluated before AD'],
+          ['eBGP / EIGRP / OSPF / RIP', 'AD 20 / 90 / 110 / 120', 'Dynamic', 'eBGP=AS-Path, OSPF=Cost, RIP=Hop Count (15 max)'],
+          ['802.1Q VLAN Trunking', '4-Byte Tag', 'IEEE 802.1Q', 'Native VLAN is untagged (change from default VLAN 1)'],
+          ['STP / RSTP', 'Root Bridge ID', '802.1D / 802.1w', 'Prevents Layer 2 loops; Blocking -> Forwarding'],
+          ['LACP Link Aggregation', 'EtherChannel', 'IEEE 802.3ad', 'Bundles physical switch ports into 1 logical link'],
+          ['PoE / PoE+ / PoE++', '15.4W / 30W / 60–100W', '802.3af/at/bt', 'Provides DC power over twisted pair Ethernet']
+        ]
+      },
+      {
+        id: 'cram-wireless',
+        shortTitle: 'Wireless & Security',
+        title: '4. Wi-Fi Standards, Zero Trust & AAA Security',
+        headers: ['Technology', 'Band / Protocol', 'Security / Spec', 'Key Exam Details'],
+        rows: [
+          ['802.11n (Wi-Fi 4)', '2.4 & 5 GHz', '600 Mbps', 'Introduced MIMO & 40 MHz channel bonding'],
+          ['802.11ac (Wi-Fi 5)', '5 GHz only', '6.9 Gbps', 'Downlink MU-MIMO, up to 160 MHz channels'],
+          ['802.11ax (Wi-Fi 6 / 6E)', '2.4, 5 & 6 GHz', '9.6 Gbps / WPA3', 'OFDMA, bidirectional MU-MIMO, 6E adds 6 GHz'],
+          ['802.11be (Wi-Fi 7)', '2.4, 5 & 6 GHz', '46 Gbps', '320 MHz channels, Multi-Link Operation (MLO)'],
+          ['RADIUS vs. TACACS+', 'UDP 1812 vs TCP 49', 'AAA Servers', 'RADIUS encrypts password; TACACS+ encrypts full packet'],
+          ['Zero Trust & SASE', 'ZTA / SSE', 'Never Trust', 'Continuous verification + cloud SD-WAN & security'],
+          ['DHCP Snooping & DAI', 'Switch Security', 'Layer 2 Defense', 'Stops rogue DHCP servers & ARP spoofing']
+        ]
+      },
+      {
+        id: 'cram-troubleshoot',
+        shortTitle: 'Troubleshooting Steps',
+        title: '5. CompTIA 7-Step Troubleshooting & CLI Command Matrix',
         headers: ['Step / Tool', 'Exact Purpose / Syntax', 'When to Choose on the Exam'],
         rows: [
           ['Step 1: Identify Problem', 'Gather info, question users, identify changes', 'Always the first step when a user reports an issue'],
@@ -2591,18 +2944,109 @@ Formula for Usable Hosts = 2^(host_bits) - 2
     ];
 
     /* ==========================================================================
-       7. HUD & NAVIGATION RENDERING
+       7. DUAL SIDE-PANE DRAWER CONTROLS, BREADCRUMBS & HUD
        ========================================================================== */
+    const VIEW_TITLES = {
+      roadmap: '90-Day Roadmap',
+      study: 'Study Modules (16)',
+      exam: 'Practice Exams (55 Qs)',
+      subnet: 'Subnetting Lab',
+      flashcards: 'Flashcards (42)',
+      cram: 'Cram Sheets & Ports',
+      backup: 'Backup / Reset'
+    };
+
+    function applyPaneLayout() {
+      const left = document.getElementById('left-sidebar');
+      const right = document.getElementById('right-inspector');
+      const btnLeft = document.getElementById('btn-toggle-left');
+      const btnRight = document.getElementById('btn-toggle-right');
+      const backdrop = document.getElementById('drawer-backdrop');
+
+      left.classList.toggle('collapsed', !state.leftPaneOpen);
+      right.classList.toggle('collapsed', !state.rightPaneOpen);
+      btnLeft.classList.toggle('active', !!state.leftPaneOpen);
+      btnRight.classList.toggle('active', !!state.rightPaneOpen);
+
+      const isMobileOverlay = (window.innerWidth <= 860 && state.leftPaneOpen) ||
+                              (window.innerWidth <= 1120 && state.rightPaneOpen);
+      backdrop.style.display = isMobileOverlay ? 'block' : 'none';
+    }
+
+    function toggleLeftPane() {
+      state.leftPaneOpen = !state.leftPaneOpen;
+      if (window.innerWidth <= 860 && state.leftPaneOpen) {
+        state.rightPaneOpen = false;
+      }
+      saveState();
+      applyPaneLayout();
+    }
+
+    function toggleRightPane() {
+      state.rightPaneOpen = !state.rightPaneOpen;
+      if (window.innerWidth <= 1120 && state.rightPaneOpen) {
+        state.leftPaneOpen = false;
+      }
+      saveState();
+      applyPaneLayout();
+    }
+
+    function closeMobileDrawers() {
+      if (window.innerWidth <= 860) state.leftPaneOpen = false;
+      if (window.innerWidth <= 1120) state.rightPaneOpen = false;
+      saveState();
+      applyPaneLayout();
+    }
+
+    function updateBreadcrumb() {
+      const bc = document.getElementById('topbar-breadcrumb');
+      if (state.activeView === 'study') {
+        const lesson = LESSONS_DATA.find(l => l.id === state.activeLessonId) || LESSONS_DATA[0];
+        bc.textContent = `Study Modules / ${lesson.title}`;
+      } else {
+        bc.textContent = VIEW_TITLES[state.activeView] || 'Command Center';
+      }
+    }
+
+    function switchView(viewName) {
+      state.activeView = viewName;
+      Object.keys(VIEW_TITLES).forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle('hidden', v !== viewName);
+      });
+
+      document.querySelectorAll('.side-nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === viewName);
+      });
+
+      // Show contextual sub-links in Left Sidebar for Roadmap & Study Modules
+      document.getElementById('subnav-roadmap').classList.toggle('hidden', viewName !== 'roadmap');
+      document.getElementById('subnav-study').classList.toggle('hidden', viewName !== 'study');
+
+      if (window.innerWidth <= 860) {
+        state.leftPaneOpen = false;
+        applyPaneLayout();
+      }
+
+      saveState();
+      updateBreadcrumb();
+      renderInspector();
+    }
+
     function updateHUD() {
-      // Calculate overall readiness from 3 pillars:
-      // 1) Roadmap tasks (40%), 2) Lessons completed (30%), 3) Best Exam Score (30%)
       const totalTasks = ROADMAP_DATA.reduce((acc, p) => acc + p.weeks.reduce((wAcc, w) => wAcc + w.tasks.length, 0), 0);
       const doneTasks = Object.values(state.completedTasks).filter(Boolean).length;
       const taskPct = totalTasks ? (doneTasks / totalTasks) : 0;
 
-      const completedWeeksCount = ROADMAP_DATA.reduce((acc, p) => {
-        return acc + p.weeks.filter(w => w.tasks.every(t => state.completedTasks[t.id])).length;
-      }, 0);
+      // Determine current active week
+      let currentWeek = 12;
+      for (const p of ROADMAP_DATA) {
+        const incompleteWeek = p.weeks.find(w => !w.tasks.every(t => state.completedTasks[t.id]));
+        if (incompleteWeek) {
+          currentWeek = incompleteWeek.week;
+          break;
+        }
+      }
 
       const totalLessons = LESSONS_DATA.length;
       const doneLessons = Object.values(state.completedLessons).filter(Boolean).length;
@@ -2615,23 +3059,17 @@ Formula for Usable Hosts = 2^(host_bits) - 2
       const examPct = bestScaled > 0 ? Math.min(1, bestScaled / 800) : 0;
 
       const overall = Math.round((taskPct * 40) + (lessonPct * 30) + (examPct * 30));
+      const totalMasteredCards = Object.values(state.masteredCards).filter(Boolean).length;
 
       document.getElementById('hud-readiness-text').textContent = `${overall}%`;
       document.getElementById('hud-readiness-bar').style.width = `${overall}%`;
+      document.getElementById('hud-best-score').textContent = bestScaled > 0 ? `Best: ${bestScaled}` : 'Best: --';
 
-      document.getElementById('badge-roadmap').textContent = `${completedWeeksCount}/12 Wks`;
+      document.getElementById('badge-roadmap').textContent = `Wk ${currentWeek}`;
       document.getElementById('badge-lessons').textContent = `${doneLessons}/${totalLessons}`;
-      document.getElementById('badge-exams').textContent = bestScaled > 0 ? `Best: ${bestScaled}` : 'Best: --';
-      document.getElementById('badge-streak').textContent = `Streak: ${state.subnetStreak}`;
-    }
-
-    function switchTab(tabName) {
-      ['roadmap', 'study', 'exam', 'labs'].forEach(t => {
-        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
-      });
-      document.querySelectorAll('.nav-tab').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === tabName);
-      });
+      document.getElementById('badge-exams').textContent = bestScaled > 0 ? `${bestScaled}` : '--';
+      document.getElementById('badge-streak').textContent = `${state.subnetStreak}🔥`;
+      document.getElementById('badge-fc').textContent = `${totalMasteredCards}/${FLASHCARDS_DATA.length}`;
     }
 
     /* ==========================================================================
@@ -2641,8 +3079,8 @@ Formula for Usable Hosts = 2^(host_bits) - 2
       const container = document.getElementById('roadmap-container');
       let html = '';
 
-      ROADMAP_DATA.forEach(phaseObj => {
-        html += `<div class="phase-header"><span class="phase-title">${phaseObj.phase}</span></div>`;
+      ROADMAP_DATA.forEach((phaseObj, pIdx) => {
+        html += `<div class="phase-header" id="roadmap-phase-${pIdx}"><span class="phase-title">${phaseObj.phase}</span></div>`;
         phaseObj.weeks.forEach(w => {
           const doneCount = w.tasks.filter(t => state.completedTasks[t.id]).length;
           const isComplete = doneCount === w.tasks.length;
@@ -2686,6 +3124,12 @@ Formula for Usable Hosts = 2^(host_bits) - 2
       container.innerHTML = html;
     }
 
+    function jumpToPhase(phaseIdx) {
+      if (state.activeView !== 'roadmap') switchView('roadmap');
+      const el = document.getElementById(`roadmap-phase-${phaseIdx}`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
     function toggleWeek(weekNum) {
       state.openWeeks[weekNum] = !state.openWeeks[weekNum];
       saveState();
@@ -2702,28 +3146,27 @@ Formula for Usable Hosts = 2^(host_bits) - 2
       state.completedTasks[taskId] = !state.completedTasks[taskId];
       saveState();
       renderRoadmap();
+      if (state.activeView === 'roadmap') renderInspector();
     }
 
     /* ==========================================================================
-       9. MODULE 2: STUDY LESSONS RENDERER
+       9. MODULE 2: STUDY LESSONS & SIDEBAR SUB-MENU RENDERER
        ========================================================================== */
     function renderLessons() {
-      const sidebar = document.getElementById('lesson-sidebar');
+      const subnav = document.getElementById('subnav-study');
       const viewer = document.getElementById('lesson-viewer');
 
-      // Group lessons by domain header
-      let sidebarHtml = `<div class="lesson-group-title">N10-009 Zero-to-Hero Curriculum</div>`;
-      LESSONS_DATA.forEach(lesson => {
+      // Populate nested quick-jump sub-links inside Left Sidebar
+      subnav.innerHTML = LESSONS_DATA.map(lesson => {
         const isDone = !!state.completedLessons[lesson.id];
         const isActive = state.activeLessonId === lesson.id;
-        sidebarHtml += `
-          <button class="lesson-nav-btn ${isActive ? 'active' : ''}" onclick="selectLesson('${lesson.id}')">
+        return `
+          <button class="side-sub-btn ${isActive ? 'active' : ''}" onclick="selectLesson('${lesson.id}')">
             <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${lesson.title}</span>
-            <span class="lesson-dot ${isDone ? 'done' : ''}" title="${isDone ? 'Completed' : 'Incomplete'}"></span>
+            <span style="color:${isDone ? 'var(--accent-emerald)' : 'var(--border-strong)'};font-size:10px;">●</span>
           </button>
         `;
-      });
-      sidebar.innerHTML = sidebarHtml;
+      }).join('');
 
       const idx = LESSONS_DATA.findIndex(l => l.id === state.activeLessonId);
       const activeLesson = LESSONS_DATA[idx >= 0 ? idx : 0];
@@ -2752,16 +3195,28 @@ Formula for Usable Hosts = 2^(host_bits) - 2
 
     function selectLesson(lessonId) {
       state.activeLessonId = lessonId;
-      saveState();
+      if (state.activeView !== 'study') {
+        switchView('study');
+      } else {
+        saveState();
+        updateBreadcrumb();
+        renderInspector();
+      }
       renderLessons();
-      document.getElementById('lesson-viewer').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function toggleLessonComplete(lessonId) {
       state.completedLessons[lessonId] = !state.completedLessons[lessonId];
       saveState();
       renderLessons();
+      renderInspector();
       if (state.completedLessons[lessonId]) showToast('Lesson marked complete!');
+    }
+
+    function saveLessonNote(lessonId, text) {
+      state.lessonNotes[lessonId] = text;
+      saveState();
     }
 
     /* ==========================================================================
@@ -2792,12 +3247,12 @@ Formula for Usable Hosts = 2^(host_bits) - 2
       pool = shuffleArray(pool).slice(0, Math.min(count, pool.length));
 
       activeExam = {
-        mode, // 'sim' or 'drill'
+        mode,
         domainFilter,
         questions: pool,
         currentIndex: 0,
-        answers: {}, // { qIndex: optionIndex }
-        flagged: {}, // { qIndex: true }
+        answers: {},
+        flagged: {},
         secondsLeft: mode === 'sim' ? Math.round(pool.length * 70) : 0
       };
 
@@ -2822,15 +3277,19 @@ Formula for Usable Hosts = 2^(host_bits) - 2
       }
 
       renderQuestion();
+      renderInspector();
     }
 
     function updateTimerDisplay() {
       if (!activeExam || activeExam.mode !== 'sim') return;
       const mins = Math.floor(activeExam.secondsLeft / 60);
       const secs = activeExam.secondsLeft % 60;
+      const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
       const el = document.getElementById('exam-timer');
-      el.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      el.textContent = formatted;
       el.style.color = activeExam.secondsLeft < 120 ? 'var(--accent-rose)' : 'var(--accent-cyan)';
+      const inspTimer = document.getElementById('inspector-exam-timer');
+      if (inspTimer) inspTimer.textContent = formatted;
     }
 
     function renderQuestion() {
@@ -2896,21 +3355,31 @@ Formula for Usable Hosts = 2^(host_bits) - 2
       document.getElementById('q-finish-btn').classList.toggle('hidden', !isLast);
     }
 
+    function jumpToQuestion(idx) {
+      if (!activeExam) return;
+      activeExam.currentIndex = idx;
+      renderQuestion();
+      renderInspector();
+    }
+
     function selectOption(optIdx) {
       activeExam.answers[activeExam.currentIndex] = optIdx;
       renderQuestion();
+      renderInspector();
     }
 
     function toggleFlagQuestion() {
       const idx = activeExam.currentIndex;
       activeExam.flagged[idx] = !activeExam.flagged[idx];
       renderQuestion();
+      renderInspector();
     }
 
     function prevQuestion() {
       if (activeExam.currentIndex > 0) {
         activeExam.currentIndex--;
         renderQuestion();
+        renderInspector();
       }
     }
 
@@ -2918,6 +3387,7 @@ Formula for Usable Hosts = 2^(host_bits) - 2
       if (activeExam.currentIndex < activeExam.questions.length - 1) {
         activeExam.currentIndex++;
         renderQuestion();
+        renderInspector();
       }
     }
 
@@ -2925,7 +3395,9 @@ Formula for Usable Hosts = 2^(host_bits) - 2
       clearInterval(examTimerInterval);
       activeExam = null;
       document.getElementById('exam-runner').classList.add('hidden');
+      document.getElementById('exam-results').classList.add('hidden');
       document.getElementById('exam-launcher').classList.remove('hidden');
+      renderInspector();
     }
 
     function finishExam() {
@@ -2949,7 +3421,6 @@ Formula for Usable Hosts = 2^(host_bits) - 2
         }
       });
 
-      // CompTIA 100-900 scaled score approximation (720 = 80% threshold)
       const scaled = Math.round(100 + (correct / total) * 800);
       const passed = scaled >= 720;
 
@@ -2997,6 +3468,9 @@ Formula for Usable Hosts = 2^(host_bits) - 2
         `;
       }).join('');
 
+      activeExam = null;
+      renderInspector();
+
       document.getElementById('exam-runner').classList.add('hidden');
       const resEl = document.getElementById('exam-results');
       resEl.innerHTML = `
@@ -3013,7 +3487,6 @@ Formula for Usable Hosts = 2^(host_bits) - 2
             </div>
             <button class="btn btn-cyan" onclick="quitExam()">Back to Exam Center</button>
           </div>
-
           <h3 style="font-size:14px;margin:14px 0 8px;color:var(--accent-cyan);">Domain Performance Breakdown</h3>
           <div class="data-table-wrap">
             <table class="data-table">
@@ -3021,7 +3494,6 @@ Formula for Usable Hosts = 2^(host_bits) - 2
               <tbody>${domainRows}</tbody>
             </table>
           </div>
-
           <h3 style="font-size:14px;margin:20px 0 10px;color:var(--accent-cyan);">Detailed Question-by-Question Review</h3>
           ${reviewHtml}
         </div>
@@ -3051,7 +3523,7 @@ Formula for Usable Hosts = 2^(host_bits) - 2
     }
 
     /* ==========================================================================
-       11. MODULE 4A: IPv4 SUBNETTING & CIDR TRAINER
+       11. MODULE 4: IPv4 SUBNETTING & CIDR TRAINER
        ========================================================================== */
     let currentSubnet = null;
 
@@ -3104,22 +3576,17 @@ Formula for Usable Hosts = 2^(host_bits) - 2
         el.style.borderColor = 'var(--border-strong)';
       });
       document.getElementById('subnet-feedback').classList.add('hidden');
-      updateSubnetStreakUI();
-    }
-
-    function updateSubnetStreakUI() {
-      document.getElementById('subnet-streak-pill').textContent =
-        `Current Streak: ${state.subnetStreak} | Best: ${state.subnetBest}`;
+      if (state.activeView === 'subnet') renderInspector();
     }
 
     function checkSubnetAnswer() {
       const fields = [
-        { id: 'ans-mask', expected: currentSubnet.mask, label: 'Subnet Mask' },
-        { id: 'ans-netid', expected: currentSubnet.netId, label: 'Network ID' },
-        { id: 'ans-first', expected: currentSubnet.first, label: 'First Usable Host' },
-        { id: 'ans-last', expected: currentSubnet.last, label: 'Last Usable Host' },
-        { id: 'ans-bcast', expected: currentSubnet.bcast, label: 'Broadcast Address' },
-        { id: 'ans-hosts', expected: currentSubnet.hosts, label: 'Usable Hosts' }
+        { id: 'ans-mask', expected: currentSubnet.mask },
+        { id: 'ans-netid', expected: currentSubnet.netId },
+        { id: 'ans-first', expected: currentSubnet.first },
+        { id: 'ans-last', expected: currentSubnet.last },
+        { id: 'ans-bcast', expected: currentSubnet.bcast },
+        { id: 'ans-hosts', expected: currentSubnet.hosts }
       ];
 
       let allCorrect = true;
@@ -3139,13 +3606,13 @@ Formula for Usable Hosts = 2^(host_bits) - 2
         state.subnetStreak++;
         if (state.subnetStreak > state.subnetBest) state.subnetBest = state.subnetStreak;
         saveState();
-        updateSubnetStreakUI();
+        if (state.activeView === 'subnet') renderInspector();
         fb.innerHTML = `<div class="text-emerald" style="font-weight:700;">✓ Flawless! All 6 subnetting values are 100% accurate.</div>`;
         fb.classList.remove('hidden');
       } else {
         state.subnetStreak = 0;
         saveState();
-        updateSubnetStreakUI();
+        if (state.activeView === 'subnet') renderInspector();
         revealSubnetSolution(true);
       }
     }
@@ -3175,21 +3642,34 @@ Formula for Usable Hosts = 2^(host_bits) - 2
     }
 
     /* ==========================================================================
-       12. MODULE 4B: ACTIVE-RECALL FLASHCARDS
+       12. MODULE 5: ACTIVE-RECALL FLASHCARDS
        ========================================================================== */
+    let activeFcFilter = 'ALL';
     let filteredCards = [...FLASHCARDS_DATA];
     let fcIndex = 0;
     let fcFlipped = false;
 
+    function setFlashcardFilter(filterVal) {
+      activeFcFilter = filterVal;
+      filterFlashcards();
+      if (state.activeView === 'flashcards') renderInspector();
+    }
+
     function filterFlashcards() {
-      const filter = document.getElementById('fc-filter').value;
-      if (filter === 'ALL') filteredCards = [...FLASHCARDS_DATA];
-      else if (filter === 'UNMASTERED') filteredCards = FLASHCARDS_DATA.filter(c => !state.masteredCards[c.id]);
-      else filteredCards = FLASHCARDS_DATA.filter(c => c.cat === filter);
+      if (activeFcFilter === 'ALL') {
+        filteredCards = [...FLASHCARDS_DATA];
+      } else if (activeFcFilter === 'UNMASTERED') {
+        filteredCards = FLASHCARDS_DATA.filter(c => !state.masteredCards[c.id]);
+      } else if (activeFcFilter === 'MASTERED') {
+        filteredCards = FLASHCARDS_DATA.filter(c => !!state.masteredCards[c.id]);
+      } else {
+        filteredCards = FLASHCARDS_DATA.filter(c => c.domain === activeFcFilter);
+      }
 
       if (filteredCards.length === 0) {
         filteredCards = [...FLASHCARDS_DATA];
-        showToast('All cards in that filter are mastered! Showing all cards.');
+        activeFcFilter = 'ALL';
+        showToast('No cards in that filter — showing All 42 Cards.');
       }
       fcIndex = 0;
       fcFlipped = false;
@@ -3208,7 +3688,7 @@ Formula for Usable Hosts = 2^(host_bits) - 2
       const isMastered = !!state.masteredCards[card.id];
       const totalMastered = Object.values(state.masteredCards).filter(Boolean).length;
 
-      document.getElementById('fc-category').textContent = `${card.cat.toUpperCase()} ${isMastered ? '• ★ MASTERED' : ''}`;
+      document.getElementById('fc-category').textContent = `DOMAIN ${card.domain} • ${card.cat.toUpperCase()} ${isMastered ? '• ★ MASTERED' : ''}`;
       document.getElementById('fc-side').textContent = fcFlipped ? 'BACK (ANSWER) • CLICK TO FLIP' : 'FRONT (PROMPT) • CLICK TO FLIP';
 
       const textEl = document.getElementById('fc-text');
@@ -3247,14 +3727,20 @@ Formula for Usable Hosts = 2^(host_bits) - 2
 
     function markFlashcard(mastered) {
       const card = filteredCards[fcIndex];
-      if (mastered) state.masteredCards[card.id] = true;
-      else delete state.masteredCards[card.id];
+      state.fcSessionTotal = (state.fcSessionTotal || 0) + 1;
+      if (mastered) {
+        state.masteredCards[card.id] = true;
+        state.fcSessionCorrect = (state.fcSessionCorrect || 0) + 1;
+      } else {
+        delete state.masteredCards[card.id];
+      }
       saveState();
+      if (state.activeView === 'flashcards') renderInspector();
       nextFlashcard();
     }
 
     /* ==========================================================================
-       13. MODULE 4C: CRAM SHEETS RENDERER & SEARCH
+       13. MODULE 6: CRAM SHEETS RENDERER & SEARCH
        ========================================================================== */
     function renderCramSheets(query = '') {
       const q = query.trim().toLowerCase();
@@ -3268,18 +3754,20 @@ Formula for Usable Hosts = 2^(host_bits) - 2
         if (matchedRows.length === 0) return;
 
         html += `
-          <h3 style="font-size:15px;color:var(--accent-cyan);margin:18px 0 8px;">${sheet.title}</h3>
-          <div class="data-table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr>${sheet.headers.map(h => `<th>${h}</th>`).join('')}</tr>
-              </thead>
-              <tbody>
-                ${matchedRows.map(r => `
-                  <tr>${r.map((cell, i) => `<td class="${i === 0 ? 'mono text-cyan' : ''}">${cell}</td>`).join('')}</tr>
-                `).join('')}
-              </tbody>
-            </table>
+          <div id="${sheet.id}" style="scroll-margin-top:72px;">
+            <h3 style="font-size:15px;color:var(--accent-cyan);margin:18px 0 8px;">${sheet.title}</h3>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>${sheet.headers.map(h => `<th>${h}</th>`).join('')}</tr>
+                </thead>
+                <tbody>
+                  ${matchedRows.map(r => `
+                    <tr>${r.map((cell, i) => `<td class="${i === 0 ? 'mono text-cyan' : ''}">${cell}</td>`).join('')}</tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
           </div>
         `;
       });
@@ -3291,15 +3779,400 @@ Formula for Usable Hosts = 2^(host_bits) - 2
       renderCramSheets(document.getElementById('cram-search').value);
     }
 
-    function switchLabSubtab(sub) {
-      ['subnet', 'flashcards', 'cram'].forEach(name => {
-        document.getElementById(`lab-${name}`).classList.toggle('hidden', name !== sub);
-        document.getElementById(`subtab-btn-${name}`).classList.toggle('btn-cyan', name === sub);
-      });
+    function jumpToCramSection(sectionId) {
+      const el = document.getElementById(sectionId);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     /* ==========================================================================
-       14. INITIALIZE APP ON LOAD
+       14. CONTEXTUAL RIGHT INSPECTOR RENDERER (DYNAMIC PER VIEW)
+       ========================================================================== */
+    let studyTimerInterval = null;
+    let studyTimerRunning = false;
+
+    function toggleStudyTimer() {
+      studyTimerRunning = !studyTimerRunning;
+      if (studyTimerRunning) {
+        studyTimerInterval = setInterval(() => {
+          state.studySecondsToday = (state.studySecondsToday || 0) + 1;
+          const el = document.getElementById('daily-timer-readout');
+          if (el) el.textContent = formatStudyTime(state.studySecondsToday);
+          if (state.studySecondsToday % 15 === 0) saveState();
+        }, 1000);
+      } else {
+        clearInterval(studyTimerInterval);
+        saveState();
+      }
+      renderInspector();
+    }
+
+    function formatStudyTime(secs) {
+      const h = Math.floor(secs / 3600);
+      const m = Math.floor((secs % 3600) / 60);
+      const s = secs % 60;
+      return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    }
+
+    function renderInspector() {
+      const titleEl = document.getElementById('inspector-header-title');
+      const bodyEl = document.getElementById('inspector-body');
+      const view = state.activeView;
+
+      // 1. ROADMAP INSPECTOR
+      if (view === 'roadmap') {
+        titleEl.textContent = 'ROADMAP & EXAM WEIGHTS';
+
+        // Find next unchecked task
+        let nextTaskObj = null;
+        let nextWeekNum = 1;
+        for (const p of ROADMAP_DATA) {
+          for (const w of p.weeks) {
+            const t = w.tasks.find(item => !state.completedTasks[item.id]);
+            if (t) {
+              nextTaskObj = t;
+              nextWeekNum = w.week;
+              break;
+            }
+          }
+          if (nextTaskObj) break;
+        }
+
+        const domains = [
+          { code: '1.0', name: 'Networking Concepts', pct: 23 },
+          { code: '2.0', name: 'Network Implementation', pct: 20 },
+          { code: '3.0', name: 'Network Operations', pct: 19 },
+          { code: '4.0', name: 'Network Security', pct: 14 },
+          { code: '5.0', name: 'Troubleshooting', pct: 24 }
+        ];
+
+        bodyEl.innerHTML = `
+          <div class="inspector-card">
+            <div class="inspector-card-title">
+              <span>TODAY'S RECOMMENDED FOCUS</span>
+              <span class="exam-code-pill">WK ${nextWeekNum}</span>
+            </div>
+            <p style="font-size:12.5px;color:var(--text-secondary);margin-bottom:10px;">
+              ${nextTaskObj ? nextTaskObj.text : 'All 12 weeks complete! Take a final 55-question Marathon Exam.'}
+            </p>
+            ${nextTaskObj ? `<button class="btn btn-emerald btn-sm" style="width:100%;" onclick="toggleTask('${nextTaskObj.id}')">✓ Complete Focus Task</button>` : ''}
+          </div>
+
+          <div class="inspector-card">
+            <div class="inspector-card-title">
+              <span>DAILY STUDY TIMER</span>
+              <span class="mono text-cyan" style="font-size:11px;">GOAL: 60M</span>
+            </div>
+            <div class="mono text-primary" id="daily-timer-readout" style="font-size:22px;font-weight:700;margin-bottom:8px;">
+              ${formatStudyTime(state.studySecondsToday || 0)}
+            </div>
+            <button class="btn btn-sm ${studyTimerRunning ? 'btn-rose' : 'btn-cyan'}" style="width:100%;" onclick="toggleStudyTimer()">
+              ${studyTimerRunning ? 'Pause Session Timer' : 'Start Study Session'}
+            </button>
+          </div>
+
+          <div class="inspector-card">
+            <div class="inspector-card-title"><span>OFFICIAL N10-009 WEIGHTS</span></div>
+            ${domains.map(d => `
+              <div style="margin-bottom:8px;">
+                <div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:3px;">
+                  <span class="text-secondary">${d.code} ${d.name}</span>
+                  <span class="mono text-cyan">${d.pct}%</span>
+                </div>
+                <div class="readiness-bar-wrap" style="height:4px;">
+                  <div style="height:100%;width:${d.pct * 3.5}%;background:var(--accent-cyan);"></div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        return;
+      }
+
+      // 2. STUDY MODULES INSPECTOR
+      if (view === 'study') {
+        titleEl.textContent = 'LESSON INSPECTOR';
+        const lesson = LESSONS_DATA.find(l => l.id === state.activeLessonId) || LESSONS_DATA[0];
+        const noteVal = state.lessonNotes[lesson.id] || '';
+
+        bodyEl.innerHTML = `
+          <div class="inspector-card">
+            <div class="inspector-card-title"><span>LESSON OUTLINE</span></div>
+            <ul style="list-style:none;font-size:12.5px;color:var(--text-secondary);display:flex;flex-direction:column;gap:6px;">
+              ${lesson.toc.map(item => `<li>• ${item}</li>`).join('')}
+            </ul>
+          </div>
+
+          <div class="inspector-card">
+            <div class="inspector-card-title"><span>KEY ACRONYMS &amp; PORTS</span></div>
+            <div style="display:flex;flex-wrap:wrap;gap:5px;">
+              ${lesson.keyTerms.map(term => `<span class="exam-code-pill" style="font-size:10.5px;">${term}</span>`).join('')}
+            </div>
+          </div>
+
+          <div class="inspector-card">
+            <div class="inspector-card-title">
+              <span>LESSON SCRATCHPAD</span>
+              <span class="mono text-muted" style="font-size:10px;">AUTO-SAVED</span>
+            </div>
+            <textarea class="input-field" rows="6" style="font-family:var(--font-sans);font-size:12.5px;resize:vertical;" placeholder="Jot down mnemonics, port reminders, or commands for ${lesson.id}..." oninput="saveLessonNote('${lesson.id}', this.value)">${noteVal}</textarea>
+          </div>
+        `;
+        return;
+      }
+
+      // 3. PRACTICE EXAMS INSPECTOR
+      if (view === 'exam') {
+        titleEl.textContent = 'EXAM NAVIGATOR';
+        if (!activeExam) {
+          bodyEl.innerHTML = `
+            <div class="inspector-card">
+              <div class="inspector-card-title"><span>EXAM ENGINE STATUS</span></div>
+              <p style="font-size:12.5px;color:var(--text-secondary);margin-bottom:8px;">
+                No exam currently in progress. Launch a <strong>Timed Mock Exam</strong> or <strong>Domain Drill</strong> to activate the live Question Navigator Grid here.
+              </p>
+              <div class="mono text-cyan" style="font-size:11.5px;">Passing Score: 720 / 900 (~80%)</div>
+            </div>
+            <div class="inspector-card">
+              <div class="inspector-card-title"><span>PEARSON VUE STRATEGY</span></div>
+              <ul style="margin-left:16px;font-size:12px;color:var(--text-secondary);display:flex;flex-direction:column;gap:6px;">
+                <li>Flag Performance-Based Questions (PBQs) at the start and complete multiple-choice first.</li>
+                <li>Read the last sentence of long scenarios first to identify what CompTIA actually asks.</li>
+                <li>Watch for keywords: <em>MOST likely, BEST, FIRST, NEXT</em>.</li>
+              </ul>
+            </div>
+          `;
+          return;
+        }
+
+        const total = activeExam.questions.length;
+        const answeredCount = Object.keys(activeExam.answers).length;
+        const flaggedCount = Object.values(activeExam.flagged).filter(Boolean).length;
+        const isCurrentFlagged = !!activeExam.flagged[activeExam.currentIndex];
+
+        bodyEl.innerHTML = `
+          <div class="inspector-card">
+            <div class="inspector-card-title">
+              <span>SESSION TELEMETRY</span>
+              <span class="mono text-cyan" id="inspector-exam-timer">${document.getElementById('exam-timer').textContent}</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-secondary);margin-bottom:10px;">
+              <span>Answered: <strong class="text-emerald">${answeredCount}/${total}</strong></span>
+              <span>Flagged: <strong class="text-amber">${flaggedCount}</strong></span>
+            </div>
+            <button class="btn btn-sm ${isCurrentFlagged ? 'btn-cyan' : ''}" style="width:100%;" onclick="toggleFlagQuestion()">
+              ${isCurrentFlagged ? '★ Unflag Current Question' : 'Flag Question for Review'}
+            </button>
+          </div>
+
+          <div class="inspector-card">
+            <div class="inspector-card-title"><span>QUESTION NAVIGATOR GRID</span></div>
+            <div class="q-nav-grid">
+              ${activeExam.questions.map((_, i) => {
+                const isCur = i === activeExam.currentIndex;
+                const isAns = activeExam.answers[i] !== undefined;
+                const isFlg = !!activeExam.flagged[i];
+                return `<button class="q-grid-btn ${isCur ? 'current' : ''} ${isAns ? 'answered' : ''} ${isFlg ? 'flagged' : ''}" onclick="jumpToQuestion(${i})">${i + 1}</button>`;
+              }).join('')}
+            </div>
+            <div style="margin-top:12px;">
+              <button class="btn btn-emerald btn-sm" style="width:100%;" onclick="finishExam()">Submit &amp; Score Exam</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // 4. SUBNETTING LAB INSPECTOR
+      if (view === 'subnet') {
+        titleEl.textContent = 'CIDR & MAGIC NUMBER SHEET';
+        bodyEl.innerHTML = `
+          <div class="inspector-card">
+            <div class="inspector-card-title">
+              <span>SUBNETTING STREAK</span>
+              <span class="mono text-emerald">BEST: ${state.subnetBest}</span>
+            </div>
+            <div class="mono text-cyan" style="font-size:20px;font-weight:700;">${state.subnetStreak} Consecutive</div>
+          </div>
+
+          <div class="inspector-card">
+            <div class="inspector-card-title"><span>POWERS OF 2 &amp; CIDR TABLE</span></div>
+            <div class="data-table-wrap" style="margin:0;">
+              <table class="data-table" style="font-size:11.5px;">
+                <thead><tr><th>CIDR</th><th>Last Octet</th><th>Block</th><th>Hosts</th></tr></thead>
+                <tbody class="mono">
+                  <tr><td>/24</td><td>.0</td><td>256</td><td>254</td></tr>
+                  <tr><td>/25</td><td>.128</td><td>128</td><td>126</td></tr>
+                  <tr><td>/26</td><td>.192</td><td>64</td><td>62</td></tr>
+                  <tr><td>/27</td><td>.224</td><td>32</td><td>30</td></tr>
+                  <tr><td>/28</td><td>.240</td><td>16</td><td>14</td></tr>
+                  <tr><td>/29</td><td>.248</td><td>8</td><td>6</td></tr>
+                  <tr><td>/30</td><td>.252</td><td>4</td><td>2</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="font-size:11.5px;color:var(--text-muted);margin-top:8px;">
+              For /17–/23, apply the exact same octet values in the 3rd octet and multiply hosts by 256.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      // 5. FLASHCARDS INSPECTOR
+      if (view === 'flashcards') {
+        titleEl.textContent = 'DECK FILTERS & STATS';
+        const totalMastered = Object.values(state.masteredCards).filter(Boolean).length;
+        const acc = state.fcSessionTotal > 0 ? Math.round((state.fcSessionCorrect / state.fcSessionTotal) * 100) : 0;
+
+        const filters = [
+          { val: 'ALL', label: 'All Cards (42)' },
+          { val: 'UNMASTERED', label: 'Due / Unmastered' },
+          { val: 'MASTERED', label: 'Mastered Only' },
+          { val: '1.0', label: 'Domain 1.0 — Concepts' },
+          { val: '2.0', label: 'Domain 2.0 — Implementation' },
+          { val: '3.0', label: 'Domain 3.0 — Operations' },
+          { val: '4.0', label: 'Domain 4.0 — Security' },
+          { val: '5.0', label: 'Domain 5.0 — Troubleshooting' }
+        ];
+
+        bodyEl.innerHTML = `
+          <div class="inspector-card">
+            <div class="inspector-card-title"><span>SESSION ACCURACY</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px;">
+              <span class="text-secondary">Mastered Deck:</span>
+              <span class="mono text-emerald">${totalMastered} / ${FLASHCARDS_DATA.length}</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:12.5px;">
+              <span class="text-secondary">Session Recall Rate:</span>
+              <span class="mono text-cyan">${state.fcSessionTotal > 0 ? acc + '%' : '--'}</span>
+            </div>
+          </div>
+
+          <div class="inspector-card">
+            <div class="inspector-card-title"><span>FILTER ACTIVE DECK</span></div>
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              ${filters.map(f => `
+                <button class="side-sub-btn ${activeFcFilter === f.val ? 'active' : ''}" onclick="setFlashcardFilter('${f.val}')">
+                  <span>${f.label}</span>
+                  ${activeFcFilter === f.val ? '<span>●</span>' : ''}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // 6. CRAM SHEETS INSPECTOR
+      if (view === 'cram') {
+        titleEl.textContent = 'CRAM SHEET JUMP LINKS';
+        bodyEl.innerHTML = `
+          <div class="inspector-card">
+            <div class="inspector-card-title"><span>REFERENCE CATEGORIES</span></div>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              ${CRAM_SHEETS.map(s => `
+                <button class="btn btn-sm" style="justify-content:flex-start;" onclick="jumpToCramSection('${s.id}')">
+                  ${s.shortTitle}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // 7. BACKUP / RESET INSPECTOR
+      titleEl.textContent = 'STORAGE TELEMETRY';
+      bodyEl.innerHTML = `
+        <div class="inspector-card">
+          <div class="inspector-card-title"><span>LOCAL PERSISTENCE</span></div>
+          <p style="font-size:12.5px;color:var(--text-secondary);">
+            All study checkmarks, custom lesson notes, subnetting streaks, and exam scores are saved automatically in <span class="mono text-cyan">localStorage</span>. Export a JSON backup periodically before clearing browser data.
+          </p>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       15. GLOBAL QUICK SEARCH MODAL
+       ========================================================================== */
+    function openSearchModal() {
+      document.getElementById('search-modal').classList.remove('hidden');
+      const input = document.getElementById('global-search-input');
+      input.value = '';
+      input.focus();
+      runGlobalSearch();
+    }
+
+    function closeSearchModal() {
+      document.getElementById('search-modal').classList.add('hidden');
+    }
+
+    function runGlobalSearch() {
+      const q = document.getElementById('global-search-input').value.trim().toLowerCase();
+      const resultsEl = document.getElementById('global-search-results');
+      if (!q) {
+        resultsEl.innerHTML = `<div class="text-muted" style="padding:14px;font-size:13px;">Type any port (e.g. 443), acronym (e.g. VxLAN, OSPF, DHCP), or topic to jump directly to it.</div>`;
+        return;
+      }
+
+      const hits = [];
+      LESSONS_DATA.forEach(l => {
+        if (l.title.toLowerCase().includes(q) || l.content.toLowerCase().includes(q)) {
+          hits.push({
+            type: 'STUDY MODULE',
+            title: l.title,
+            sub: l.domain,
+            action: () => { closeSearchModal(); selectLesson(l.id); }
+          });
+        }
+      });
+
+      FLASHCARDS_DATA.forEach(fc => {
+        if (fc.front.toLowerCase().includes(q) || fc.back.toLowerCase().includes(q)) {
+          hits.push({
+            type: 'FLASHCARD',
+            title: fc.front,
+            sub: fc.back,
+            action: () => {
+              closeSearchModal();
+              activeFcFilter = 'ALL';
+              filteredCards = [...FLASHCARDS_DATA];
+              fcIndex = filteredCards.findIndex(c => c.id === fc.id);
+              fcFlipped = true;
+              renderFlashcard();
+              switchView('flashcards');
+            }
+          });
+        }
+      });
+
+      if (hits.length === 0) {
+        resultsEl.innerHTML = `<div class="text-muted" style="padding:14px;font-size:13px;">No matches found for "${q}".</div>`;
+        return;
+      }
+
+      window._searchHitActions = hits.slice(0, 15).map(h => h.action);
+      resultsEl.innerHTML = hits.slice(0, 15).map((h, i) => `
+        <div class="search-hit" onclick="window._searchHitActions[${i}]()">
+          <div class="mono text-cyan" style="font-size:10.5px;">${h.type}</div>
+          <div style="font-weight:600;font-size:13.5px;color:var(--text-primary);">${h.title}</div>
+          <div style="font-size:12px;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${h.sub}</div>
+        </div>
+      `).join('');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openSearchModal();
+      } else if (e.key === 'Escape') {
+        closeSearchModal();
+      }
+    });
+
+    /* ==========================================================================
+       16. INITIALIZE APP ON LOAD
        ========================================================================== */
     window.addEventListener('DOMContentLoaded', () => {
       renderRoadmap();
@@ -3309,6 +4182,8 @@ Formula for Usable Hosts = 2^(host_bits) - 2
       renderFlashcard();
       renderCramSheets();
       updateHUD();
+      applyPaneLayout();
+      switchView(state.activeView || 'roadmap');
     });
   </script>
 </body>
