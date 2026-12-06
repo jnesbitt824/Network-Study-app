@@ -1306,7 +1306,9 @@
       },
       labSubtab: 'drill',
       reviewSubtab: 'fc',
-      masteredCards: {}        // { "FC01": true }
+      masteredCards: {},       // { "FC01": true }
+      audioRate: 1.0,
+      audioVoiceURI: ''
     };
 
     let state = loadState();
@@ -2428,13 +2430,64 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
     const speechState = {
       supported: typeof window !== 'undefined' && 'speechSynthesis' in window,
       status: 'stopped', // 'stopped' | 'playing' | 'paused'
-      rate: 1.0,
+      rate: state.audioRate || 1.0,
+      voiceURI: state.audioVoiceURI || '',
+      voices: [],
       chunks: [],
       chunkIdx: 0,
       lessonId: null
     };
 
-    const SPEECH_RATES = [1.0, 1.25, 1.5];
+    const SPEECH_RATES = [0.75, 0.85, 1.0, 1.25, 1.5];
+
+    function loadAvailableVoices() {
+      if (!speechState.supported) return;
+      const allVoices = window.speechSynthesis.getVoices() || [];
+      // Prioritize English voices, fallback to all voices if none labeled en
+      const enVoices = allVoices.filter(v => /^en(-|_)/i.test(v.lang));
+      speechState.voices = enVoices.length > 0 ? enVoices : allVoices;
+
+      const voiceSel = document.getElementById('audio-voice-select');
+      if (!voiceSel) return;
+
+      const currentSaved = speechState.voiceURI;
+      voiceSel.innerHTML = `<option value="">Auto Voice (Device Default)</option>` +
+        speechState.voices.map(v => {
+          const cleanName = v.name.replace(/Microsoft |Google |Apple /g, '');
+          const selected = v.voiceURI === currentSaved ? 'selected' : '';
+          return `<option value="${v.voiceURI.replace(/"/g, '&quot;')}" ${selected}>${cleanName} (${v.lang})</option>`;
+        }).join('');
+    }
+
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = loadAvailableVoices;
+    }
+
+    function setAudioVoice(voiceURI) {
+      speechState.voiceURI = voiceURI;
+      state.audioVoiceURI = voiceURI;
+      saveState();
+      if (speechState.status === 'playing') {
+        const resumeIdx = speechState.chunkIdx;
+        window.speechSynthesis.cancel();
+        speakChunkAt(resumeIdx);
+      }
+    }
+
+    function setAudioSpeed(rateVal) {
+      const parsed = parseFloat(rateVal);
+      if (isNaN(parsed)) return;
+      speechState.rate = parsed;
+      state.audioRate = parsed;
+      saveState();
+      if (speechState.status === 'playing') {
+        const resumeIdx = speechState.chunkIdx;
+        window.speechSynthesis.cancel();
+        speakChunkAt(resumeIdx);
+      } else {
+        updateAudioPlayerUI();
+      }
+    }
 
     function buildYoutubeSearchUrl(query) {
       return `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`;
@@ -2502,7 +2555,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
     function updateAudioPlayerUI() {
       const playBtn = document.getElementById('audio-play-btn');
       const stopBtn = document.getElementById('audio-stop-btn');
-      const speedBtn = document.getElementById('audio-speed-btn');
+      const speedSel = document.getElementById('audio-speed-select');
       const statusEl = document.getElementById('audio-status-label');
       const waveEl = document.getElementById('audio-wave-bars');
       if (!playBtn) return;
@@ -2513,7 +2566,9 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         return;
       }
 
-      speedBtn.textContent = `${speechState.rate.toFixed(2).replace(/\.00$/, '.0')}x`;
+      if (speedSel) {
+        speedSel.value = String(speechState.rate);
+      }
 
       if (speechState.status === 'playing') {
         playBtn.innerHTML = `<span>❚❚ Pause</span>`;
@@ -2549,11 +2604,16 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       utter.rate = speechState.rate;
       utter.pitch = 1.0;
 
-      // Prefer a natural English voice if loaded
       const voices = window.speechSynthesis.getVoices();
-      const preferred = voices.find(v => /en(-|_)US/i.test(v.lang) && /(Samantha|Daniel|Alex|Google US English|Microsoft Aria)/i.test(v.name))
-        || voices.find(v => /^en/i.test(v.lang));
-      if (preferred) utter.voice = preferred;
+      let chosenVoice = null;
+      if (speechState.voiceURI) {
+        chosenVoice = voices.find(v => v.voiceURI === speechState.voiceURI);
+      }
+      if (!chosenVoice) {
+        chosenVoice = voices.find(v => /en(-|_)US/i.test(v.lang) && /(Samantha|Daniel|Alex|Google US English|Microsoft Aria)/i.test(v.name))
+          || voices.find(v => /^en/i.test(v.lang));
+      }
+      if (chosenVoice) utter.voice = chosenVoice;
 
       utter.onend = () => {
         if (speechState.status === 'playing') {
@@ -2610,18 +2670,6 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       speechState.status = 'stopped';
       speechState.chunkIdx = 0;
       updateAudioPlayerUI();
-    }
-
-    function cycleAudioSpeed() {
-      const nextIdx = (SPEECH_RATES.indexOf(speechState.rate) + 1) % SPEECH_RATES.length;
-      speechState.rate = SPEECH_RATES[nextIdx];
-      if (speechState.status === 'playing') {
-        const resumeIdx = speechState.chunkIdx;
-        window.speechSynthesis.cancel();
-        speakChunkAt(resumeIdx);
-      } else {
-        updateAudioPlayerUI();
-      }
     }
 
     function setLessonDomain(domain) {
@@ -2711,7 +2759,13 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
             <div class="audio-controls-group">
               <button class="btn btn-sm btn-blue" id="audio-play-btn" onclick="toggleLessonAudio('${lesson.id}')">▶ Listen</button>
               <button class="btn btn-sm hidden" id="audio-stop-btn" onclick="stopLessonAudio()">■ Stop</button>
-              <button class="btn btn-sm mono" id="audio-speed-btn" onclick="cycleAudioSpeed()" title="Playback Speed">1.0x</button>
+              <select id="audio-speed-select" class="input-field mono" style="width:auto;padding:4px 8px;font-size:12px;min-height:32px;border-radius:var(--radius-sm);" onchange="setAudioSpeed(this.value)" title="Playback Speed">
+                <option value="0.75">0.75x (Slow)</option>
+                <option value="0.85">0.85x (Relaxed)</option>
+                <option value="1">1.0x (Normal)</option>
+                <option value="1.25">1.25x (Fast)</option>
+                <option value="1.5">1.5x (Faster)</option>
+              </select>
               <span style="display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:var(--text-secondary);margin-left:2px;">
                 <span class="wave-bars" id="audio-wave-bars"><span></span><span></span><span></span></span>
                 <span class="mono" id="audio-status-label">Device Audio</span>
@@ -2722,6 +2776,12 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
               <span>YouTube Explanations</span>
             </a>
+          </div>
+          <div class="media-row" style="padding-top:6px;border-top:1px solid var(--border-subtle);">
+            <label for="audio-voice-select" class="text-secondary" style="font-size:12px;font-weight:600;">Narrator Voice:</label>
+            <select id="audio-voice-select" class="input-field" style="flex:1;min-width:180px;padding:5px 10px;font-size:12.5px;min-height:32px;border-radius:var(--radius-sm);" onchange="setAudioVoice(this.value)">
+              <option value="">Auto Voice (Device Default)</option>
+            </select>
           </div>
           ${subTopicPills ? `<div class="yt-pill-row">${subTopicPills}</div>` : ''}
         </div>
@@ -2743,6 +2803,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
           <button class="btn btn-blue" ${idx >= LESSONS_DATA.length - 1 ? 'disabled style="opacity:0.4;"' : ''} onclick="openLesson('${idx < LESSONS_DATA.length - 1 ? LESSONS_DATA[idx + 1].id : lesson.id}')">Next Lesson</button>
         </div>
       `;
+      loadAvailableVoices();
       updateAudioPlayerUI();
     }
 
