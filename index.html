@@ -797,6 +797,104 @@
       white-space: nowrap;
     }
 
+    /* ==========================================================================
+       AUDIO NARRATION BAR & YOUTUBE EXPLANATION ACTIONS
+       ========================================================================== */
+    .media-action-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .media-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .audio-controls-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-yt {
+      background: rgba(255, 69, 58, 0.14);
+      border-color: rgba(255, 69, 58, 0.35);
+      color: #FF6961;
+      text-decoration: none;
+    }
+
+    .btn-yt:hover {
+      background: rgba(255, 69, 58, 0.24);
+    }
+
+    .yt-pill-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+      scrollbar-width: none;
+    }
+    .yt-pill-row::-webkit-scrollbar { display: none; }
+
+    .yt-sub-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .yt-sub-pill:hover {
+      border-color: rgba(255, 69, 58, 0.45);
+      color: #FF6961;
+    }
+
+    .wave-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+      margin-right: 2px;
+    }
+
+    .wave-bars span {
+      width: 2.5px;
+      height: 4px;
+      background: var(--accent-blue);
+      border-radius: 2px;
+    }
+
+    .wave-bars.speaking span {
+      animation: eqWave 0.75s ease-in-out infinite;
+    }
+    .wave-bars.speaking span:nth-child(2) { animation-delay: 0.18s; }
+    .wave-bars.speaking span:nth-child(3) { animation-delay: 0.36s; }
+
+    @keyframes eqWave {
+      0%, 100% { height: 4px; }
+      50% { height: 12px; }
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -1487,6 +1585,8 @@
         id: 'L01', num: '01', domain: '1.0', domainLabel: '1.0 Concepts',
         title: 'How Networks Actually Work',
         summary: 'Packets, frames, MAC vs. IP addresses, and switches vs. routers from zero.',
+        ytQuery: 'CompTIA Network+ N10-009 packets frames MAC vs IP switch vs router',
+        ytTopics: ['MAC vs IP Address', 'Switch vs Router', 'Collision vs Broadcast Domain'],
         body: `
           <h2>01. How Networks Actually Work</h2>
           <p>Every network exists to move digital data reliably from a source device to a destination device. Understanding how devices identify one another is the foundation of everything on the Network+ exam.</p>
@@ -1527,6 +1627,8 @@
         id: 'L02', num: '02', domain: '1.0', domainLabel: '1.0 Concepts',
         title: 'The OSI & TCP/IP Models',
         summary: 'Encapsulation, Protocol Data Units (PDUs), and layer-by-layer isolation.',
+        ytQuery: 'CompTIA Network+ N10-009 OSI Model 7 layers encapsulation PDU',
+        ytTopics: ['OSI 7 Layers Explained', 'Encapsulation & PDUs', 'TCP/IP vs OSI Model'],
         body: `
           <h2>02. The OSI &amp; TCP/IP Models</h2>
           <p>The 7-layer <strong>OSI Model</strong> standardizes how hardware and software interact across a network. CompTIA tests both the layer order and the exact Protocol Data Unit (PDU) at each layer.</p>
@@ -1569,6 +1671,8 @@
         id: 'L03', num: '03', domain: '1.0', domainLabel: '1.0 Concepts',
         title: 'Copper, Fiber & Physical Layer',
         summary: 'Cat5e–Cat8, T568A/B pinouts, SMF vs MMF, SFP transceivers, and PoE.',
+        ytQuery: 'CompTIA Network+ N10-009 copper fiber optic cables transceivers PoE',
+        ytTopics: ['Cat6 vs Cat6A', 'Single-Mode vs Multimode Fiber', 'PoE 802.3af 802.3at 802.3bt'],
         body: `
           <h2>03. Copper, Fiber &amp; Physical Layer</h2>
           <p>Physical layer media carries bits as electrical pulses (copper), light pulses (fiber), or radio waves (wireless).</p>
@@ -1611,6 +1715,8 @@
         id: 'L04', num: '04', domain: '1.0', domainLabel: '1.0 Concepts',
         title: 'Essential Ports & Protocols',
         summary: 'TCP vs UDP, mandatory exam port numbers, DHCP DORA, and DNS records.',
+        ytQuery: 'CompTIA Network+ N10-009 common ports protocols DHCP DORA DNS records',
+        ytTopics: ['TCP 3-Way Handshake', 'Common Network Ports', 'DHCP DORA & DNS Records'],
         body: `
           <h2>04. Essential Ports &amp; Protocols</h2>
           <p><strong>TCP</strong> provides reliable, connection-oriented delivery via a <strong>3-Way Handshake (SYN &rarr; SYN-ACK &rarr; ACK)</strong>. <strong>UDP</strong> provides low-latency, connectionless delivery ideal for DNS, DHCP, VoIP, and streaming.</p>
@@ -1644,6 +1750,8 @@
         id: 'L05', num: '05', domain: '1.0', domainLabel: '1.0 Concepts',
         title: 'IPv4 Addressing & Binary Foundations',
         summary: 'RFC 1918 private ranges, APIPA, loopback, and CIDR prefix notation.',
+        ytQuery: 'CompTIA Network+ N10-009 IPv4 addressing RFC 1918 APIPA binary',
+        ytTopics: ['RFC 1918 Private IPv4', 'APIPA 169.254.0.0', 'Binary to Decimal IPv4'],
         body: `
           <h2>05. IPv4 Addressing &amp; Binary Foundations</h2>
           <p>An IPv4 address consists of 32 bits grouped into four 8-bit octets (values <span class="mono">0–255</span>). CIDR notation (<span class="mono">/24</span>) specifies how many leading bits belong to the network portion.</p>
@@ -1678,6 +1786,8 @@
         id: 'L06', num: '06', domain: '1.0', domainLabel: '1.0 Concepts',
         title: 'Practical IPv4 Subnetting',
         summary: 'The Magic Number method, usable host ranges, and VLSM design.',
+        ytQuery: 'CompTIA Network+ N10-009 IPv4 subnetting magic number CIDR VLSM',
+        ytTopics: ['Magic Number Subnetting', 'CIDR Notation Explained', 'VLSM Subnetting'],
         body: `
           <h2>06. Practical IPv4 Subnetting</h2>
           <p>Subnetting divides a large network into smaller subnetworks to reduce broadcast traffic and conserve IP space.</p>
@@ -1714,6 +1824,8 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         id: 'L07', num: '07', domain: '1.0', domainLabel: '1.0 Concepts',
         title: 'IPv6 Fundamentals',
         summary: '128-bit hex notation, zero compression, link-local fe80::, and SLAAC.',
+        ytQuery: 'CompTIA Network+ N10-009 IPv6 addressing compression SLAAC link-local',
+        ytTopics: ['IPv6 Address Compression', 'Link-Local fe80 vs Global Unicast', 'IPv6 SLAAC & NDP'],
         body: `
           <h2>07. IPv6 Fundamentals</h2>
           <p>IPv6 uses <strong>128-bit</strong> hexadecimal addresses written as eight 16-bit groups separated by colons. IPv6 eliminates broadcasts and NAT in favor of Multicast, Anycast, and abundant public address space.</p>
@@ -1746,6 +1858,8 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         id: 'L08', num: '08', domain: '2.0', domainLabel: '2.0 Implementation',
         title: 'Switching, VLANs & Trunking',
         summary: '802.1Q VLAN tagging, native VLAN security, voice VLANs, and Inter-VLAN routing.',
+        ytQuery: 'CompTIA Network+ N10-009 VLANs 802.1Q trunking inter-VLAN routing',
+        ytTopics: ['802.1Q VLAN Tagging', 'Native VLAN Security', 'Router-on-a-Stick & SVI'],
         body: `
           <h2>08. Switching, VLANs &amp; Trunking</h2>
           <p><strong>VLANs (Virtual LANs)</strong> logically partition a physical switch into isolated Layer 2 broadcast domains (e.g., Data VLAN 10, Voice VLAN 20).</p>
@@ -1775,6 +1889,8 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         id: 'L09', num: '09', domain: '2.0', domainLabel: '2.0 Implementation',
         title: 'Layer 2 Resiliency & Loop Prevention',
         summary: 'STP 802.1D, RSTP 802.1w, Root Bridge election, PortFast, and LACP 802.3ad.',
+        ytQuery: 'CompTIA Network+ N10-009 Spanning Tree Protocol STP RSTP LACP 802.3ad',
+        ytTopics: ['Spanning Tree Protocol STP', 'PortFast & BPDU Guard', 'LACP Link Aggregation'],
         body: `
           <h2>09. Layer 2 Resiliency &amp; Loop Prevention</h2>
           <p>Because Ethernet frames have no Time-to-Live (TTL) field, redundant switch links cause infinite broadcast storms unless loop prevention is active.</p>
@@ -1803,6 +1919,8 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         id: 'L10', num: '10', domain: '2.0', domainLabel: '2.0 Implementation',
         title: 'Routing Fundamentals & Dynamic Protocols',
         summary: 'Longest Prefix Match, Administrative Distance, OSPF vs BGP, NAT/PAT, and FHRP.',
+        ytQuery: 'CompTIA Network+ N10-009 routing OSPF BGP administrative distance FHRP',
+        ytTopics: ['Administrative Distance & Metrics', 'OSPF vs BGP Routing', 'VRRP & HSRP Gateway Redundancy'],
         body: `
           <h2>10. Routing Fundamentals &amp; Dynamic Protocols</h2>
           <p>Routers choose paths in strict order: <strong>1) Longest Prefix Match</strong> (e.g., <span class="mono">/26</span> beats <span class="mono">/24</span>), <strong>2) Administrative Distance (AD)</strong>, and <strong>3) Routing Metric</strong>.</p>
@@ -1840,6 +1958,8 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         id: 'L11', num: '11', domain: '2.0', domainLabel: '2.0 Implementation',
         title: 'Wireless Networking Standards & Security',
         summary: '802.11a/b/g/n/ac/ax/be (Wi-Fi 6E/7), 2.4/5/6 GHz channels, WPA3-SAE, and 802.1X.',
+        ytQuery: 'CompTIA Network+ N10-009 wireless 802.11 Wi-Fi 6E Wi-Fi 7 WPA3 SAE',
+        ytTopics: ['Wi-Fi 6E & Wi-Fi 7 Standards', '2.4 GHz Channels 1 6 11', 'WPA3-SAE & 802.1X Enterprise'],
         body: `
           <h2>11. Wireless Networking Standards &amp; Security</h2>
           <p>Wi-Fi operates over half-duplex RF channels using <strong>CSMA/CA</strong> (Collision Avoidance).</p>
@@ -1870,6 +1990,8 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         id: 'L12', num: '12', domain: '1.0', domainLabel: '1.0 Concepts',
         title: 'Cloud, Virtualization & Modern Architectures',
         summary: 'IaaS/PaaS/SaaS, VPC, SDN planes, SD-WAN, VxLAN, and Spine-Leaf data centers.',
+        ytQuery: 'CompTIA Network+ N10-009 SDN SD-WAN VxLAN spine and leaf architecture',
+        ytTopics: ['SDN Control vs Data Plane', 'SD-WAN Explained', 'VxLAN & Spine-Leaf Topology'],
         body: `
           <h2>12. Cloud, Virtualization &amp; Modern Architectures</h2>
           <ul>
@@ -1898,6 +2020,8 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         id: 'L13', num: '13', domain: '3.0', domainLabel: '3.0 Operations',
         title: 'Network Operations, Monitoring & Availability',
         summary: 'SNMPv3, Syslog severities 0–7, NetFlow vs TAP, and RPO/RTO/MTTR/MTBF.',
+        ytQuery: 'CompTIA Network+ N10-009 SNMPv3 Syslog NetFlow SPAN vs TAP RPO RTO',
+        ytTopics: ['SNMPv3 authPriv & Syslog', 'NetFlow vs Network TAP', 'RPO RTO MTBF & MTTR'],
         body: `
           <h2>13. Network Operations, Monitoring &amp; Availability</h2>
           <ul>
@@ -1927,6 +2051,8 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         id: 'L14', num: '14', domain: '4.0', domainLabel: '4.0 Security',
         title: 'Network Security Architecture & Zero Trust',
         summary: 'Zero Trust, SASE, 802.1X NAC, Firewalls, IPSec vs TLS VPNs, and RADIUS/TACACS+.',
+        ytQuery: 'CompTIA Network+ N10-009 Zero Trust SASE 802.1X NAC RADIUS vs TACACS+',
+        ytTopics: ['Zero Trust & SASE', '802.1X NAC Port Security', 'RADIUS vs TACACS+'],
         body: `
           <h2>14. Network Security Architecture &amp; Zero Trust</h2>
           <ul>
@@ -1956,6 +2082,8 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         id: 'L15', num: '15', domain: '4.0', domainLabel: '4.0 Security',
         title: 'Common Network Attacks & Hardening',
         summary: 'ARP spoofing, DHCP starvation, VLAN hopping, and switch port defenses.',
+        ytQuery: 'CompTIA Network+ N10-009 DHCP snooping dynamic ARP inspection VLAN hopping',
+        ytTopics: ['DHCP Snooping & DAI', 'VLAN Hopping Mitigation', 'Switch Port Security'],
         body: `
           <h2>15. Common Network Attacks &amp; Hardening</h2>
           <p>Layer 2 Ethernet networks are vulnerable to local spoofing unless explicit switch hardening features are enabled:</p>
@@ -1985,6 +2113,8 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         id: 'L16', num: '16', domain: '5.0', domainLabel: '5.0 Troubleshooting',
         title: 'CompTIA 7-Step Troubleshooting & CLI Tools',
         summary: 'The 7-step methodology, physical/optical faults, and CLI diagnostic commands.',
+        ytQuery: 'CompTIA Network+ N10-009 troubleshooting methodology CLI tools ping tracert nslookup',
+        ytTopics: ['7-Step Troubleshooting Process', 'CLI Network Tools', 'Optical Attenuation & Duplex Mismatch'],
         body: `
           <h2>16. CompTIA 7-Step Troubleshooting &amp; CLI Tools</h2>
           <p>Domain 5.0 is <strong>24% of the N10-009 exam</strong>. Know the exact sequence of CompTIA's 7 steps:</p>
@@ -2222,6 +2352,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
     };
 
     function switchTab(tabName) {
+      stopLessonAudio();
       state.activeTab = tabName;
       Object.keys(TAB_HEADERS).forEach(t => {
         document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tabName);
@@ -2292,15 +2423,327 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
     }
 
     /* ==========================================================================
-       7. TAB 1: ROADMAP RENDERER
+       8. TAB 2: STUDY LESSONS, DEVICE AUDIO NARRATION & YOUTUBE SEARCH
        ========================================================================== */
-    function setPhaseFilter(phase) {
-      state.phaseFilter = phase;
-      document.querySelectorAll('#phase-pills .filter-pill').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.phase === phase);
+    const speechState = {
+      supported: typeof window !== 'undefined' && 'speechSynthesis' in window,
+      status: 'stopped', // 'stopped' | 'playing' | 'paused'
+      rate: 1.0,
+      chunks: [],
+      chunkIdx: 0,
+      lessonId: null
+    };
+
+    const SPEECH_RATES = [1.0, 1.25, 1.5];
+
+    function buildYoutubeSearchUrl(query) {
+      return `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`;
+    }
+
+    function normalizeTextForSpeech(rawHtml) {
+      const temp = document.createElement('div');
+      temp.innerHTML = rawHtml;
+
+      // Convert tables into clean spoken rows instead of jammed columns
+      temp.querySelectorAll('table').forEach(tbl => {
+        const headers = Array.from(tbl.querySelectorAll('th')).map(th => th.textContent.trim());
+        const spokenRows = Array.from(tbl.querySelectorAll('tbody tr')).map(tr => {
+          const cells = Array.from(tr.querySelectorAll('td')).map(td => td.textContent.trim());
+          return cells.map((val, idx) => (headers[idx] ? `${headers[idx]}: ${val}` : val)).join(', ');
+        });
+        const p = document.createElement('p');
+        p.textContent = spokenRows.join('. ') + '.';
+        tbl.replaceWith(p);
+      });
+
+      // Add terminal periods to headings and list items for natural pauses
+      temp.querySelectorAll('h2, h3, li, p, .callout-box, .code-snippet').forEach(el => {
+        const txt = el.textContent.trim();
+        if (txt && !/[.!?]$/.test(txt)) {
+          el.textContent = txt + '.';
+        }
+      });
+
+      let text = (temp.textContent || temp.innerText || '').replace(/\s+/g, ' ').trim();
+
+      // Normalize networking notation for natural pronunciation
+      text = text
+        .replace(/\/(\d{1,2})\b/g, ' slash $1')
+        .replace(/\bCIDR\b/g, 'cider')
+        .replace(/\bAPIPA\b/g, 'uh-peep-uh')
+        .replace(/\bQoS\b/g, 'Quality of Service')
+        .replace(/\bPoE\+\+/g, 'P-O-E plus plus')
+        .replace(/\bPoE\+/g, 'P-O-E plus')
+        .replace(/\bPoE\b/g, 'P-O-E')
+        .replace(/802\.11([a-z]{1,2})/gi, '802 dot 11 $1')
+        .replace(/802\.1([A-Z])/g, '802 dot 1 $1')
+        .replace(/802\.3([a-z]{1,2})/gi, '802 dot 3 $1')
+        .replace(/&rarr;|→/g, ' leads to ')
+        .replace(/&minus;|−/g, ' minus ');
+
+      // Split into sentence chunks so iOS Safari and Chrome never drop long audio
+      const rawSentences = text.match(/[^.!?]+[.!?]+/g) || [text];
+      const chunks = [];
+      let buffer = '';
+      rawSentences.forEach(sentence => {
+        const clean = sentence.trim();
+        if (!clean) return;
+        if ((buffer + ' ' + clean).length > 220 && buffer.length > 0) {
+          chunks.push(buffer.trim());
+          buffer = clean;
+        } else {
+          buffer = buffer ? `${buffer} ${clean}` : clean;
+        }
+      });
+      if (buffer.trim()) chunks.push(buffer.trim());
+      return chunks;
+    }
+
+    function updateAudioPlayerUI() {
+      const playBtn = document.getElementById('audio-play-btn');
+      const stopBtn = document.getElementById('audio-stop-btn');
+      const speedBtn = document.getElementById('audio-speed-btn');
+      const statusEl = document.getElementById('audio-status-label');
+      const waveEl = document.getElementById('audio-wave-bars');
+      if (!playBtn) return;
+
+      if (!speechState.supported) {
+        playBtn.disabled = true;
+        playBtn.textContent = 'Audio Unavailable';
+        return;
+      }
+
+      speedBtn.textContent = `${speechState.rate.toFixed(2).replace(/\.00$/, '.0')}x`;
+
+      if (speechState.status === 'playing') {
+        playBtn.innerHTML = `<span>❚❚ Pause</span>`;
+        playBtn.classList.remove('btn-blue');
+        stopBtn.classList.remove('hidden');
+        waveEl.classList.add('speaking');
+        statusEl.textContent = `Reading ${Math.min(speechState.chunkIdx + 1, speechState.chunks.length)}/${speechState.chunks.length}`;
+      } else if (speechState.status === 'paused') {
+        playBtn.innerHTML = `<span>▶ Resume</span>`;
+        playBtn.classList.add('btn-blue');
+        stopBtn.classList.remove('hidden');
+        waveEl.classList.remove('speaking');
+        statusEl.textContent = `Paused (${speechState.chunkIdx + 1}/${speechState.chunks.length})`;
+      } else {
+        playBtn.innerHTML = `<span>▶ Listen</span>`;
+        playBtn.classList.add('btn-blue');
+        stopBtn.classList.add('hidden');
+        waveEl.classList.remove('speaking');
+        statusEl.textContent = 'Device Audio';
+      }
+    }
+
+    function speakChunkAt(index) {
+      if (!speechState.supported || index >= speechState.chunks.length) {
+        stopLessonAudio();
+        return;
+      }
+
+      speechState.chunkIdx = index;
+      updateAudioPlayerUI();
+
+      const utter = new SpeechSynthesisUtterance(speechState.chunks[index]);
+      utter.rate = speechState.rate;
+      utter.pitch = 1.0;
+
+      // Prefer a natural English voice if loaded
+      const voices = window.speechSynthesis.getVoices();
+      const preferred = voices.find(v => /en(-|_)US/i.test(v.lang) && /(Samantha|Daniel|Alex|Google US English|Microsoft Aria)/i.test(v.name))
+        || voices.find(v => /^en/i.test(v.lang));
+      if (preferred) utter.voice = preferred;
+
+      utter.onend = () => {
+        if (speechState.status === 'playing') {
+          speakChunkAt(index + 1);
+        }
+      };
+
+      utter.onerror = (e) => {
+        if (e && (e.error === 'interrupted' || e.error === 'canceled')) return;
+        stopLessonAudio();
+      };
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    function toggleLessonAudio(lessonId) {
+      if (!speechState.supported) {
+        showToast('Device speech synthesis is not supported in this browser.');
+        return;
+      }
+
+      const lesson = LESSONS_DATA.find(l => l.id === lessonId);
+      if (!lesson) return;
+
+      // If currently playing this lesson -> Pause
+      if (speechState.status === 'playing' && speechState.lessonId === lessonId) {
+        speechState.status = 'paused';
+        window.speechSynthesis.pause();
+        updateAudioPlayerUI();
+        return;
+      }
+
+      // If paused on this lesson -> Resume
+      if (speechState.status === 'paused' && speechState.lessonId === lessonId) {
+        speechState.status = 'playing';
+        window.speechSynthesis.resume();
+        updateAudioPlayerUI();
+        return;
+      }
+
+      // Fresh start inside user gesture
+      window.speechSynthesis.cancel();
+      speechState.lessonId = lessonId;
+      speechState.chunks = normalizeTextForSpeech(lesson.body);
+      speechState.chunkIdx = 0;
+      speechState.status = 'playing';
+      speakChunkAt(0);
+    }
+
+    function stopLessonAudio() {
+      if (speechState.supported) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      speechState.status = 'stopped';
+      speechState.chunkIdx = 0;
+      updateAudioPlayerUI();
+    }
+
+    function cycleAudioSpeed() {
+      const nextIdx = (SPEECH_RATES.indexOf(speechState.rate) + 1) % SPEECH_RATES.length;
+      speechState.rate = SPEECH_RATES[nextIdx];
+      if (speechState.status === 'playing') {
+        const resumeIdx = speechState.chunkIdx;
+        window.speechSynthesis.cancel();
+        speakChunkAt(resumeIdx);
+      } else {
+        updateAudioPlayerUI();
+      }
+    }
+
+    function setLessonDomain(domain) {
+      state.lessonDomainFilter = domain;
+      document.querySelectorAll('#lesson-domain-pills .filter-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.domain === domain);
       });
       saveState();
-      renderRoadmap();
+      renderLessonList();
+    }
+
+    function renderLessonList() {
+      const query = (document.getElementById('lesson-search-input').value || '').trim().toLowerCase();
+      const container = document.getElementById('lessons-container');
+
+      const filtered = LESSONS_DATA.filter(l => {
+        const matchDomain = state.lessonDomainFilter === 'ALL' || l.domain === state.lessonDomainFilter;
+        const matchQuery = !query || l.title.toLowerCase().includes(query) || l.summary.toLowerCase().includes(query) || l.body.toLowerCase().includes(query);
+        return matchDomain && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="card"><p class="text-secondary">No lessons match "${query}".</p></div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(l => {
+        const isDone = !!state.completedLessons[l.id];
+        return `
+          <div class="lesson-row ${isDone ? 'completed' : ''}" onclick="openLesson('${l.id}')">
+            <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+              <span class="lesson-num">${l.num}</span>
+              <div style="min-width:0;">
+                <div style="font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${l.title}</div>
+                <div style="font-size:12px;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${l.domainLabel} • ${l.summary}</div>
+              </div>
+            </div>
+            <span class="mono" style="font-size:12px;color:${isDone ? 'var(--accent-green)' : 'var(--text-muted)'};flex-shrink:0;">
+              ${isDone ? '✓ Done' : '›'}
+            </span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openLesson(lessonId) {
+      stopLessonAudio();
+      state.activeLessonId = lessonId;
+      switchTab('study');
+      document.getElementById('study-list-view').classList.add('hidden');
+      const reader = document.getElementById('study-reader-view');
+      reader.classList.remove('hidden');
+
+      const idx = LESSONS_DATA.findIndex(l => l.id === lessonId);
+      const lesson = LESSONS_DATA[idx >= 0 ? idx : 0];
+      const isDone = !!state.completedLessons[lesson.id];
+
+      const mainYtUrl = buildYoutubeSearchUrl(lesson.ytQuery || `CompTIA Network+ N10-009 ${lesson.title}`);
+      const subTopicPills = (lesson.ytTopics || []).map(topic => `
+        <a class="yt-sub-pill" href="${buildYoutubeSearchUrl(`CompTIA Network+ N10-009 ${topic}`)}" target="_blank" rel="noopener noreferrer">
+          <span>▶</span><span>${topic}</span>
+        </a>
+      `).join('');
+
+      const qcHtml = lesson.quickCheck.map((item, qIdx) => `
+        <div style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border-subtle);" id="qc-block-${qIdx}">
+          <div style="font-weight:600;font-size:14px;margin-bottom:8px;">${qIdx + 1}. ${item.q}</div>
+          ${item.opts.map((opt, oIdx) => `
+            <button class="opt-card" style="padding:10px 12px;margin-bottom:6px;" onclick="answerQuickCheck('${lesson.id}', ${qIdx}, ${oIdx}, this)">
+              <span class="opt-key">${['A','B','C','D'][oIdx]}</span>
+              <span>${opt}</span>
+            </button>
+          `).join('')}
+          <div id="qc-feedback-${qIdx}" class="hidden" style="font-size:12.5px;margin-top:6px;"></div>
+        </div>
+      `).join('');
+
+      reader.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;">
+          <button class="btn btn-sm" onclick="closeLessonReader()">&larr; Back to Lessons</button>
+          <span class="mono text-blue" style="font-size:12px;font-weight:600;">${lesson.domainLabel}</span>
+        </div>
+
+        <!-- AUDIO READER & YOUTUBE EXPLANATION BAR -->
+        <div class="media-action-bar">
+          <div class="media-row">
+            <div class="audio-controls-group">
+              <button class="btn btn-sm btn-blue" id="audio-play-btn" onclick="toggleLessonAudio('${lesson.id}')">▶ Listen</button>
+              <button class="btn btn-sm hidden" id="audio-stop-btn" onclick="stopLessonAudio()">■ Stop</button>
+              <button class="btn btn-sm mono" id="audio-speed-btn" onclick="cycleAudioSpeed()" title="Playback Speed">1.0x</button>
+              <span style="display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:var(--text-secondary);margin-left:2px;">
+                <span class="wave-bars" id="audio-wave-bars"><span></span><span></span><span></span></span>
+                <span class="mono" id="audio-status-label">Device Audio</span>
+              </span>
+            </div>
+
+            <a class="btn btn-sm btn-yt" href="${mainYtUrl}" target="_blank" rel="noopener noreferrer">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              <span>YouTube Explanations</span>
+            </a>
+          </div>
+          ${subTopicPills ? `<div class="yt-pill-row">${subTopicPills}</div>` : ''}
+        </div>
+
+        <div class="card lesson-article">
+          ${lesson.body}
+        </div>
+
+        <div class="card">
+          <div class="card-title" style="margin-bottom:10px;">Quick Check (2 Questions)</div>
+          ${qcHtml}
+          <button class="btn btn-full ${isDone ? 'btn-green' : 'btn-blue'}" onclick="toggleLessonDone('${lesson.id}')">
+            ${isDone ? '✓ Completed (Tap to Undo)' : 'Mark Lesson Complete'}
+          </button>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;gap:10px;">
+          <button class="btn" ${idx <= 0 ? 'disabled style="opacity:0.4;"' : ''} onclick="openLesson('${idx > 0 ? LESSONS_DATA[idx - 1].id : lesson.id}')">Previous Lesson</button>
+          <button class="btn btn-blue" ${idx >= LESSONS_DATA.length - 1 ? 'disabled style="opacity:0.4;"' : ''} onclick="openLesson('${idx < LESSONS_DATA.length - 1 ? LESSONS_DATA[idx + 1].id : lesson.id}')">Next Lesson</button>
+        </div>
+      `;
+      updateAudioPlayerUI();
     }
 
     function renderRoadmap() {
@@ -2366,99 +2809,13 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       renderRoadmap();
     }
 
-    /* ==========================================================================
-       8. TAB 2: STUDY LESSONS & QUICK CHECKS
-       ========================================================================== */
-    function setLessonDomain(domain) {
-      state.lessonDomainFilter = domain;
-      document.querySelectorAll('#lesson-domain-pills .filter-pill').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.domain === domain);
+    function setPhaseFilter(phase) {
+      state.phaseFilter = phase;
+      document.querySelectorAll('#phase-pills .filter-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.phase === phase);
       });
       saveState();
-      renderLessonList();
-    }
-
-    function renderLessonList() {
-      const query = (document.getElementById('lesson-search-input').value || '').trim().toLowerCase();
-      const container = document.getElementById('lessons-container');
-
-      const filtered = LESSONS_DATA.filter(l => {
-        const matchDomain = state.lessonDomainFilter === 'ALL' || l.domain === state.lessonDomainFilter;
-        const matchQuery = !query || l.title.toLowerCase().includes(query) || l.summary.toLowerCase().includes(query) || l.body.toLowerCase().includes(query);
-        return matchDomain && matchQuery;
-      });
-
-      if (filtered.length === 0) {
-        container.innerHTML = `<div class="card"><p class="text-secondary">No lessons match "${query}".</p></div>`;
-        return;
-      }
-
-      container.innerHTML = filtered.map(l => {
-        const isDone = !!state.completedLessons[l.id];
-        return `
-          <div class="lesson-row ${isDone ? 'completed' : ''}" onclick="openLesson('${l.id}')">
-            <div style="display:flex;align-items:center;gap:10px;min-width:0;">
-              <span class="lesson-num">${l.num}</span>
-              <div style="min-width:0;">
-                <div style="font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${l.title}</div>
-                <div style="font-size:12px;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${l.domainLabel} • ${l.summary}</div>
-              </div>
-            </div>
-            <span class="mono" style="font-size:12px;color:${isDone ? 'var(--accent-green)' : 'var(--text-muted)'};flex-shrink:0;">
-              ${isDone ? '✓ Done' : '›'}
-            </span>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function openLesson(lessonId) {
-      state.activeLessonId = lessonId;
-      switchTab('study');
-      document.getElementById('study-list-view').classList.add('hidden');
-      const reader = document.getElementById('study-reader-view');
-      reader.classList.remove('hidden');
-
-      const idx = LESSONS_DATA.findIndex(l => l.id === lessonId);
-      const lesson = LESSONS_DATA[idx >= 0 ? idx : 0];
-      const isDone = !!state.completedLessons[lesson.id];
-
-      const qcHtml = lesson.quickCheck.map((item, qIdx) => `
-        <div style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border-subtle);" id="qc-block-${qIdx}">
-          <div style="font-weight:600;font-size:14px;margin-bottom:8px;">${qIdx + 1}. ${item.q}</div>
-          ${item.opts.map((opt, oIdx) => `
-            <button class="opt-card" style="padding:10px 12px;margin-bottom:6px;" onclick="answerQuickCheck('${lesson.id}', ${qIdx}, ${oIdx}, this)">
-              <span class="opt-key">${['A','B','C','D'][oIdx]}</span>
-              <span>${opt}</span>
-            </button>
-          `).join('')}
-          <div id="qc-feedback-${qIdx}" class="hidden" style="font-size:12.5px;margin-top:6px;"></div>
-        </div>
-      `).join('');
-
-      reader.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;">
-          <button class="btn btn-sm" onclick="closeLessonReader()">&larr; Back to Lessons</button>
-          <span class="mono text-blue" style="font-size:12px;font-weight:600;">${lesson.domainLabel}</span>
-        </div>
-
-        <div class="card lesson-article">
-          ${lesson.body}
-        </div>
-
-        <div class="card">
-          <div class="card-title" style="margin-bottom:10px;">Quick Check (2 Questions)</div>
-          ${qcHtml}
-          <button class="btn btn-full ${isDone ? 'btn-green' : 'btn-blue'}" onclick="toggleLessonDone('${lesson.id}')">
-            ${isDone ? '✓ Completed (Tap to Undo)' : 'Mark Lesson Complete'}
-          </button>
-        </div>
-
-        <div style="display:flex;justify-content:space-between;gap:10px;">
-          <button class="btn" ${idx <= 0 ? 'disabled style="opacity:0.4;"' : ''} onclick="openLesson('${idx > 0 ? LESSONS_DATA[idx - 1].id : lesson.id}')">Previous Lesson</button>
-          <button class="btn btn-blue" ${idx >= LESSONS_DATA.length - 1 ? 'disabled style="opacity:0.4;"' : ''} onclick="openLesson('${idx < LESSONS_DATA.length - 1 ? LESSONS_DATA[idx + 1].id : lesson.id}')">Next Lesson</button>
-        </div>
-      `;
+      renderRoadmap();
     }
 
     function answerQuickCheck(lessonId, qIdx, chosenIdx, btnEl) {
@@ -2480,6 +2837,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
     }
 
     function closeLessonReader() {
+      stopLessonAudio();
       state.activeLessonId = null;
       document.getElementById('study-reader-view').classList.add('hidden');
       document.getElementById('study-list-view').classList.remove('hidden');
@@ -2615,11 +2973,15 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       const expPanel = document.getElementById('q-explanation-panel');
       if (isDrillGraded) {
         const right = chosen === q.answer;
+        const ytSearchUrl = buildYoutubeSearchUrl(`CompTIA Network+ N10-009 ${q.options[q.answer]} ${q.prompt.slice(0, 55)}`);
         expPanel.innerHTML = `
           <div style="font-weight:700;margin-bottom:4px;color:${right ? 'var(--accent-green)' : 'var(--accent-red)'};">
             ${right ? 'Correct' : `Incorrect — Answer: ${letters[q.answer]}`}
           </div>
-          <div style="font-size:13px;color:var(--text-secondary);">${q.explanation}</div>
+          <div style="font-size:13px;color:var(--text-secondary);margin-bottom:10px;">${q.explanation}</div>
+          <a class="btn btn-sm btn-yt" href="${ytSearchUrl}" target="_blank" rel="noopener noreferrer">
+            <span>▶ Watch YouTube Explanation</span>
+          </a>
         `;
         expPanel.classList.remove('hidden');
       } else {
@@ -2726,6 +3088,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       const reviewCards = activeExam.questions.map((q, idx) => {
         const uAns = activeExam.answers[idx];
         const isRight = uAns === q.answer;
+        const ytUrl = buildYoutubeSearchUrl(`CompTIA Network+ N10-009 ${q.options[q.answer]} ${q.prompt.slice(0, 55)}`);
         return `
           <div style="padding:12px;border:1px solid ${isRight ? 'var(--accent-green-border)' : 'rgba(255,69,58,0.35)'};border-radius:var(--radius-md);margin-bottom:10px;background:var(--bg-elevated);">
             <div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:4px;">
@@ -2733,11 +3096,12 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
               <span class="mono" style="color:${isRight ? 'var(--accent-green)' : 'var(--accent-red)'};font-weight:700;">${isRight ? 'CORRECT' : 'INCORRECT'}</span>
             </div>
             <div style="font-weight:600;font-size:13.5px;margin-bottom:6px;">${q.prompt}</div>
-            <div style="font-size:12.5px;color:var(--text-secondary);margin-bottom:4px;">
+            <div style="font-size:12.5px;color:var(--text-secondary);margin-bottom:6px;">
               Your Answer: <strong style="color:#fff;">${uAns !== undefined ? `${letters[uAns]}. ${q.options[uAns]}` : 'Unanswered'}</strong><br/>
               Correct: <strong class="text-green">${letters[q.answer]}. ${q.options[q.answer]}</strong>
             </div>
-            <div style="font-size:12px;color:var(--text-muted);">${q.explanation}</div>
+            <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">${q.explanation}</div>
+            <a class="btn btn-sm btn-yt" href="${ytUrl}" target="_blank" rel="noopener noreferrer">▶ Watch YouTube Explanation</a>
           </div>
         `;
       }).join('');
