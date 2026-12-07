@@ -23,6 +23,7 @@
     })();
   </script>
   <title>Net+ N10-009 — 90-Day Zero-to-Pass Prep</title>
+  <meta name="author" content="Omighty AI" />
   <style>
     /* ==========================================================================
        DESIGN TOKENS — DARK (OLED BLACK, DEFAULT)
@@ -274,10 +275,38 @@
     .splash-foot {
       position: absolute;
       bottom: calc(env(safe-area-inset-bottom, 0px) + 28px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
       font-size: 12px;
       color: var(--text-muted);
       animation: fadeUp 0.5s ease 1.2s both;
     }
+
+    /* Developer tag: Omighty AI */
+    .dev-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 99px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      letter-spacing: 0.01em;
+    }
+    .dev-tag strong { color: var(--text-primary); font-weight: 700; }
+    .dev-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: linear-gradient(145deg, #4BA3FF 0%, #0A6AE8 100%);
+      box-shadow: 0 0 0 3px var(--accent-blue-dim);
+    }
+    .about-card { text-align: center; padding: 16px 12px; }
+    .about-name { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+    .about-meta { font-size: 12px; color: var(--text-muted); margin-top: 10px; }
 
     @keyframes logoIn { from { opacity: 0; transform: scale(0.7) translateY(10px); } to { opacity: 1; transform: none; } }
     @keyframes drawLink { to { stroke-dashoffset: 0; } }
@@ -1868,7 +1897,10 @@
     <div class="splash-sub">90-day plan · 16 lessons · 90 exam questions · 7 PBQs · 42 flashcards</div>
     <div class="splash-loader"><span></span></div>
     <div class="splash-welcome" id="splash-welcome"></div>
-    <div class="splash-foot">Tap anywhere to skip</div>
+    <div class="splash-foot">
+      <div class="dev-tag"><span class="dev-dot" aria-hidden="true"></span>Developed by <strong>Omighty AI</strong></div>
+      <div>Tap anywhere to skip</div>
+    </div>
   </div>
 
   <div class="app-shell">
@@ -2379,6 +2411,14 @@
         </div>
         <button class="btn btn-red btn-full" id="btn-reset-data" onclick="resetAllData()">Reset All Progress</button>
         <input type="file" id="import-json-input" accept=".json" class="hidden" onchange="importBackupJson(event)" />
+      </div>
+
+      <div class="settings-label">About</div>
+      <div class="settings-group about-card">
+        <div class="about-name">Net+ N10-009 · 90-Day Zero-to-Pass Prep</div>
+        <div class="text-secondary" style="font-size:12.5px;margin-bottom:10px;">Lessons, PBQs, exam simulation and spaced review for CompTIA Network+</div>
+        <div class="dev-tag"><span class="dev-dot" aria-hidden="true"></span>Developed by <strong>Omighty AI</strong></div>
+        <div class="about-meta">© <span id="about-year">2026</span> Omighty AI · Independent study tool, not affiliated with CompTIA</div>
       </div>
     </div>
   </div>
@@ -7493,6 +7533,8 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         vv.addEventListener('resize', setVvh);
         setVvh();
       }
+      const yr = document.getElementById('about-year');
+      if (yr) yr.textContent = new Date().getFullYear();
       initSplash();
     });
   </script>
