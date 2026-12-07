@@ -56,6 +56,7 @@
       --accent-red-border: rgba(255, 69, 58, 0.35);
       --yt: #FF6961;
       --on-accent: #000000;
+      --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05; --series-5: #e24d8b;
       --header-bg: rgba(0, 0, 0, 0.72);
       --tabbar-bg: rgba(13, 13, 15, 0.88);
       --seg-track: #16161A;
@@ -107,6 +108,7 @@
       --accent-red-border: rgba(215, 0, 21, 0.30);
       --yt: #D70015;
       --on-accent: #FFFFFF;
+      --series-1: #257de0; --series-2: #f47230; --series-3: #00b894; --series-4: #f2a600; --series-5: #ee7fac;
       --header-bg: rgba(242, 242, 247, 0.82);
       --tabbar-bg: rgba(250, 250, 252, 0.9);
       --seg-track: #E6E6EB;
@@ -806,7 +808,7 @@
 
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
       gap: 8px;
       margin: 12px 0 14px;
     }
@@ -1688,6 +1690,150 @@
     @keyframes flashOk { 0% { box-shadow: 0 0 0 0 var(--accent-green-border); } 100% { box-shadow: 0 0 0 14px transparent; } }
     @keyframes shake { 0%, 100% { transform: none; } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 
+    /* ==========================================================================
+       ROUND 2: SHARED RESULTS, DUE QUEUE, ACTIVITY CHART, SIM, FOCUS, NEW PBQs
+       ========================================================================== */
+    /* Toast moves under the header while a PBQ is open so it never covers the terminal */
+    .toast.top { top: calc(env(safe-area-inset-top, 0px) + 78px); bottom: auto !important; animation-name: toastInTop; }
+    @keyframes toastInTop { from { opacity: 0; transform: translate(-50%, -10px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+    .readiness-note { font-size: 11.5px; color: var(--text-muted); margin: -6px 0 12px; }
+
+    /* Shared results hero (exams, PBQs, port drill) */
+    .res-hero { border-width: 1px; }
+    .res-top { display: flex; align-items: center; gap: 16px; }
+    .res-ring { width: 84px; height: 84px; flex: none; }
+    .res-track { fill: none; stroke: var(--seg-track); stroke-width: 8; }
+    .res-arc {
+      fill: none; stroke-width: 8; stroke-linecap: round;
+      transform: rotate(-90deg); transform-origin: 42px 42px;
+      animation: resDraw 0.9s var(--ease-out) both;
+    }
+    @keyframes resDraw { from { stroke-dashoffset: var(--c); } to { stroke-dashoffset: var(--off); } }
+    .res-pct { font: 800 17px var(--font-mono); fill: var(--text-primary); }
+    .res-main { min-width: 0; }
+    .res-kicker { font: 700 11.5px var(--font-mono); letter-spacing: 0.03em; }
+    .res-big { font: 800 30px var(--font-mono); letter-spacing: -0.03em; line-height: 1.15; margin-top: 2px; }
+    .res-big span { font: 600 14px var(--font-sans); color: var(--text-secondary); letter-spacing: 0; }
+    .res-sub { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+    .res-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-top: 16px; }
+    .rv-list.only-miss .rv-card.ok { display: none; }
+    .seg-mini { margin: 0; max-width: 200px; }
+    .seg-mini .seg-btn { padding: 6px 10px; font-size: 12px; min-height: 32px; }
+
+    /* Due today */
+    .due-total { font: 800 28px var(--font-mono); color: var(--accent-blue); }
+    .due-total.zero { color: var(--text-muted); }
+    .due-row {
+      display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+      padding: 10px 12px; margin-bottom: 8px; border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle); background: var(--bg-elevated);
+      color: var(--text-primary); font-family: var(--font-sans); cursor: pointer;
+      transition: border-color 0.15s, transform 0.12s;
+    }
+    .due-row:hover:not(:disabled) { border-color: var(--accent-blue-border); }
+    .due-row:active:not(:disabled) { transform: scale(0.99); }
+    .due-row:disabled { opacity: 0.5; cursor: default; }
+    .due-ico { width: 34px; height: 34px; border-radius: 10px; background: var(--accent-blue-dim); color: var(--accent-blue); display: flex; align-items: center; justify-content: center; flex: none; }
+    .due-ico svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .due-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .due-txt b { font-size: 14px; }
+    .due-txt span { font-size: 12px; color: var(--text-secondary); }
+    .due-n { font: 800 18px var(--font-mono); }
+    .due-foot { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+    /* Activity chart */
+    .act-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 10px 0 12px; }
+    .act-plot { position: relative; }
+    .act-svg { width: 100%; height: auto; display: block; touch-action: pan-y; }
+    .act-grid { stroke: var(--border-subtle); stroke-width: 1; }
+    .act-base { stroke: var(--border-strong); stroke-width: 1; }
+    .act-ylab, .act-xlab { fill: var(--text-muted); font: 500 10px var(--font-mono); }
+    .act-xlab.today { fill: var(--text-primary); font-weight: 800; }
+    .act-bar { fill: var(--series-1); transition: opacity 0.15s; }
+    .act-svg.hovering .act-bar { opacity: 0.45; }
+    .act-svg.hovering .act-bar.on { opacity: 1; }
+    .act-tip {
+      position: absolute; pointer-events: none; transform: translate(-50%, -100%);
+      background: var(--bg-elevated); border: 1px solid var(--border-strong); border-radius: 10px;
+      padding: 6px 10px; font-size: 12px; white-space: nowrap; box-shadow: var(--float-shadow); z-index: 5;
+    }
+    .act-tip b { display: block; font-size: 12.5px; }
+    .act-empty { font-size: 12.5px; color: var(--text-muted); text-align: center; margin-top: 6px; }
+    .act-table summary { font-size: 12.5px; color: var(--accent-blue); cursor: pointer; margin-top: 10px; font-weight: 600; }
+
+    /* Full simulation */
+    .sim-card { border-color: var(--accent-blue-border); }
+    .sim-bar {
+      position: sticky; top: calc(env(safe-area-inset-top, 0px) + 8px); z-index: 30;
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      padding: 10px 12px; margin-bottom: 12px; border-radius: var(--radius-md);
+      background: var(--bg-card); border: 1px solid var(--accent-blue-border); box-shadow: var(--card-shadow);
+      font-size: 13px; font-weight: 600;
+    }
+    .sim-tag { font: 700 11px var(--font-mono); color: var(--accent-blue); letter-spacing: 0.04em; }
+    .sim-clock { margin-left: auto; font-size: 15px; font-weight: 800; }
+    .sim-clock.low { color: var(--accent-red); }
+    body.sim-on .pbq-top .btn,
+    body.sim-on #pbq-stage .pill-strip { display: none; }
+
+    /* Focus mode */
+    html.focus-mode .top-header,
+    html.focus-mode .bottom-tabbar { display: none !important; }
+    html.focus-mode .main-content { padding-top: calc(env(safe-area-inset-top, 0px) + 16px); }
+    html.focus-mode .app-shell { padding-bottom: 40px; }
+    html.focus-mode .toast { bottom: 24px !important; }
+    .focus-exit {
+      position: fixed; z-index: 60; right: 12px; bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+      padding: 6px 12px; border-radius: 99px; border: 1px solid var(--border-strong);
+      background: var(--bg-card); color: var(--text-secondary); font: 600 12px var(--font-sans);
+      box-shadow: var(--float-shadow); cursor: pointer; opacity: 0.85;
+    }
+    .focus-exit:hover { opacity: 1; color: var(--text-primary); }
+
+    /* VLAN rows: collapsed summary, tap to edit */
+    .port-row { padding: 0; overflow: hidden; }
+    .port-sum {
+      display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px;
+      background: none; border: 0; color: var(--text-primary); font-family: var(--font-sans);
+      text-align: left; cursor: pointer;
+    }
+    .port-sum-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .port-sum-main strong { font-size: 14px; }
+    .port-sum-cfg { font: 600 12px var(--font-mono); color: var(--accent-blue); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .port-sum-cfg.unset { color: var(--text-muted); font-family: var(--font-sans); font-weight: 500; }
+    .chev { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--text-muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s; }
+    .port-row.open .chev { transform: rotate(180deg); }
+    .port-body { display: none; padding: 0 12px 12px; }
+    .port-row.open .port-body { display: block; }
+
+    /* Terminal: grows on desktop, shrinks with the on-screen keyboard */
+    .term-out { height: clamp(190px, calc(var(--vvh, 100vh) * 0.42), 560px) !important; }
+
+    /* Subnet allocation map */
+    .sn-map { display: flex; height: 30px; border-radius: 8px; overflow: hidden; background: var(--seg-track); position: relative; margin: 4px 0 6px; }
+    .sn-seg { position: absolute; top: 0; bottom: 0; border-right: 2px solid var(--bg-card); }
+    .sn-seg.clash { background-image: repeating-linear-gradient(45deg, transparent 0 4px, rgba(0,0,0,0.35) 4px 7px); outline: 2px solid var(--accent-red); outline-offset: -2px; }
+    .sn-scale { display: flex; justify-content: space-between; font: 500 10px var(--font-mono); color: var(--text-muted); margin-bottom: 10px; }
+    .sn-legend { display: grid; gap: 6px; }
+    .sn-leg { display: flex; align-items: center; gap: 8px; font-size: 12.5px; }
+    .sn-leg i { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+    .sn-leg .mono { color: var(--text-secondary); }
+    .sn-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .sn-fields label { font-size: 11px; font-weight: 600; color: var(--text-secondary); display: block; margin-bottom: 3px; }
+    .oct-wrap { display: flex; align-items: center; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--bg-card); padding-left: 8px; }
+    .oct-wrap span { font: 600 12px var(--font-mono); color: var(--text-muted); white-space: nowrap; }
+    .oct-wrap input { width: 100%; min-width: 0; border: 0; background: transparent; color: var(--text-primary); font: 600 16px var(--font-mono); padding: 8px 6px; outline: none; }
+    .oct-wrap:focus-within { border-color: var(--accent-blue); }
+    @media (max-width: 480px) { .sn-fields { grid-template-columns: 1fr 1fr; } .sn-fields > div:first-child { grid-column: 1 / -1; } }
+
+    /* Wireless floor plan */
+    .wf-cell { fill-opacity: 0.12; stroke-width: 2; transition: stroke 0.2s, fill 0.2s; }
+    .wf-ap { fill: var(--bg-card); stroke: var(--text-primary); stroke-width: 2; }
+    .wf-cci { stroke: var(--accent-red); stroke-width: 3; stroke-dasharray: 6 5; }
+    .wf-cci-t { fill: var(--accent-red); font: 800 11px var(--font-mono); }
+    .wf-room { fill: none; stroke: var(--border-strong); stroke-width: 1.5; }
+    .wf-room-t { fill: var(--text-muted); font: 600 10.5px var(--font-sans); }
     .hidden { display: none !important; }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1719,7 +1865,7 @@
     </div>
     <div class="splash-eyebrow">CompTIA Network+ · N10-009</div>
     <div class="splash-title">Zero-to-Pass</div>
-    <div class="splash-sub">90-day plan · 16 lessons · 55 exam questions · 42 flashcards</div>
+    <div class="splash-sub">90-day plan · 16 lessons · 90 exam questions · 7 PBQs · 42 flashcards</div>
     <div class="splash-loader"><span></span></div>
     <div class="splash-welcome" id="splash-welcome"></div>
     <div class="splash-foot">Tap anywhere to skip</div>
@@ -1756,6 +1902,7 @@
            ==================================================================== -->
       <section id="view-plan">
         <div class="card up-next" id="up-next-card"></div>
+        <div class="card" id="due-card"></div>
 
         <div class="card">
           <div class="card-header" style="margin-bottom:8px;">
@@ -1786,11 +1933,22 @@
               <div class="kpi-label">Best Mock</div>
               <div class="kpi-val" id="kpi-best-score">--</div>
             </div>
+            <div class="kpi-box">
+              <div class="kpi-label">PBQ Avg</div>
+              <div class="kpi-val" id="kpi-pbq">--</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Port Best</div>
+              <div class="kpi-val" id="kpi-ports">--</div>
+            </div>
           </div>
+          <div class="readiness-note">Weighted: roadmap 30 · lessons 25 · best exam 25 · PBQ average 12 · port drill 8</div>
 
           <div style="font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:8px;">OFFICIAL N10-009 DOMAIN MASTERY</div>
           <div id="domain-mastery-list"></div>
         </div>
+
+        <div class="card" id="activity-card"></div>
 
         <div class="section-label">12-Week Roadmap</div>
         <div class="pill-strip" id="phase-pills">
@@ -1829,9 +1987,10 @@
       </section>
 
       <!-- ====================================================================
-           TAB 3: PRACTICE (55-QUESTION EXAM ENGINE)
+           TAB 3: PRACTICE (90-QUESTION EXAM ENGINE, PBQs & FULL SIMULATION)
            ==================================================================== -->
       <section id="view-practice" class="hidden">
+        <div id="sim-bar" class="sim-bar hidden" role="status"></div>
         <div class="segmented-control">
           <button class="seg-btn active" id="seg-prac-exams" onclick="switchPracticeSubtab('exams')">Exams &amp; Drills</button>
           <button class="seg-btn" id="seg-prac-pbq" onclick="switchPracticeSubtab('pbq')">PBQ Simulator</button>
@@ -1839,6 +1998,16 @@
         <div id="practice-exams-view">
         <!-- Mode Selector -->
         <div id="practice-launcher">
+          <div class="card sim-card">
+            <div class="pbq-kicker" style="color:var(--accent-blue);">FULL EXAM SIMULATION</div>
+            <div class="card-title" style="margin-top:4px;">3 PBQs + 85 questions · 90 minutes</div>
+            <p class="text-secondary" style="font-size:13px;margin:4px 0 12px;">
+              Like test day: PBQs first with no feedback, then 85 multiple-choice questions weighted by domain, all on one clock.
+              Scored 100–900 (pass 720). Each PBQ counts like 5 questions.
+            </p>
+            <button class="btn btn-blue btn-full" onclick="startSim()">Start full simulation</button>
+          </div>
+
           <div class="card">
             <div class="card-header">
               <div>
@@ -1850,7 +2019,7 @@
             </div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
               <button class="btn btn-blue" onclick="startExam('mock', 'ALL', 20)">Quick Mock (20 Qs)</button>
-              <button class="btn" onclick="startExam('mock', 'ALL', 55)">Full Bank (55 Qs)</button>
+              <button class="btn" onclick="startExam('mock', 'ALL', 90)">Full Bank (90 Qs)</button>
             </div>
           </div>
 
@@ -1867,6 +2036,7 @@
               <select id="drill-domain-select" class="input-field">
                 <option value="ALL">All Domains (15 Mixed Questions)</option>
                 <option value="MISSED">Missed Questions Only</option>
+                <option value="DUE">Due Today (Spaced Review)</option>
                 <option value="1.0">Domain 1.0 — Networking Concepts (23%)</option>
                 <option value="2.0">Domain 2.0 — Network Implementation (20%)</option>
                 <option value="3.0">Domain 3.0 — Network Operations (19%)</option>
@@ -1940,7 +2110,7 @@
             <div id="pbq-body"></div>
             <div class="pbq-actions">
               <button class="btn" onclick="resetPbq()">Reset</button>
-              <button class="btn btn-blue" onclick="submitPbq()">Submit answer</button>
+              <button class="btn btn-blue" id="pbq-submit-btn" onclick="submitPbq()">Submit answer</button>
             </div>
             <div id="pbq-result" class="hidden"></div>
           </div>
@@ -2053,6 +2223,7 @@
         <div id="review-fc-view">
           <div class="pill-strip" id="fc-filter-pills">
             <button class="filter-pill active" data-fc="ALL" onclick="setFcFilter('ALL')">All (42)</button>
+            <button class="filter-pill" data-fc="DUE" onclick="setFcFilter('DUE')">Due today</button>
             <button class="filter-pill" data-fc="LEARNING" onclick="setFcFilter('LEARNING')">Still Learning</button>
             <button class="filter-pill" data-fc="MASTERED" onclick="setFcFilter('MASTERED')">Mastered</button>
             <button class="filter-pill" data-fc="1.0" onclick="setFcFilter('1.0')">1.0 Concepts</button>
@@ -2162,6 +2333,20 @@
           </div>
           <button class="switch" id="splash-switch" role="switch" aria-checked="true" aria-label="Show splash screen" onclick="toggleSplashPref()"><span></span></button>
         </div>
+        <div class="settings-row">
+          <div>
+            <div class="settings-row-title">Focus mode</div>
+            <div class="settings-row-sub">Hide the header and tab bar during exams and drills</div>
+          </div>
+          <button class="switch" id="focus-switch" role="switch" aria-checked="true" aria-label="Focus mode" onclick="toggleFocusPref()"><span></span></button>
+        </div>
+        <div class="settings-row">
+          <div>
+            <div class="settings-row-title">Sound &amp; haptics</div>
+            <div class="settings-row-sub">Chime and vibrate on right and wrong answers</div>
+          </div>
+          <button class="switch" id="fx-switch" role="switch" aria-checked="false" aria-label="Sound and haptics" onclick="toggleFxPref()"><span></span></button>
+        </div>
       </div>
 
       <div class="settings-label">Keyboard Shortcuts</div>
@@ -2175,20 +2360,47 @@
 
       <div class="settings-label">Study Data &amp; Backup</div>
       <p class="text-secondary" style="font-size:13px;margin-bottom:12px;">
-        All progress is saved locally on this device. Export a JSON backup file before clearing browser history or switching devices.
+        All progress is saved locally on this device. Copy a backup before clearing browser history or switching devices.
+        Copy and paste work everywhere, including the shared page, where file downloads are blocked.
       </p>
       <div style="display:flex;flex-direction:column;gap:10px;">
-        <button class="btn btn-blue btn-full" onclick="exportBackupJson()">Export JSON Backup</button>
-        <button class="btn btn-full" onclick="document.getElementById('import-json-input').click()">Import JSON Backup</button>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <button class="btn btn-blue" onclick="copyBackup()">Copy backup</button>
+          <button class="btn" onclick="openBackupText('paste')">Paste to restore</button>
+        </div>
+        <div id="backup-text-panel" class="hidden">
+          <div class="text-secondary" style="font-size:12px;margin-bottom:6px;" id="backup-text-label"></div>
+          <textarea id="backup-text" class="input-field" rows="5" style="font-family:var(--font-mono);font-size:12px;resize:vertical;" spellcheck="false"></textarea>
+          <button class="btn btn-blue btn-full hidden" id="btn-restore-text" style="margin-top:8px;" onclick="restoreFromText()">Restore this backup</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <button class="btn" onclick="exportBackupJson()">Download file</button>
+          <button class="btn" onclick="document.getElementById('import-json-input').click()">Import file</button>
+        </div>
         <button class="btn btn-red btn-full" id="btn-reset-data" onclick="resetAllData()">Reset All Progress</button>
         <input type="file" id="import-json-input" accept=".json" class="hidden" onchange="importBackupJson(event)" />
       </div>
     </div>
   </div>
 
+  <button class="focus-exit hidden" id="focus-exit" onclick="peekChrome()">Show menus</button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
+    /* ==========================================================================
+       TABLE OF CONTENTS
+         1.  State, theme, splash, settings & backup
+         2.  Roadmap data          3. Lesson data          4. Question bank (90)
+         5.  Flashcards & cram     5b. PBQ catalog & port drill data
+         6.  Navigation            7. Readiness & Up Next  8. Study tab
+         9.  Exam engine           10. Subnet lab          11. Review tab
+         12. PBQ simulator (VLAN, cable, ACL, CLI)
+         13. Port drill            14. Activity, spaced review, feedback, focus, results
+         15. More PBQs (subnet, wireless, methodology)     16. Full exam simulation
+         17. Keyboard shortcuts    18. Initialization
+       All content (questions, lessons, PBQs, ports) lives in sections 2–5b.
+       ========================================================================== */
+
     /* ==========================================================================
        1. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
        ========================================================================== */
@@ -2221,6 +2433,12 @@
       cliSolved: {},           // { s1: true }
       portDrill: { best: { name: 0, port: 0 }, rounds: 0, misses: {} },
       portDrillMode: 'name',
+      portDrillExt: false,     // include the extended port deck
+      srs: {},                 // { "q:Q04": { box: 1, due: "2026-12-07" } }
+      activity: {},            // { "2026-12-07": { q: 12, m: 25 } }
+      activityMetric: 'm',
+      feedbackFx: false,       // sound & haptics
+      focusMode: true,         // hide chrome during timed work
       theme: 'system',         // 'system' | 'light' | 'dark'
       showSplash: true
     };
@@ -2255,11 +2473,20 @@
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
+      const pbqOpen = state.activeTab === 'practice' && state.practiceSubtab === 'pbq' &&
+        !document.getElementById('pbq-stage').classList.contains('hidden');
+      el.classList.toggle('top', pbqOpen);
       el.style.display = 'none';
       void el.offsetWidth;
       el.style.display = 'block';
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2600);
+    }
+
+    function hideToast() {
+      const el = document.getElementById('toast');
+      if (el) el.style.display = 'none';
+      clearTimeout(window._toastTimer);
     }
 
     function prefersReducedMotion() {
@@ -2361,6 +2588,10 @@
     function syncSettingsUI() {
       const sw = document.getElementById('splash-switch');
       if (sw) sw.setAttribute('aria-checked', state.showSplash === false ? 'false' : 'true');
+      const fxSw = document.getElementById('fx-switch');
+      if (fxSw) fxSw.setAttribute('aria-checked', state.feedbackFx ? 'true' : 'false');
+      const focusSw = document.getElementById('focus-switch');
+      if (focusSw) focusSw.setAttribute('aria-checked', state.focusMode === false ? 'false' : 'true');
       applyTheme(false);
     }
 
@@ -2400,18 +2631,7 @@
       const reader = new FileReader();
       reader.onload = function(e) {
         try {
-          const parsed = JSON.parse(e.target.result);
-          if (parsed && typeof parsed === 'object') {
-            state = { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...parsed };
-            saveState();
-            applyTheme(true);
-            renderRoadmap();
-            renderLessonList();
-            renderExamHistory();
-            filterFlashcards();
-            closeSettings();
-            showToast('Backup imported.');
-          }
+          applyImportedState(JSON.parse(e.target.result));
         } catch (err) {
           showToast('Invalid JSON file.');
         }
@@ -2442,10 +2662,7 @@
       resetArmed = false;
       btn.textContent = 'Reset All Progress';
       saveState();
-      renderRoadmap();
-      renderLessonList();
-      renderExamHistory();
-      filterFlashcards();
+      refreshAllViews();
       closeSettings();
       showToast('All progress reset.');
     }
@@ -2600,12 +2817,12 @@
       {
         week: 12, phase: '3',
         title: 'Full-Bank Exam Simulation & Final Review',
-        objective: 'Validate exam readiness with a full 55-question mock exam scoring 780+ (well above the 720 passing benchmark).',
-        topics: '55-Question Full Mock Exam • Cram Sheet Final Sweep • Exam Day Time Management',
+        objective: 'Validate exam readiness with the full exam simulation (3 PBQs + 85 questions), scoring 780+ (well above the 720 passing benchmark).',
+        topics: 'Full Exam Simulation (PBQs + 85 Qs) • Cram Sheet Final Sweep • Exam Day Time Management',
         jumpLabel: 'Start Full Mock',
         jumpAction: () => { switchTab('practice'); startExam('mock', 'ALL', 55); },
         tasks: [
-          { id: 'w12-t1', text: 'Take the Full 55-Question Mock Exam in Practice' },
+          { id: 'w12-t1', text: 'Take the Full Exam Simulation (3 PBQs + 85 questions) in Practice' },
           { id: 'w12-t2', text: 'Achieve 85%+ mastery across all 42 Flashcards in Review' },
           { id: 'w12-t3', text: 'Review all Cram Sheets one final time before exam day' }
         ]
@@ -3190,7 +3407,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
     ];
 
     /* ==========================================================================
-       4. 55-QUESTION PRACTICE EXAM BANK (N10-009)
+       4. 90-QUESTION PRACTICE EXAM BANK (N10-009)
        ========================================================================== */
     const QUESTION_BANK = [
       { id: 'Q01', domain: '1.0', prompt: 'A workstation connects to an Ethernet switch port and self-assigns 169.254.42.19/16. Which network service is unreachable?', options: ['DNS', 'DHCP', 'NTP', 'RADIUS'], answer: 1, explanation: '169.254.0.0/16 is APIPA, assigned automatically when DHCP Discover broadcasts receive no DHCP Offer.' },
@@ -3251,7 +3468,47 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       { id: 'Q52', domain: '5.0', prompt: 'A switch port is set to 100Mb/s Half-duplex while the connected server is 100Mb/s Full-duplex. What symptom occurs?', options: ['Link goes completely down', 'Late collisions and severely degraded throughput', 'DHCP exhaustion', 'VLAN hopping'], answer: 1, explanation: 'Duplex mismatch causes late collisions and severe throughput degradation.' },
       { id: 'Q53', domain: '5.0', prompt: 'A newly connected duplex LC fiber link has no link light. What quick physical check should be performed first?', options: ['Reconfigure OSPF', 'Swap/roll the TX and RX strands on the LC connector', 'Enable PortFast', 'Change IPv6 prefix'], answer: 1, explanation: 'Reversing TX/RX polarity ensures the transmitter shines into the remote receiver.' },
       { id: 'Q54', domain: '5.0', prompt: 'You test a theory by replacing a patch cable, but packet loss continues. What is your NEXT CompTIA step?', options: ['Implement on all PCs', 'Document and close ticket', 'Re-establish a new theory of probable cause', 'Verify full functionality'], answer: 2, explanation: 'In Step 3, if your theory is disproven, re-establish a new theory of probable cause.' },
-      { id: 'Q55', domain: '5.0', prompt: 'An administrator adds "permit tcp any any eq 443" at the bottom of a router ACL, but HTTPS is still blocked. Why?', options: ['ACLs evaluate top-down and an earlier deny rule matched first', 'HTTPS uses UDP 443', 'ACLs only filter outbound', 'Routers need a reboot'], answer: 0, explanation: 'ACLs process rules top-down and stop at the first match; rules placed below an earlier deny never execute.' }
+      { id: 'Q55', domain: '5.0', prompt: 'An administrator adds "permit tcp any any eq 443" at the bottom of a router ACL, but HTTPS is still blocked. Why?', options: ['ACLs evaluate top-down and an earlier deny rule matched first', 'HTTPS uses UDP 443', 'ACLs only filter outbound', 'Routers need a reboot'], answer: 0, explanation: 'ACLs process rules top-down and stop at the first match; rules placed below an earlier deny never execute.' },
+
+      { id: 'Q56', domain: '1.0', prompt: 'Which IPv6 address type begins with FE80::/10 and is valid only on the local link?', options: ['Global unicast', 'Link-local', 'Unique local (FC00::/7)', 'Multicast (FF00::/8)'], answer: 1, explanation: 'FE80::/10 link-local addresses are auto-configured on every IPv6 interface and are never routed off the local segment.' },
+      { id: 'Q57', domain: '1.0', prompt: 'Which transport protocol is connection-oriented and opens every session with a SYN, SYN-ACK, ACK handshake?', options: ['UDP', 'TCP', 'ICMP', 'GRE'], answer: 1, explanation: 'TCP uses the three-way handshake, sequence numbers and acknowledgments for reliable delivery. UDP is connectionless.' },
+      { id: 'Q58', domain: '1.0', prompt: 'What is the dotted-decimal subnet mask for a /27 prefix?', options: ['255.255.255.192', '255.255.255.224', '255.255.255.240', '255.255.255.248'], answer: 1, explanation: '/27 borrows 3 bits in the last octet (128 + 64 + 32 = 224): 32 addresses per subnet, 30 usable hosts.' },
+      { id: 'Q59', domain: '1.0', prompt: 'Which cloud service model lets the customer manage the OS and applications while the provider manages the physical hardware and hypervisor?', options: ['SaaS', 'PaaS', 'IaaS', 'DaaS'], answer: 2, explanation: 'Infrastructure as a Service hands you virtual machines: you patch the OS and apps, the provider runs the hardware and virtualization layer.' },
+      { id: 'Q60', domain: '1.0', prompt: 'Which DNS record type maps a hostname to an IPv6 address?', options: ['A', 'AAAA', 'PTR', 'SRV'], answer: 1, explanation: 'AAAA ("quad-A") records hold IPv6 addresses. A records hold IPv4 addresses; PTR records do reverse lookups.' },
+      { id: 'Q61', domain: '1.0', prompt: 'Which NAT type lets many private hosts share one public IPv4 address by tracking unique source port numbers?', options: ['Static NAT', 'PAT (NAT overload)', '1:1 NAT', 'NAT64'], answer: 1, explanation: 'Port Address Translation (NAT overload) maps many inside hosts to one public IP, telling sessions apart by source port.' },
+      { id: 'Q62', domain: '1.0', prompt: 'Which OSI layer handles data formatting, encryption and compression?', options: ['Layer 5 (Session)', 'Layer 6 (Presentation)', 'Layer 7 (Application)', 'Layer 4 (Transport)'], answer: 1, explanation: 'The Presentation layer translates data formats and handles encryption/compression. TLS is often mapped here for the exam.' },
+      { id: 'Q63', domain: '1.0', prompt: 'Which topology links every node directly to every other node, giving maximum redundancy at the highest cabling cost?', options: ['Star', 'Bus', 'Full mesh', 'Ring'], answer: 2, explanation: 'A full mesh needs n(n−1)/2 links. It is the most fault-tolerant and the most expensive topology.' },
+
+      { id: 'Q64', domain: '2.0', prompt: 'Which link-state interior routing protocol uses areas and a cost metric based on interface bandwidth?', options: ['RIPv2', 'OSPF', 'BGP', 'EIGRP'], answer: 1, explanation: 'OSPF is an open-standard link-state IGP. It organizes routers into areas (backbone area 0) and calculates cost from bandwidth.' },
+      { id: 'Q65', domain: '2.0', prompt: 'What is the administrative distance of a directly connected route?', options: ['0', '1', '90', '110'], answer: 0, explanation: 'Connected = 0, static = 1, eBGP = 20, EIGRP = 90, OSPF = 110, RIP = 120. Lower AD is more trusted.' },
+      { id: 'Q66', domain: '2.0', prompt: 'In a router-on-a-stick design, how must the switch port facing the router be configured?', options: ['Access port in VLAN 10', '802.1Q trunk', 'Routed port with no VLANs', 'SPAN destination port'], answer: 1, explanation: 'The router uses one subinterface per VLAN, so the switch uplink must be an 802.1Q trunk that carries every routed VLAN.' },
+      { id: 'Q67', domain: '2.0', prompt: 'Which Wi-Fi standard operates only in 5 GHz and introduced downlink MU-MIMO with 80/160 MHz channels?', options: ['802.11n (Wi-Fi 4)', '802.11ac (Wi-Fi 5)', '802.11g', '802.11b'], answer: 1, explanation: '802.11ac (Wi-Fi 5) is 5 GHz only and added downlink MU-MIMO and wider 80/160 MHz channels.' },
+      { id: 'Q68', domain: '2.0', prompt: 'Which STP feature moves an access port straight to forwarding, skipping the listening and learning states?', options: ['Root Guard', 'PortFast', 'BPDU Filter', 'Loop Guard'], answer: 1, explanation: 'PortFast speeds up end-host ports. Pair it with BPDU Guard so a rogue switch plugged into that port is shut down.' },
+      { id: 'Q69', domain: '2.0', prompt: 'Which antenna best suits a point-to-point wireless bridge between two buildings?', options: ['Omnidirectional', 'Dipole', 'Yagi / directional', 'Isotropic'], answer: 2, explanation: 'Directional antennas such as Yagi or parabolic dishes focus RF energy in one direction for long point-to-point links.' },
+      { id: 'Q70', domain: '2.0', prompt: 'A switch receives a frame for a destination MAC that is not in its MAC address table. What does it do?', options: ['Drops the frame', 'Floods it out every port in that VLAN except the one it arrived on', 'Sends it to the default gateway', 'Sends an ARP request'], answer: 1, explanation: 'Unknown unicast frames are flooded within the VLAN. The switch learns the MAC when the destination replies.' },
+
+      { id: 'Q71', domain: '3.0', prompt: 'Which metric describes the average time a device runs before it fails?', options: ['MTTR', 'MTBF', 'RPO', 'RTO'], answer: 1, explanation: 'Mean Time Between Failures measures reliability. MTTR (Mean Time To Repair) measures how fast you recover.' },
+      { id: 'Q72', domain: '3.0', prompt: 'Which backup type copies everything changed since the last FULL backup, so a restore needs only the full plus the latest one of these?', options: ['Full', 'Incremental', 'Differential', 'Snapshot'], answer: 2, explanation: 'Differentials grow each day until the next full backup, but a restore needs only two sets. Incrementals need every set since the full.' },
+      { id: 'Q73', domain: '3.0', prompt: 'Which document defines the measurable uptime and response times a provider guarantees a customer?', options: ['MOU', 'SLA', 'NDA', 'AUP'], answer: 1, explanation: 'A Service Level Agreement spells out guaranteed metrics (for example 99.99% uptime, 4-hour response) and penalties.' },
+      { id: 'Q74', domain: '3.0', prompt: 'Which protocol keeps device clocks in sync so log timestamps can be correlated across systems?', options: ['SNMP', 'NTP', 'Syslog', 'LLDP'], answer: 1, explanation: 'NTP (UDP 123) synchronizes clocks. Without it, correlating syslog and SIEM events across devices is unreliable.' },
+      { id: 'Q75', domain: '3.0', prompt: 'An engineer needs to decide whether today\'s WAN latency is abnormal. What should they compare it against?', options: ['The link\'s maximum rated throughput', 'A performance baseline of normal behavior over time', 'The vendor datasheet', 'The firewall rule base'], answer: 1, explanation: 'A baseline records normal performance, so deviations (anomalies) stand out during troubleshooting and capacity planning.' },
+      { id: 'Q76', domain: '3.0', prompt: 'Which high-availability design has both firewalls in a pair passing traffic at the same time?', options: ['Active-passive', 'Active-active', 'Cold standby', 'N+0'], answer: 1, explanation: 'Active-active shares the load across both units. Active-passive keeps one idle until failover.' },
+      { id: 'Q77', domain: '3.0', prompt: 'Which process makes sure a proposed network change is reviewed, approved, scheduled and has a rollback plan?', options: ['Change management', 'Asset management', 'Patch management', 'Incident response'], answer: 0, explanation: 'Change management (with a change advisory board) controls risk: request, review, approve, schedule, implement, and keep a back-out plan.' },
+
+      { id: 'Q78', domain: '4.0', prompt: 'An attacker floods a switch with thousands of fake source MACs until it floods every frame like a hub. Which feature mitigates this?', options: ['Port security (MAC address limiting)', 'DHCP snooping', 'PortFast', 'LACP'], answer: 0, explanation: 'MAC flooding overflows the CAM table. Port security caps learned MACs per port and shuts down or restricts violators.' },
+      { id: 'Q79', domain: '4.0', prompt: 'Which attack sets up a rogue access point broadcasting the corporate SSID to capture user credentials?', options: ['Evil twin', 'War driving', 'Bluejacking', 'VLAN hopping'], answer: 0, explanation: 'An evil twin impersonates a legitimate SSID. WPA3-Enterprise with server certificate validation and WIPS help defend against it.' },
+      { id: 'Q80', domain: '4.0', prompt: 'Which principle grants users only the minimum access they need to do their job?', options: ['Defense in depth', 'Least privilege', 'Separation of duties', 'Implicit deny'], answer: 1, explanation: 'Least privilege limits the damage a compromised account can do. Pair it with role-based access control.' },
+      { id: 'Q81', domain: '4.0', prompt: 'Which network segment hosts public-facing servers while keeping them isolated from the internal LAN?', options: ['Intranet', 'Screened subnet (DMZ)', 'Extranet on VLAN 1', 'Management VLAN'], answer: 1, explanation: 'A screened subnet (DMZ) sits between two firewall zones, so a compromised web server cannot reach the internal LAN directly.' },
+      { id: 'Q82', domain: '4.0', prompt: 'Which authentication factor category does a fingerprint scan belong to?', options: ['Something you know', 'Something you have', 'Something you are', 'Somewhere you are'], answer: 2, explanation: 'Biometrics are "something you are". MFA combines two or more different categories.' },
+
+      { id: 'Q83', domain: '5.0', prompt: 'An interface shows steadily rising CRC errors and runts, and users report intermittent slowness. What is the MOST likely cause?', options: ['A damaged cable or connector (physical layer)', 'Wrong DNS server', 'Expired DHCP lease', 'ACL rule order'], answer: 0, explanation: 'CRC errors and runts point to Layer 1: bad cabling, EMI, a failing transceiver, or (with late collisions) a duplex mismatch.' },
+      { id: 'Q84', domain: '5.0', prompt: 'tracert to a remote server gets replies up to hop 4, then only asterisks. What does this MOST likely indicate?', options: ['The local NIC failed', 'Traffic is dropped, or ICMP is filtered, at or after hop 5', 'DNS resolution failed', 'The default gateway is wrong'], answer: 1, explanation: 'Hops 1–4 prove the gateway and the first routers work. The fault, or an ICMP filter, sits at or beyond the first silent hop.' },
+      { id: 'Q85', domain: '5.0', prompt: 'A laptop in a crowded office shows a strong -45 dBm signal but very poor throughput. What is the MOST likely cause?', options: ['Signal too weak', 'Co-channel or adjacent-channel interference', 'Wrong SSID', 'Expired RADIUS certificate'], answer: 1, explanation: 'Strong signal with poor throughput suggests contention: too many APs or clients on the same or overlapping channels. Use a site survey and spectrum analysis.' },
+      { id: 'Q86', domain: '5.0', prompt: 'Two hosts on a LAN are configured with the same IPv4 address. What symptom is MOST likely?', options: ['Intermittent connectivity and duplicate-address warnings', 'DNS NXDOMAIN errors', 'Late collisions', 'An APIPA address on both hosts'], answer: 0, explanation: 'ARP caches flip between the two MAC addresses, so both hosts lose connectivity intermittently. Windows shows an IP-conflict warning.' },
+      { id: 'Q87', domain: '5.0', prompt: 'Which Windows command clears the local DNS resolver cache?', options: ['ipconfig /release', 'ipconfig /flushdns', 'nslookup -flush', 'arp -d *'], answer: 1, explanation: 'ipconfig /flushdns removes cached (possibly stale or poisoned) DNS entries. ipconfig /displaydns shows them.' },
+      { id: 'Q88', domain: '5.0', prompt: 'A new IP phone powers up and works, but the PC plugged into the phone gets no network. The switch port has only a voice VLAN configured. What is missing?', options: ['An access (data) VLAN for the PC', 'PoE budget', 'A trunk to the phone', 'LLDP-MED'], answer: 0, explanation: 'The phone tags voice frames into the voice VLAN; the PC\'s untagged frames need "switchport access vlan <data>" on the same port.' },
+      { id: 'Q89', domain: '5.0', prompt: 'After a power outage, a switch with redundant uplinks shows 100% CPU and the LAN is flooded with broadcasts. What happened?', options: ['Duplex mismatch', 'A switching loop because STP is disabled or misconfigured', 'DHCP scope exhaustion', 'Native VLAN mismatch'], answer: 1, explanation: 'Without STP blocking a redundant path, broadcasts loop forever (a broadcast storm), MAC tables flap and CPU spikes.' },
+      { id: 'Q90', domain: '5.0', prompt: 'Which test shows whether a remote server\'s TCP port 443 is reachable from a client?', options: ['ping', 'Test-NetConnection -Port 443 (or nc / telnet to port 443)', 'ipconfig /all', 'arp -a'], answer: 1, explanation: 'ping only tests ICMP. A TCP connection test to the port proves the service is listening and no firewall blocks it.' }
     ];
 
     /* ==========================================================================
@@ -3376,6 +3633,95 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
     ];
 
     /* ==========================================================================
+       5b. PBQ CATALOG & PORT DRILL DATA
+       ========================================================================== */
+    const PBQ_LIST = [
+      {
+        id: 'vlan', domain: '2.0 Implementation', mins: '4–6 min',
+        title: 'Switch VLAN & Trunk Configurator',
+        blurb: 'Set access vs. trunk modes, data and voice VLANs, the native VLAN and allowed VLANs on an HR floor switch.',
+        icon: '<svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="2"/><line x1="6" y1="12" x2="6.01" y2="12"/><line x1="10" y1="12" x2="10.01" y2="12"/><line x1="14" y1="12" x2="14.01" y2="12"/><line x1="18" y1="12" x2="18.01" y2="12"/></svg>'
+      },
+      {
+        id: 'cable', domain: '1.0 Concepts · 2.0 Implementation', mins: '3–5 min',
+        title: 'Cable & Connector Triage',
+        blurb: 'Pick the media, transceiver, connector and jacket rating for three links: MDF → IDF at 350 m, a desk drop and a campus run.',
+        icon: '<svg viewBox="0 0 24 24"><path d="M4 3v6a4 4 0 0 0 4 4h8a4 4 0 0 1 4 4v4"/><rect x="2" y="1" width="4" height="4" rx="1"/><rect x="18" y="19" width="4" height="4" rx="1"/></svg>'
+      },
+      {
+        id: 'subnet', domain: '1.0 Concepts', mins: '5–7 min',
+        title: 'VLSM Subnet Allocation Planner',
+        blurb: 'Carve 10.20.0.0/24 into five right-sized subnets with no overlaps, and set each segment\'s default gateway.',
+        icon: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="12" y1="12" x2="21" y2="12"/><line x1="16.5" y1="12" x2="16.5" y2="21"/></svg>'
+      },
+      {
+        id: 'wifi', domain: '2.0 Implementation · 4.0 Security', mins: '4–6 min',
+        title: 'Wireless Channel Planner',
+        blurb: 'Read a site survey, then pick 2.4 GHz and 5 GHz channels, channel width and SSID security for three overlapping APs.',
+        icon: '<svg viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>'
+      },
+      {
+        id: 'acl', domain: '4.0 Security', mins: '4–6 min',
+        title: 'Firewall ACL Rule Builder',
+        blurb: 'Choose and order permit/deny rules top-down, then watch nine test packets hit your ACL — implicit deny included.',
+        icon: '<svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="9" y1="10" x2="15" y2="10"/><line x1="9" y1="14" x2="13" y2="14"/></svg>'
+      },
+      {
+        id: 'cli', domain: '5.0 Troubleshooting', mins: '5–8 min',
+        title: 'CLI Troubleshooting Terminal',
+        blurb: 'Four help-desk tickets. Run ipconfig, ping, tracert, nslookup, show vlan, show interfaces and more to find the root cause.',
+        icon: '<svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>'
+      },
+      {
+        id: 'method', domain: '5.0 Troubleshooting', mins: '3–4 min',
+        title: 'Troubleshooting Methodology',
+        blurb: 'Put CompTIA\'s 7 troubleshooting steps in order, then match seven real ticket actions to the step they belong to.',
+        icon: '<svg viewBox="0 0 24 24"><line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/><path d="M4 6h1v4"/><path d="M4 10h2"/><path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg>'
+      }
+    ];
+
+    // Port drill deck. `ext: true` entries are only in the extended deck.
+    // `hook` is the memory aid shown after a miss.
+    const PORT_DATA = [
+      { name: 'FTP', full: 'File Transfer Protocol', port: '20/21', tr: 'TCP', sec: 'Cleartext', note: '20 = data, 21 = control.', hook: '21 is the control tower, 20 carries the cargo (data). Both are plaintext.' },
+      { name: 'SSH', full: 'Secure Shell · SCP · SFTP', port: '22', tr: 'TCP', sec: 'Encrypted', hook: '22 = "tu-tu", the secure tunnel. SFTP and SCP ride inside it.' },
+      { name: 'Telnet', full: 'Remote terminal', port: '23', tr: 'TCP', sec: 'Cleartext', hook: 'Telnet is one port above SSH and a big step down: every keystroke in cleartext.' },
+      { name: 'SMTP', full: 'Simple Mail Transfer Protocol', port: '25', tr: 'TCP', sec: 'Cleartext', note: '587 = submission with STARTTLS.', hook: 'Mail goes out at a quarter past: 25. Secure submission is 587.' },
+      { name: 'DNS', full: 'Domain Name System', port: '53', tr: 'TCP/UDP', sec: 'Cleartext', note: 'UDP for queries, TCP for zone transfers.', hook: 'DNS uses both: UDP 53 for quick lookups, TCP 53 when the answer is big (zone transfers).' },
+      { name: 'DHCP', full: 'Dynamic Host Configuration', port: '67/68', tr: 'UDP', sec: 'Cleartext', note: '67 = server, 68 = client.', hook: 'Server 67 speaks first, client 68 answers. DORA is all UDP broadcasts.' },
+      { name: 'TFTP', full: 'Trivial File Transfer', port: '69', tr: 'UDP', sec: 'Cleartext', hook: 'Trivial = no login, UDP, no encryption. Used for PXE boot and pushing configs.' },
+      { name: 'HTTP', full: 'Hypertext Transfer Protocol', port: '80', tr: 'TCP', sec: 'Cleartext', hook: '80 is the web\'s front door with no lock on it.' },
+      { name: 'NTP', full: 'Network Time Protocol', port: '123', tr: 'UDP', sec: 'Cleartext', hook: 'Time counts 1-2-3. Lightweight UDP.' },
+      { name: 'SNMP', full: 'Simple Network Mgmt Protocol', port: '161/162', tr: 'UDP', sec: 'Cleartext', note: '161 = polling, 162 = traps. v1/v2c are cleartext; only SNMPv3 authPriv encrypts.', hook: '161 polls the agent; 162 (one higher) is the trap coming back. Exam default: cleartext.' },
+      { name: 'LDAP', full: 'Directory queries', port: '389', tr: 'TCP', sec: 'Cleartext', hook: 'LDAP 389 is plaintext. Add the S and it jumps to 636.' },
+      { name: 'HTTPS', full: 'HTTP over TLS', port: '443', tr: 'TCP', sec: 'Encrypted', hook: '443 is the padlock port: HTTP wrapped in TLS.' },
+      { name: 'SMB', full: 'Windows file sharing', port: '445', tr: 'TCP', sec: 'Cleartext', note: 'Treat SMB as unencrypted for the exam.', hook: '445: Windows shares. Never expose it to the internet (think EternalBlue / WannaCry).' },
+      { name: 'Syslog', full: 'Centralized logging', port: '514', tr: 'UDP', sec: 'Cleartext', note: 'Syslog over TLS uses TCP 6514.', hook: 'Syslog 514 is UDP fire-and-forget. The TLS version adds 6000: 6514.' },
+      { name: 'LDAPS', full: 'LDAP over TLS', port: '636', tr: 'TCP', sec: 'Encrypted', hook: '636 is a palindrome, like a mirror: LDAP reflected through TLS.' },
+      { name: 'RDP', full: 'Remote Desktop Protocol', port: '3389', tr: 'TCP/UDP', accept: ['TCP', 'TCP/UDP'], sec: 'Encrypted', note: 'TCP 3389 (UDP 3389 also used), TLS-encrypted.', hook: 'RDP 3389 is a desk you reach remotely. TLS-encrypted, TCP (UDP also allowed).' },
+      { name: 'VXLAN', full: 'Virtual Extensible LAN', port: '4789', tr: 'UDP', sec: 'Cleartext', note: 'VXLAN encapsulates. It does not encrypt.', hook: 'VXLAN 4789 is an overlay in UDP with 24-bit VNIs. It encapsulates but never encrypts.' },
+
+      { ext: true, name: 'TACACS+', full: 'Device admin AAA', port: '49', tr: 'TCP', sec: 'Encrypted', note: 'Encrypts the entire payload.', hook: 'TACACS+ 49 is TCP and encrypts the whole packet. RADIUS encrypts only the password.' },
+      { ext: true, name: 'Kerberos', full: 'Ticket-based authentication', port: '88', tr: 'TCP/UDP', sec: 'Encrypted', hook: 'Kerberos 88: two eights like two tickets (TGT + service ticket). Tickets are encrypted.' },
+      { ext: true, name: 'POP3', full: 'Post Office Protocol v3', port: '110', tr: 'TCP', sec: 'Cleartext', hook: 'POP3 110 downloads mail in plaintext. Secure POP3 is 995.' },
+      { ext: true, name: 'IMAP', full: 'Internet Message Access Protocol', port: '143', tr: 'TCP', sec: 'Cleartext', hook: 'IMAP 143 keeps mail on the server, in plaintext. Secure IMAP is 993.' },
+      { ext: true, name: 'BGP', full: 'Border Gateway Protocol', port: '179', tr: 'TCP', sec: 'Cleartext', hook: 'BGP peers over TCP 179. It is the only routing protocol that rides TCP.' },
+      { ext: true, name: 'SMTP-Sub', full: 'Mail submission (STARTTLS)', port: '587', tr: 'TCP', sec: 'Encrypted', hook: 'Clients submit mail on 587 and upgrade with STARTTLS. Server-to-server mail stays on 25.' },
+      { ext: true, name: 'DoT', full: 'DNS over TLS', port: '853', tr: 'TCP', sec: 'Encrypted', hook: 'DNS over TLS 853: 53 with an 8 in front, wrapped in TLS.' },
+      { ext: true, name: 'IMAPS', full: 'IMAP over TLS', port: '993', tr: 'TCP', sec: 'Encrypted', hook: 'Secure mail retrieval is in the 990s: IMAPS 993, POP3S 995.' },
+      { ext: true, name: 'POP3S', full: 'POP3 over TLS', port: '995', tr: 'TCP', sec: 'Encrypted', hook: 'Both secure mail-retrieval ports live in the 990s: IMAPS 993, POP3S 995.' },
+      { ext: true, name: 'MS SQL', full: 'Microsoft SQL Server', port: '1433', tr: 'TCP', sec: 'Cleartext', note: 'TLS is optional; treat as cleartext.', hook: 'SQL Server 1433. TLS is optional, so assume cleartext unless told otherwise.' },
+      { ext: true, name: 'RADIUS', full: 'Network access AAA', port: '1812/1813', tr: 'UDP', sec: 'Cleartext', note: 'Only the password field is obscured.', hook: 'RADIUS 1812 auth / 1813 accounting, UDP. Only the password is hidden, so count it as cleartext.' },
+      { ext: true, name: 'MySQL', full: 'MySQL database', port: '3306', tr: 'TCP', sec: 'Cleartext', hook: 'MySQL 3306. Default connections are unencrypted.' },
+      { ext: true, name: 'SIP', full: 'VoIP call signaling', port: '5060', tr: 'TCP/UDP', sec: 'Cleartext', hook: 'SIP 5060 sets up VoIP calls in cleartext. SIP over TLS is one higher: 5061.' },
+      { ext: true, name: 'SIPS', full: 'SIP over TLS', port: '5061', tr: 'TCP', sec: 'Encrypted', hook: 'SIPS 5061 is SIP + 1 with TLS. Media is protected separately by SRTP.' }
+    ];
+
+    function portPool() {
+      return PORT_DATA.filter(p => state.portDrillExt || !p.ext);
+    }
+
+    /* ==========================================================================
        6. NAVIGATION: TABS, HASH ROUTING (BACK BUTTON), SCROLL MEMORY, HEADER
        ========================================================================== */
     const TAB_HEADERS = {
@@ -3464,6 +3810,8 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       saveState();
       if (!opts.silent) pushRoute(routeForTab(tabName));
       if (prev !== tabName) window.scrollTo(0, scrollMemory[tabName] || 0);
+      if (prev && prev !== tabName) hideToast();
+      updateFocusMode();
     }
 
     function syncHeader() {
@@ -3510,11 +3858,18 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         bestScaled = Math.max(...state.examHistory.map(e => e.scaled));
       }
 
+      const pbqAvg = Math.round(PBQ_LIST.reduce((sum, p) => sum + ((state.pbqBest || {})[p.id] || 0), 0) / PBQ_LIST.length);
+      const pd0 = (state.portDrill && state.portDrill.best) || {};
+      const portBest = Math.max(pd0.name || 0, pd0.port || 0);
+
       const taskRatio = totalTasks ? doneTasks / totalTasks : 0;
       const lessonRatio = LESSONS_DATA.length ? doneLessons / LESSONS_DATA.length : 0;
       const examRatio = bestScaled > 0 ? Math.min(1, bestScaled / 800) : 0;
-      const readinessPct = Math.round((taskRatio * 40) + (lessonRatio * 30) + (examRatio * 30));
-      return { totalTasks, doneTasks, doneLessons, bestScaled, readinessPct };
+      const pbqRatio = pbqAvg / 100;
+      const portRatio = Math.min(1, portBest / 15);
+      // Weights: roadmap 30 · lessons 25 · best exam 25 · PBQ average 12 · port drill 8
+      const readinessPct = Math.round(taskRatio * 30 + lessonRatio * 25 + examRatio * 25 + pbqRatio * 12 + portRatio * 8);
+      return { totalTasks, doneTasks, doneLessons, bestScaled, pbqAvg, portBest, readinessPct };
     }
 
     function getCurrentWeek() {
@@ -3522,7 +3877,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
     }
 
     function updateReadinessMetrics() {
-      const { totalTasks, doneTasks, doneLessons, bestScaled, readinessPct } = computeReadiness();
+      const { totalTasks, doneTasks, doneLessons, bestScaled, pbqAvg, portBest, readinessPct } = computeReadiness();
 
       const pill = document.getElementById('header-readiness-pill');
       pill.textContent = `${readinessPct}% Ready`;
@@ -3533,6 +3888,8 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       document.getElementById('kpi-lessons').textContent = `${doneLessons}/${LESSONS_DATA.length}`;
       document.getElementById('kpi-tasks').textContent = `${doneTasks}/${totalTasks}`;
       document.getElementById('kpi-best-score').textContent = bestScaled > 0 ? `${bestScaled}` : '--';
+      document.getElementById('kpi-pbq').textContent = Object.keys(state.pbqBest || {}).length ? `${pbqAvg}%` : '--';
+      document.getElementById('kpi-ports').textContent = portBest ? `${portBest}` : '--';
 
       // Domain Mastery Breakdown
       const domains = [
@@ -3567,6 +3924,8 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       }).join('');
 
       renderUpNext();
+      renderDueCard();
+      renderActivity();
     }
 
     function renderUpNext() {
@@ -3589,9 +3948,9 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
                  <span class="tile-k">Continue learning</span>
                  <span class="tile-v">${nextLesson.num} · ${nextLesson.title}</span>
                </button>`
-            : `<button class="upnext-tile primary" onclick="switchTab('practice'); startExam('mock', 'ALL', 55)">
+            : `<button class="upnext-tile primary" onclick="startSim()">
                  <span class="tile-k">All lessons done</span>
-                 <span class="tile-v">Take the 55-Q mock</span>
+                 <span class="tile-v">Take the full exam simulation</span>
                </button>`}
           ${wk
             ? `<button class="upnext-tile" onclick="jumpToWeek(${wk.week})">
@@ -4134,6 +4493,9 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       const isRight = chosenIdx === item.ans;
       fb.innerHTML = `<strong style="color:${isRight ? 'var(--accent-green)' : 'var(--accent-red)'};">${isRight ? 'Correct:' : 'Incorrect:'}</strong> <span class="text-secondary">${item.why}</span>`;
       fb.classList.remove('hidden');
+      fx(isRight);
+      logActivity(1);
+      saveState();
     }
 
     function closeLessonReader() {
@@ -4191,9 +4553,19 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
     }
 
     function startExam(mode, filter, count) {
+      if (sim && mode !== 'sim') { showToast('Finish or quit the full simulation first.'); return; }
       if (state.practiceSubtab === 'pbq') switchPracticeSubtab('exams');
       let pool = [];
-      if (filter === 'ALL') {
+      if (filter === 'SIM') {
+        pool = simPool();
+      } else if (filter === 'DUE') {
+        const due = dueQuestions();
+        pool = QUESTION_BANK.filter(q => due.includes(q.id));
+        if (pool.length === 0) {
+          showToast('No questions due today — starting a mixed drill.');
+          pool = [...QUESTION_BANK];
+        }
+      } else if (filter === 'ALL') {
         pool = [...QUESTION_BANK];
       } else if (filter === 'MISSED') {
         pool = QUESTION_BANK.filter(q => state.missedQuestionIds[q.id]);
@@ -4214,8 +4586,9 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         idx: 0,
         answers: {},
         flagged: {},
-        secondsLeft: mode === 'mock' ? Math.round(pool.length * 75) : 0
+        secondsLeft: mode === 'mock' ? Math.round(pool.length * 75) : mode === 'sim' ? simRemaining() : 0
       };
+      focusPeek = false;
 
       document.getElementById('practice-launcher').classList.add('hidden');
       document.getElementById('practice-results').classList.add('hidden');
@@ -4225,7 +4598,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       window.scrollTo(0, 0);
 
       clearInterval(examTimer);
-      if (mode === 'mock') {
+      if (mode === 'mock' || mode === 'sim') {
         updateExamClock();
         examTimer = setInterval(() => {
           activeExam.secondsLeft--;
@@ -4242,11 +4615,12 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       }
 
       updateTabBadges();
+      updateFocusMode();
       renderExamQuestion();
     }
 
     function updateExamClock() {
-      if (!activeExam || activeExam.mode !== 'mock') return;
+      if (!activeExam || (activeExam.mode !== 'mock' && activeExam.mode !== 'sim')) return;
       const m = Math.floor(activeExam.secondsLeft / 60);
       const s = activeExam.secondsLeft % 60;
       const el = document.getElementById('q-timer-label');
@@ -4335,6 +4709,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       if (optIdx < 0 || optIdx >= q.options.length) return;
       if (activeExam.mode === 'drill' && activeExam.answers[activeExam.idx] !== undefined) return;
       activeExam.answers[activeExam.idx] = optIdx;
+      if (activeExam.mode === 'drill') fx(optIdx === q.answer);
       renderExamQuestion();
     }
 
@@ -4357,8 +4732,19 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       }
     }
 
-    function exitExam() {
+    let examExitArmed = false;
+    function exitExam(force) {
+      if (activeExam && activeExam.mode === 'sim' && force !== true) {
+        if (!examExitArmed) {
+          examExitArmed = true;
+          showToast('Tap Exit again to abandon the full simulation.');
+          setTimeout(() => { examExitArmed = false; }, 3000);
+          return;
+        }
+        examExitArmed = false;
+      }
       clearInterval(examTimer);
+      if (activeExam && activeExam.mode === 'sim') endSim();
       activeExam = null;
       document.getElementById('practice-runner').classList.add('hidden');
       document.getElementById('practice-results').classList.add('hidden');
@@ -4366,12 +4752,15 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       launcher.classList.remove('hidden');
       replayAnimation(launcher, 'view-enter');
       updateTabBadges();
+      updateFocusMode();
     }
 
     function finishExam() {
       clearInterval(examTimer);
-      const total = activeExam.questions.length;
-      let correct = 0;
+      const ex = activeExam;
+      if (!ex) return;
+      const total = ex.questions.length;
+      let correct = 0, answered = 0;
 
       const breakdown = {
         '1.0': { label: '1.0 Concepts', total: 0, correct: 0 },
@@ -4381,14 +4770,16 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         '5.0': { label: '5.0 Troubleshooting', total: 0, correct: 0 }
       };
 
-      activeExam.questions.forEach((q, idx) => {
-        const isRight = activeExam.answers[idx] === q.answer;
+      ex.questions.forEach((q, idx) => {
+        const isRight = ex.answers[idx] === q.answer;
+        if (ex.answers[idx] !== undefined) answered++;
         if (isRight) {
           correct++;
           delete state.missedQuestionIds[q.id];
         } else {
           state.missedQuestionIds[q.id] = true;
         }
+        srsRecord('q:' + q.id, isRight);
 
         if (breakdown[q.domain]) {
           breakdown[q.domain].total++;
@@ -4399,17 +4790,35 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
           if (isRight) state.domainScores[q.domain].correct++;
         }
       });
+      logActivity(answered);
 
-      const scaled = Math.round(100 + (correct / total) * 800);
+      // Scaled score. In the full simulation each PBQ counts like SIM_PBQ_WEIGHT questions.
+      let scaled = Math.round(100 + (correct / total) * 800);
+      const simRun = ex.mode === 'sim' && sim ? sim : null;
+      let pbqTable = '';
+      if (simRun) {
+        const pts = simRun.pbqs.reduce((sum, id, k) => sum + ((simRun.scores[k] || {}).pct || 0) / 100 * SIM_PBQ_WEIGHT, 0);
+        scaled = Math.round(100 + ((correct + pts) / (total + simRun.pbqs.length * SIM_PBQ_WEIGHT)) * 800);
+        pbqTable = `
+          <div class="card-title" style="font-size:14px;margin-bottom:8px;">Performance-based questions</div>
+          <div class="table-wrap" style="margin:0 0 14px;">
+            <table class="clean-table">
+              <thead><tr><th>PBQ</th><th>Score</th><th>Points</th></tr></thead>
+              <tbody>${simRun.pbqs.map((id, k) => {
+                const pct = (simRun.scores[k] || {}).pct || 0;
+                const meta = PBQ_LIST.find(x => x.id === id);
+                return `<tr><td>${meta ? meta.title : id}</td><td class="mono" style="color:${pct >= 80 ? 'var(--accent-green)' : 'var(--accent-amber)'};">${pct}%</td><td class="mono">${(pct / 100 * SIM_PBQ_WEIGHT).toFixed(1)} / ${SIM_PBQ_WEIGHT}</td></tr>`;
+              }).join('')}</tbody>
+            </table>
+          </div>`;
+        endSim();
+      }
       const passed = scaled >= 720;
+      const modeLabel = ex.mode === 'mock' ? `Mock (${total}Q)`
+        : ex.mode === 'sim' ? `Full sim (${simRun ? simRun.pbqs.length : 0} PBQ + ${total}Q)`
+        : `Drill (${ex.filter === 'DUE' ? 'Due today' : ex.filter})`;
 
-      state.examHistory.unshift({
-        date: new Date().toLocaleDateString(),
-        mode: activeExam.mode === 'mock' ? `Mock (${total}Q)` : `Drill (${activeExam.filter})`,
-        raw: `${correct}/${total}`,
-        scaled,
-        passed
-      });
+      state.examHistory.unshift({ date: new Date().toLocaleDateString(), mode: modeLabel, raw: `${correct}/${total}`, scaled, passed });
       if (state.examHistory.length > 15) state.examHistory.pop();
       saveState();
       renderExamHistory();
@@ -4420,15 +4829,15 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         return `<tr><td>${d.label}</td><td class="mono">${d.correct}/${d.total}</td><td class="mono" style="color:${pct >= 80 ? 'var(--accent-green)' : 'var(--accent-amber)'};">${pct}%</td></tr>`;
       }).join('');
 
-      const reviewCards = activeExam.questions.map((q, idx) => {
-        const uAns = activeExam.answers[idx];
+      const reviewCards = ex.questions.map((q, idx) => {
+        const uAns = ex.answers[idx];
         const isRight = uAns === q.answer;
         const ytUrl = buildYoutubeSearchUrl(`CompTIA Network+ N10-009 ${q.options[q.answer]} ${q.prompt.slice(0, 55)}`);
         return `
-          <div style="padding:12px;border:1px solid ${isRight ? 'var(--accent-green-border)' : 'var(--accent-red-border)'};border-radius:var(--radius-md);margin-bottom:10px;background:var(--bg-elevated);">
+          <div class="rv-card ${isRight ? 'ok' : 'miss'}" style="padding:12px;border:1px solid ${isRight ? 'var(--accent-green-border)' : 'var(--accent-red-border)'};border-radius:var(--radius-md);margin-bottom:10px;background:var(--bg-elevated);">
             <div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:4px;">
               <span class="mono text-blue">Q${idx + 1} • Domain ${q.domain}</span>
-              <span class="mono" style="color:${isRight ? 'var(--accent-green)' : 'var(--accent-red)'};font-weight:700;">${isRight ? 'CORRECT' : 'INCORRECT'}</span>
+              <span class="mono" style="color:${isRight ? 'var(--accent-green)' : 'var(--accent-red)'};font-weight:700;">${isRight ? '✓ CORRECT' : '✕ INCORRECT'}</span>
             </div>
             <div style="font-weight:600;font-size:13.5px;margin-bottom:6px;">${q.prompt}</div>
             <div style="font-size:12.5px;color:var(--text-secondary);margin-bottom:6px;">
@@ -4443,32 +4852,37 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
 
       activeExam = null;
       updateTabBadges();
+      updateFocusMode();
       document.getElementById('practice-runner').classList.add('hidden');
+      const misses = total - correct;
       const resEl = document.getElementById('practice-results');
-      resEl.innerHTML = `
+      resEl.innerHTML = resultHero({
+        kicker: passed ? 'PASSING SCORE (720+)' : 'BELOW PASSING TARGET (720)',
+        tone: passed ? 'good' : scaled >= 600 ? 'warn' : 'bad',
+        pct: (correct / total) * 100,
+        big: scaled, unit: '/ 900',
+        sub: `${correct}/${total} correct · ${modeLabel}`,
+        actions: `<button class="btn" onclick="exitExam()">Done</button>${misses ? `<button class="btn btn-blue" onclick="reviewExamMisses()">Review ${misses} miss${misses === 1 ? '' : 'es'}</button>` : ''}`
+      }) + `
         <div class="card">
-          <div class="card-header">
-            <div>
-              <div class="mono" style="font-size:11.5px;color:${passed ? 'var(--accent-green)' : 'var(--accent-red)'};font-weight:700;">
-                ${passed ? 'PASSING SCORE (720+)' : 'BELOW PASSING TARGET (720)'}
-              </div>
-              <div style="font-size:24px;font-weight:800;margin-top:2px;">
-                <span class="mono" style="color:${passed ? 'var(--accent-green)' : 'var(--accent-red)'};">${scaled} / 900</span>
-                <span class="text-secondary" style="font-size:14px;font-weight:500;">(${correct}/${total} Raw)</span>
-              </div>
-            </div>
-            <button class="btn btn-sm btn-blue" onclick="exitExam()">Done</button>
-          </div>
-
-          <div class="table-wrap">
+          ${pbqTable}
+          <div class="card-title" style="font-size:14px;margin-bottom:8px;">By domain</div>
+          <div class="table-wrap" style="margin:0;">
             <table class="clean-table">
               <thead><tr><th>Domain</th><th>Score</th><th>Accuracy</th></tr></thead>
               <tbody>${domainRows}</tbody>
             </table>
           </div>
-
-          <div class="card-title" style="margin:16px 0 10px;">Question Review</div>
-          ${reviewCards}
+        </div>
+        <div class="card" id="res-review">
+          <div class="card-header">
+            <div class="card-title">Question review</div>
+            <div class="segmented-control seg-mini">
+              <button class="seg-btn active" id="rv-all" onclick="setReviewFilter(false)">All</button>
+              <button class="seg-btn" id="rv-miss" onclick="setReviewFilter(true)">Misses</button>
+            </div>
+          </div>
+          <div class="rv-list" id="rv-list">${reviewCards}</div>
         </div>
       `;
       resEl.classList.remove('hidden');
@@ -4692,6 +5106,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       if (fcFilter === 'ALL') activeDeck = [...FLASHCARDS_DATA];
       else if (fcFilter === 'LEARNING') activeDeck = FLASHCARDS_DATA.filter(c => !state.masteredCards[c.id]);
       else if (fcFilter === 'MASTERED') activeDeck = FLASHCARDS_DATA.filter(c => !!state.masteredCards[c.id]);
+      else if (fcFilter === 'DUE') { const due = dueCards(); activeDeck = FLASHCARDS_DATA.filter(c => due.includes(c.id)); }
       else activeDeck = FLASHCARDS_DATA.filter(c => c.domain === fcFilter);
 
       if (activeDeck.length === 0) {
@@ -4768,6 +5183,8 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       const card = activeDeck[fcIdx];
       if (mastered) state.masteredCards[card.id] = true;
       else delete state.masteredCards[card.id];
+      srsRecord('fc:' + card.id, mastered);
+      logActivity(1);
       saveState();
       nextFlashcard();
     }
@@ -4827,33 +5244,6 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       if (sub === 'pbq' && !activePbq) renderPbqLauncher();
       saveState();
     }
-
-    const PBQ_LIST = [
-      {
-        id: 'vlan', domain: '2.0 Implementation', mins: '4–6 min',
-        title: 'Switch VLAN & Trunk Configurator',
-        blurb: 'Set access vs. trunk modes, data and voice VLANs, the native VLAN and allowed VLANs on an HR floor switch.',
-        icon: '<svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="2"/><line x1="6" y1="12" x2="6.01" y2="12"/><line x1="10" y1="12" x2="10.01" y2="12"/><line x1="14" y1="12" x2="14.01" y2="12"/><line x1="18" y1="12" x2="18.01" y2="12"/></svg>'
-      },
-      {
-        id: 'cable', domain: '1.0 Concepts · 2.0 Implementation', mins: '3–5 min',
-        title: 'Cable & Connector Triage',
-        blurb: 'Pick the media, transceiver, connector and jacket rating for three links: MDF → IDF at 350 m, a desk drop and a campus run.',
-        icon: '<svg viewBox="0 0 24 24"><path d="M4 3v6a4 4 0 0 0 4 4h8a4 4 0 0 1 4 4v4"/><rect x="2" y="1" width="4" height="4" rx="1"/><rect x="18" y="19" width="4" height="4" rx="1"/></svg>'
-      },
-      {
-        id: 'acl', domain: '4.0 Security', mins: '4–6 min',
-        title: 'Firewall ACL Rule Builder',
-        blurb: 'Choose and order permit/deny rules top-down, then watch nine test packets hit your ACL — implicit deny included.',
-        icon: '<svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="9" y1="10" x2="15" y2="10"/><line x1="9" y1="14" x2="13" y2="14"/></svg>'
-      },
-      {
-        id: 'cli', domain: '5.0 Troubleshooting', mins: '5–8 min',
-        title: 'CLI Troubleshooting Terminal',
-        blurb: 'Four help-desk tickets. Run ipconfig, ping, tracert, nslookup, show vlan, show interfaces and more to find the root cause.',
-        icon: '<svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>'
-      }
-    ];
 
     const PBQ_IMPL = {};
     let activePbq = null;
@@ -4933,24 +5323,28 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       const r = PBQ_IMPL[activePbq].grade();
       if (!r) return;
       const pct = Math.round((r.score / r.max) * 100);
+      logActivity(1);
       state.pbqBest = state.pbqBest || {};
       if (activePbq !== 'cli') state.pbqBest[activePbq] = Math.max(state.pbqBest[activePbq] || 0, pct);
+      if (sim && sim.phase === 'pbq') {
+        // Exam conditions: no feedback until the end
+        sim.scores.push({ id: activePbq, pct });
+        saveState();
+        simNextPbq();
+        return;
+      }
       saveState();
       const pass = pct >= 80;
+      fx(pass);
+      const meta = PBQ_LIST.find(x => x.id === activePbq);
       const res = document.getElementById('pbq-result');
-      res.innerHTML = `
-        <div class="card" style="border-color:${pass ? 'var(--accent-green-border)' : 'var(--accent-amber-border)'};">
-          <div class="card-header">
-            <div>
-              <div class="mono" style="font-size:11.5px;font-weight:700;color:${pass ? 'var(--accent-green)' : 'var(--accent-amber)'};">${pass ? 'PBQ PASSED' : 'REVIEW NEEDED'}</div>
-              <div style="font-size:24px;font-weight:800;">${r.score} / ${r.max}
-                <span class="text-secondary" style="font-size:14px;font-weight:500;">(${pct}%)</span></div>
-            </div>
-            <button class="btn btn-sm" onclick="resetPbq()">Try again</button>
-          </div>
-          ${r.html}
-        </div>
-      `;
+      res.innerHTML = resultHero({
+        kicker: pass ? 'PBQ PASSED (80%+)' : 'REVIEW NEEDED · AIM FOR 80%',
+        tone: pass ? 'good' : pct >= 50 ? 'warn' : 'bad',
+        pct, big: r.score, unit: `/ ${r.max} pts`,
+        sub: meta ? meta.title : '',
+        actions: `<button class="btn" onclick="resetPbq()">Try again</button>${pct < 100 ? `<button class="btn btn-blue" onclick="scrollToEl('pbq-res-detail')">Review misses</button>` : ''}`
+      }) + `<div class="card" id="pbq-res-detail">${r.html}</div>`;
       res.classList.remove('hidden');
       replayAnimation(res, 'view-enter');
       res.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
@@ -5032,13 +5426,22 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
             </div>
           </div>
           <div class="card">
-            <div class="card-title" style="margin-bottom:10px;">Interface configuration</div>
+            <div class="card-header" style="margin-bottom:10px;">
+              <div class="card-title">Interface configuration</div>
+              <button class="btn btn-sm" id="vlan-expand-btn" onclick="toggleAllVlanRows()">Expand all</button>
+            </div>
             ${VLAN_PORTS.map((p, i) => `
-              <div class="port-row" id="vr-${i}">
-                <div class="port-head"><span class="port-tag">${p.port}</span><strong style="font-size:14px;">${p.dev}</strong></div>
-                <div class="port-note">${p.note}</div>
-                <div class="cfg-grid">
-                  ${sel(i, 'mode')}${sel(i, 'data')}${sel(i, 'voice')}${sel(i, 'native')}${sel(i, 'allowed')}
+              <div class="port-row ${i === 0 ? 'open' : ''}" id="vr-${i}">
+                <button class="port-sum" onclick="toggleVlanRow(${i})" aria-expanded="${i === 0}" aria-controls="vb-${i}">
+                  <span class="port-tag">${p.port}</span>
+                  <span class="port-sum-main"><strong>${p.dev}</strong><span class="port-sum-cfg unset" id="vs-${i}">Not configured · tap to edit</span></span>
+                  <svg class="chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="port-body" id="vb-${i}">
+                  <div class="port-note">${p.note}</div>
+                  <div class="cfg-grid">
+                    ${sel(i, 'mode')}${sel(i, 'data')}${sel(i, 'voice')}${sel(i, 'native')}${sel(i, 'allowed')}
+                  </div>
                 </div>
               </div>
             `).join('')}
@@ -5062,6 +5465,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
           const row = document.getElementById(`vr-${i}`);
           row.classList.toggle('ok', got === keys.length);
           row.classList.toggle('bad', got !== keys.length);
+          if (got !== keys.length) toggleVlanRow(i, true);
           return `<tr><td class="mono text-blue">${p.port}</td><td class="mono" style="color:${got === keys.length ? 'var(--accent-green)' : 'var(--accent-red)'};">${got}/${keys.length}</td><td>${p.why}</td></tr>`;
         }).join('');
         return {
@@ -5070,6 +5474,34 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         };
       }
     };
+
+    function vlanSummary(c) {
+      if (c.mode === 'access') return `Access · VLAN ${c.data || '?'}${c.voice !== 'none' ? ` + voice ${c.voice}` : ''}`;
+      if (c.mode === 'trunk') return `Trunk · native ${c.native || '?'} · allowed ${c.allowed || '?'}`;
+      if (c.mode === 'disabled') return 'Shutdown · VLAN 999';
+      return '';
+    }
+
+    function toggleVlanRow(i, force) {
+      const row = document.getElementById(`vr-${i}`);
+      const open = force === undefined ? !row.classList.contains('open') : force;
+      row.classList.toggle('open', open);
+      row.querySelector('.port-sum').setAttribute('aria-expanded', open ? 'true' : 'false');
+      syncVlanExpandBtn();
+    }
+
+    function toggleAllVlanRows() {
+      const rows = VLAN_PORTS.map((_, i) => document.getElementById(`vr-${i}`));
+      const openAll = rows.some(r => !r.classList.contains('open'));
+      rows.forEach((_, i) => toggleVlanRow(i, openAll));
+    }
+
+    function syncVlanExpandBtn() {
+      const btn = document.getElementById('vlan-expand-btn');
+      if (!btn) return;
+      const allOpen = VLAN_PORTS.every((_, i) => document.getElementById(`vr-${i}`).classList.contains('open'));
+      btn.textContent = allOpen ? 'Collapse all' : 'Expand all';
+    }
 
     function setVlanField(i, field, value) {
       vlanCfg[i][field] = value;
@@ -5123,6 +5555,13 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       });
       const pre = document.getElementById('vlan-config');
       if (pre) pre.textContent = lines.join('\n');
+      vlanCfg.forEach((c, i) => {
+        const el = document.getElementById(`vs-${i}`);
+        if (!el) return;
+        const sum = vlanSummary(c);
+        el.textContent = sum || 'Not configured · tap to edit';
+        el.classList.toggle('unset', !sum);
+      });
     }
 
     /* ---------- PBQ 2: CABLE & CONNECTOR TRIAGE ---------- */
@@ -5629,11 +6068,22 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
             e.target.value = cliHist[cliHistPos] || '';
           }
         });
+        const term = document.querySelector('#pbq-body .term');
+        document.getElementById('term-input').addEventListener('focus', () => {
+          // Keep the prompt visible above the on-screen keyboard
+          setTimeout(() => term.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'end' }), 320);
+        });
         setCliDevice(0);
       },
       grade() {
         const sc = CLI_SCENARIOS[cliIdx];
-        if (cliChoice === undefined) { showToast('Pick a root cause first.'); return null; }
+        if (cliChoice === undefined) {
+          const box = document.getElementById('cli-opt-0').parentElement;
+          box.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
+          replayAnimation(box, 'pd-flash-bad');
+          showToast('Pick a root cause first.');
+          return null;
+        }
         const ok = cliChoice === sc.ans;
         sc.opts.forEach((_, i) => {
           const b = document.getElementById(`cli-opt-${i}`);
@@ -5763,25 +6213,6 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
     /* ==========================================================================
        13. 60-SECOND PORT & PROTOCOL DRILL (REVIEW TAB)
        ========================================================================== */
-    const PORT_DATA = [
-      { name: 'FTP', full: 'File Transfer Protocol', port: '20/21', tr: 'TCP', sec: 'Cleartext', note: '20 = data, 21 = control.' },
-      { name: 'SSH', full: 'Secure Shell · SCP · SFTP', port: '22', tr: 'TCP', sec: 'Encrypted' },
-      { name: 'Telnet', full: 'Remote terminal', port: '23', tr: 'TCP', sec: 'Cleartext' },
-      { name: 'SMTP', full: 'Simple Mail Transfer Protocol', port: '25', tr: 'TCP', sec: 'Cleartext', note: '587 = submission with STARTTLS.' },
-      { name: 'DNS', full: 'Domain Name System', port: '53', tr: 'TCP/UDP', sec: 'Cleartext', note: 'UDP for queries, TCP for zone transfers.' },
-      { name: 'DHCP', full: 'Dynamic Host Configuration', port: '67/68', tr: 'UDP', sec: 'Cleartext', note: '67 = server, 68 = client.' },
-      { name: 'TFTP', full: 'Trivial File Transfer', port: '69', tr: 'UDP', sec: 'Cleartext' },
-      { name: 'HTTP', full: 'Hypertext Transfer Protocol', port: '80', tr: 'TCP', sec: 'Cleartext' },
-      { name: 'NTP', full: 'Network Time Protocol', port: '123', tr: 'UDP', sec: 'Cleartext' },
-      { name: 'SNMP', full: 'Simple Network Mgmt Protocol', port: '161/162', tr: 'UDP', sec: 'Cleartext', note: '161 = polling, 162 = traps. v1/v2c are cleartext; only SNMPv3 authPriv encrypts.' },
-      { name: 'LDAP', full: 'Directory queries', port: '389', tr: 'TCP', sec: 'Cleartext' },
-      { name: 'HTTPS', full: 'HTTP over TLS', port: '443', tr: 'TCP', sec: 'Encrypted' },
-      { name: 'SMB', full: 'Windows file sharing', port: '445', tr: 'TCP', sec: 'Cleartext', note: 'Treat SMB as unencrypted for the exam.' },
-      { name: 'Syslog', full: 'Centralized logging', port: '514', tr: 'UDP', sec: 'Cleartext', note: 'Syslog over TLS uses TCP 6514.' },
-      { name: 'LDAPS', full: 'LDAP over TLS', port: '636', tr: 'TCP', sec: 'Encrypted' },
-      { name: 'RDP', full: 'Remote Desktop Protocol', port: '3389', tr: 'TCP/UDP', accept: ['TCP', 'TCP/UDP'], sec: 'Encrypted', note: 'TCP 3389 (UDP 3389 also used), TLS-encrypted.' },
-      { name: 'VXLAN', full: 'Virtual Extensible LAN', port: '4789', tr: 'UDP', sec: 'Cleartext', note: 'VXLAN encapsulates. It does not encrypt.' }
-    ];
     const PD_SECONDS = 60;
     let pd = null;
 
@@ -5799,26 +6230,40 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       renderPortDrillHome();
     }
 
+    function setPdDeck(ext) {
+      state.portDrillExt = ext;
+      saveState();
+      renderPortDrillHome();
+    }
+
     function renderPortDrillHome() {
       const s = portDrillState();
       const mode = state.portDrillMode || 'name';
-      const missed = Object.entries(s.misses).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
+      const pool = portPool();
+      const missed = Object.entries(s.misses).filter(([n, c]) => c > 0 && pool.some(p => p.name === n)).sort((a, b) => b[1] - a[1]);
+      const due = duePorts().filter(n => pool.some(p => p.name === n));
+      const coreN = PORT_DATA.filter(p => !p.ext).length;
       document.getElementById('review-ports-view').innerHTML = `
         <div class="card pd-hero">
           <div class="pbq-kicker" style="color:var(--accent-blue);">60-SECOND DRILL</div>
           <div class="upnext-title" style="margin:4px 0 6px;">Port &amp; Protocol Speed Match</div>
-          <p class="text-secondary" style="font-size:13px;max-width:440px;margin:0 auto;">For each prompt, tap the matching ${mode === 'name' ? 'port' : 'protocol'}, its transport (TCP/UDP) and whether it's cleartext or encrypted. All three must be right to score.</p>
+          <p class="text-secondary" style="font-size:13px;max-width:440px;margin:0 auto;">For each prompt, tap the matching ${mode === 'name' ? 'port' : 'protocol'}, its transport (TCP/UDP) and whether it's cleartext or encrypted. All three must be right to score. Misses show a memory hook.</p>
           <div class="segmented-control" style="max-width:380px;margin:16px auto 0;">
             <button class="seg-btn ${mode === 'name' ? 'active' : ''}" onclick="setPdMode('name')">Protocol → Port</button>
             <button class="seg-btn ${mode === 'port' ? 'active' : ''}" onclick="setPdMode('port')">Port → Protocol</button>
           </div>
+          <div class="segmented-control" style="max-width:380px;margin:8px auto 0;">
+            <button class="seg-btn ${!state.portDrillExt ? 'active' : ''}" onclick="setPdDeck(false)">Core ${coreN}</button>
+            <button class="seg-btn ${state.portDrillExt ? 'active' : ''}" onclick="setPdDeck(true)">Core + extended (${PORT_DATA.length})</button>
+          </div>
           <div class="pd-statrow">
             <div class="kpi-box"><div class="kpi-label">Best (this mode)</div><div class="kpi-val">${s.best[mode] || 0}</div></div>
             <div class="kpi-box"><div class="kpi-label">Rounds played</div><div class="kpi-val">${s.rounds}</div></div>
-            <div class="kpi-box"><div class="kpi-label">Ports in deck</div><div class="kpi-val">${PORT_DATA.length}</div></div>
+            <div class="kpi-box"><div class="kpi-label">Ports in deck</div><div class="kpi-val">${pool.length}</div></div>
           </div>
-          <button class="btn btn-blue btn-full" style="min-height:48px;font-size:15px;" onclick="startPortDrill(false)">Start 60-second round</button>
-          ${missed.length ? `<button class="btn btn-full" style="margin-top:8px;" onclick="startPortDrill(true)">Drill my misses only (${missed.length})</button>` : ''}
+          <button class="btn btn-blue btn-full" style="min-height:48px;font-size:15px;" onclick="startPortDrill('all')">Start 60-second round</button>
+          ${due.length ? `<button class="btn btn-full" style="margin-top:8px;" onclick="startPortDrill('due')">Review due ports (${due.length})</button>` : ''}
+          ${missed.length ? `<button class="btn btn-full" style="margin-top:8px;" onclick="startPortDrill('missed')">Drill my misses only (${missed.length})</button>` : ''}
         </div>
         ${missed.length ? `
           <div class="card">
@@ -5833,23 +6278,33 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       `;
     }
 
-    function startPortDrill(missedOnly) {
+    function startPortDrill(kind) {
       stopPortDrill(false);
+      if (kind === true) kind = 'missed';
+      if (kind !== 'missed' && kind !== 'due') kind = 'all';
       const s = portDrillState();
-      let pool = missedOnly ? PORT_DATA.filter(p => (s.misses[p.name] || 0) > 0) : PORT_DATA;
-      if (pool.length < 2) pool = PORT_DATA;
+      const base = portPool();
+      let pool = base;
+      if (kind === 'missed') pool = base.filter(p => (s.misses[p.name] || 0) > 0);
+      if (kind === 'due') { const due = duePorts(); pool = PORT_DATA.filter(p => due.includes(p.name)); }
+      if (pool.length < 1) { pool = base; kind = 'all'; }
       pd = {
-        mode: state.portDrillMode || 'name', pool, missedOnly, item: null, sel: {},
+        mode: state.portDrillMode || 'name', pool, kind, item: null, sel: {},
         score: 0, answered: 0, streak: 0, bestStreak: 0, results: [], locked: false,
         endAt: Date.now() + PD_SECONDS * 1000, timer: null
       };
+      focusPeek = false;
       nextPdItem();
       pd.timer = setInterval(tickPd, 100);
+      updateFocusMode();
     }
 
     function stopPortDrill(render) {
+      const hadAnswers = pd && pd.answered > 0;
       if (pd && pd.timer) clearInterval(pd.timer);
       pd = null;
+      if (hadAnswers) saveState();
+      updateFocusMode();
       if (render) renderPortDrillHome();
     }
 
@@ -5859,7 +6314,8 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       do { item = pd.pool[Math.floor(Math.random() * pd.pool.length)]; }
       while (pd.pool.length > 1 && pd.item && item.name === pd.item.name);
       const key = pd.mode === 'name' ? 'port' : 'name';
-      const others = shuffle(PORT_DATA.filter(p => p.name !== item.name)).slice(0, 3).map(p => p[key]);
+      const distract = [...new Set(portPool().map(p => p[key]).filter(v => v !== item[key]))];
+      const others = shuffle(distract).slice(0, 3);
       pd.item = item;
       pd.choices = shuffle([item[key], ...others]);
       pd.sel = {};
@@ -5937,6 +6393,9 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         s.misses[it.name] = (s.misses[it.name] || 0) + 1;
       }
       pd.results.push({ item: it, ok });
+      srsRecord('port:' + it.name, ok);
+      logActivity(1);
+      fx(ok);
 
       document.querySelectorAll('#pd-card .pd-btn').forEach(b => {
         const g = b.dataset.g, v = b.dataset.v;
@@ -5947,7 +6406,11 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       });
       const card = document.getElementById('pd-card');
       replayAnimation(card, ok ? 'pd-flash-ok' : 'pd-flash-bad');
-      setTimeout(() => { if (pd && Date.now() < pd.endAt) nextPdItem(); }, ok ? 450 : 1400);
+      if (!ok && it.hook) {
+        const sub = card.querySelector('.pd-sub');
+        if (sub) sub.innerHTML = `<strong class="text-amber">Memory hook:</strong> ${it.hook}`;
+      }
+      setTimeout(() => { if (pd && Date.now() < pd.endAt) nextPdItem(); }, ok ? 450 : 2600);
     }
 
     function endPortDrill() {
@@ -5957,43 +6420,993 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       pd = null;
       const s = portDrillState();
       const prevBest = s.best[run.mode] || 0;
-      const newBest = !run.missedOnly && run.score > prevBest;
+      const newBest = run.kind === 'all' && run.score > prevBest;
       if (newBest) s.best[run.mode] = run.score;
       s.rounds++;
       saveState();
+      updateFocusMode();
       const acc = run.answered ? Math.round((run.score / run.answered) * 100) : 0;
       const missedItems = [...new Map(run.results.filter(r => !r.ok).map(r => [r.item.name, r.item])).values()];
-      document.getElementById('review-ports-view').innerHTML = `
-        <div class="card pd-hero">
-          <div class="pbq-kicker" style="color:${newBest ? 'var(--accent-green)' : 'var(--accent-blue)'};">${newBest ? 'NEW PERSONAL BEST' : 'ROUND COMPLETE'}</div>
-          <div class="pd-hero-num" style="margin-top:8px;">${run.score}</div>
-          <div class="text-secondary" style="font-size:13px;margin-top:6px;">correct of ${run.answered} answered · ${acc}% accuracy · best streak ${run.bestStreak}</div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;">
-            <button class="btn" onclick="renderPortDrillHome()">Done</button>
-            <button class="btn btn-blue" onclick="startPortDrill(${run.missedOnly})">Play again</button>
-          </div>
-        </div>
-        ${missedItems.length ? `
-          <div class="card">
+      document.getElementById('review-ports-view').innerHTML = resultHero({
+        kicker: newBest ? 'NEW PERSONAL BEST' : 'ROUND COMPLETE',
+        tone: acc >= 80 ? 'good' : acc >= 50 ? 'warn' : 'bad',
+        pct: acc, big: run.score, unit: 'correct',
+        sub: `${run.answered} answered · ${acc}% accuracy · best streak ${run.bestStreak}`,
+        actions: `<button class="btn" onclick="renderPortDrillHome()">Done</button>
+                  <button class="btn btn-blue" onclick="startPortDrill('${run.kind}')">Play again</button>
+                  ${missedItems.length ? `<button class="btn" onclick="scrollToEl('pd-misses')">Review misses</button>` : ''}`
+      }) + (missedItems.length ? `
+          <div class="card" id="pd-misses">
             <div class="card-title" style="margin-bottom:10px;">Review your misses</div>
             <div class="table-wrap" style="margin:0;">
               <table class="clean-table">
                 <thead><tr><th>Protocol</th><th>Port</th><th>Transport</th><th>Security</th></tr></thead>
                 <tbody>${missedItems.map(p => `
                   <tr>
-                    <td><strong>${p.name}</strong>${p.note ? `<div class="text-secondary" style="font-size:11.5px;">${p.note}</div>` : ''}</td>
+                    <td><strong>${p.name}</strong>${p.hook ? `<div class="text-secondary" style="font-size:11.5px;">${p.hook}</div>` : ''}</td>
                     <td class="mono text-blue">${p.port}</td>
                     <td class="mono">${p.tr}</td>
                     <td class="${p.sec === 'Encrypted' ? 'text-green' : 'text-amber'}">${p.sec}</td>
                   </tr>`).join('')}</tbody>
               </table>
             </div>
-          </div>` : ''}
-      `;
+          </div>` : '');
     }
 
     /* ==========================================================================
-       14. KEYBOARD SHORTCUTS
+       14. STUDY ACTIVITY, SPACED REPETITION, FEEDBACK, FOCUS MODE & RESULTS
+       ========================================================================== */
+    function dayKey(d = new Date()) {
+      const x = new Date(d);
+      return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`;
+    }
+    function addDays(n) {
+      const d = new Date();
+      d.setHours(12, 0, 0, 0);
+      d.setDate(d.getDate() + n);
+      return dayKey(d);
+    }
+    function fmtClock(sec) {
+      const s = Math.max(0, sec);
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+    function scrollToEl(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+    }
+
+    /* ---------- Activity log: questions answered + active minutes per day ---------- */
+    function todayActivity() {
+      state.activity = state.activity || {};
+      const k = dayKey();
+      return state.activity[k] || (state.activity[k] = { q: 0, m: 0 });
+    }
+    function logActivity(n = 1) {
+      if (n > 0) todayActivity().q += n;
+    }
+    let lastInteract = Date.now();
+    ['pointerdown', 'keydown', 'touchstart', 'wheel', 'scroll'].forEach(ev =>
+      window.addEventListener(ev, () => { lastInteract = Date.now(); }, { passive: true }));
+
+    function tickStudyMinute() {
+      // Counts a minute only while the app is visible and you've touched it in the last 2 minutes
+      if (document.visibilityState !== 'visible' || Date.now() - lastInteract > 120000) return;
+      todayActivity().m += 1;
+      const cut = addDays(-90);
+      Object.keys(state.activity).forEach(k => { if (k < cut) delete state.activity[k]; });
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      if (state.activeTab === 'plan') renderActivity();
+    }
+
+    /* ---------- Spaced repetition (Leitner boxes) ---------- */
+    // Miss → due again today (box 1). Correct → next box: 1, 3, 7, 14, 30 days.
+    const SRS_DAYS = [0, 1, 3, 7, 14, 30];
+    function srsRecord(key, ok) {
+      state.srs = state.srs || {};
+      const it = state.srs[key] || { box: 0 };
+      if (ok) {
+        it.box = Math.min(5, (it.box || 0) + 1);
+        it.due = addDays(SRS_DAYS[it.box]);
+      } else {
+        it.box = 1;
+        it.due = dayKey();
+      }
+      state.srs[key] = it;
+    }
+    function srsDue(prefix) {
+      const t = dayKey();
+      return Object.entries(state.srs || {})
+        .filter(([k, v]) => k.startsWith(prefix) && v && v.due && v.due <= t)
+        .map(([k]) => k.slice(prefix.length));
+    }
+    function dueQuestions() { return srsDue('q:').filter(id => QUESTION_BANK.some(q => q.id === id)); }
+    function dueCards() { return srsDue('fc:').filter(id => FLASHCARDS_DATA.some(c => c.id === id)); }
+    function duePorts() { return srsDue('port:').filter(n => PORT_DATA.some(p => p.name === n)); }
+
+    function seedSrs() {
+      // One-time migration: earlier misses become due today
+      state.srs = state.srs || {};
+      Object.keys(state.missedQuestionIds || {}).forEach(id => {
+        if (state.missedQuestionIds[id] && !state.srs['q:' + id]) state.srs['q:' + id] = { box: 1, due: dayKey() };
+      });
+      Object.entries(portDrillState().misses).forEach(([n, c]) => {
+        if (c > 0 && !state.srs['port:' + n]) state.srs['port:' + n] = { box: 1, due: dayKey() };
+      });
+    }
+
+    function startDueQuestions() {
+      switchTab('practice');
+      startExam('drill', 'DUE', 20);
+    }
+    function startDueFlashcards() {
+      switchTab('review');
+      switchReviewSubtab('fc');
+      setFcFilter('DUE');
+    }
+    function startDuePorts() {
+      switchTab('review');
+      switchReviewSubtab('ports');
+      startPortDrill('due');
+    }
+
+    function renderDueCard() {
+      const el = document.getElementById('due-card');
+      if (!el) return;
+      const q = dueQuestions(), fc = dueCards(), pt = duePorts();
+      const total = q.length + fc.length + pt.length;
+      const tracked = Object.keys(state.srs || {}).length;
+      const upcoming = Object.values(state.srs || {}).map(v => v.due).filter(d => d && d > dayKey()).sort()[0];
+      const fmtDue = d => new Date(d + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+      const row = (label, n, sub, fn, ico) => `
+        <button class="due-row" ${n ? '' : 'disabled'} onclick="${fn}">
+          <span class="due-ico">${ico}</span>
+          <span class="due-txt"><b>${label}</b><span>${sub}</span></span>
+          <span class="due-n">${n}</span>
+        </button>`;
+      el.innerHTML = `
+        <div class="card-header" style="margin-bottom:8px;">
+          <div>
+            <div class="pbq-kicker" style="color:var(--accent-blue);">SPACED REVIEW</div>
+            <div class="card-title" style="margin-top:2px;">Due today</div>
+          </div>
+          <div class="due-total ${total ? '' : 'zero'}" aria-label="${total} items due">${total}</div>
+        </div>
+        ${tracked ? `
+          ${row('Exam questions', q.length, q.length ? `Drill ${Math.min(20, q.length)} with instant feedback` : 'Nothing due', 'startDueQuestions()',
+            '<svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>')}
+          ${row('Flashcards', fc.length, fc.length ? 'Flip, then mark Mastered or Still learning' : 'Nothing due', 'startDueFlashcards()',
+            '<svg viewBox="0 0 24 24"><rect x="3" y="6" width="15" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg>')}
+          ${row('Ports & protocols', pt.length, pt.length ? '60-second round on just these' : 'Nothing due', 'startDuePorts()',
+            '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>')}
+          <p class="due-foot">${total ? 'Misses come back the same day.' : `All caught up.${upcoming ? ` Next review: ${fmtDue(upcoming)}.` : ''}`} Correct answers return after 1 → 3 → 7 → 14 → 30 days.</p>
+        ` : `
+          <p class="text-secondary" style="font-size:13px;">Answer exam questions, rate flashcards or play the port drill. Anything you miss lands here the same day, and correct answers come back on a 1 → 3 → 7 → 14 → 30-day schedule.</p>
+        `}
+      `;
+    }
+
+    /* ---------- 14-day activity chart (single series, one axis at a time) ---------- */
+    function setActivityMetric(m) {
+      state.activityMetric = m;
+      saveState();
+      renderActivity();
+    }
+
+    function niceCeil(v) {
+      const steps = [10, 20, 30, 40, 60, 90, 120, 180, 240, 300, 480, 600];
+      return steps.find(s => s >= v) || Math.ceil(v / 100) * 100;
+    }
+
+    function activityDays() {
+      const out = [];
+      for (let i = 13; i >= 0; i--) {
+        const d = new Date();
+        d.setHours(12, 0, 0, 0);
+        d.setDate(d.getDate() - i);
+        const a = (state.activity || {})[dayKey(d)] || {};
+        out.push({ d, q: a.q || 0, m: a.m || 0, today: i === 0 });
+      }
+      return out;
+    }
+
+    function studyStreak() {
+      let streak = 0;
+      for (let i = 0; i < 400; i++) {
+        const d = new Date();
+        d.setHours(12, 0, 0, 0);
+        d.setDate(d.getDate() - i);
+        const a = (state.activity || {})[dayKey(d)];
+        if (a && (a.q || a.m)) streak++;
+        else if (i === 0) continue;   // today not started yet doesn't break the streak
+        else break;
+      }
+      return streak;
+    }
+
+    function renderActivity() {
+      const el = document.getElementById('activity-card');
+      if (!el) return;
+      const metric = state.activityMetric === 'q' ? 'q' : 'm';
+      const days = activityDays();
+      const vals = days.map(x => x[metric]);
+      const yMax = niceCeil(Math.max(...vals, metric === 'm' ? 30 : 20));
+      const week = days.slice(7);
+      const wkMin = week.reduce((s, x) => s + x.m, 0);
+      const wkQ = week.reduce((s, x) => s + x.q, 0);
+      const W = 560, H = 190, L = 34, R = 6, T = 12, B = 24;
+      const pw = W - L - R, ph = H - T - B, slot = pw / days.length, bw = Math.max(6, slot - 8);
+      const y = v => T + ph - (v / yMax) * ph;
+      const ticks = [0, yMax / 2, yMax];
+      const unit = metric === 'm' ? 'min' : 'Qs';
+      const bars = days.map((x, i) => {
+        const v = x[metric];
+        if (!v) return '';
+        const h = Math.max(2, (v / yMax) * ph), bx = L + i * slot + (slot - bw) / 2, by = T + ph - h, r = Math.min(4, bw / 2, h);
+        // rounded data-end at the top, square at the baseline
+        return `<path class="act-bar" data-i="${i}" d="M${bx},${T + ph} V${by + r} Q${bx},${by} ${bx + r},${by} H${bx + bw - r} Q${bx + bw},${by} ${bx + bw},${by + r} V${T + ph} Z"/>`;
+      }).join('');
+      const empty = vals.every(v => v === 0);
+      const otherHasData = days.some(x => x[metric === 'm' ? 'q' : 'm'] > 0);
+      el.innerHTML = `
+        <div class="card-header" style="margin-bottom:0;">
+          <div>
+            <div class="pbq-kicker" style="color:var(--accent-blue);">LAST 14 DAYS</div>
+            <div class="card-title" style="margin-top:2px;">Study activity</div>
+          </div>
+          <div class="segmented-control seg-mini">
+            <button class="seg-btn ${metric === 'm' ? 'active' : ''}" onclick="setActivityMetric('m')">Minutes</button>
+            <button class="seg-btn ${metric === 'q' ? 'active' : ''}" onclick="setActivityMetric('q')">Questions</button>
+          </div>
+        </div>
+        <div class="act-tiles">
+          <div class="kpi-box"><div class="kpi-label">Minutes · 7 days</div><div class="kpi-val">${wkMin}</div></div>
+          <div class="kpi-box"><div class="kpi-label">Questions · 7 days</div><div class="kpi-val">${wkQ}</div></div>
+          <div class="kpi-box"><div class="kpi-label">Day streak</div><div class="kpi-val">${studyStreak()}</div></div>
+        </div>
+        <div class="act-plot" id="act-plot">
+          <svg class="act-svg" id="act-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${metric === 'm' ? 'Minutes studied' : 'Questions answered'} per day for the last 14 days">
+            ${ticks.map(t => `<line class="${t === 0 ? 'act-base' : 'act-grid'}" x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}"/><text class="act-ylab" x="${L - 6}" y="${y(t) + 3.5}" text-anchor="end">${Math.round(t)}</text>`).join('')}
+            ${bars}
+            ${days.map((x, i) => `<text class="act-xlab ${x.today ? 'today' : ''}" x="${L + i * slot + slot / 2}" y="${H - 7}" text-anchor="middle">${x.today ? 'Today' : (i % 2 === 1 ? x.d.getDate() : '')}</text>`).join('')}
+          </svg>
+          <div class="act-tip hidden" id="act-tip"></div>
+        </div>
+        ${empty ? `<div class="act-empty">${otherHasData
+          ? `No ${metric === 'm' ? 'minutes' : 'questions'} logged yet. Switch to ${metric === 'm' ? 'Questions' : 'Minutes'} to see your activity.`
+          : 'Minutes count while you\'re actively using the app. Questions include exams, PBQs, flashcards and drills.'}</div>` : ''}
+        <details class="act-table">
+          <summary>Show as table</summary>
+          <div class="table-wrap" style="margin:8px 0 0;">
+            <table class="clean-table">
+              <thead><tr><th>Day</th><th>Minutes</th><th>Questions</th></tr></thead>
+              <tbody>${days.slice().reverse().map(x => `<tr><td>${x.d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })}</td><td class="mono">${x.m}</td><td class="mono">${x.q}</td></tr>`).join('')}</tbody>
+            </table>
+          </div>
+        </details>
+      `;
+
+      // Hover / tap tooltip: the hit target is the whole day column, not just the bar
+      const svg = document.getElementById('act-svg'), tip = document.getElementById('act-tip'), plot = document.getElementById('act-plot');
+      const show = e => {
+        const rect = svg.getBoundingClientRect();
+        const sx = (e.clientX - rect.left) * (W / rect.width);
+        const i = Math.floor((sx - L) / slot);
+        if (i < 0 || i >= days.length) { hide(); return; }
+        const x = days[i];
+        svg.classList.add('hovering');
+        svg.querySelectorAll('.act-bar').forEach(b => b.classList.toggle('on', Number(b.dataset.i) === i));
+        tip.innerHTML = `<b>${x.today ? 'Today' : x.d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })}</b>${x.m} min · ${x.q} question${x.q === 1 ? '' : 's'}`;
+        tip.classList.remove('hidden');
+        const px = ((L + i * slot + slot / 2) / W) * rect.width;
+        const py = (y(x[metric]) / H) * rect.height - 8;
+        tip.style.left = `${Math.min(Math.max(px, 70), rect.width - 70)}px`;
+        tip.style.top = `${Math.max(py, 30)}px`;
+      };
+      const hide = () => {
+        svg.classList.remove('hovering');
+        svg.querySelectorAll('.act-bar.on').forEach(b => b.classList.remove('on'));
+        tip.classList.add('hidden');
+      };
+      svg.addEventListener('pointermove', show);
+      svg.addEventListener('pointerdown', show);
+      plot.addEventListener('pointerleave', hide);
+    }
+
+    /* ---------- Sound & haptic feedback (off by default) ---------- */
+    let fxCtx = null;
+    function fx(ok) {
+      if (!state.feedbackFx) return;
+      try { if (navigator.vibrate) navigator.vibrate(ok ? 12 : [25, 40, 25]); } catch (e) {}
+      try {
+        fxCtx = fxCtx || new (window.AudioContext || window.webkitAudioContext)();
+        const o = fxCtx.createOscillator(), g = fxCtx.createGain(), t = fxCtx.currentTime;
+        o.type = ok ? 'sine' : 'triangle';
+        o.frequency.setValueAtTime(ok ? 880 : 196, t);
+        if (ok) o.frequency.exponentialRampToValueAtTime(1320, t + 0.08);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.12, t + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + (ok ? 0.14 : 0.24));
+        o.connect(g).connect(fxCtx.destination);
+        o.start(t);
+        o.stop(t + 0.26);
+      } catch (e) {}
+    }
+    function toggleFxPref() {
+      state.feedbackFx = !state.feedbackFx;
+      saveState();
+      syncSettingsUI();
+      if (state.feedbackFx) fx(true);
+      showToast(state.feedbackFx ? 'Sound & haptics on' : 'Sound & haptics off');
+    }
+
+    /* ---------- Focus mode: hide header + tab bar during timed work ---------- */
+    let focusPeek = false;
+    function updateFocusMode() {
+      const examOn = !!activeExam && state.activeTab === 'practice';
+      const simOn = !!sim && state.activeTab === 'practice';
+      const pdOn = typeof pd !== 'undefined' && !!pd && state.activeTab === 'review';
+      const on = state.focusMode !== false && !focusPeek && (examOn || simOn || pdOn);
+      document.documentElement.classList.toggle('focus-mode', on);
+      const btn = document.getElementById('focus-exit');
+      if (btn) btn.classList.toggle('hidden', !on);
+    }
+    function peekChrome() {
+      focusPeek = true;
+      updateFocusMode();
+      showToast('Menus shown. Focus mode returns on your next round.');
+    }
+    function toggleFocusPref() {
+      state.focusMode = state.focusMode === false;
+      saveState();
+      syncSettingsUI();
+      updateFocusMode();
+      showToast(state.focusMode !== false ? 'Focus mode on' : 'Focus mode off');
+    }
+
+    /* ---------- One results layout for exams, PBQs and the port drill ---------- */
+    function resultHero({ kicker, tone, pct, big, unit, sub, actions }) {
+      const r = 34, c = +(2 * Math.PI * r).toFixed(2);
+      const p = Math.max(0, Math.min(100, pct));
+      const off = +(c * (1 - p / 100)).toFixed(2);
+      const col = tone === 'good' ? 'var(--accent-green)' : tone === 'warn' ? 'var(--accent-amber)' : 'var(--accent-red)';
+      const border = tone === 'good' ? 'var(--accent-green-border)' : tone === 'warn' ? 'var(--accent-amber-border)' : 'var(--accent-red-border)';
+      const icon = tone === 'good' ? '✓' : tone === 'warn' ? '!' : '✕';
+      return `
+        <div class="card res-hero" style="border-color:${border};">
+          <div class="res-top">
+            <svg class="res-ring" viewBox="0 0 84 84" aria-hidden="true">
+              <circle cx="42" cy="42" r="${r}" class="res-track"/>
+              <circle cx="42" cy="42" r="${r}" class="res-arc" style="stroke:${col};stroke-dasharray:${c};stroke-dashoffset:${off};--c:${c};--off:${off};"/>
+              <text x="42" y="48" text-anchor="middle" class="res-pct">${Math.round(p)}%</text>
+            </svg>
+            <div class="res-main">
+              <div class="res-kicker" style="color:${col};">${icon} ${kicker}</div>
+              <div class="res-big">${big}${unit ? ` <span>${unit}</span>` : ''}</div>
+              <div class="res-sub">${sub}</div>
+            </div>
+          </div>
+          <div class="res-actions">${actions}</div>
+        </div>`;
+    }
+
+    function setReviewFilter(onlyMiss) {
+      const list = document.getElementById('rv-list');
+      if (!list) return;
+      list.classList.toggle('only-miss', onlyMiss);
+      document.getElementById('rv-all').classList.toggle('active', !onlyMiss);
+      document.getElementById('rv-miss').classList.toggle('active', onlyMiss);
+    }
+    function reviewExamMisses() {
+      setReviewFilter(true);
+      scrollToEl('res-review');
+    }
+
+    /* ---------- Backup: copy / paste works even where downloads are blocked ---------- */
+    function cloneDefaults() { return JSON.parse(JSON.stringify(DEFAULT_STATE)); }
+
+    function applyImportedState(parsed) {
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('bad backup');
+      const def = cloneDefaults();
+      state = { ...def, ...parsed, domainScores: { ...def.domainScores, ...(parsed.domainScores || {}) } };
+      saveState();
+      refreshAllViews();
+      closeSettings();
+      showToast('Backup restored.');
+    }
+
+    function refreshAllViews() {
+      applyTheme(true);
+      syncSettingsUI();
+      renderRoadmap();
+      renderLessonList();
+      renderExamHistory();
+      filterFlashcards();
+      portDrillState();
+      if (!pd) renderPortDrillHome();
+      if (!activePbq) renderPbqLauncher();
+      updateReadinessMetrics();
+    }
+
+    async function copyBackup() {
+      const txt = JSON.stringify(state);
+      try {
+        await navigator.clipboard.writeText(txt);
+        showToast('Backup copied. Paste it into a note or email to keep it safe.');
+        return;
+      } catch (e) {}
+      openBackupText('copy');
+    }
+
+    function openBackupText(mode) {
+      const panel = document.getElementById('backup-text-panel');
+      const ta = document.getElementById('backup-text');
+      panel.classList.remove('hidden');
+      document.getElementById('backup-text-label').textContent = mode === 'copy'
+        ? 'Your clipboard is blocked here. Select all of this text and copy it:'
+        : 'Paste a backup you copied earlier, then tap Restore:';
+      document.getElementById('btn-restore-text').classList.toggle('hidden', mode === 'copy');
+      ta.value = mode === 'copy' ? JSON.stringify(state) : '';
+      ta.readOnly = mode === 'copy';
+      ta.focus();
+      if (mode === 'copy') ta.select();
+    }
+
+    function restoreFromText() {
+      const raw = document.getElementById('backup-text').value.trim();
+      if (!raw) { showToast('Paste your backup text first.'); return; }
+      try { applyImportedState(JSON.parse(raw)); }
+      catch (e) { showToast('That text isn\'t a valid backup.'); }
+    }
+
+    /* ==========================================================================
+       15. MORE PBQs: SUBNET PLANNER, WIRELESS PLANNER, METHODOLOGY
+       ========================================================================== */
+    /* ---------- PBQ 5: VLSM SUBNET ALLOCATION PLANNER ---------- */
+    const SUBNET_SITES = [
+      { id: 'sales', name: 'Sales', hosts: 100, prefix: 25 },
+      { id: 'eng', name: 'Engineering', hosts: 50, prefix: 26 },
+      { id: 'guest', name: 'Guest Wi-Fi', hosts: 20, prefix: 27 },
+      { id: 'mgmt', name: 'Management', hosts: 10, prefix: 28 },
+      { id: 'wan', name: 'WAN link to ISP', hosts: 2, prefix: 30 }
+    ];
+    const SUBNET_BASE = '10.20.0.';
+    let subnetSel = {};
+
+    function snSize(prefix) { return Math.pow(2, 32 - prefix); }
+    function snParse(v) {
+      const s = String(v).trim();
+      if (!/^\d{1,3}$/.test(s)) return null;
+      const n = Number(s);
+      return n >= 0 && n <= 255 ? n : null;
+    }
+    // A site's block, or null if it isn't a valid, aligned subnet inside the /24
+    function snBlock(siteId) {
+      const s = subnetSel[siteId] || {};
+      const prefix = Number(s.prefix), net = snParse(s.net);
+      if (!prefix || net === null) return null;
+      const size = snSize(prefix);
+      if (net % size !== 0 || net + size > 256) return null;
+      return { start: net, end: net + size - 1, size, prefix };
+    }
+    function snClashes() {
+      const blocks = SUBNET_SITES.map(s => [s.id, snBlock(s.id)]).filter(([, b]) => b);
+      const bad = new Set();
+      blocks.forEach(([a, x]) => blocks.forEach(([b, y]) => {
+        if (a !== b && x.start <= y.end && y.start <= x.end) { bad.add(a); bad.add(b); }
+      }));
+      return bad;
+    }
+
+    PBQ_IMPL.subnet = {
+      start() {
+        subnetSel = {};
+        SUBNET_SITES.forEach(s => { subnetSel[s.id] = { prefix: '', net: '', gw: '' }; });
+        pbqSetup(`
+          <p>Your new branch office has been assigned <strong class="mono">10.20.0.0/24</strong>. Use <strong>VLSM</strong> to give each segment the <strong>smallest subnet that fits</strong> its host count.</p>
+          <ul>
+            <li>Subnets must not overlap and must stay inside the /24.</li>
+            <li>Set each segment's default gateway to the <strong>first usable</strong> address.</li>
+            <li>Tip: allocate the largest subnet first, starting at .0.</li>
+          </ul>
+        `, `
+          <div class="card">
+            <div class="card-title" style="margin-bottom:4px;">Address map: 10.20.0.0/24</div>
+            <div class="text-secondary" style="font-size:12px;">Updates as you type. Hatched red blocks overlap.</div>
+            <div class="sn-map" id="sn-map" role="img" aria-label="Allocation map of the /24"></div>
+            <div class="sn-scale"><span>.0</span><span>.64</span><span>.128</span><span>.192</span><span>.255</span></div>
+            <div class="sn-legend" id="sn-legend"></div>
+          </div>
+          ${SUBNET_SITES.map((s, i) => `
+            <div class="card" id="sn-${s.id}">
+              <div class="port-head" style="margin-bottom:10px;">
+                <span class="sn-leg"><i style="background:var(--series-${i + 1});"></i></span>
+                <strong style="font-size:14.5px;">${s.name}</strong>
+                <span class="spec-pill">Needs <b>${s.hosts}</b> host${s.hosts === 1 ? '' : 's'}</span>
+              </div>
+              <div class="sn-fields">
+                <div>
+                  <label for="sn-net-${s.id}">Network address</label>
+                  <div class="oct-wrap"><span>${SUBNET_BASE}</span><input id="sn-net-${s.id}" inputmode="numeric" maxlength="3" autocomplete="off" oninput="setSubnetField('${s.id}', 'net', this.value)" /></div>
+                </div>
+                <div>
+                  <label for="sn-prefix-${s.id}">Prefix</label>
+                  <select id="sn-prefix-${s.id}" class="input-field" style="padding:8px;" onchange="setSubnetField('${s.id}', 'prefix', this.value)">
+                    <option value="">—</option>
+                    ${[24, 25, 26, 27, 28, 29, 30].map(p => `<option value="${p}">/${p} (${snSize(p)})</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label for="sn-gw-${s.id}">Default gateway</label>
+                  <div class="oct-wrap"><span>${SUBNET_BASE}</span><input id="sn-gw-${s.id}" inputmode="numeric" maxlength="3" autocomplete="off" oninput="setSubnetField('${s.id}', 'gw', this.value)" /></div>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        `);
+        renderSubnetMap();
+      },
+      grade() {
+        const clashes = snClashes();
+        let score = 0;
+        const rows = SUBNET_SITES.map(s => {
+          const sel = subnetSel[s.id];
+          const b = snBlock(s.id);
+          const prefixOk = Number(sel.prefix) === s.prefix;
+          const netOk = !!b && prefixOk && !clashes.has(s.id);
+          const gwOk = !!b && snParse(sel.gw) === b.start + 1;
+          const pts = (prefixOk ? 1 : 0) + (netOk ? 1 : 0) + (gwOk ? 1 : 0);
+          score += pts;
+          const issues = [];
+          if (!prefixOk) issues.push(`${s.hosts} hosts needs /${s.prefix} (${snSize(s.prefix) - 2} usable)`);
+          if (!b) issues.push('network address isn\'t on a valid boundary for that prefix');
+          else if (clashes.has(s.id)) issues.push('overlaps another subnet');
+          if (!gwOk) issues.push(b ? `gateway should be .${b.start + 1}` : 'gateway depends on a valid network');
+          document.getElementById(`sn-${s.id}`).style.borderColor = pts === 3 ? 'var(--accent-green)' : 'var(--accent-red)';
+          return `<tr><td>${s.name}</td><td class="mono" style="color:${pts === 3 ? 'var(--accent-green)' : 'var(--accent-red)'};">${pts}/3</td><td>${issues.length ? issues.join('; ') : 'Correct'}</td></tr>`;
+        }).join('');
+        let cursor = 0;
+        const model = SUBNET_SITES.map(s => {
+          const size = snSize(s.prefix), net = cursor;
+          cursor += size;
+          return `<tr><td>${s.name}</td><td class="mono">${SUBNET_BASE}${net}/${s.prefix}</td><td class="mono">.${net + 1}</td><td class="mono">.${net + 1}–.${net + size - 2}</td><td class="mono">.${net + size - 1}</td></tr>`;
+        }).join('');
+        return {
+          score, max: SUBNET_SITES.length * 3,
+          html: `
+            <div class="table-wrap" style="margin:0 0 12px;"><table class="clean-table"><thead><tr><th>Segment</th><th>Pts</th><th>Notes</th></tr></thead><tbody>${rows}</tbody></table></div>
+            <div class="card-title" style="font-size:14px;margin-bottom:8px;">Model answer (largest first)</div>
+            <div class="table-wrap" style="margin:0 0 10px;"><table class="clean-table"><thead><tr><th>Segment</th><th>Subnet</th><th>Gateway</th><th>Usable</th><th>Broadcast</th></tr></thead><tbody>${model}</tbody></table></div>
+            <p class="text-secondary" style="font-size:12px;">Any other non-overlapping placement with the right prefixes also earns full credit. Usable hosts = 2<sup>host bits</sup> − 2. Scoring: 1 point each for prefix, network and gateway.</p>
+          `
+        };
+      }
+    };
+
+    function setSubnetField(id, field, val) {
+      subnetSel[id][field] = val;
+      document.getElementById(`sn-${id}`).style.borderColor = '';
+      renderSubnetMap();
+    }
+
+    function renderSubnetMap() {
+      const map = document.getElementById('sn-map');
+      if (!map) return;
+      const clashes = snClashes();
+      map.innerHTML = SUBNET_SITES.map((s, i) => {
+        const b = snBlock(s.id);
+        if (!b) return '';
+        return `<div class="sn-seg ${clashes.has(s.id) ? 'clash' : ''}" style="left:${(b.start / 256) * 100}%;width:${(b.size / 256) * 100}%;background-color:var(--series-${i + 1});" title="${s.name}"></div>`;
+      }).join('');
+      document.getElementById('sn-legend').innerHTML = SUBNET_SITES.map((s, i) => {
+        const b = snBlock(s.id);
+        const sel = subnetSel[s.id];
+        let txt;
+        if (b) {
+          const fits = b.size - 2 >= s.hosts;
+          txt = `<span class="mono">.${b.start}–.${b.end}</span> · ${b.size - 2} usable ${fits ? '' : '<span class="text-red">· too small</span>'}${clashes.has(s.id) ? ' <span class="text-red">· overlap</span>' : ''}`;
+        } else if (sel.prefix && sel.net !== '') {
+          txt = '<span class="text-red">not a valid network for that prefix</span>';
+        } else {
+          txt = '<span class="text-secondary">not placed yet</span>';
+        }
+        return `<div class="sn-leg"><i style="background:var(--series-${i + 1});"></i><strong>${s.name}</strong> ${txt}</div>`;
+      }).join('');
+    }
+
+    /* ---------- PBQ 6: WIRELESS CHANNEL PLANNER ---------- */
+    const WIFI_APS = [
+      { id: 'ap1', name: 'AP-1', room: 'Lobby', x: 140, y: 115 },
+      { id: 'ap2', name: 'AP-2', room: 'Open office', x: 330, y: 115 },
+      { id: 'ap3', name: 'AP-3', room: 'Conference', x: 235, y: 225 }
+    ];
+    const WIFI_OPTS = {
+      ch24: [['1', 'Ch 1'], ['3', 'Ch 3'], ['6', 'Ch 6'], ['9', 'Ch 9'], ['11', 'Ch 11']],
+      ch5: [['36', 'Ch 36'], ['44', 'Ch 44'], ['52', 'Ch 52 (DFS)'], ['100', 'Ch 100 (DFS)'], ['149', 'Ch 149'], ['157', 'Ch 157']],
+      width: [['20', '20 MHz'], ['40', '40 MHz'], ['80', '80 MHz']]
+    };
+    const WIFI_FIELD_LABELS = { ch24: '2.4 GHz channel', ch5: '5 GHz primary channel', width: '5 GHz channel width' };
+    const WIFI_GLOBAL = {
+      sec: { label: 'CORP SSID security', opts: [['wpa2p', 'WPA2-Personal (PSK)'], ['wpa3p', 'WPA3-Personal (SAE)'], ['wpa3e', 'WPA3-Enterprise (802.1X)'], ['open', 'Open + captive portal']], ans: 'wpa3e' },
+      guest: { label: 'GUEST SSID maps to', opts: [['10', 'VLAN 10 · Corp data'], ['30', 'VLAN 30 · Guest, internet only'], ['1', 'VLAN 1 · Default']], ans: '30' }
+    };
+    let wifiSel = {};
+
+    // 20 MHz channels a radio occupies at a given width
+    function wifi5Set(ch, width) {
+      const c = Number(ch), w = Number(width) || 20;
+      if (!c) return [];
+      if (w === 20) return [c];
+      const span = w === 40 ? 2 : 4;
+      const groups = [36, 52, 100, 132, 149];
+      let base = groups.filter(g => g <= c).pop();
+      const idx = Math.floor((c - base) / (4 * span));
+      const start = base + idx * 4 * span;
+      return Array.from({ length: span }, (_, k) => start + 4 * k);
+    }
+    const wifiIsDfs = set => set.some(c => c >= 52 && c <= 144);
+    const WIFI_NEIGHBOR = [36, 40];
+
+    function wifiCheck() {
+      const res = {};
+      WIFI_APS.forEach(ap => {
+        const s = wifiSel[ap.id];
+        const c24 = Number(s.ch24);
+        const clash24 = WIFI_APS.some(o => o.id !== ap.id && wifiSel[o.id].ch24 && Math.abs(Number(wifiSel[o.id].ch24) - c24) < 5);
+        const set = wifi5Set(s.ch5, s.width);
+        const clash5 = WIFI_APS.some(o => o.id !== ap.id && wifi5Set(wifiSel[o.id].ch5, wifiSel[o.id].width).some(c => set.includes(c)));
+        res[ap.id] = {
+          ch24: !!c24 && [1, 6, 11].includes(c24) && !clash24,
+          ch5: set.length > 0 && !wifiIsDfs(set) && !set.some(c => WIFI_NEIGHBOR.includes(c)) && !clash5,
+          width: s.width === '40',
+          clash24, clash5, set
+        };
+      });
+      return res;
+    }
+
+    PBQ_IMPL.wifi = {
+      start() {
+        wifiSel = { sec: '', guest: '' };
+        WIFI_APS.forEach(ap => { wifiSel[ap.id] = { ch24: '', ch5: '', width: '' }; });
+        const chips = (group, field, opts) => `
+          <div class="chip-group" role="radiogroup">
+            ${opts.map(([v, t]) => `<button class="opt-chip" role="radio" aria-checked="false" data-g="${group}" data-f="${field}" data-v="${v}" onclick="pickWifi('${group}', '${field}', '${v}')">${t}</button>`).join('')}
+          </div>`;
+        pbqSetup(`
+          <p>Three dual-band APs cover one floor, and <strong>every AP's cell overlaps the other two</strong>. Configure each radio and the SSIDs.</p>
+          <p><strong>Site survey findings:</strong></p>
+          <ul>
+            <li>The neighboring tenant's APs sit on 5 GHz <strong>channels 36 and 40</strong> at -52 dBm.</li>
+            <li>The building is near an airport. Weather radar forced <strong>DFS</strong> channel changes (and dropped calls) last year, so avoid channels 52–144.</li>
+            <li>Use the <strong>widest 5 GHz channel</strong> that still gives every AP its own non-overlapping block.</li>
+            <li>CORP needs per-user credentials from RADIUS. GUEST must never reach internal subnets.</li>
+          </ul>
+        `, `
+          <div class="card">
+            <svg class="diagram" viewBox="0 0 470 300" role="img" aria-label="Floor plan with three overlapping AP cells">
+              <rect class="wf-room" x="10" y="10" width="450" height="280" rx="10"/>
+              <line class="wf-room" x1="235" y1="10" x2="235" y2="170"/>
+              <line class="wf-room" x1="10" y1="170" x2="460" y2="170"/>
+              <text class="wf-room-t" x="22" y="28">LOBBY</text>
+              <text class="wf-room-t" x="247" y="28">OPEN OFFICE</text>
+              <text class="wf-room-t" x="22" y="188">CONFERENCE</text>
+              <g id="wf-cells"></g>
+              <g id="wf-cci"></g>
+              ${WIFI_APS.map(ap => `
+                <circle class="wf-ap" cx="${ap.x}" cy="${ap.y}" r="13"/>
+                <text class="dg-text" x="${ap.x}" y="${ap.y + 4.5}" text-anchor="middle" style="font-size:10px;">${ap.name.slice(3)}</text>
+                <text class="dg-sub" id="wf-lab-${ap.id}" x="${ap.x}" y="${ap.y + 32}" text-anchor="middle"></text>
+              `).join('')}
+            </svg>
+            <div class="legend">
+              <span><i style="background:var(--accent-green)"></i>Clean channel plan</span>
+              <span><i style="background:var(--accent-red)"></i>Co-channel / overlap</span>
+              <span><i style="background:var(--text-muted)"></i>Not set</span>
+            </div>
+          </div>
+          ${WIFI_APS.map(ap => `
+            <div class="card" id="wf-card-${ap.id}">
+              <div class="port-head" style="margin-bottom:10px;"><span class="port-tag">${ap.name}</span><strong style="font-size:14.5px;">${ap.room}</strong></div>
+              ${Object.keys(WIFI_OPTS).map(f => `<div class="chip-label">${WIFI_FIELD_LABELS[f]}</div>${chips(ap.id, f, WIFI_OPTS[f])}`).join('')}
+            </div>
+          `).join('')}
+          <div class="card" id="wf-card-global">
+            <div class="card-title" style="margin-bottom:10px;">SSIDs</div>
+            ${Object.entries(WIFI_GLOBAL).map(([k, g]) => `<div class="chip-label">${g.label}</div>${chips('global', k, g.opts)}`).join('')}
+          </div>
+        `);
+        renderWifiPlan();
+      },
+      grade() {
+        const chk = wifiCheck();
+        let score = 0;
+        const rows = WIFI_APS.map(ap => {
+          const c = chk[ap.id], s = wifiSel[ap.id];
+          const pts = (c.ch24 ? 1 : 0) + (c.ch5 ? 1 : 0) + (c.width ? 1 : 0);
+          score += pts;
+          markWifiChips(ap.id, { ch24: c.ch24, ch5: c.ch5, width: c.width });
+          const notes = [];
+          if (!c.ch24) notes.push(!s.ch24 ? '2.4 GHz not set' : ![1, 6, 11].includes(Number(s.ch24)) ? `ch ${s.ch24} overlaps 1/6/11` : '2.4 GHz overlaps another AP');
+          if (!c.ch5) notes.push(!s.ch5 ? '5 GHz not set' : wifiIsDfs(c.set) ? 'DFS channel' : c.set.some(x => WIFI_NEIGHBOR.includes(x)) ? 'collides with neighbor on 36/40' : '5 GHz overlaps another AP');
+          if (!c.width) notes.push(s.width === '80' ? '80 MHz leaves only one clean non-DFS block for three APs' : s.width === '20' ? '20 MHz works but wastes available throughput' : 'width not set');
+          return `<tr><td class="mono text-blue">${ap.name}</td><td class="mono" style="color:${pts === 3 ? 'var(--accent-green)' : 'var(--accent-red)'};">${pts}/3</td><td>${notes.length ? notes.join('; ') : 'Correct'}</td></tr>`;
+        }).join('');
+        const g = {};
+        Object.entries(WIFI_GLOBAL).forEach(([k, def]) => {
+          g[k] = wifiSel[k] === def.ans;
+          if (g[k]) score++;
+        });
+        markWifiChips('global', g);
+        return {
+          score, max: WIFI_APS.length * 3 + 2,
+          html: `
+            <div class="table-wrap" style="margin:0 0 10px;"><table class="clean-table"><thead><tr><th>AP</th><th>Pts</th><th>Notes</th></tr></thead><tbody>${rows}
+              <tr><td>CORP</td><td class="mono" style="color:${g.sec ? 'var(--accent-green)' : 'var(--accent-red)'};">${g.sec ? 1 : 0}/1</td><td>WPA3-Enterprise authenticates each user with 802.1X/RADIUS. A shared PSK can't be revoked per user.</td></tr>
+              <tr><td>GUEST</td><td class="mono" style="color:${g.guest ? 'var(--accent-green)' : 'var(--accent-red)'};">${g.guest ? 1 : 0}/1</td><td>Guest traffic goes to an isolated VLAN 30 with internet-only ACLs, never the corp VLAN or VLAN 1.</td></tr>
+            </tbody></table></div>
+            <div class="callout-box tip" style="margin-bottom:0;"><strong>Model answer:</strong> 2.4 GHz on 1, 6 and 11 (one per AP). 5 GHz at <strong>40 MHz</strong> on 44, 149 and 157: 36/40 belongs to the neighbor, 52–144 are DFS, and at 80 MHz the only clean non-DFS block (149–161) fits one AP, not three.</div>
+          `
+        };
+      }
+    };
+
+    function pickWifi(group, field, val) {
+      if (group === 'global') wifiSel[field] = val;
+      else wifiSel[group][field] = val;
+      document.querySelectorAll(`.opt-chip[data-g="${group}"][data-f="${field}"]`).forEach(ch => {
+        const on = ch.dataset.v === val;
+        ch.classList.toggle('sel', on);
+        ch.classList.remove('good', 'wrongc');
+        ch.setAttribute('aria-checked', on ? 'true' : 'false');
+      });
+      renderWifiPlan();
+    }
+
+    function markWifiChips(group, marks) {
+      document.querySelectorAll(`.opt-chip[data-g="${group}"]`).forEach(ch => {
+        ch.classList.remove('good', 'wrongc');
+        if (ch.classList.contains('sel')) ch.classList.add(marks[ch.dataset.f] ? 'good' : 'wrongc');
+      });
+    }
+
+    function renderWifiPlan() {
+      const cells = document.getElementById('wf-cells');
+      if (!cells) return;
+      const chk = wifiCheck();
+      cells.innerHTML = WIFI_APS.map(ap => {
+        const s = wifiSel[ap.id], c = chk[ap.id];
+        const set = !!(s.ch24 || s.ch5);
+        const bad = (s.ch24 && c.clash24) || (s.ch5 && c.clash5);
+        const col = !set ? 'var(--text-muted)' : bad ? 'var(--accent-red)' : 'var(--accent-green)';
+        return `<circle class="wf-cell" cx="${ap.x}" cy="${ap.y}" r="118" style="fill:${col};stroke:${col};"/>`;
+      }).join('');
+      const lines = [];
+      WIFI_APS.forEach((a, i) => WIFI_APS.slice(i + 1).forEach(b => {
+        const sa = wifiSel[a.id], sb = wifiSel[b.id];
+        const same24 = sa.ch24 && sb.ch24 && Math.abs(Number(sa.ch24) - Number(sb.ch24)) < 5;
+        const same5 = sa.ch5 && sb.ch5 && wifi5Set(sa.ch5, sa.width).some(c => wifi5Set(sb.ch5, sb.width).includes(c));
+        if (same24 || same5) {
+          const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+          lines.push(`<line class="wf-cci" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}"/><text class="wf-cci-t" x="${mx}" y="${my - 6}" text-anchor="middle">CCI ${[same24 ? '2.4' : '', same5 ? '5' : ''].filter(Boolean).join(' + ')}</text>`);
+        }
+      }));
+      document.getElementById('wf-cci').innerHTML = lines.join('');
+      WIFI_APS.forEach(ap => {
+        const s = wifiSel[ap.id];
+        document.getElementById(`wf-lab-${ap.id}`).textContent =
+          `${s.ch24 ? `2.4:${s.ch24}` : '2.4:—'}  ${s.ch5 ? `5:${s.ch5}${s.width ? `/${s.width}` : ''}` : '5:—'}`;
+      });
+    }
+
+    /* ---------- PBQ 7: TROUBLESHOOTING METHODOLOGY ---------- */
+    const METHOD_STEPS = [
+      'Identify the problem: gather information, question users, identify symptoms, determine if anything changed, duplicate the problem',
+      'Establish a theory of probable cause: question the obvious, work top-to-bottom or bottom-to-top through the OSI model, divide and conquer',
+      'Test the theory to determine the cause: if confirmed, decide next steps; if not, establish a new theory or escalate',
+      'Establish a plan of action to resolve the problem and identify potential effects',
+      'Implement the solution or escalate as necessary',
+      'Verify full system functionality and implement preventive measures if applicable',
+      'Document findings, actions, outcomes and lessons learned'
+    ];
+    const METHOD_SHORT = ['1 · Identify', '2 · Theory', '3 · Test', '4 · Plan', '5 · Implement', '6 · Verify', '7 · Document'];
+    const METHOD_ACTIONS = [
+      { t: 'Ask the user whether anything changed since it last worked.', step: 0 },
+      { t: 'Suspect the switch port and work bottom-up through the OSI model.', step: 1 },
+      { t: 'Swap in a known-good patch cable to see whether the CRC errors stop.', step: 2 },
+      { t: 'Schedule the switch replacement for Saturday\'s change window and warn affected users.', step: 3 },
+      { t: 'Replace the switch during the change window.', step: 4 },
+      { t: 'Confirm users can reach the file server, then enable port-error alerts.', step: 5 },
+      { t: 'Record the root cause and fix in the ticketing system.', step: 6 }
+    ];
+    let methodOrder = [], methodActOrder = [], methodMap = {};
+
+    PBQ_IMPL.method = {
+      start() {
+        do { methodOrder = shuffle(METHOD_STEPS.map((_, i) => i)); } while (methodOrder.every((v, i) => v === i));
+        methodActOrder = shuffle(METHOD_ACTIONS.map((_, i) => i));
+        methodMap = {};
+        pbqSetup(`
+          <p><strong>Part 1:</strong> Put the CompTIA network troubleshooting methodology in order, from first step (top) to last.</p>
+          <p><strong>Part 2:</strong> A user reports slow file transfers. Match each action the technician took to the step it belongs to.</p>
+        `, `
+          <div class="card">
+            <div class="card-title" style="margin-bottom:10px;">Part 1 · Order the steps</div>
+            <div id="method-list"></div>
+          </div>
+          <div class="card">
+            <div class="card-title" style="margin-bottom:10px;">Part 2 · Match each action</div>
+            ${methodActOrder.map(ai => `
+              <div class="port-row open" style="padding:12px;" id="ma-${ai}">
+                <div style="font-size:13.5px;margin-bottom:8px;">${METHOD_ACTIONS[ai].t}</div>
+                <select class="input-field" style="padding:8px;" onchange="methodMap[${ai}] = this.value === '' ? undefined : Number(this.value); this.closest('.port-row').classList.remove('ok','bad');" aria-label="Step for this action">
+                  <option value="">Choose a step…</option>
+                  ${METHOD_SHORT.map((s, i) => `<option value="${i}">${s}</option>`).join('')}
+                </select>
+              </div>`).join('')}
+          </div>
+        `);
+        renderMethodList();
+      },
+      grade() {
+        let score = 0;
+        methodOrder.forEach((v, i) => { if (v === i) score++; });
+        const orderOk = score;
+        document.querySelectorAll('#method-list .acl-rule').forEach((el, i) => {
+          el.style.borderColor = methodOrder[i] === i ? 'var(--accent-green)' : 'var(--accent-red)';
+        });
+        let matchOk = 0;
+        METHOD_ACTIONS.forEach((a, ai) => {
+          const ok = methodMap[ai] === a.step;
+          if (ok) matchOk++;
+          const row = document.getElementById(`ma-${ai}`);
+          row.classList.toggle('ok', ok);
+          row.classList.toggle('bad', !ok);
+        });
+        score += matchOk;
+        return {
+          score, max: METHOD_STEPS.length + METHOD_ACTIONS.length,
+          html: `
+            <p style="font-size:13px;margin-bottom:10px;">Order: <strong class="mono">${orderOk}/7</strong> in the right position · Matching: <strong class="mono">${matchOk}/7</strong> correct</p>
+            <div class="table-wrap" style="margin:0 0 10px;"><table class="clean-table"><thead><tr><th>#</th><th>Step</th><th>Example from this ticket</th></tr></thead><tbody>
+              ${METHOD_STEPS.map((s, i) => `<tr><td class="mono text-blue">${i + 1}</td><td>${s}</td><td class="text-secondary">${METHOD_ACTIONS.find(a => a.step === i).t}</td></tr>`).join('')}
+            </tbody></table></div>
+            <div class="callout-box tip" style="margin-bottom:0;"><strong>Memory aid:</strong> "Identify, Theorize, Test, Plan, Implement, Verify, Document." Testing (3) happens <em>before</em> you plan the fix (4), and documentation is always last.</div>
+          `
+        };
+      }
+    };
+
+    function renderMethodList() {
+      document.getElementById('method-list').innerHTML = methodOrder.map((si, i) => `
+        <div class="acl-rule" style="font-family:var(--font-sans);font-size:13px;">
+          <span class="acl-seq mono">${i + 1}</span>
+          <span class="acl-body">${METHOD_STEPS[si]}</span>
+          <span class="acl-tools">
+            <button class="mini-btn" onclick="moveMethod(${i}, -1)" ${i === 0 ? 'disabled' : ''} aria-label="Move up">↑</button>
+            <button class="mini-btn" onclick="moveMethod(${i}, 1)" ${i === methodOrder.length - 1 ? 'disabled' : ''} aria-label="Move down">↓</button>
+          </span>
+        </div>`).join('');
+    }
+
+    function moveMethod(i, dir) {
+      const j = i + dir;
+      if (j < 0 || j >= methodOrder.length) return;
+      [methodOrder[i], methodOrder[j]] = [methodOrder[j], methodOrder[i]];
+      renderMethodList();
+    }
+
+    /* ==========================================================================
+       16. FULL EXAM SIMULATION (3 PBQs + 85 QUESTIONS, 90 MINUTES)
+       ========================================================================== */
+    const SIM_MINUTES = 90;
+    const SIM_PBQS = 3;
+    const SIM_PBQ_WEIGHT = 5;   // each PBQ counts like 5 multiple-choice questions
+    const SIM_DOMAIN_COUNTS = { '1.0': 20, '2.0': 17, '3.0': 16, '4.0': 12, '5.0': 20 };   // N10-009 weights
+    let sim = null;
+    let simQuitArmed = false;
+
+    function simPool() {
+      const pool = [];
+      Object.entries(SIM_DOMAIN_COUNTS).forEach(([d, n]) => {
+        pool.push(...shuffle(QUESTION_BANK.filter(q => q.domain === d)).slice(0, n));
+      });
+      return shuffle(pool);
+    }
+
+    function simRemaining() {
+      return sim ? Math.max(0, Math.round((sim.endAt - Date.now()) / 1000)) : 0;
+    }
+
+    function startSim() {
+      if (activeExam) exitExam(true);
+      if (sim) endSim();
+      const ids = shuffle(PBQ_LIST.map(p => p.id)).slice(0, SIM_PBQS);
+      sim = { pbqs: ids, idx: 0, scores: [], endAt: Date.now() + SIM_MINUTES * 60000, timer: null, phase: 'pbq' };
+      if (ids.includes('cli')) cliIdx = Math.floor(Math.random() * CLI_SCENARIOS.length);
+      document.body.classList.add('sim-on');
+      document.getElementById('pbq-submit-btn').textContent = 'Save & next';
+      focusPeek = false;
+      sim.timer = setInterval(simTick, 1000);
+      switchTab('practice');
+      switchPracticeSubtab('pbq');
+      openPbq(ids[0]);
+      renderSimBar();
+      updateFocusMode();
+    }
+
+    function renderSimBar() {
+      const el = document.getElementById('sim-bar');
+      if (!sim || sim.phase !== 'pbq') { el.classList.add('hidden'); el.innerHTML = ''; return; }
+      const s = simRemaining();
+      el.classList.remove('hidden');
+      el.innerHTML = `
+        <span class="sim-tag">FULL SIMULATION</span>
+        <span>PBQ ${sim.idx + 1} of ${sim.pbqs.length}</span>
+        <span class="mono sim-clock ${s < 600 ? 'low' : ''}" id="sim-clock">${fmtClock(s)}</span>
+        <button class="btn btn-sm" id="sim-quit" onclick="quitSim()">Quit</button>`;
+    }
+
+    function simTick() {
+      if (!sim) return;
+      if (sim.phase === 'pbq') {
+        const s = simRemaining();
+        const c = document.getElementById('sim-clock');
+        if (c) { c.textContent = fmtClock(s); c.classList.toggle('low', s < 600); }
+        if (s <= 0) {
+          // Time's up during PBQs: unanswered PBQs score 0, then the exam closes out
+          while (sim.scores.length < sim.pbqs.length) sim.scores.push({ id: sim.pbqs[sim.scores.length], pct: 0 });
+          simToExam();
+        }
+      }
+    }
+
+    function simNextPbq() {
+      sim.idx++;
+      if (sim.idx < sim.pbqs.length) {
+        openPbq(sim.pbqs[sim.idx]);
+        renderSimBar();
+      } else {
+        simToExam();
+      }
+    }
+
+    function simToExam() {
+      sim.phase = 'exam';
+      renderSimBar();
+      activePbq = null;
+      document.getElementById('pbq-stage').classList.add('hidden');
+      document.getElementById('pbq-launcher').classList.remove('hidden');
+      document.getElementById('pbq-submit-btn').textContent = 'Submit answer';
+      showToast('PBQs saved. On to the 85 multiple-choice questions.');
+      startExam('sim', 'SIM', 85);
+    }
+
+    function quitSim() {
+      const btn = document.getElementById('sim-quit');
+      if (!simQuitArmed) {
+        simQuitArmed = true;
+        if (btn) btn.textContent = 'Tap to confirm';
+        setTimeout(() => { simQuitArmed = false; const b = document.getElementById('sim-quit'); if (b) b.textContent = 'Quit'; }, 3000);
+        return;
+      }
+      simQuitArmed = false;
+      endSim();
+      closePbq();
+      showToast('Simulation abandoned.');
+    }
+
+    function endSim() {
+      if (!sim) return;
+      clearInterval(sim.timer);
+      sim = null;
+      document.body.classList.remove('sim-on');
+      document.getElementById('pbq-submit-btn').textContent = 'Submit answer';
+      renderSimBar();
+      updateFocusMode();
+    }
+
+    /* ==========================================================================
+       17. KEYBOARD SHORTCUTS
        ========================================================================== */
     document.addEventListener('keydown', e => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -6040,7 +7453,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
     });
 
     /* ==========================================================================
-       15. INITIALIZATION
+       18. INITIALIZATION
        ========================================================================== */
     window.addEventListener('DOMContentLoaded', () => {
       applyTheme(false);
@@ -6055,6 +7468,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       filterFlashcards();
       renderCramSheets();
       portDrillState();
+      seedSrs();
       switchPracticeSubtab(state.practiceSubtab || 'exams');
       switchReviewSubtab(state.reviewSubtab || 'fc');
       initFlashcardSwipe();
@@ -6071,6 +7485,14 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       try { history.replaceState(null, '', routeForTab(state.activeTab)); } catch (e) {}
       updateTabBadges();
       updateScrollChrome();
+      updateReadinessMetrics();
+      setInterval(tickStudyMinute, 60000);
+      const vv = window.visualViewport;
+      if (vv) {
+        const setVvh = () => document.documentElement.style.setProperty('--vvh', `${vv.height}px`);
+        vv.addEventListener('resize', setVvh);
+        setVvh();
+      }
       initSplash();
     });
   </script>
