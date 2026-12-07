@@ -2851,7 +2851,7 @@
         tasks: [
           { id: 'w11-t1', text: 'Read Lesson 16: CompTIA 7-Step Troubleshooting & CLI Tools' },
           { id: 'w11-t2', text: 'Complete a Domain 5.0 Troubleshooting Drill in Practice' },
-          { id: 'w11-t3', text: 'Solve all 4 CLI Troubleshooting Terminal tickets in the PBQ Simulator' }
+          { id: 'w11-t3', text: 'Solve all 8 CLI Troubleshooting Terminal tickets in the PBQ Simulator' }
         ]
       },
       {
@@ -2877,7 +2877,7 @@
         id: 'L01', num: '01', domain: '1.0', domainLabel: '1.0 Concepts',
         title: 'How Networks Actually Work',
         summary: 'Packets, frames, MAC vs. IP addresses, and switches vs. routers from zero.',
-        ytQuery: 'CompTIA Network+ N10-009 packets frames MAC vs IP switch vs router',
+        ytQuery: 'packets frames MAC vs IP switch vs router',
         ytTopics: ['MAC vs IP Address', 'Switch vs Router', 'Collision vs Broadcast Domain'],
         body: `
           <h2>01. How Networks Actually Work</h2>
@@ -2919,7 +2919,7 @@
         id: 'L02', num: '02', domain: '1.0', domainLabel: '1.0 Concepts',
         title: 'The OSI & TCP/IP Models',
         summary: 'Encapsulation, Protocol Data Units (PDUs), and layer-by-layer isolation.',
-        ytQuery: 'CompTIA Network+ N10-009 OSI Model 7 layers encapsulation PDU',
+        ytQuery: 'OSI Model 7 layers encapsulation PDU',
         ytTopics: ['OSI 7 Layers Explained', 'Encapsulation & PDUs', 'TCP/IP vs OSI Model'],
         body: `
           <h2>02. The OSI &amp; TCP/IP Models</h2>
@@ -2963,7 +2963,7 @@
         id: 'L03', num: '03', domain: '1.0', domainLabel: '1.0 Concepts',
         title: 'Copper, Fiber & Physical Layer',
         summary: 'Cat5e–Cat8, T568A/B pinouts, SMF vs MMF, SFP transceivers, and PoE.',
-        ytQuery: 'CompTIA Network+ N10-009 copper fiber optic cables transceivers PoE',
+        ytQuery: 'copper fiber optic cables transceivers PoE',
         ytTopics: ['Cat6 vs Cat6A', 'Single-Mode vs Multimode Fiber', 'PoE 802.3af 802.3at 802.3bt'],
         body: `
           <h2>03. Copper, Fiber &amp; Physical Layer</h2>
@@ -3007,7 +3007,7 @@
         id: 'L04', num: '04', domain: '1.0', domainLabel: '1.0 Concepts',
         title: 'Essential Ports & Protocols',
         summary: 'TCP vs UDP, mandatory exam port numbers, DHCP DORA, and DNS records.',
-        ytQuery: 'CompTIA Network+ N10-009 common ports protocols DHCP DORA DNS records',
+        ytQuery: 'common ports protocols DHCP DORA DNS records',
         ytTopics: ['TCP 3-Way Handshake', 'Common Network Ports', 'DHCP DORA & DNS Records'],
         body: `
           <h2>04. Essential Ports &amp; Protocols</h2>
@@ -3042,7 +3042,7 @@
         id: 'L05', num: '05', domain: '1.0', domainLabel: '1.0 Concepts',
         title: 'IPv4 Addressing & Binary Foundations',
         summary: 'RFC 1918 private ranges, APIPA, loopback, and CIDR prefix notation.',
-        ytQuery: 'CompTIA Network+ N10-009 IPv4 addressing RFC 1918 APIPA binary',
+        ytQuery: 'IPv4 addressing RFC 1918 APIPA binary',
         ytTopics: ['RFC 1918 Private IPv4', 'APIPA 169.254.0.0', 'Binary to Decimal IPv4'],
         body: `
           <h2>05. IPv4 Addressing &amp; Binary Foundations</h2>
@@ -3078,7 +3078,7 @@
         id: 'L06', num: '06', domain: '1.0', domainLabel: '1.0 Concepts',
         title: 'Practical IPv4 Subnetting',
         summary: 'The Magic Number method, usable host ranges, and VLSM design.',
-        ytQuery: 'CompTIA Network+ N10-009 IPv4 subnetting magic number CIDR VLSM',
+        ytQuery: 'IPv4 subnetting magic number CIDR VLSM',
         ytTopics: ['Magic Number Subnetting', 'CIDR Notation Explained', 'VLSM Subnetting'],
         body: `
           <h2>06. Practical IPv4 Subnetting</h2>
@@ -3116,7 +3116,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         id: 'L07', num: '07', domain: '1.0', domainLabel: '1.0 Concepts',
         title: 'IPv6 Fundamentals',
         summary: '128-bit hex notation, zero compression, link-local fe80::, and SLAAC.',
-        ytQuery: 'CompTIA Network+ N10-009 IPv6 addressing compression SLAAC link-local',
+        ytQuery: 'IPv6 addressing compression SLAAC link-local',
         ytTopics: ['IPv6 Address Compression', 'Link-Local fe80 vs Global Unicast', 'IPv6 SLAAC & NDP'],
         body: `
           <h2>07. IPv6 Fundamentals</h2>
@@ -3150,7 +3150,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         id: 'L08', num: '08', domain: '2.0', domainLabel: '2.0 Implementation',
         title: 'Switching, VLANs & Trunking',
         summary: '802.1Q VLAN tagging, native VLAN security, voice VLANs, and Inter-VLAN routing.',
-        ytQuery: 'CompTIA Network+ N10-009 VLANs 802.1Q trunking inter-VLAN routing',
+        ytQuery: 'VLANs 802.1Q trunking inter-VLAN routing',
         ytTopics: ['802.1Q VLAN Tagging', 'Native VLAN Security', 'Router-on-a-Stick & SVI'],
         body: `
           <h2>08. Switching, VLANs &amp; Trunking</h2>
@@ -3181,7 +3181,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         id: 'L09', num: '09', domain: '2.0', domainLabel: '2.0 Implementation',
         title: 'Layer 2 Resiliency & Loop Prevention',
         summary: 'STP 802.1D, RSTP 802.1w, Root Bridge election, PortFast, and LACP 802.3ad.',
-        ytQuery: 'CompTIA Network+ N10-009 Spanning Tree Protocol STP RSTP LACP 802.3ad',
+        ytQuery: 'Spanning Tree Protocol STP RSTP LACP 802.3ad',
         ytTopics: ['Spanning Tree Protocol STP', 'PortFast & BPDU Guard', 'LACP Link Aggregation'],
         body: `
           <h2>09. Layer 2 Resiliency &amp; Loop Prevention</h2>
@@ -3211,7 +3211,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         id: 'L10', num: '10', domain: '2.0', domainLabel: '2.0 Implementation',
         title: 'Routing Fundamentals & Dynamic Protocols',
         summary: 'Longest Prefix Match, Administrative Distance, OSPF vs BGP, NAT/PAT, and FHRP.',
-        ytQuery: 'CompTIA Network+ N10-009 routing OSPF BGP administrative distance FHRP',
+        ytQuery: 'routing OSPF BGP administrative distance FHRP',
         ytTopics: ['Administrative Distance & Metrics', 'OSPF vs BGP Routing', 'VRRP & HSRP Gateway Redundancy'],
         body: `
           <h2>10. Routing Fundamentals &amp; Dynamic Protocols</h2>
@@ -3250,7 +3250,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         id: 'L11', num: '11', domain: '2.0', domainLabel: '2.0 Implementation',
         title: 'Wireless Networking Standards & Security',
         summary: '802.11a/b/g/n/ac/ax/be (Wi-Fi 6E/7), 2.4/5/6 GHz channels, WPA3-SAE, and 802.1X.',
-        ytQuery: 'CompTIA Network+ N10-009 wireless 802.11 Wi-Fi 6E Wi-Fi 7 WPA3 SAE',
+        ytQuery: 'wireless 802.11 Wi-Fi 6E Wi-Fi 7 WPA3 SAE',
         ytTopics: ['Wi-Fi 6E & Wi-Fi 7 Standards', '2.4 GHz Channels 1 6 11', 'WPA3-SAE & 802.1X Enterprise'],
         body: `
           <h2>11. Wireless Networking Standards &amp; Security</h2>
@@ -3282,7 +3282,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         id: 'L12', num: '12', domain: '1.0', domainLabel: '1.0 Concepts',
         title: 'Cloud, Virtualization & Modern Architectures',
         summary: 'IaaS/PaaS/SaaS, VPC, SDN planes, SD-WAN, VxLAN, and Spine-Leaf data centers.',
-        ytQuery: 'CompTIA Network+ N10-009 SDN SD-WAN VxLAN spine and leaf architecture',
+        ytQuery: 'SDN SD-WAN VxLAN spine and leaf architecture',
         ytTopics: ['SDN Control vs Data Plane', 'SD-WAN Explained', 'VxLAN & Spine-Leaf Topology'],
         body: `
           <h2>12. Cloud, Virtualization &amp; Modern Architectures</h2>
@@ -3312,7 +3312,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         id: 'L13', num: '13', domain: '3.0', domainLabel: '3.0 Operations',
         title: 'Network Operations, Monitoring & Availability',
         summary: 'SNMPv3, Syslog severities 0–7, NetFlow vs TAP, and RPO/RTO/MTTR/MTBF.',
-        ytQuery: 'CompTIA Network+ N10-009 SNMPv3 Syslog NetFlow SPAN vs TAP RPO RTO',
+        ytQuery: 'SNMPv3 Syslog NetFlow SPAN vs TAP RPO RTO',
         ytTopics: ['SNMPv3 authPriv & Syslog', 'NetFlow vs Network TAP', 'RPO RTO MTBF & MTTR'],
         body: `
           <h2>13. Network Operations, Monitoring &amp; Availability</h2>
@@ -3343,7 +3343,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         id: 'L14', num: '14', domain: '4.0', domainLabel: '4.0 Security',
         title: 'Network Security Architecture & Zero Trust',
         summary: 'Zero Trust, SASE, 802.1X NAC, Firewalls, IPSec vs TLS VPNs, and RADIUS/TACACS+.',
-        ytQuery: 'CompTIA Network+ N10-009 Zero Trust SASE 802.1X NAC RADIUS vs TACACS+',
+        ytQuery: 'Zero Trust SASE 802.1X NAC RADIUS vs TACACS+',
         ytTopics: ['Zero Trust & SASE', '802.1X NAC Port Security', 'RADIUS vs TACACS+'],
         body: `
           <h2>14. Network Security Architecture &amp; Zero Trust</h2>
@@ -3374,7 +3374,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         id: 'L15', num: '15', domain: '4.0', domainLabel: '4.0 Security',
         title: 'Common Network Attacks & Hardening',
         summary: 'ARP spoofing, DHCP starvation, VLAN hopping, and switch port defenses.',
-        ytQuery: 'CompTIA Network+ N10-009 DHCP snooping dynamic ARP inspection VLAN hopping',
+        ytQuery: 'DHCP snooping dynamic ARP inspection VLAN hopping',
         ytTopics: ['DHCP Snooping & DAI', 'VLAN Hopping Mitigation', 'Switch Port Security'],
         body: `
           <h2>15. Common Network Attacks &amp; Hardening</h2>
@@ -3405,7 +3405,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         id: 'L16', num: '16', domain: '5.0', domainLabel: '5.0 Troubleshooting',
         title: 'CompTIA 7-Step Troubleshooting & CLI Tools',
         summary: 'The 7-step methodology, physical/optical faults, and CLI diagnostic commands.',
-        ytQuery: 'CompTIA Network+ N10-009 troubleshooting methodology CLI tools ping tracert nslookup',
+        ytQuery: 'troubleshooting methodology CLI tools ping tracert nslookup',
         ytTopics: ['7-Step Troubleshooting Process', 'CLI Network Tools', 'Optical Attenuation & Duplex Mismatch'],
         body: `
           <h2>16. CompTIA 7-Step Troubleshooting &amp; CLI Tools</h2>
@@ -3445,6 +3445,139 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         ]
       }
     ];
+
+    // Extra Quick Check questions: each lesson shows 2 at a time from its pool of 8.
+    const QUICK_CHECK_EXTRA = {
+      L01: [
+        { q: 'Which device forwards frames using a table of learned MAC addresses?', opts: ['Router', 'Hub', 'Layer 2 switch', 'Modem'], ans: 2, why: 'A switch learns each source MAC per port and forwards frames only toward the port where the destination lives.' },
+        { q: 'Every port on a switch is its own separate…', opts: ['Collision domain', 'Broadcast domain', 'Subnet', 'Routing domain'], ans: 0, why: 'Switches break up collision domains (one per port). All ports in the same VLAN still share one broadcast domain.' },
+        { q: 'As a packet crosses three routers to reach a web server, which addresses are rewritten at every hop?', opts: ['Source and destination IP', 'Source and destination MAC', 'TCP source and destination ports', 'Nothing changes'], ans: 1, why: 'Each router builds a new Layer 2 frame for the next link. IP addresses stay the same end to end (unless NAT is used).' },
+        { q: 'Which protocol does a host use to learn its default gateway\'s MAC address?', opts: ['DNS', 'DHCP', 'ICMP', 'ARP'], ans: 3, why: 'ARP broadcasts "who has 10.0.0.1?" and caches the reply so the host can address frames to the gateway.' },
+        { q: 'An old hub receives a frame on port 3. What does it do with it?', opts: ['Repeats it out every other port', 'Sends it only to the destination MAC', 'Drops it if the MAC is unknown', 'Routes it to the gateway'], ans: 0, why: 'Hubs are Layer 1 repeaters: every frame goes out every port, so all ports share one collision domain.' },
+        { q: 'What do the first 24 bits (the OUI) of a MAC address identify?', opts: ['The VLAN', 'The subnet', 'The NIC manufacturer', 'The switch port'], ans: 2, why: 'The IEEE assigns the Organizationally Unique Identifier to the vendor. The last 24 bits are the vendor\'s serial number for that NIC.' }
+      ],
+      L02: [
+        { q: 'What is the PDU at OSI Layer 2 (Data Link)?', opts: ['Segment', 'Packet', 'Frame', 'Bit'], ans: 2, why: 'Layer 4 = segment (TCP) or datagram (UDP), Layer 3 = packet, Layer 2 = frame, Layer 1 = bits.' },
+        { q: 'At which OSI layer do TCP and UDP operate?', opts: ['Layer 3 (Network)', 'Layer 4 (Transport)', 'Layer 5 (Session)', 'Layer 7 (Application)'], ans: 1, why: 'The Transport layer adds port numbers, segmentation and, for TCP, reliable delivery.' },
+        { q: 'During encapsulation on the sending host, which header is added LAST before the bits hit the wire?', opts: ['TCP header', 'IP header', 'Ethernet header and FCS trailer', 'HTTP header'], ans: 2, why: 'Data is wrapped top-down: application data → TCP segment → IP packet → Ethernet frame (header + FCS) → bits.' },
+        { q: 'The TCP/IP model\'s Application layer maps to which OSI layers?', opts: ['Layers 5, 6 and 7', 'Layer 7 only', 'Layers 4 and 7', 'Layers 1 and 2'], ans: 0, why: 'TCP/IP collapses Session, Presentation and Application into a single Application layer.' },
+        { q: 'A router makes forwarding decisions at which OSI layer?', opts: ['Layer 1', 'Layer 2', 'Layer 4', 'Layer 3'], ans: 3, why: 'Routers read the destination IP address (Layer 3) and choose a next hop from the routing table.' },
+        { q: 'Which mnemonic lists the OSI layers from Layer 1 upward?', opts: ['All People Seem To Need Data Processing', 'Please Do Not Throw Sausage Pizza Away', 'Every Good Boy Does Fine', 'Do People Need Network Training'], ans: 1, why: 'Physical, Data Link, Network, Transport, Session, Presentation, Application. "All People Seem…" runs from Layer 7 down.' }
+      ],
+      L03: [
+        { q: 'What is the maximum channel length for twisted-pair Ethernet?', opts: ['55 m', '100 m', '185 m', '500 m'], ans: 1, why: 'Copper Ethernet tops out at 100 m (90 m permanent link + 10 m of patch cords). Cat 6 only reaches 55 m at 10 Gbps.' },
+        { q: 'Which fiber type uses a narrow ~9 µm core and lasers to reach many kilometers?', opts: ['Multimode OM3', 'Multimode OM4', 'Single-mode (OS2)', 'Plastic optical fiber'], ans: 2, why: 'Single-mode fiber carries one light path, so modal dispersion is minimal and links reach tens of kilometers.' },
+        { q: 'Which small, latching duplex fiber connector is used on most SFP+ transceivers?', opts: ['ST', 'SC', 'RJ45', 'LC'], ans: 3, why: 'LC is the small-form-factor duplex connector used on SFP, SFP+ and QSFP optics.' },
+        { q: 'How much power does IEEE 802.3at (PoE+) deliver per port?', opts: ['15.4 W', '30 W', '60 W', '100 W'], ans: 1, why: '802.3af = 15.4 W, 802.3at (PoE+) = 30 W, 802.3bt = 60 W (Type 3) or 100 W (Type 4).' },
+        { q: 'Which cable rating is required in a vertical shaft between floors (but not in an air plenum)?', opts: ['CMR (riser)', 'CMX (outdoor)', 'PVC patch', 'CM (general purpose)'], ans: 0, why: 'Riser-rated cable resists fire spreading between floors. Air-handling spaces need plenum (CMP).' },
+        { q: 'Which cable is wired T568A on one end and T568B on the other?', opts: ['Rollover (console) cable', 'Straight-through cable', 'Crossover cable', 'Coaxial cable'], ans: 2, why: 'A crossover links like devices (switch to switch). Auto-MDIX makes it unnecessary on most modern ports.' }
+      ],
+      L04: [
+        { q: 'Which flags make up the TCP three-way handshake, in order?', opts: ['SYN, ACK, FIN', 'SYN, SYN-ACK, ACK', 'ACK, SYN, RST', 'SYN, FIN, ACK'], ans: 1, why: 'The client sends SYN, the server replies SYN-ACK, and the client confirms with ACK. Then data flows.' },
+        { q: 'What are the four DHCP messages, in order?', opts: ['Discover, Offer, Request, Acknowledge', 'Deliver, Obtain, Renew, Accept', 'Discover, Order, Reply, Assign', 'Detect, Offer, Release, ACK'], ans: 0, why: 'DORA: Discover (broadcast) → Offer → Request → Acknowledge. The server uses UDP 67 and the client UDP 68.' },
+        { q: 'Which DNS record identifies a domain\'s mail servers?', opts: ['A', 'CNAME', 'MX', 'SOA'], ans: 2, why: 'MX (Mail Exchanger) records list mail servers and their preference values.' },
+        { q: 'Which secure protocol and port replaces Telnet for remote CLI access?', opts: ['SSH on TCP 22', 'HTTPS on TCP 443', 'RDP on TCP 3389', 'SFTP on TCP 21'], ans: 0, why: 'SSH (TCP 22) encrypts the whole session. Telnet (TCP 23) sends everything, passwords included, in cleartext.' },
+        { q: 'Which port does LDAPS (LDAP over TLS) use?', opts: ['389', '443', '3268', '636'], ans: 3, why: 'LDAP uses TCP 389 in cleartext. LDAPS uses TCP 636 with TLS.' },
+        { q: 'Which connectionless protocol has no handshake, making it ideal for DNS queries and VoIP?', opts: ['TCP', 'UDP', 'GRE', 'SCTP'], ans: 1, why: 'UDP trades reliability for low overhead and latency.' }
+      ],
+      L05: [
+        { q: 'What is the binary octet 11000000 in decimal?', opts: ['128', '192', '224', '240'], ans: 1, why: '128 + 64 = 192.' },
+        { q: 'Which address tests the local TCP/IP stack without touching the network?', opts: ['127.0.0.1', '169.254.0.1', '0.0.0.0', '255.255.255.255'], ans: 0, why: '127.0.0.0/8 is reserved for loopback.' },
+        { q: 'Which RFC 1918 private range is the largest block?', opts: ['192.168.0.0/16', '172.16.0.0/12', '100.64.0.0/10', '10.0.0.0/8'], ans: 3, why: '10.0.0.0/8 holds about 16.7 million addresses. The 172.16 and 192.168 ranges are smaller.' },
+        { q: 'How many bits are in an IPv4 address?', opts: ['16', '32', '48', '128'], ans: 1, why: 'IPv4 = 32 bits (four 8-bit octets). A MAC address is 48 bits; IPv6 is 128 bits.' },
+        { q: 'Which range is reserved for carrier-grade NAT between an ISP and its customers?', opts: ['100.64.0.0/10', '169.254.0.0/16', '224.0.0.0/4', '192.0.2.0/24'], ans: 0, why: 'RFC 6598 sets aside 100.64.0.0/10 as shared address space for CGNAT.' },
+        { q: 'Which IPv4 range is used for multicast (formerly Class D)?', opts: ['192.0.0.0 – 223.255.255.255', '224.0.0.0 – 239.255.255.255', '240.0.0.0 – 255.255.255.255', '127.0.0.0 – 127.255.255.255'], ans: 1, why: '224.0.0.0/4 is multicast. For example, OSPF uses 224.0.0.5 and 224.0.0.6.' }
+      ],
+      L06: [
+        { q: 'What is the broadcast address of 10.1.1.64/27?', opts: ['10.1.1.95', '10.1.1.96', '10.1.1.127', '10.1.1.63'], ans: 0, why: 'A /27 block is 32 addresses, so the subnet runs .64 – .95 and .95 is the broadcast.' },
+        { q: 'Which is the smallest prefix that fits 50 hosts?', opts: ['/27', '/25', '/26', '/28'], ans: 2, why: '/26 gives 64 − 2 = 62 usable hosts. /27 gives only 30.' },
+        { q: 'Which subnet mask matches /20?', opts: ['255.255.255.0', '255.255.240.0', '255.255.248.0', '255.255.224.0'], ans: 1, why: '/20 = 8 + 8 + 4 bits, so the third octet is 128 + 64 + 32 + 16 = 240.' },
+        { q: 'How many /26 subnets fit inside one /24?', opts: ['2', '8', '16', '4'], ans: 3, why: 'Borrowing 2 bits gives 2² = 4 subnets of 64 addresses each.' },
+        { q: 'Which is a valid host address in 172.16.8.0/22?', opts: ['172.16.11.200', '172.16.12.1', '172.16.7.255', '172.16.8.0'], ans: 0, why: 'A /22 spans four third-octet values: 172.16.8.0 – 172.16.11.255. 172.16.8.0 itself is the network ID.' },
+        { q: 'When planning with VLSM, which subnet should you allocate first?', opts: ['The smallest', 'The one with the most hosts', 'The WAN links', 'Order doesn\'t matter'], ans: 1, why: 'Allocating largest-first keeps every block on a valid boundary and avoids overlaps and wasted gaps.' }
+      ],
+      L07: [
+        { q: 'Which is the correct compressed form of 2001:0db8:0000:0000:0000:0000:0000:0010?', opts: ['2001:db8::10', '2001:db8::0010::', '2001:db8:0:0::1', '2001:db8::1'], ans: 0, why: 'Drop leading zeros (0010 → 10) and replace the longest run of zero groups with :: once.' },
+        { q: 'Which protocol replaces ARP in IPv6?', opts: ['DHCPv6', 'IGMP', 'Neighbor Discovery Protocol (ICMPv6)', 'RARP'], ans: 2, why: 'NDP uses ICMPv6 Neighbor Solicitation and Advertisement messages to resolve addresses and find routers.' },
+        { q: 'Which prefix holds IPv6 global unicast addresses?', opts: ['FE80::/10', 'FC00::/7', 'FF00::/8', '2000::/3'], ans: 3, why: 'Global unicast is 2000::/3. FE80::/10 is link-local, FC00::/7 unique local and FF00::/8 multicast.' },
+        { q: 'What lets an IPv6 host build its own address from the router\'s prefix without a DHCP server?', opts: ['SLAAC', 'NAT64', 'APIPA', 'Dual stack'], ans: 0, why: 'Stateless Address Autoconfiguration combines the prefix from a Router Advertisement with a self-generated interface ID.' },
+        { q: 'Which IPv4 address type does IPv6 NOT have?', opts: ['Multicast', 'Broadcast', 'Unicast', 'Anycast'], ans: 1, why: 'IPv6 has no broadcast. It uses multicast groups (for example FF02::1, all nodes) instead.' },
+        { q: 'How long is the interface ID in a standard IPv6 /64 subnet?', opts: ['32 bits', '48 bits', '64 bits', '128 bits'], ans: 2, why: 'A /64 leaves 64 bits for the interface ID, which SLAAC and EUI-64 require.' }
+      ],
+      L08: [
+        { q: 'What happens to native VLAN frames when they cross an 802.1Q trunk?', opts: ['They are double-tagged', 'They are sent untagged', 'They are dropped', 'They are encrypted'], ans: 1, why: 'The native VLAN is the one VLAN carried untagged, which is why it should be an unused VLAN rather than VLAN 1.' },
+        { q: 'How many bits long is the 802.1Q VLAN ID field?', opts: ['8 bits', '10 bits', '16 bits', '12 bits'], ans: 3, why: '12 bits give 4,096 IDs, with 1 – 4094 usable.' },
+        { q: 'What lets a Layer 3 switch route between VLANs without an external router?', opts: ['An SVI for each VLAN', 'SPAN', 'Port security', 'VTP'], ans: 0, why: 'Each VLAN gets a switched virtual interface (interface vlan 10) whose IP the hosts use as their gateway.' },
+        { q: 'A switch port connects a single PC. How should it be configured?', opts: ['As a trunk', 'As an access port in the PC\'s VLAN', 'As a routed port', 'In native VLAN 1'], ans: 1, why: 'End devices go on access ports in one VLAN. Trunks are for switch, router and AP uplinks.' },
+        { q: 'Which command limits a trunk to carrying only VLANs 10 and 20?', opts: ['switchport access vlan 10,20', 'switchport trunk native vlan 10', 'switchport trunk allowed vlan 10,20', 'vlan 10,20 trunk'], ans: 2, why: 'Pruning the allowed list cuts broadcast flooding and attack surface on the trunk.' },
+        { q: 'Each VLAN on a switch is its own…', opts: ['Collision domain only', 'Autonomous system', 'Spanning-tree root', 'Broadcast domain'], ans: 3, why: 'Broadcasts stay inside their VLAN. Moving between VLANs requires a Layer 3 device.' }
+      ],
+      L09: [
+        { q: 'How does STP choose the root bridge?', opts: ['Highest MAC address', 'Lowest bridge ID (priority, then MAC)', 'Most ports', 'Fastest uplink'], ans: 1, why: 'The lowest bridge ID wins: priority first (default 32768), then the lowest MAC as a tiebreaker.' },
+        { q: 'In which STP port state are frames actually forwarded?', opts: ['Blocking', 'Listening', 'Learning', 'Forwarding'], ans: 3, why: 'Legacy 802.1D moves Blocking → Listening → Learning → Forwarding, which takes about 30–50 seconds.' },
+        { q: 'What is the main advantage of RSTP (802.1w) over the original STP?', opts: ['It converges in seconds instead of 30–50 seconds', 'It encrypts BPDUs', 'It needs no root bridge', 'It load-balances every link'], ans: 0, why: 'RSTP uses proposal/agreement handshakes and alternate/backup port roles to converge much faster.' },
+        { q: 'Which feature stops a downstream switch from becoming the STP root through a given port?', opts: ['PortFast', 'Root Guard', 'LACP', 'Storm control'], ans: 1, why: 'Root Guard puts the port in a root-inconsistent state if it receives a superior BPDU.' },
+        { q: 'With LACP, what must match on every member link of a bundle?', opts: ['Cable length', 'Interface descriptions', 'Speed, duplex and VLAN/trunk settings', 'IP addresses'], ans: 2, why: 'A link with mismatched speed, duplex or switchport settings is kept out of the port channel.' },
+        { q: 'Which pair of LACP modes will form a bundle?', opts: ['Active and passive', 'Passive and passive', 'On and active', 'Auto and auto'], ans: 0, why: 'At least one side must be active. Passive–passive never negotiates, "on" skips LACP entirely, and auto is a PAgP mode.' }
+      ],
+      L10: [
+        { q: 'What is the default administrative distance of a static route?', opts: ['0', '1', '20', '110'], ans: 1, why: 'Connected 0, static 1, eBGP 20, EIGRP 90, OSPF 110, RIP 120.' },
+        { q: 'Which route is used when nothing more specific matches?', opts: ['Host route (/32)', 'Floating static route', 'Connected route', 'Default route 0.0.0.0/0'], ans: 3, why: 'The default route (gateway of last resort) matches everything, so it is only used when no longer prefix matches.' },
+        { q: 'What metric does OSPF use?', opts: ['Hop count', 'Cost based on interface bandwidth', 'Delay and reliability', 'AS path length'], ans: 1, why: 'OSPF cost = reference bandwidth ÷ interface bandwidth. RIP uses hop count; BGP uses path attributes.' },
+        { q: 'What is a floating static route?', opts: ['A static route with a higher AD that takes over only if the dynamic route disappears', 'A route learned from a neighbor', 'A route to a loopback', 'A route with a /32 mask'], ans: 0, why: 'Setting its AD above the routing protocol\'s (e.g., 200) keeps it in reserve as a backup.' },
+        { q: 'Which protocol lets two routers share a virtual gateway IP so hosts survive a router failure?', opts: ['OSPF', 'BGP', 'VRRP', 'RIP'], ans: 2, why: 'First-hop redundancy protocols (VRRP, HSRP, GLBP) present a single virtual IP and MAC to hosts.' },
+        { q: 'Which protocol type sends periodic full-table updates and uses hop count as its metric?', opts: ['Distance-vector (RIP)', 'Link-state (OSPF)', 'Path-vector (BGP)', 'Hybrid (EIGRP)'], ans: 0, why: 'RIP is distance-vector: periodic updates, a hop-count metric and a 15-hop maximum.' }
+      ],
+      L11: [
+        { q: 'Which Wi-Fi generation is 802.11ax?', opts: ['Wi-Fi 4', 'Wi-Fi 5', 'Wi-Fi 6 / 6E', 'Wi-Fi 7'], ans: 2, why: '802.11n = Wi-Fi 4, 802.11ac = Wi-Fi 5, 802.11ax = Wi-Fi 6 (6E adds 6 GHz), 802.11be = Wi-Fi 7.' },
+        { q: 'Which wireless security mode authenticates each user against a RADIUS server?', opts: ['WPA3-Personal', 'WPA2-PSK', 'WEP', 'WPA3-Enterprise (802.1X)'], ans: 3, why: 'Enterprise mode uses 802.1X/EAP, so each user has individual credentials that can be revoked.' },
+        { q: 'Which band offers the longest range and best wall penetration?', opts: ['2.4 GHz', '5 GHz', '6 GHz', '60 GHz'], ans: 0, why: 'Lower frequencies travel farther and penetrate walls better, but 2.4 GHz has only three non-overlapping channels.' },
+        { q: 'What is the network name that an access point broadcasts?', opts: ['BSSID', 'SSID', 'OUI', 'VLAN ID'], ans: 1, why: 'The SSID is the network name. The BSSID is the radio\'s MAC address.' },
+        { q: 'What lets several APs share one SSID so clients can roam between them?', opts: ['Ad hoc (IBSS) mode', 'An extended service set (ESS)', 'MAC filtering', 'WPS'], ans: 1, why: 'An ESS spreads one SSID across many APs, usually coordinated by a wireless LAN controller.' },
+        { q: 'What does a heat map from a wireless site survey show?', opts: ['AP CPU load', 'DHCP lease usage', 'Signal strength coverage across the floor plan', 'Client battery levels'], ans: 2, why: 'Heat maps show signal coverage, dead zones and overlap, which guide AP placement and channel planning.' }
+      ],
+      L12: [
+        { q: 'In SDN, which plane decides where traffic should go?', opts: ['Data plane', 'Control plane', 'Management plane', 'Application plane'], ans: 1, why: 'The control plane (the SDN controller) computes paths; each switch\'s data plane just forwards.' },
+        { q: 'Which cloud deployment model is shared by several organizations with common needs?', opts: ['Public', 'Private', 'Community', 'Hybrid'], ans: 2, why: 'A community cloud serves organizations with similar requirements, such as government agencies.' },
+        { q: 'In a spine-and-leaf fabric, how are the leaf switches connected?', opts: ['Each leaf connects to every spine', 'Leaves connect to each other in a ring', 'Each leaf connects to one spine', 'Leaves connect only to servers'], ans: 0, why: 'Every leaf links to every spine, so any two servers are always the same small number of hops apart.' },
+        { q: 'What is the main benefit of SD-WAN?', opts: ['It replaces all firewalls', 'Central, policy-based path selection across several WAN links', 'It encrypts Wi-Fi', 'It eliminates routing'], ans: 1, why: 'SD-WAN steers each application over the best available link (MPLS, broadband, LTE) according to central policy.' },
+        { q: 'Which software lets multiple virtual machines share one physical server\'s hardware?', opts: ['Load balancer', 'Container registry', 'Virtual switch', 'Hypervisor'], ans: 3, why: 'A hypervisor (Type 1 such as ESXi, or Type 2) allocates CPU, memory and NICs to each VM.' },
+        { q: 'Which cloud term describes how security duties are split between the provider and the customer?', opts: ['Elasticity', 'Multitenancy', 'Shared responsibility model', 'Scalability'], ans: 2, why: 'The provider secures the cloud itself; the customer secures what they put in it (data, identities, configuration).' }
+      ],
+      L13: [
+        { q: 'Which SNMPv3 security level provides both authentication and encryption?', opts: ['noAuthNoPriv', 'authNoPriv', 'authPriv', 'Community string'], ans: 2, why: 'authPriv adds a hash for authentication and AES/DES encryption for privacy.' },
+        { q: 'Which Syslog severity is level 4?', opts: ['Error', 'Warning', 'Notice', 'Critical'], ans: 1, why: '0 Emergency, 1 Alert, 2 Critical, 3 Error, 4 Warning, 5 Notice, 6 Informational, 7 Debug.' },
+        { q: 'What does MTTR measure?', opts: ['Average time to repair a failed component', 'Average time between failures', 'Maximum acceptable data loss', 'Time to restore an entire site'], ans: 0, why: 'Mean Time To Repair measures how quickly service is restored after a failure.' },
+        { q: 'Which switch feature copies one port\'s traffic to another port for a protocol analyzer?', opts: ['LACP', 'Port mirroring (SPAN)', 'PoE', 'Port security'], ans: 1, why: 'SPAN mirrors traffic to a monitor port. Under heavy load it can drop packets, unlike a hardware TAP.' },
+        { q: 'Which DR site is fully equipped with current data and can take over within minutes?', opts: ['Cold site', 'Warm site', 'Mobile site', 'Hot site'], ans: 3, why: 'Hot sites mirror production. Warm sites have hardware but need data restored; cold sites have only space and power.' },
+        { q: 'Which technology collects flow records showing who talked to whom and how much?', opts: ['NetFlow / IPFIX', 'Syslog', 'SNMP traps', 'Ping sweeps'], ans: 0, why: 'NetFlow summarizes conversations (IPs, ports, byte counts) without capturing full packets.' }
+      ],
+      L14: [
+        { q: 'Which port does RADIUS use for authentication?', opts: ['TCP 49', 'UDP 1812', 'TCP 389', 'UDP 514'], ans: 1, why: 'RADIUS uses UDP 1812 (authentication) and 1813 (accounting) and encrypts only the password. TACACS+ uses TCP 49.' },
+        { q: 'In 802.1X, what role does the switch play?', opts: ['Supplicant', 'Authentication server', 'Authenticator', 'Certificate authority'], ans: 2, why: 'Supplicant = the client, authenticator = the switch or AP, authentication server = RADIUS.' },
+        { q: 'Which SASE component inspects and filters users\' web traffic in the cloud?', opts: ['Secure web gateway (SWG)', 'SD-WAN', 'NAT', 'VRRP'], ans: 0, why: 'SASE combines SD-WAN with security services: SWG, CASB, ZTNA and FWaaS.' },
+        { q: 'What does AAA stand for?', opts: ['Access, Audit, Alert', 'Authorization, Assignment, Availability', 'Authentication, Authorization, Accounting', 'Allow, Approve, Archive'], ans: 2, why: 'Who you are, what you are allowed to do, and a record of what you did.' },
+        { q: 'Which design places public servers between an external firewall and an internal one?', opts: ['Screened subnet (DMZ)', 'Air gap', 'Honeypot', 'Intranet'], ans: 0, why: 'A screened subnet isolates internet-facing systems from the internal LAN.' },
+        { q: 'Which principle says security should use multiple overlapping layers of controls?', opts: ['Least privilege', 'Separation of duties', 'Implicit deny', 'Defense in depth'], ans: 3, why: 'If one control fails, another layer (firewall, NAC, EDR, MFA) still protects the asset.' }
+      ],
+      L15: [
+        { q: 'A rogue DHCP server hands out the attacker\'s IP as the default gateway. What kind of attack is this?', opts: ['On-path (man-in-the-middle)', 'DDoS', 'Phishing', 'Brute force'], ans: 0, why: 'Victims send their traffic through the attacker. DHCP snooping blocks offers from untrusted ports.' },
+        { q: 'Which attack overflows a switch\'s CAM table so it floods frames out every port?', opts: ['ARP spoofing', 'MAC flooding', 'VLAN hopping', 'DNS poisoning'], ans: 1, why: 'Port security caps the number of MACs learned per port, which stops MAC flooding.' },
+        { q: 'How should unused switch ports be configured?', opts: ['Trunk mode, native VLAN 1', 'PortFast only', 'Shut down and placed in an unused (blackhole) VLAN', 'Voice VLAN enabled'], ans: 2, why: 'A disabled, parked port can\'t be used to plug in a rogue device.' },
+        { q: 'Which setting stops switch-spoofing VLAN hopping?', opts: ['switchport mode access + switchport nonegotiate', 'spanning-tree portfast', 'ip dhcp snooping trust', 'storm-control'], ans: 0, why: 'Hard-coding access mode and disabling DTP stops an attacker from negotiating a trunk.' },
+        { q: 'An attacker sends forged ARP replies mapping the gateway\'s IP to their own MAC. What is this?', opts: ['MAC flooding', 'Evil twin', 'Smurf attack', 'ARP poisoning (spoofing)'], ans: 3, why: 'Dynamic ARP Inspection drops ARP replies that don\'t match the DHCP snooping binding table.' },
+        { q: 'Which DHCP snooping setting belongs on the uplink toward the real DHCP server?', opts: ['Untrusted', 'Trusted', 'Err-disabled', 'Rate-limited to 0'], ans: 1, why: 'Only trusted ports may send DHCP Offers. Every access port stays untrusted.' }
+      ],
+      L16: [
+        { q: 'What is step 2 of the CompTIA troubleshooting methodology?', opts: ['Identify the problem', 'Establish a theory of probable cause', 'Test the theory', 'Document findings'], ans: 1, why: '1 Identify, 2 Theory, 3 Test, 4 Plan, 5 Implement, 6 Verify, 7 Document.' },
+        { q: 'Which Windows command shows each router hop and its latency on the way to a destination?', opts: ['ping', 'netstat', 'tracert', 'ipconfig'], ans: 2, why: 'tracert (traceroute on Linux) raises the TTL one hop at a time to reveal each router.' },
+        { q: 'Which tool finds which patch-panel port a wall jack connects to by sending a signal down the cable?', opts: ['Toner and probe', 'OTDR', 'Multimeter', 'Loopback plug'], ans: 0, why: 'The tone generator puts a signal on the cable, and the probe locates it at the other end.' },
+        { q: 'A fiber link shows rising CRC errors and receive power well below threshold. What is the likely cause?', opts: ['Duplex mismatch', 'Wrong VLAN', 'DNS failure', 'A dirty or damaged connector causing attenuation'], ans: 3, why: 'Low Rx power (in dBm) means light is being lost. Clean, inspect or replace the patch cords and connectors.' },
+        { q: 'Which Linux command shows interface IP addresses (replacing ifconfig)?', opts: ['ip addr', 'route -n', 'dig', 'arp -a'], ans: 0, why: 'ip addr (or ip a) lists addresses; ip route shows the routing table.' },
+        { q: 'Your theory is confirmed in step 3. What is the next step?', opts: ['Document findings', 'Establish a plan of action and identify potential effects', 'Question the user again', 'Escalate immediately'], ans: 1, why: 'Step 4: plan the fix and consider its impact before implementing it in step 5.' }
+      ]
+    };
+    LESSONS_DATA.forEach(l => { (QUICK_CHECK_EXTRA[l.id] || []).forEach(item => l.quickCheck.push(item)); });
 
     /* ==========================================================================
        4. 90-QUESTION PRACTICE EXAM BANK (N10-009)
@@ -3709,7 +3842,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       {
         id: 'cli', domain: '5.0 Troubleshooting', mins: '5–8 min',
         title: 'CLI Troubleshooting Terminal',
-        blurb: 'Four help-desk tickets. Run ipconfig, ping, tracert, nslookup, show vlan, show interfaces and more to find the root cause.',
+        blurb: 'Eight help-desk tickets. Run ipconfig, ping, tracert, nslookup, show vlan, show access-lists, show ip ospf and more to find the root cause.',
         icon: '<svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>'
       },
       {
@@ -4349,24 +4482,11 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       const prevLesson = idx > 0 ? LESSONS_DATA[idx - 1] : null;
       const nextLesson = idx < LESSONS_DATA.length - 1 ? LESSONS_DATA[idx + 1] : null;
 
-      const mainYtUrl = buildYoutubeSearchUrl(lesson.ytQuery || `CompTIA Network+ N10-009 ${lesson.title}`);
+      const mainYtUrl = buildYoutubeSearchUrl(lesson.ytQuery || lesson.title);
       const subTopicPills = (lesson.ytTopics || []).map(topic => `
-        <a class="yt-sub-pill" href="${buildYoutubeSearchUrl(`CompTIA Network+ N10-009 ${topic}`)}" target="_blank" rel="noopener noreferrer">
+        <a class="yt-sub-pill" href="${buildYoutubeSearchUrl(topic)}" target="_blank" rel="noopener noreferrer">
           <span>▶</span><span>${topic}</span>
         </a>
-      `).join('');
-
-      const qcHtml = lesson.quickCheck.map((item, qIdx) => `
-        <div style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border-subtle);" id="qc-block-${qIdx}">
-          <div style="font-weight:600;font-size:14px;margin-bottom:8px;">${qIdx + 1}. ${item.q}</div>
-          ${item.opts.map((opt, oIdx) => `
-            <button class="opt-card" style="padding:10px 12px;margin-bottom:6px;" onclick="answerQuickCheck('${lesson.id}', ${qIdx}, ${oIdx}, this)">
-              <span class="opt-key">${['A','B','C','D'][oIdx]}</span>
-              <span>${opt}</span>
-            </button>
-          `).join('')}
-          <div id="qc-feedback-${qIdx}" class="hidden" style="font-size:12.5px;margin-top:6px;"></div>
-        </div>
       `).join('');
 
       reader.innerHTML = `
@@ -4413,8 +4533,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         </div>
 
         <div class="card">
-          <div class="card-title" style="margin-bottom:10px;">Quick Check (2 Questions)</div>
-          ${qcHtml}
+          <div id="qc-area"></div>
           <button class="btn btn-full ${isDone ? 'btn-green' : 'btn-blue'}" onclick="toggleLessonDone('${lesson.id}')">
             ${isDone ? '✓ Completed (Tap to Undo)' : 'Mark Lesson Complete'}
           </button>
@@ -4429,6 +4548,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
             : `<button class="pager-btn next" onclick="switchTab('practice')"><span class="pager-k">Finished ›</span><span class="pager-v">Go to practice exams</span></button>`}
         </div>
       `;
+      renderQuickCheck(lesson.id);
       loadAvailableVoices();
       updateAudioPlayerUI();
       replayAnimation(reader, 'view-enter');
@@ -4517,27 +4637,6 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       renderRoadmap();
     }
 
-    function answerQuickCheck(lessonId, qIdx, chosenIdx, btnEl) {
-      const lesson = LESSONS_DATA.find(l => l.id === lessonId);
-      const item = lesson.quickCheck[qIdx];
-      const block = document.getElementById(`qc-block-${qIdx}`);
-      const buttons = block.querySelectorAll('.opt-card');
-
-      buttons.forEach((b, i) => {
-        b.disabled = true;
-        if (i === item.ans) b.classList.add('correct');
-        else if (i === chosenIdx) b.classList.add('wrong');
-      });
-
-      const fb = document.getElementById(`qc-feedback-${qIdx}`);
-      const isRight = chosenIdx === item.ans;
-      fb.innerHTML = `<strong style="color:${isRight ? 'var(--accent-green)' : 'var(--accent-red)'};">${isRight ? 'Correct:' : 'Incorrect:'}</strong> <span class="text-secondary">${item.why}</span>`;
-      fb.classList.remove('hidden');
-      fx(isRight);
-      logActivity(1);
-      saveState();
-    }
-
     function closeLessonReader() {
       stopLessonAudio();
       state.activeLessonId = null;
@@ -4554,6 +4653,8 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
 
     function toggleLessonDone(lessonId) {
       state.completedLessons[lessonId] = !state.completedLessons[lessonId];
+      if (!state.completedLessons[lessonId]) delete state.completedLessons[lessonId];
+      const changes = syncLessonTasks(lessonId, { allowUncheck: true });
       saveState();
       // Re-render in place without adding a history entry or jumping scroll
       const y = window.scrollY;
@@ -4562,7 +4663,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       openLesson(lessonId);
       suppressHistory = prevSuppress;
       window.scrollTo(0, y);
-      if (state.completedLessons[lessonId]) showToast('Lesson marked complete.');
+      announceTaskChanges(changes, state.completedLessons[lessonId] ? 'Lesson marked complete.' : '');
     }
 
     // Remember the lesson-list scroll position before opening a lesson
@@ -4716,7 +4817,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       const expPanel = document.getElementById('q-explanation-panel');
       if (isDrillGraded) {
         const right = chosen === q.answer;
-        const ytSearchUrl = buildYoutubeSearchUrl(`CompTIA Network+ N10-009 ${q.options[q.answer]} ${q.prompt.slice(0, 55)}`);
+        const ytSearchUrl = buildYoutubeSearchUrl(questionYtQuery(q));
         expPanel.innerHTML = `
           <div style="font-weight:700;margin-bottom:4px;color:${right ? 'var(--accent-green)' : 'var(--accent-red)'};">
             ${right ? 'Correct' : `Incorrect — Answer: ${letters[q.answer]}`}
@@ -4872,7 +4973,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       const reviewCards = ex.questions.map((q, idx) => {
         const uAns = ex.answers[idx];
         const isRight = uAns === q.answer;
-        const ytUrl = buildYoutubeSearchUrl(`CompTIA Network+ N10-009 ${q.options[q.answer]} ${q.prompt.slice(0, 55)}`);
+        const ytUrl = buildYoutubeSearchUrl(questionYtQuery(q));
         return `
           <div class="rv-card ${isRight ? 'ok' : 'miss'}" style="padding:12px;border:1px solid ${isRight ? 'var(--accent-green-border)' : 'var(--accent-red-border)'};border-radius:var(--radius-md);margin-bottom:10px;background:var(--bg-elevated);">
             <div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:4px;">
@@ -6065,15 +6166,211 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         ],
         ans: 0,
         explain: 'Local hosts (printer, file server, even 192.168.50.1) respond, so the IP and mask are fine. <strong>ipconfig /all</strong> and <strong>route print</strong> point the default route at <span class="mono">192.168.50.254</span>, which answers "Destination host unreachable" and never appears in <strong>arp -a</strong>. <strong>show ip interface brief</strong> on the new R1 shows the LAN gateway is <span class="mono">192.168.50.1</span>. nslookup works, so DNS is fine. Fix: change the default gateway to 192.168.50.1 (or use DHCP).'
+      },
+      {
+        id: 's5',
+        title: 'Ticket #4560: desk drop went dead after a move',
+        ticket: 'A project manager moved desks and plugged a small unmanaged switch into the wall jack so a laptop and a docked desktop could share it. Now <span class="mono">PM-LT-09</span> has no network at all. The jack is patched to <span class="mono">SW-FL3-01 Fa0/12</span>.',
+        devices: [
+          {
+            name: 'PM-LT-09', os: 'win', prompt: 'C:\\Users\\pm.user>', self: '0.0.0.0',
+            ping: { default: 'general' }, resolve: () => null,
+            help: ['ipconfig /all', 'ipconfig /renew', 'ping 10.30.12.1', 'arp -a', 'nslookup intranet'],
+            cmds: [
+              [/^ipconfig$/, `\nWindows IP Configuration\n\nEthernet adapter Ethernet0:\n\n   Media State . . . . . . . . . . . : Media disconnected\n   Connection-specific DNS Suffix  . :`],
+              [/^ipconfig \/all$/, `\nWindows IP Configuration\n\n   Host Name . . . . . . . . . . . . : PM-LT-09\n\nEthernet adapter Ethernet0:\n\n   Media State . . . . . . . . . . . : Media disconnected\n   Description . . . . . . . . . . . : Intel(R) Ethernet Connection I219-LM\n   Physical Address. . . . . . . . . : A4-BB-6D-2E-0A-19\n   DHCP Enabled. . . . . . . . . . . : Yes\n   Autoconfiguration Enabled . . . . : Yes`],
+              [/^ipconfig \/(renew|release)$/, `\nWindows IP Configuration\n\nNo operation can be performed on Ethernet0 while it has its media disconnected.`],
+              [/^arp -a$/, 'No ARP Entries Found.'],
+              [/^nslookup( \S+)*$/, `DNS request timed out.\n    timeout was 2 seconds.\nDefault Server:  UnKnown\nAddress:  ::1`],
+              [/^tracert (\S+)$/, m => `\nTracing route to ${m[1]} over a maximum of 30 hops\n\n  1  General failure.\n\nTrace complete.`]
+            ]
+          },
+          {
+            name: 'SW-FL3-01', os: 'ios', prompt: 'SW-FL3-01#',
+            ping: { '10.30.12.1': 'ok', default: 'timeout' },
+            help: ['show interfaces status', 'show interfaces fa0/12', 'show port-security interface fa0/12', 'show logging', 'show running-config'],
+            cmds: [
+              [IOS_RE.intStatus, `\nPort      Name         Status       Vlan       Duplex  Speed Type\nFa0/10    PM-DESK-10   connected    30         a-full  a-100 10/100BaseTX\nFa0/11    PM-DESK-11   connected    30         a-full  a-100 10/100BaseTX\nFa0/12    PM-DESK-12   err-disabled 30           auto   auto 10/100BaseTX\nFa0/13    PM-DESK-13   notconnect   30           auto   auto 10/100BaseTX\nGi0/1     UPLINK-CORE  connected    trunk      a-full a-1000 10/100/1000BaseTX`],
+              [/^sh(ow)? int(erfaces?)? (fa|fastethernet) ?0\/12$/, `FastEthernet0/12 is down, line protocol is down (err-disabled)\n  Hardware is Fast Ethernet, address is 0019.e8c3.0c0c\n  Description: PM-DESK-12\n  MTU 1500 bytes, BW 100000 Kbit/sec, DLY 100 usec\n  Auto-duplex, Auto-speed, media type is 10/100BaseTX\n     0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored\n     0 output errors, 0 collisions, 1 interface resets`],
+              [/^sh(ow)? port-security( int(erface)? (fa|fastethernet) ?0\/12)?$/, `Port Security              : Enabled\nPort Status                : Secure-shutdown\nViolation Mode             : Shutdown\nAging Time                 : 0 mins\nMaximum MAC Addresses      : 1\nTotal MAC Addresses        : 1\nSticky MAC Addresses       : 1\nLast Source Address:Vlan   : 7c10.c9a1.3b52:30\nSecurity Violation Count   : 1`],
+              [/^sh(ow)? log(ging)?$/, `Syslog logging: enabled\n\n*Mar  3 08:41:07: %PORT_SECURITY-2-PSECURE_VIOLATION: Security violation occurred, caused by MAC address 7c10.c9a1.3b52 on port FastEthernet0/12.\n*Mar  3 08:41:07: %PM-4-ERR_DISABLE: psecure-violation error detected on Fa0/12, putting Fa0/12 in err-disable state\n*Mar  3 08:41:08: %LINK-3-UPDOWN: Interface FastEthernet0/12, changed state to down`],
+              [IOS_RE.run, `Building configuration...\n!\nhostname SW-FL3-01\n!\ninterface FastEthernet0/12\n description PM-DESK-12\n switchport access vlan 30\n switchport mode access\n switchport port-security\n switchport port-security maximum 1\n switchport port-security violation shutdown\n switchport port-security mac-address sticky\n switchport port-security mac-address sticky a4bb.6d2e.0a19\n spanning-tree portfast\n spanning-tree bpduguard enable\n!\nend`],
+              [IOS_RE.mac, `          Mac Address Table\n-------------------------------------------\nVlan    Mac Address       Type        Ports\n----    -----------       --------    -----\n  30    a4bb.6d2e.0a19    STATIC      Fa0/12\n  30    5c26.0a11.2210    DYNAMIC     Fa0/10\n  30    5c26.0a11.2211    DYNAMIC     Fa0/11\nTotal Mac Addresses for this criterion: 3`]
+            ]
+          }
+        ],
+        opts: [
+          'BPDU Guard shut the port because the unmanaged switch sent BPDUs',
+          'Port security allows 1 MAC address. The desktop behind the unmanaged switch added a second MAC, so Fa0/12 went err-disabled',
+          'The wall-jack cable was damaged during the move',
+          'The DHCP scope for VLAN 30 is exhausted'
+        ],
+        ans: 1,
+        explain: '<strong>ipconfig</strong> says "Media disconnected", so the link itself is down. <strong>show interfaces status</strong> shows Fa0/12 <strong>err-disabled</strong>, and <strong>show logging</strong> names the reason: <span class="mono">psecure-violation</span> caused by a new MAC (7c10.c9a1.3b52). <strong>show port-security</strong> confirms maximum 1 with a sticky MAC from the laptop. The interface shows 0 CRC errors (not the cable), and the log says nothing about BPDUs. Fix: remove the unmanaged switch (or raise the maximum if policy allows), then <span class="mono">shutdown</span> / <span class="mono">no shutdown</span> on Fa0/12.'
+      },
+      {
+        id: 's6',
+        title: 'Ticket #4588: internet works, the payroll server doesn\'t',
+        ticket: 'A payroll clerk on <span class="mono">PAY-PC-02</span> (10.10.10.50) can browse the internet but can\'t reach the payroll app on <span class="mono">PAYROLL-01</span> (10.10.20.5) in the server VLAN. Their coworker on <span class="mono">PAY-PC-01</span> reaches it fine. A technician "tidied up" PAY-PC-02\'s static IP settings this morning.',
+        devices: [
+          {
+            name: 'PAY-PC-02', os: 'win', prompt: 'C:\\Users\\payroll2>', self: '10.10.10.50',
+            ping: { '10.10.20.5': 'unreach', '10.10.20.1': 'unreach', '10.10.20.53': 'unreach', default: 'ok' },
+            resolve: n => ({ 'payroll-01': '10.10.20.5', 'payroll-01.corp.local': '10.10.20.5' }[n] || '104.18.20.123'),
+            help: ['ipconfig /all', 'ping 10.10.10.1', 'ping 10.10.20.5', 'tracert 10.10.20.5', 'tracert 8.8.8.8', 'route print', 'arp -a'],
+            cmds: [
+              [/^ipconfig$/, `\nWindows IP Configuration\n\nEthernet adapter Ethernet0:\n\n   IPv4 Address. . . . . . . . . . . : 10.10.10.50\n   Subnet Mask . . . . . . . . . . . : 255.255.0.0\n   Default Gateway . . . . . . . . . : 10.10.10.1`],
+              [/^ipconfig \/all$/, `\nWindows IP Configuration\n\n   Host Name . . . . . . . . . . . . : PAY-PC-02\n\nEthernet adapter Ethernet0:\n\n   Physical Address. . . . . . . . . : 18-60-24-7A-10-50\n   DHCP Enabled. . . . . . . . . . . : No\n   IPv4 Address. . . . . . . . . . . : 10.10.10.50(Preferred)\n   Subnet Mask . . . . . . . . . . . : 255.255.0.0\n   Default Gateway . . . . . . . . . : 10.10.10.1\n   DNS Servers . . . . . . . . . . . : 10.10.10.53`],
+              [/^route print( -4)?$/, `===========================================================================\nIPv4 Route Table\n===========================================================================\nActive Routes:\nNetwork Destination        Netmask          Gateway       Interface  Metric\n          0.0.0.0          0.0.0.0       10.10.10.1      10.10.10.50     25\n        10.10.0.0      255.255.0.0         On-link       10.10.10.50    281\n        127.0.0.0        255.0.0.0         On-link         127.0.0.1    331\n===========================================================================`],
+              [/^tracert (\S+)$/, m => /^10\.10\.(2\d|3\d)\./.test(m[1]) || /payroll/.test(m[1])
+                ? `\nTracing route to ${m[1]} over a maximum of 30 hops\n\n  1  PAY-PC-02 [10.10.10.50]  reports: Destination host unreachable.\n\nTrace complete.`
+                : `\nTracing route to ${m[1]} over a maximum of 30 hops\n\n  1    <1 ms    <1 ms    <1 ms  10.10.10.1\n  2     4 ms     3 ms     4 ms  203.0.113.1\n  3    11 ms    10 ms    11 ms  ${isIpv4(m[1]) ? m[1] : '104.18.20.123'}\n\nTrace complete.`],
+              [/^arp -a$/, `\nInterface: 10.10.10.50 --- 0x9\n  Internet Address      Physical Address      Type\n  10.10.10.1            00-1a-2b-10-00-01     dynamic\n  10.10.10.53           00-1a-2b-10-00-53     dynamic\n  10.10.255.255         ff-ff-ff-ff-ff-ff     static`],
+              [/^nslookup (\S+)$/, m => `Server:  dns02.corp.local\nAddress:  10.10.10.53\n\nName:    ${m[1]}\nAddress:  ${/payroll/.test(m[1]) ? '10.10.20.5' : '104.18.20.123'}`]
+            ]
+          },
+          {
+            name: 'PAY-PC-01', os: 'win', prompt: 'C:\\Users\\payroll1>', self: '10.10.10.49',
+            ping: { default: 'ok' }, resolve: n => (/payroll/.test(n) ? '10.10.20.5' : '104.18.20.123'),
+            help: ['ipconfig', 'ping 10.10.20.5', 'tracert 10.10.20.5'],
+            cmds: [
+              [/^ipconfig( \/all)?$/, `\nWindows IP Configuration\n\nEthernet adapter Ethernet0:\n\n   IPv4 Address. . . . . . . . . . . : 10.10.10.49\n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Default Gateway . . . . . . . . . : 10.10.10.1\n   DNS Servers . . . . . . . . . . . : 10.10.10.53`],
+              [/^tracert (\S+)$/, m => `\nTracing route to ${m[1]} over a maximum of 30 hops\n\n  1    <1 ms    <1 ms    <1 ms  10.10.10.1\n  2     1 ms    <1 ms     1 ms  10.10.20.5\n\nTrace complete.`]
+            ]
+          },
+          {
+            name: 'R1', os: 'ios', prompt: 'R1#',
+            ping: { '10.10.20.5': 'ok', '10.10.10.50': 'ok', '8.8.8.8': 'ok', default: 'timeout' },
+            help: ['show ip interface brief', 'show running-config', 'show arp', 'ping 10.10.20.5'],
+            cmds: [
+              [IOS_RE.ipIntBr, `Interface              IP-Address      OK? Method Status                Protocol\nGi0/0.10               10.10.10.1      YES manual up                    up\nGi0/0.20               10.10.20.1      YES manual up                    up\nGigabitEthernet0/1     203.0.113.2     YES manual up                    up`],
+              [IOS_RE.run, `Building configuration...\n!\nhostname R1\n!\ninterface GigabitEthernet0/0.10\n description USERS\n encapsulation dot1Q 10\n ip address 10.10.10.1 255.255.255.0\n!\ninterface GigabitEthernet0/0.20\n description SERVERS\n encapsulation dot1Q 20\n ip address 10.10.20.1 255.255.255.0\n!\nip route 0.0.0.0 0.0.0.0 203.0.113.1\nend`],
+              [IOS_RE.arp, `Protocol  Address          Age (min)  Hardware Addr   Type   Interface\nInternet  10.10.10.49             1   1860.247a.1049  ARPA   Gi0/0.10\nInternet  10.10.10.50             3   1860.247a.1050  ARPA   Gi0/0.10\nInternet  10.10.20.5              2   0050.569a.2005  ARPA   Gi0/0.20`]
+            ]
+          }
+        ],
+        opts: [
+          'PAYROLL-01 is offline',
+          'A router ACL blocks 10.10.10.50 from the server VLAN',
+          'PAY-PC-02\'s mask is 255.255.0.0 instead of 255.255.255.0, so it thinks 10.10.20.5 is local and ARPs for it instead of using the gateway',
+          'PAY-PC-02 has the wrong default gateway'
+        ],
+        ans: 2,
+        explain: 'Internet traffic works, so the gateway (10.10.10.1) is right. PAY-PC-01 and R1 both reach 10.10.20.5, so the server is up. On PAY-PC-02, <strong>ipconfig</strong> shows a <strong>/16 mask</strong> and <strong>route print</strong> lists 10.10.0.0/16 as <span class="mono">On-link</span>. The PC never sends that traffic to the router: it ARPs for 10.10.20.5 directly, gets no answer, and reports "Destination host unreachable" from its own address. An ACL would block the packets at the router, but this traffic never reaches the router. Fix: set the mask back to 255.255.255.0.'
+      },
+      {
+        id: 's7',
+        title: 'Ticket #4611: new HR portal times out for one VLAN',
+        ticket: 'The new HR portal on <span class="mono">WEB-HR</span> (10.60.5.80, HTTPS) loads for HR staff, but every user in the Sales VLAN (10.60.30.0/24) gets a timeout. Sales users can ping the server. A firewall change was pushed to <span class="mono">CORE-R1</span> last night.',
+        devices: [
+          {
+            name: 'SALES-PC-11', os: 'win', prompt: 'C:\\Users\\sales11>', self: '10.60.30.21',
+            ping: { default: 'ok' }, resolve: n => ({ 'hr.corp.local': '10.60.5.80', hr: '10.60.5.80', 'web-hr': '10.60.5.80' }[n] || '104.18.20.123'),
+            help: ['ping hr.corp.local', 'nslookup hr.corp.local', 'Test-NetConnection 10.60.5.80 -Port 443', 'curl https://hr.corp.local', 'tracert 10.60.5.80', 'ipconfig'],
+            cmds: [
+              [/^ipconfig( \/all)?$/, `\nWindows IP Configuration\n\nEthernet adapter Ethernet0:\n\n   IPv4 Address. . . . . . . . . . . : 10.60.30.21\n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Default Gateway . . . . . . . . . : 10.60.30.1\n   DNS Servers . . . . . . . . . . . : 10.60.5.53`],
+              [/^(test-netconnection|tnc) (\S+) -port (\d+)$/, m => m[3] === '443' && /^(10\.60\.5\.80|hr(\.corp\.local)?|web-hr)$/.test(m[2])
+                ? `WARNING: TCP connect to (10.60.5.80 : 443) failed\n\nComputerName           : ${m[2]}\nRemoteAddress          : 10.60.5.80\nRemotePort             : 443\nInterfaceAlias         : Ethernet0\nSourceAddress          : 10.60.30.21\nPingSucceeded          : True\nPingReplyDetails (RTT) : 1 ms\nTcpTestSucceeded       : False`
+                : `\nComputerName     : ${m[2]}\nRemoteAddress    : ${isIpv4(m[2]) ? m[2] : '104.18.20.123'}\nRemotePort       : ${m[3]}\nInterfaceAlias   : Ethernet0\nSourceAddress    : 10.60.30.21\nTcpTestSucceeded : True`],
+              [/^curl (?:-k )?https?:\/\/(\S+)$/, m => /^(10\.60\.5\.80|hr\.corp\.local|hr)\/?$/.test(m[1])
+                ? `curl: (28) Failed to connect to ${m[1].replace(/\/$/, '')} port 443 after 21045 ms: Timed out`
+                : `<!doctype html><html><head><title>${m[1]}</title></head>...`],
+              [/^nslookup (\S+)$/, m => `Server:  dns01.corp.local\nAddress:  10.60.5.53\n\nName:    ${m[1]}\nAddress:  ${/^hr/.test(m[1]) ? '10.60.5.80' : '104.18.20.123'}`],
+              [/^tracert (\S+)$/, m => `\nTracing route to ${m[1]} over a maximum of 30 hops\n\n  1    <1 ms    <1 ms    <1 ms  10.60.30.1\n  2     1 ms     1 ms     1 ms  10.60.5.80\n\nTrace complete.`]
+            ]
+          },
+          {
+            name: 'CORE-R1', os: 'ios', prompt: 'CORE-R1#',
+            ping: { default: 'ok' },
+            help: ['show access-lists', 'show ip interface gi0/0.30', 'show running-config', 'show ip interface brief'],
+            cmds: [
+              [/^sh(ow)? (ip )?access-lists?( \S+)?$/, `Extended IP access list SALES-IN\n    10 permit udp 10.60.30.0 0.0.0.255 any eq domain (4122 matches)\n    20 permit icmp 10.60.30.0 0.0.0.255 any (391 matches)\n    30 deny tcp 10.60.30.0 0.0.0.255 10.60.5.0 0.0.0.255 (2207 matches)\n    40 permit tcp 10.60.30.0 0.0.0.255 host 10.60.5.80 eq 443\n    50 permit tcp 10.60.30.0 0.0.0.255 any eq 443 (88213 matches)\n    60 deny ip any any log (12 matches)`],
+              [/^sh(ow)? ip int(erface)? (gi|gigabitethernet) ?0\/0\.30$/, `GigabitEthernet0/0.30 is up, line protocol is up\n  Internet address is 10.60.30.1/24\n  Broadcast address is 255.255.255.255\n  MTU is 1500 bytes\n  Outgoing access list is not set\n  Inbound  access list is SALES-IN\n  Proxy ARP is enabled`],
+              [IOS_RE.ipIntBr, `Interface              IP-Address      OK? Method Status                Protocol\nGi0/0.5                10.60.5.1       YES manual up                    up\nGi0/0.10               10.60.10.1      YES manual up                    up\nGi0/0.30               10.60.30.1      YES manual up                    up\nGigabitEthernet0/1     203.0.113.10    YES manual up                    up`],
+              [IOS_RE.run, `Building configuration...\n!\nhostname CORE-R1\n!\ninterface GigabitEthernet0/0.30\n description SALES\n encapsulation dot1Q 30\n ip address 10.60.30.1 255.255.255.0\n ip access-group SALES-IN in\n!\nip access-list extended SALES-IN\n 10 permit udp 10.60.30.0 0.0.0.255 any eq domain\n 20 permit icmp 10.60.30.0 0.0.0.255 any\n 30 deny tcp 10.60.30.0 0.0.0.255 10.60.5.0 0.0.0.255\n 40 permit tcp 10.60.30.0 0.0.0.255 host 10.60.5.80 eq 443\n 50 permit tcp 10.60.30.0 0.0.0.255 any eq 443\n 60 deny ip any any log\n!\nend`]
+            ]
+          },
+          {
+            name: 'WEB-HR', os: 'linux', prompt: 'admin@web-hr:~$',
+            ping: { default: 'ok' }, resolve: () => '10.60.30.21',
+            help: ['ss -tlnp', 'systemctl status nginx', 'curl -k https://localhost', 'ip addr'],
+            cmds: [
+              [/^(sudo )?(ss|netstat) -[a-z]*l[a-z]*$/, `State   Recv-Q  Send-Q   Local Address:Port   Peer Address:Port  Process\nLISTEN  0       511            0.0.0.0:443         0.0.0.0:*      users:(("nginx",pid=812,fd=6))\nLISTEN  0       511            0.0.0.0:80          0.0.0.0:*      users:(("nginx",pid=812,fd=7))\nLISTEN  0       128            0.0.0.0:22          0.0.0.0:*      users:(("sshd",pid=644,fd=3))`],
+              [/^(sudo )?systemctl status nginx$/, `● nginx.service - A high performance web server and a reverse proxy server\n     Loaded: loaded (/lib/systemd/system/nginx.service; enabled)\n     Active: active (running) since Mon 2026-03-02 18:04:11 UTC; 14h ago\n   Main PID: 812 (nginx)`],
+              [/^curl (?:-k )?https?:\/\/localhost\/?$/, `<!doctype html>\n<html><head><title>HR Portal</title></head><body>Sign in…</body></html>`],
+              [/^ip (a|addr|address)( show)?$/, `2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 state UP\n    inet 10.60.5.80/24 brd 10.60.5.255 scope global eth0`],
+              [/^(sudo )?tail .*access\.log$/, `10.60.10.14 - - [03/Mar/2026:08:55:02] "GET / HTTP/2.0" 200 4211\n10.60.10.22 - - [03/Mar/2026:08:55:40] "GET /login HTTP/2.0" 200 3120\n(no requests from 10.60.30.0/24)`]
+            ]
+          }
+        ],
+        opts: [
+          'nginx on WEB-HR isn\'t listening on port 443',
+          'DNS resolves hr.corp.local to the wrong address',
+          'ICMP is blocked, so browsers can\'t connect',
+          'ACL SALES-IN line 30 denies all TCP from Sales to the 10.60.5.0/24 server subnet, so line 40 (permit HTTPS to .80) never matches'
+        ],
+        ans: 3,
+        explain: 'Ping and nslookup work (DNS returns 10.60.5.80, and ICMP is permitted by line 20). <strong>Test-NetConnection -Port 443</strong> fails, yet <strong>ss -tlnp</strong> on WEB-HR shows nginx listening on 443 and HR users load the page. <strong>show ip interface</strong> shows SALES-IN applied inbound, and <strong>show access-lists</strong> shows line 30 with 2,207 matches while line 40 has none. ACLs stop at the first match, so the broad deny shadows the specific permit. Fix: move the permit above the deny (e.g., resequence it as line 25).'
+      },
+      {
+        id: 's8',
+        title: 'Ticket #4640: branch can\'t reach HQ after a router swap',
+        ticket: 'The Denver branch got a new router (<span class="mono">BR-DEN</span>) today. Branch users (10.80.1.0/24) can\'t reach anything at HQ (10.1.0.0/16). The WAN circuit to HQ is up and the provider says it\'s clean. Every other branch is fine.',
+        devices: [
+          {
+            name: 'DEN-PC-25', os: 'win', prompt: 'C:\\Users\\den.user>', self: '10.80.1.25',
+            ping: { '10.80.1.1': 'ok', '127.0.0.1': 'ok', default: 'ok' }, resolve: () => null,
+            help: ['ipconfig', 'ping 10.80.1.1', 'ping 10.1.10.10', 'tracert 10.1.10.10'],
+            cmds: [
+              [/^ipconfig( \/all)?$/, `\nWindows IP Configuration\n\nEthernet adapter Ethernet0:\n\n   IPv4 Address. . . . . . . . . . . : 10.80.1.25\n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Default Gateway . . . . . . . . . : 10.80.1.1\n   DNS Servers . . . . . . . . . . . : 10.1.10.53`],
+              [/^ping (10\.1\.\d+\.\d+|8\.8\.8\.8)$/, m => `\nPinging ${m[1]} with 32 bytes of data:\n${`Reply from 10.80.1.1: Destination net unreachable.\n`.repeat(4)}\nPing statistics for ${m[1]}:\n    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),`],
+              [/^tracert (\S+)$/, m => `\nTracing route to ${m[1]} over a maximum of 30 hops\n\n  1    <1 ms    <1 ms    <1 ms  10.80.1.1\n  2  10.80.1.1  reports: Destination net unreachable.\n\nTrace complete.`],
+              [/^nslookup( \S+)*$/, `DNS request timed out.\n    timeout was 2 seconds.\nServer:  UnKnown\nAddress:  10.1.10.53`]
+            ]
+          },
+          {
+            name: 'BR-DEN', os: 'ios', prompt: 'BR-DEN#',
+            ping: { '172.16.80.1': 'ok', '10.80.1.25': 'ok', default: 'timeout' },
+            help: ['show ip route', 'show ip ospf neighbor', 'show ip ospf interface brief', 'show logging', 'show running-config', 'ping 172.16.80.1'],
+            cmds: [
+              [/^sh(ow)? ip route$/, `Codes: L - local, C - connected, S - static, O - OSPF, IA - OSPF inter area\n\nGateway of last resort is not set\n\n      10.0.0.0/8 is variably subnetted, 2 subnets, 2 masks\nC        10.80.1.0/24 is directly connected, GigabitEthernet0/1\nL        10.80.1.1/32 is directly connected, GigabitEthernet0/1\n      172.16.0.0/16 is variably subnetted, 2 subnets, 2 masks\nC        172.16.80.0/30 is directly connected, GigabitEthernet0/0\nL        172.16.80.2/32 is directly connected, GigabitEthernet0/0`],
+              [/^sh(ow)? ip ospf nei(ghbor)?$/, '\nNeighbor ID     Pri   State           Dead Time   Address         Interface\n(no neighbors)'],
+              [/^sh(ow)? ip ospf int(erface)? br(ief)?$/, `Interface    PID   Area            IP Address/Mask    Cost  State Nbrs F/C\nGi0/0        1     1               172.16.80.2/30     1     P2P   0/0\nGi0/1        1     1               10.80.1.1/24       1     DR    0/0`],
+              [/^sh(ow)? log(ging)?$/, `Syslog logging: enabled\n\n*Mar  3 09:12:44: %OSPF-4-ERRRCV: Received invalid packet: mismatched area ID, from backbone area must be virtual-link but not found from 172.16.80.1, GigabitEthernet0/0\n*Mar  3 09:12:54: %OSPF-4-ERRRCV: Received invalid packet: mismatched area ID, from backbone area must be virtual-link but not found from 172.16.80.1, GigabitEthernet0/0`],
+              [IOS_RE.run, `Building configuration...\n!\nhostname BR-DEN\n!\ninterface GigabitEthernet0/0\n description WAN-TO-HQ\n ip address 172.16.80.2 255.255.255.252\n!\ninterface GigabitEthernet0/1\n description DEN-LAN\n ip address 10.80.1.1 255.255.255.0\n!\nrouter ospf 1\n router-id 10.80.1.1\n network 172.16.80.0 0.0.0.3 area 1\n network 10.80.1.0 0.0.0.255 area 1\n!\nend`],
+              [/^sh(ow)? int(erfaces?)? (gi|gigabitethernet) ?0\/0$/, `GigabitEthernet0/0 is up, line protocol is up\n  Description: WAN-TO-HQ\n  Internet address is 172.16.80.2/30\n  Full-duplex, 1000Mb/s\n     0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored\n     0 output errors, 0 collisions, 0 interface resets`],
+              [IOS_RE.ipIntBr, `Interface              IP-Address      OK? Method Status                Protocol\nGigabitEthernet0/0     172.16.80.2     YES manual up                    up\nGigabitEthernet0/1     10.80.1.1       YES manual up                    up`]
+            ]
+          },
+          {
+            name: 'HQ-CORE', os: 'ios', prompt: 'HQ-CORE#',
+            ping: { '172.16.80.2': 'ok', default: 'ok' },
+            help: ['show ip ospf neighbor', 'show ip ospf interface brief', 'show running-config', 'ping 172.16.80.2'],
+            cmds: [
+              [/^sh(ow)? ip ospf nei(ghbor)?$/, `\nNeighbor ID     Pri   State           Dead Time   Address         Interface\n10.70.1.1         0   FULL/  -        00:00:36    172.16.70.2     Gi0/2\n10.90.1.1         0   FULL/  -        00:00:31    172.16.90.2     Gi0/4`],
+              [/^sh(ow)? ip ospf int(erface)? br(ief)?$/, `Interface    PID   Area            IP Address/Mask    Cost  State Nbrs F/C\nGi0/2        1     0               172.16.70.1/30     1     P2P   1/1\nGi0/3        1     0               172.16.80.1/30     1     P2P   0/0\nGi0/4        1     0               172.16.90.1/30     1     P2P   1/1\nVl10         1     0               10.1.10.1/24       1     DR    0/0`],
+              [IOS_RE.run, `Building configuration...\n!\nhostname HQ-CORE\n!\nrouter ospf 1\n router-id 10.1.0.1\n network 10.1.0.0 0.0.255.255 area 0\n network 172.16.70.0 0.0.0.3 area 0\n network 172.16.80.0 0.0.0.3 area 0\n network 172.16.90.0 0.0.0.3 area 0\n!\nend`]
+            ]
+          }
+        ],
+        opts: [
+          'The WAN circuit between Denver and HQ is down',
+          'BR-DEN puts its WAN link in OSPF area 1 while HQ uses area 0 on that link, so no adjacency forms and no HQ routes are learned',
+          'The branch PCs have the wrong default gateway',
+          'HQ is missing a NAT rule for the branch subnet'
+        ],
+        ans: 1,
+        explain: 'The PC reaches its gateway, and BR-DEN replies "Destination net unreachable", so the PC config is fine and the router simply has no route. <strong>ping 172.16.80.1</strong> and a clean <strong>show interfaces gi0/0</strong> prove the WAN is up. <strong>show ip route</strong> has no OSPF (O) routes, <strong>show ip ospf neighbor</strong> is empty, and <strong>show logging</strong> reports a <em>mismatched area ID</em>. BR-DEN puts 172.16.80.0/30 in <strong>area 1</strong>, but HQ-CORE has it in <strong>area 0</strong>. Both ends of a link must be in the same area. NAT isn\'t used between private sites. Fix: <span class="mono">network 172.16.80.0 0.0.0.3 area 0</span> on BR-DEN.'
       }
     ];
 
-    let cliIdx = 0, cliDev = 0, cliHist = [], cliHistPos = 0, cliChoice, cliCount = 0;
+    let cliIdx = 0, cliDev = 0, cliHist = [], cliHistPos = 0, cliChoice, cliCount = 0, cliOptOrder = [];
 
     PBQ_IMPL.cli = {
       start() {
         const sc = CLI_SCENARIOS[cliIdx];
         cliDev = 0; cliHist = []; cliHistPos = 0; cliChoice = undefined; cliCount = 0;
+        cliOptOrder = shuffle(sc.opts.map((_, i) => i));   // answer position changes every attempt
         pbqSetup(`
           <p><strong>${sc.title}</strong></p>
           <p>${sc.ticket}</p>
@@ -6094,7 +6391,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
           <div class="term-hints" id="term-hints"></div>
           <div class="card" style="margin-top:12px;">
             <div class="card-title" style="margin-bottom:10px;">What is the root cause?</div>
-            ${sc.opts.map((o, i) => `<button class="opt-card" id="cli-opt-${i}" onclick="chooseCli(${i})"><span class="opt-key">${'ABCD'[i]}</span><span>${o}</span></button>`).join('')}
+            ${cliOptOrder.map((i, pos) => `<button class="opt-card" id="cli-opt-${i}" onclick="chooseCli(${i})"><span class="opt-key">${'ABCD'[pos]}</span><span>${sc.opts[i]}</span></button>`).join('')}
           </div>
         `);
         document.getElementById('term-input').addEventListener('keydown', e => {
@@ -6118,7 +6415,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       grade() {
         const sc = CLI_SCENARIOS[cliIdx];
         if (cliChoice === undefined) {
-          const box = document.getElementById('cli-opt-0').parentElement;
+          const box = document.getElementById(`cli-opt-${cliOptOrder[0]}`).parentElement;
           box.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
           replayAnimation(box, 'pd-flash-bad');
           showToast('Pick a root cause first.');
@@ -7445,6 +7742,188 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       updateFocusMode();
     }
 
+    /* ---------- Quick Check: 2 questions at a time from each lesson's pool ---------- */
+    function qcShownFor(lesson) {
+      state.qcShown = state.qcShown || {};
+      let shown = state.qcShown[lesson.id];
+      const n = lesson.quickCheck.length;
+      if (!Array.isArray(shown) || shown.length !== 2 || shown.some(i => !(i >= 0 && i < n))) {
+        shown = state.qcShown[lesson.id] = [0, 1];
+      }
+      return shown;
+    }
+    function qcAnswersFor(lessonId) {
+      state.qcAnswers = state.qcAnswers || {};
+      return state.qcAnswers[lessonId] || (state.qcAnswers[lessonId] = {});
+    }
+    function qcSeenFor(lessonId) {
+      state.qcSeen = state.qcSeen || {};
+      return state.qcSeen[lessonId] || (state.qcSeen[lessonId] = {});
+    }
+    function qcAnsweredCount(lessonId) {
+      return Object.keys((state.qcSeen || {})[lessonId] || {}).length;
+    }
+
+    function renderQuickCheck(lessonId) {
+      const el = document.getElementById('qc-area');
+      const lesson = LESSONS_DATA.find(l => l.id === lessonId);
+      if (!el || !lesson) return;
+      const shown = qcShownFor(lesson);
+      const answers = qcAnswersFor(lessonId);
+      const total = lesson.quickCheck.length;
+      const seen = qcAnsweredCount(lessonId);
+      const letters = ['A', 'B', 'C', 'D'];
+      el.innerHTML = `
+        <div class="card-header" style="margin-bottom:12px;">
+          <div>
+            <div class="card-title">Quick Check</div>
+            <div class="text-secondary" style="font-size:12px;margin-top:2px;">${seen} of ${total} answered in this lesson</div>
+          </div>
+          <button class="btn btn-sm" onclick="refreshQuickCheck('${lessonId}')" title="Show 2 different questions">↻ New questions</button>
+        </div>
+        ${shown.map((qIdx, n) => {
+          const item = lesson.quickCheck[qIdx];
+          const chosen = answers[qIdx];
+          const done = chosen !== undefined;
+          const right = chosen === item.ans;
+          return `
+            <div style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border-subtle);" id="qc-block-${qIdx}">
+              <div style="font-weight:600;font-size:14px;margin-bottom:8px;">${n + 1}. ${item.q}</div>
+              ${item.opts.map((opt, oIdx) => {
+                let cls = 'opt-card';
+                if (done && oIdx === item.ans) cls += ' correct';
+                else if (done && oIdx === chosen) cls += ' wrong';
+                return `
+                  <button class="${cls}" style="padding:10px 12px;margin-bottom:6px;" ${done ? 'disabled' : ''} onclick="answerQuickCheck('${lessonId}', ${qIdx}, ${oIdx})">
+                    <span class="opt-key">${letters[oIdx]}</span>
+                    <span>${opt}</span>
+                  </button>`;
+              }).join('')}
+              <div id="qc-feedback-${qIdx}" class="${done ? '' : 'hidden'}" style="font-size:12.5px;margin-top:6px;">
+                ${done ? `<strong style="color:${right ? 'var(--accent-green)' : 'var(--accent-red)'};">${right ? 'Correct:' : 'Incorrect:'}</strong> <span class="text-secondary">${item.why}</span>` : ''}
+              </div>
+            </div>`;
+        }).join('')}
+      `;
+    }
+
+    function answerQuickCheck(lessonId, qIdx, chosenIdx) {
+      const lesson = LESSONS_DATA.find(l => l.id === lessonId);
+      const item = lesson && lesson.quickCheck[qIdx];
+      if (!item) return;
+      const answers = qcAnswersFor(lessonId);
+      if (answers[qIdx] !== undefined) return;
+      answers[qIdx] = chosenIdx;
+      qcSeenFor(lessonId)[qIdx] = true;
+      fx(chosenIdx === item.ans);
+      logActivity(1);
+      const changes = syncLessonTasks(lessonId);
+      saveState();
+      renderQuickCheck(lessonId);
+      if (changes.checked.length) announceTaskChanges(changes);
+    }
+
+    function refreshQuickCheck(lessonId) {
+      const lesson = LESSONS_DATA.find(l => l.id === lessonId);
+      if (!lesson) return;
+      const cur = qcShownFor(lesson);
+      const answers = qcAnswersFor(lessonId);
+      const seen = qcSeenFor(lessonId);
+      const others = lesson.quickCheck.map((_, i) => i).filter(i => !cur.includes(i));
+      // Prefer questions never answered; once you've seen them all, recycle
+      let pick = shuffle(others.filter(i => !seen[i])).slice(0, 2);
+      if (pick.length < 2) pick = pick.concat(shuffle(others.filter(i => !pick.includes(i))).slice(0, 2 - pick.length));
+      pick.forEach(i => { delete answers[i]; });
+      state.qcShown[lessonId] = pick;
+      saveState();
+      renderQuickCheck(lessonId);
+      replayAnimation(document.getElementById('qc-area'), 'view-enter');
+      if (others.every(i => seen[i])) showToast('You\'ve seen every question here. Recycling for another try.');
+    }
+
+    /* ---------- Lesson ↔ roadmap task sync ---------- */
+    // Roadmap tasks that are satisfied by completing lessons (and, for w1-t1, its Quick Check)
+    const TASK_LESSON_REQS = {
+      'w1-t1': { lessons: ['L01'], quickCheck: true },
+      'w1-t2': { lessons: ['L02'] },
+      'w2-t1': { lessons: ['L03'] },
+      'w3-t1': { lessons: ['L04'] },
+      'w4-t1': { lessons: ['L05', 'L06', 'L07'] },
+      'w5-t1': { lessons: ['L08'] },
+      'w6-t1': { lessons: ['L09'] },
+      'w7-t1': { lessons: ['L10'] },
+      'w8-t1': { lessons: ['L11', 'L12'] },
+      'w9-t1': { lessons: ['L13'] },
+      'w10-t1': { lessons: ['L14', 'L15'] },
+      'w11-t1': { lessons: ['L16'] }
+    };
+
+    function taskReqsMet(req) {
+      return req.lessons.every(id => state.completedLessons[id]) &&
+        (!req.quickCheck || req.lessons.every(id => qcAnsweredCount(id) >= 2));
+    }
+
+    // Checks off (or un-checks) the roadmap tasks tied to a lesson. Returns what changed.
+    function syncLessonTasks(lessonId, opts = {}) {
+      const changes = { checked: [], unchecked: [], pending: [] };
+      Object.entries(TASK_LESSON_REQS).forEach(([tid, req]) => {
+        if (lessonId && !req.lessons.includes(lessonId)) return;
+        const met = taskReqsMet(req);
+        const was = !!state.completedTasks[tid];
+        if (met && !was) { state.completedTasks[tid] = true; changes.checked.push(tid); }
+        else if (!met && was && opts.allowUncheck) { delete state.completedTasks[tid]; changes.unchecked.push(tid); }
+        else if (!met && lessonId && state.completedLessons[lessonId]) changes.pending.push(tid);
+      });
+      if (changes.checked.length || changes.unchecked.length) renderRoadmap();
+      return changes;
+    }
+
+    function taskLabel(tid) {
+      for (const w of ROADMAP_WEEKS) {
+        const t = w.tasks.find(x => x.id === tid);
+        if (t) return { week: w.week, text: t.text };
+      }
+      return { week: '?', text: tid };
+    }
+
+    function announceTaskChanges(changes, fallback) {
+      if (changes.checked.length) {
+        const t = taskLabel(changes.checked[0]);
+        showToast(`✓ Week ${t.week} task checked off in your plan`);
+      } else if (changes.unchecked.length) {
+        const t = taskLabel(changes.unchecked[0]);
+        showToast(`Week ${t.week} task un-checked in your plan`);
+      } else if (changes.pending.length) {
+        const tid = changes.pending[0];
+        const req = TASK_LESSON_REQS[tid];
+        const missing = req.lessons.filter(id => !state.completedLessons[id]);
+        const needQc = req.quickCheck && req.lessons.some(id => qcAnsweredCount(id) < 2);
+        const t = taskLabel(tid);
+        showToast(missing.length
+          ? `Lesson complete. Finish ${missing.map(id => 'Lesson ' + id.slice(1)).join(' & ')} to check off the Week ${t.week} task.`
+          : needQc ? `Lesson complete. Answer 2 Quick Check questions to check off the Week ${t.week} task.` : (fallback || 'Lesson marked complete.'));
+      } else if (fallback) {
+        showToast(fallback);
+      }
+    }
+
+    /* ---------- Topic-only YouTube searches for exam questions ---------- */
+    const YT_STOP = new Set(('a an the which what is are of to in on for and or by with from at as that this does do when into its it be ' +
+      'can between most best first next must should will would than then if each every their your you any all how why who used use uses ' +
+      'using following one two three new his her they them was were has have had not no only after before during while per via').split(' '));
+
+    function questionYtQuery(q) {
+      const answer = q.options[q.answer].replace(/[()"]/g, ' ').replace(/\s+/g, ' ').trim();
+      const seen = new Set(answer.toLowerCase().split(/[\s/,;:]+/));
+      const words = q.prompt.replace(/[^A-Za-z0-9.\/+\-]+/g, ' ').split(' ')
+        .map(w => w.replace(/^[.\-/]+|[.\-/]+$/g, ''))
+        .filter(w => w && !YT_STOP.has(w.toLowerCase()) && !seen.has(w.toLowerCase()));
+      // Prefer technical terms (acronyms, numbers, standards) from the question
+      const tech = words.filter(w => /[A-Z]{2,}|\d|\./.test(w));
+      const extra = (tech.length >= 2 ? tech : words).slice(0, 4);
+      return `${answer} ${extra.join(' ')}`.trim();
+    }
+
     /* ==========================================================================
        17. KEYBOARD SHORTCUTS
        ========================================================================== */
@@ -7509,6 +7988,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       renderCramSheets();
       portDrillState();
       seedSrs();
+      syncLessonTasks(null);   // check off plan tasks for lessons already completed
       switchPracticeSubtab(state.practiceSubtab || 'exams');
       switchReviewSubtab(state.reviewSubtab || 'fc');
       initFlashcardSwipe();
