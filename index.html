@@ -1538,6 +1538,156 @@
       50% { height: 12px; }
     }
 
+    /* ==========================================================================
+       PBQ SIMULATOR (PRACTICE TAB)
+       ========================================================================== */
+    .pbq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 560px) { .pbq-grid { grid-template-columns: 1fr; } }
+
+    .pbq-card {
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 0;
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      transition: border-color 0.15s, transform 0.12s;
+    }
+    .pbq-card:hover { border-color: var(--accent-blue-border); }
+    .pbq-card:active { transform: scale(0.99); }
+    .pbq-ico {
+      width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
+      background: var(--accent-blue-dim); color: var(--accent-blue);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .pbq-ico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pbq-dom { font-size: 12px; color: var(--text-secondary); }
+    .pbq-blurb { font-size: 13px; color: var(--text-body); line-height: 1.5; }
+    .pbq-meta { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-top: auto; }
+    .pbq-kicker { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--accent-amber); letter-spacing: 0.04em; }
+    .pbq-brief { font-size: 13.5px; color: var(--text-body); margin-top: 8px; line-height: 1.6; }
+    .pbq-brief p { margin-bottom: 8px; }
+    .pbq-brief ul, .pbq-brief ol { margin: 4px 0 8px 20px; }
+    .pbq-brief li { margin-bottom: 3px; }
+    .pbq-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .pbq-actions { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; margin-bottom: 14px; }
+
+    .diagram { width: 100%; height: auto; display: block; }
+    .dg-node { fill: var(--bg-elevated); stroke: var(--border-strong); stroke-width: 1.5; }
+    .dg-text { fill: var(--text-primary); font: 600 13px var(--font-sans); }
+    .dg-sub { fill: var(--text-secondary); font: 600 11px var(--font-mono); }
+    .dg-link { stroke: var(--border-strong); stroke-width: 3; fill: none; transition: stroke 0.25s; }
+    .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 11.5px; color: var(--text-secondary); margin-top: 10px; }
+    .legend i { display: inline-block; width: 16px; height: 4px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+
+    .port-row {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 10px;
+      background: var(--bg-elevated);
+    }
+    .port-row.ok { border-color: var(--accent-green); }
+    .port-row.bad { border-color: var(--accent-red); }
+    .port-head { display: flex; gap: 8px; align-items: center; margin-bottom: 4px; flex-wrap: wrap; }
+    .port-tag { font-family: var(--font-mono); font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; background: var(--accent-blue-dim); color: var(--accent-blue); }
+    .port-note { font-size: 12px; color: var(--text-secondary); margin-bottom: 10px; }
+    .cfg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+    .cfg-grid label { font-size: 11px; font-weight: 600; color: var(--text-secondary); display: block; margin-bottom: 3px; }
+    .cfg-grid select { padding: 8px; font-size: 16px; }
+    @media (min-width: 600px) { .cfg-grid select { font-size: 13px; } }
+    select:disabled { opacity: 0.35; }
+
+    .chip-label { font-size: 11px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+    .chip-group { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .opt-chip {
+      padding: 7px 12px; min-height: 38px; border-radius: 10px;
+      border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--text-primary);
+      font: 600 13px var(--font-sans); cursor: pointer; transition: all 0.15s;
+    }
+    .opt-chip:hover { border-color: var(--accent-blue-border); }
+    .opt-chip.sel { background: var(--accent-blue); border-color: var(--accent-blue); color: #FFF; }
+    .opt-chip.good { background: var(--accent-green-dim); border-color: var(--accent-green); color: var(--accent-green); }
+    .opt-chip.wrongc { background: var(--accent-red-dim); border-color: var(--accent-red); color: var(--accent-red); }
+    .link-spec { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 14px; }
+    .spec-pill { font-size: 12px; padding: 3px 10px; border-radius: 99px; background: var(--bg-elevated); border: 1px solid var(--border-subtle); color: var(--text-secondary); }
+    .spec-pill b { color: var(--text-primary); }
+
+    .acl-rule {
+      display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center;
+      padding: 8px 10px; border: 1px solid var(--border-subtle); border-radius: 10px;
+      background: var(--bg-elevated); margin-bottom: 6px; font-family: var(--font-mono); font-size: 12.5px;
+    }
+    .acl-seq { color: var(--text-muted); font-weight: 700; min-width: 22px; }
+    .acl-body { overflow-wrap: anywhere; }
+    .acl-act { font-weight: 800; margin-right: 6px; }
+    .acl-act.permit { color: var(--accent-green); }
+    .acl-act.deny { color: var(--accent-red); }
+    .acl-tools { display: flex; gap: 4px; }
+    .mini-btn {
+      width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border-strong);
+      background: var(--bg-card); color: var(--text-primary); cursor: pointer; font-size: 14px; font-weight: 700;
+    }
+    .mini-btn:disabled { opacity: 0.3; cursor: default; }
+    .mini-btn.add { color: var(--accent-blue); }
+    .acl-implicit { opacity: 0.6; border-style: dashed; }
+    .acl-empty { font-size: 13px; color: var(--text-muted); padding: 14px; text-align: center; border: 1px dashed var(--border-strong); border-radius: 10px; margin-bottom: 6px; }
+
+    /* Terminal is always dark, like a real console */
+    .term { background: #0B0F14; border: 1px solid #1E2630; border-radius: 14px; overflow: hidden; margin-bottom: 10px; }
+    .term-bar { display: flex; gap: 6px; padding: 8px; background: #111821; border-bottom: 1px solid #1E2630; overflow-x: auto; scrollbar-width: none; }
+    .term-dev {
+      flex: none; background: transparent; border: 1px solid #2A3644; color: #9FB0C0; border-radius: 99px;
+      padding: 6px 12px; font: 600 12px var(--font-mono); cursor: pointer;
+    }
+    .term-dev.active { background: #173524; border-color: #2F7D4F; color: #7CF0A6; }
+    .term-out { height: 320px; overflow-y: auto; padding: 12px; font: 12.5px/1.5 var(--font-mono); color: #D5E1EA; white-space: pre-wrap; word-break: break-word; }
+    .term-out .p { color: #7CF0A6; }
+    .term-out .sys { color: #6F8396; }
+    .term-in { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-top: 1px solid #1E2630; font: 12.5px var(--font-mono); }
+    .term-in span { color: #7CF0A6; white-space: nowrap; }
+    .term-in input { flex: 1; min-width: 0; background: transparent; border: none; color: #FFFFFF; font: 16px var(--font-mono); outline: none; caret-color: #7CF0A6; }
+    .term-hints { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .hint-chip {
+      flex: none; font: 600 12px var(--font-mono); padding: 6px 10px; border-radius: 8px;
+      border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--accent-blue); cursor: pointer;
+    }
+
+    /* ==========================================================================
+       60-SECOND PORT DRILL (REVIEW TAB)
+       ========================================================================== */
+    .pd-hero { text-align: center; padding: 22px 16px; }
+    .pd-hero-num { font-family: var(--font-mono); font-size: 44px; font-weight: 800; letter-spacing: -0.04em; color: var(--accent-blue); line-height: 1; }
+    .pd-statrow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 14px 0; }
+    .pd-stats { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+    .pd-timer { height: 6px; border-radius: 99px; background: var(--seg-track); overflow: hidden; }
+    .pd-timer span { display: block; height: 100%; width: 100%; background: var(--accent-blue); border-radius: 99px; }
+    .pd-timer.low span { background: var(--accent-red); }
+    .pd-prompt { font-size: 36px; font-weight: 800; letter-spacing: -0.03em; text-align: center; margin: 20px 0 2px; line-height: 1.1; }
+    .pd-prompt.mono { font-family: var(--font-mono); }
+    .pd-sub { text-align: center; color: var(--text-secondary); font-size: 13px; margin-bottom: 18px; min-height: 20px; }
+    .pd-grid { display: grid; gap: 8px; margin-bottom: 14px; }
+    .pd-grid.c4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 560px) { .pd-grid.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .pd-grid.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .pd-grid.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pd-btn {
+      min-height: 52px; border-radius: 12px; border: 1px solid var(--border-strong);
+      background: var(--bg-card); color: var(--text-primary); font: 700 15px var(--font-sans);
+      cursor: pointer; transition: transform 0.1s, background 0.15s, border-color 0.15s; padding: 6px;
+    }
+    .pd-btn.mono { font-family: var(--font-mono); font-size: 16px; }
+    .pd-btn:active { transform: scale(0.97); }
+    .pd-btn.sel { background: var(--accent-blue); border-color: var(--accent-blue); color: #FFF; }
+    .pd-btn.good { background: var(--accent-green-dim); border-color: var(--accent-green); color: var(--accent-green); }
+    .pd-btn.bad { background: var(--accent-red-dim); border-color: var(--accent-red); color: var(--accent-red); }
+    .pd-flash-ok { animation: flashOk 0.45s ease; }
+    .pd-flash-bad { animation: shake 0.4s ease; }
+    @keyframes flashOk { 0% { box-shadow: 0 0 0 0 var(--accent-green-border); } 100% { box-shadow: 0 0 0 14px transparent; } }
+    @keyframes shake { 0%, 100% { transform: none; } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
     .hidden { display: none !important; }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1682,6 +1832,11 @@
            TAB 3: PRACTICE (55-QUESTION EXAM ENGINE)
            ==================================================================== -->
       <section id="view-practice" class="hidden">
+        <div class="segmented-control">
+          <button class="seg-btn active" id="seg-prac-exams" onclick="switchPracticeSubtab('exams')">Exams &amp; Drills</button>
+          <button class="seg-btn" id="seg-prac-pbq" onclick="switchPracticeSubtab('pbq')">PBQ Simulator</button>
+        </div>
+        <div id="practice-exams-view">
         <!-- Mode Selector -->
         <div id="practice-launcher">
           <div class="card">
@@ -1767,6 +1922,29 @@
 
         <!-- Exam Score Report -->
         <div id="practice-results" class="hidden"></div>
+        </div>
+
+        <!-- PBQ SIMULATOR -->
+        <div id="practice-pbq-view" class="hidden">
+          <div id="pbq-launcher"></div>
+          <div id="pbq-stage" class="hidden">
+            <div class="pbq-top">
+              <button class="btn btn-sm" onclick="closePbq()">&lsaquo; All PBQs</button>
+              <span class="domain-chip" id="pbq-domain"></span>
+            </div>
+            <div class="card">
+              <div class="pbq-kicker">PERFORMANCE-BASED QUESTION</div>
+              <div class="card-title" id="pbq-title" style="margin-top:4px;font-size:18px;"></div>
+              <div class="pbq-brief" id="pbq-brief"></div>
+            </div>
+            <div id="pbq-body"></div>
+            <div class="pbq-actions">
+              <button class="btn" onclick="resetPbq()">Reset</button>
+              <button class="btn btn-blue" onclick="submitPbq()">Submit answer</button>
+            </div>
+            <div id="pbq-result" class="hidden"></div>
+          </div>
+        </div>
       </section>
 
       <!-- ====================================================================
@@ -1866,8 +2044,9 @@
            ==================================================================== -->
       <section id="view-review" class="hidden">
         <div class="segmented-control">
-          <button class="seg-btn active" id="seg-rev-fc" onclick="switchReviewSubtab('fc')">Flashcards (42)</button>
+          <button class="seg-btn active" id="seg-rev-fc" onclick="switchReviewSubtab('fc')">Flashcards</button>
           <button class="seg-btn" id="seg-rev-cram" onclick="switchReviewSubtab('cram')">Cram Sheets</button>
+          <button class="seg-btn" id="seg-rev-ports" onclick="switchReviewSubtab('ports')">Port Drill</button>
         </div>
 
         <!-- Sub-tab A: Flashcards -->
@@ -1914,6 +2093,9 @@
           </div>
           <div id="cram-sheets-container"></div>
         </div>
+
+        <!-- Sub-tab C: 60-Second Port Drill -->
+        <div id="review-ports-view" class="hidden"></div>
       </section>
 
     </main>
@@ -2034,6 +2216,11 @@
       masteredCards: {},       // { "FC01": true }
       audioRate: 1.0,
       audioVoiceURI: '',
+      practiceSubtab: 'exams',
+      pbqBest: {},             // { vlan: 85 }
+      cliSolved: {},           // { s1: true }
+      portDrill: { best: { name: 0, port: 0 }, rounds: 0, misses: {} },
+      portDrillMode: 'name',
       theme: 'system',         // 'system' | 'light' | 'dark'
       showSplash: true
     };
@@ -2290,7 +2477,7 @@
         tasks: [
           { id: 'w2-t1', text: 'Read Lesson 03: Copper, Fiber & Physical Layer' },
           { id: 'w2-t2', text: 'Memorize Cat6 (55m @ 10G) vs Cat6A (100m @ 10G) and SMF vs MMF specs' },
-          { id: 'w2-t3', text: 'Drill Media & Cabling Flashcards until 100% mastered' }
+          { id: 'w2-t3', text: 'Score 100% on the Cable & Connector Triage PBQ (Practice → PBQ Simulator)' }
         ]
       },
       {
@@ -2302,7 +2489,7 @@
         jumpAction: () => openLesson('L04'),
         tasks: [
           { id: 'w3-t1', text: 'Read Lesson 04: Essential Ports & Protocols' },
-          { id: 'w3-t2', text: 'Master all 16 core port numbers in the Review Cram Sheet' },
+          { id: 'w3-t2', text: 'Score 15+ on the 60-Second Port Drill in Review (both directions)' },
           { id: 'w3-t3', text: 'Complete a Domain 1.0 Practice Drill in the Practice tab' }
         ]
       },
@@ -2328,7 +2515,7 @@
         jumpAction: () => openLesson('L08'),
         tasks: [
           { id: 'w5-t1', text: 'Read Lesson 08: Switching, VLANs & Trunking' },
-          { id: 'w5-t2', text: 'Practice identifying untagged Native VLAN vs 802.1Q tagged frames' },
+          { id: 'w5-t2', text: 'Score 100% on the VLAN & Trunk Configurator PBQ' },
           { id: 'w5-t3', text: 'Complete Switching Flashcards in the Review tab' }
         ]
       },
@@ -2394,7 +2581,7 @@
         tasks: [
           { id: 'w10-t1', text: 'Read Lessons 14 and 15 (Security Architecture & Attack Hardening)' },
           { id: 'w10-t2', text: 'Complete a Domain 4.0 Security Drill in Practice' },
-          { id: 'w10-t3', text: 'Review RADIUS vs TACACS+ and Layer 2 attack mitigations' }
+          { id: 'w10-t3', text: 'Pass the Firewall ACL Rule Builder PBQ with all 9 test packets correct' }
         ]
       },
       {
@@ -2407,7 +2594,7 @@
         tasks: [
           { id: 'w11-t1', text: 'Read Lesson 16: CompTIA 7-Step Troubleshooting & CLI Tools' },
           { id: 'w11-t2', text: 'Complete a Domain 5.0 Troubleshooting Drill in Practice' },
-          { id: 'w11-t3', text: 'Practice Missed Questions Only in Practice Drill Mode' }
+          { id: 'w11-t3', text: 'Solve all 4 CLI Troubleshooting Terminal tickets in the PBQ Simulator' }
         ]
       },
       {
@@ -3257,6 +3444,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       if (!TAB_HEADERS[tabName]) tabName = 'plan';
       const prev = currentViewTab;
       if (prev && prev !== tabName) scrollMemory[prev] = window.scrollY;
+      if (prev === 'review' && tabName !== 'review' && typeof pd !== 'undefined' && pd) stopPortDrill(true);
 
       stopLessonAudio();
       state.activeTab = tabName;
@@ -3424,6 +3612,12 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
           </button>
           <button class="chip" onclick="switchTab('lab'); switchLabSubtab('drill')">
             <svg viewBox="0 0 24 24"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>Subnet drill
+          </button>
+          <button class="chip" onclick="switchTab('practice'); switchPracticeSubtab('pbq')">
+            <svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>PBQ simulator
+          </button>
+          <button class="chip" onclick="switchTab('review'); switchReviewSubtab('ports')">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>60s port drill
           </button>
           <button class="chip" onclick="quickMissedDrill()">
             <svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>Missed questions${missedCount ? ` (${missedCount})` : ''}
@@ -3997,6 +4191,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
     }
 
     function startExam(mode, filter, count) {
+      if (state.practiceSubtab === 'pbq') switchPracticeSubtab('exams');
       let pool = [];
       if (filter === 'ALL') {
         pool = [...QUESTION_BANK];
@@ -4477,6 +4672,9 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       state.reviewSubtab = sub;
       document.getElementById('seg-rev-fc').classList.toggle('active', sub === 'fc');
       document.getElementById('seg-rev-cram').classList.toggle('active', sub === 'cram');
+      document.getElementById('seg-rev-ports').classList.toggle('active', sub === 'ports');
+      document.getElementById('review-ports-view').classList.toggle('hidden', sub !== 'ports');
+      if (sub === 'ports') { if (!pd) renderPortDrillHome(); } else if (pd) stopPortDrill(true);
       document.getElementById('review-fc-view').classList.toggle('hidden', sub !== 'fc');
       document.getElementById('review-cram-view').classList.toggle('hidden', sub !== 'cram');
       saveState();
@@ -4618,7 +4816,1184 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
     }
 
     /* ==========================================================================
-       12. KEYBOARD SHORTCUTS
+       12. PBQ SIMULATOR — PERFORMANCE-BASED QUESTIONS
+       ========================================================================== */
+    function switchPracticeSubtab(sub) {
+      state.practiceSubtab = sub;
+      document.getElementById('seg-prac-exams').classList.toggle('active', sub === 'exams');
+      document.getElementById('seg-prac-pbq').classList.toggle('active', sub === 'pbq');
+      document.getElementById('practice-exams-view').classList.toggle('hidden', sub !== 'exams');
+      document.getElementById('practice-pbq-view').classList.toggle('hidden', sub !== 'pbq');
+      if (sub === 'pbq' && !activePbq) renderPbqLauncher();
+      saveState();
+    }
+
+    const PBQ_LIST = [
+      {
+        id: 'vlan', domain: '2.0 Implementation', mins: '4–6 min',
+        title: 'Switch VLAN & Trunk Configurator',
+        blurb: 'Set access vs. trunk modes, data and voice VLANs, the native VLAN and allowed VLANs on an HR floor switch.',
+        icon: '<svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="2"/><line x1="6" y1="12" x2="6.01" y2="12"/><line x1="10" y1="12" x2="10.01" y2="12"/><line x1="14" y1="12" x2="14.01" y2="12"/><line x1="18" y1="12" x2="18.01" y2="12"/></svg>'
+      },
+      {
+        id: 'cable', domain: '1.0 Concepts · 2.0 Implementation', mins: '3–5 min',
+        title: 'Cable & Connector Triage',
+        blurb: 'Pick the media, transceiver, connector and jacket rating for three links: MDF → IDF at 350 m, a desk drop and a campus run.',
+        icon: '<svg viewBox="0 0 24 24"><path d="M4 3v6a4 4 0 0 0 4 4h8a4 4 0 0 1 4 4v4"/><rect x="2" y="1" width="4" height="4" rx="1"/><rect x="18" y="19" width="4" height="4" rx="1"/></svg>'
+      },
+      {
+        id: 'acl', domain: '4.0 Security', mins: '4–6 min',
+        title: 'Firewall ACL Rule Builder',
+        blurb: 'Choose and order permit/deny rules top-down, then watch nine test packets hit your ACL — implicit deny included.',
+        icon: '<svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="9" y1="10" x2="15" y2="10"/><line x1="9" y1="14" x2="13" y2="14"/></svg>'
+      },
+      {
+        id: 'cli', domain: '5.0 Troubleshooting', mins: '5–8 min',
+        title: 'CLI Troubleshooting Terminal',
+        blurb: 'Four help-desk tickets. Run ipconfig, ping, tracert, nslookup, show vlan, show interfaces and more to find the root cause.',
+        icon: '<svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>'
+      }
+    ];
+
+    const PBQ_IMPL = {};
+    let activePbq = null;
+
+    function pbqBestLabel(id) {
+      if (id === 'cli') {
+        const n = CLI_SCENARIOS.filter(s => (state.cliSolved || {})[s.id]).length;
+        return `${n}/${CLI_SCENARIOS.length} tickets solved`;
+      }
+      const b = (state.pbqBest || {})[id];
+      return b === undefined ? 'Not attempted' : `Best: ${b}%`;
+    }
+
+    function renderPbqLauncher() {
+      document.getElementById('pbq-launcher').innerHTML = `
+        <div class="card">
+          <div class="pbq-kicker">PERFORMANCE-BASED QUESTIONS</div>
+          <div class="card-title" style="margin-top:4px;">Hands-on simulations, scored like the exam</div>
+          <p class="text-secondary" style="font-size:13px;margin-top:4px;">
+            N10-009 usually opens with 2–5 PBQs, and each one is worth more than a multiple-choice question.
+            Read the brief, configure, then submit. Partial credit is awarded, so a few mistakes still score points. Aim for 80%+.
+          </p>
+        </div>
+        <div class="pbq-grid">
+          ${PBQ_LIST.map(p => `
+            <button class="card pbq-card" onclick="openPbq('${p.id}')">
+              <div style="display:flex;gap:12px;align-items:center;">
+                <span class="pbq-ico">${p.icon}</span>
+                <div style="min-width:0;">
+                  <div class="card-title" style="font-size:15px;">${p.title}</div>
+                  <div class="pbq-dom">${p.domain} · ${p.mins}</div>
+                </div>
+              </div>
+              <div class="pbq-blurb">${p.blurb}</div>
+              <div class="pbq-meta"><span>${pbqBestLabel(p.id)}</span><span class="text-blue">Start ›</span></div>
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function openPbq(id) {
+      const meta = PBQ_LIST.find(p => p.id === id);
+      if (!meta) return;
+      if (state.activeTab !== 'practice') switchTab('practice');
+      activePbq = id;
+      if (state.practiceSubtab !== 'pbq') switchPracticeSubtab('pbq');
+      document.getElementById('pbq-launcher').classList.add('hidden');
+      const stage = document.getElementById('pbq-stage');
+      stage.classList.remove('hidden');
+      replayAnimation(stage, 'view-enter');
+      document.getElementById('pbq-title').textContent = meta.title;
+      document.getElementById('pbq-domain').textContent = meta.domain;
+      const res = document.getElementById('pbq-result');
+      res.classList.add('hidden');
+      res.innerHTML = '';
+      PBQ_IMPL[id].start();
+      window.scrollTo(0, 0);
+    }
+
+    function closePbq() {
+      activePbq = null;
+      document.getElementById('pbq-stage').classList.add('hidden');
+      const launcher = document.getElementById('pbq-launcher');
+      launcher.classList.remove('hidden');
+      renderPbqLauncher();
+      replayAnimation(launcher, 'view-enter');
+      window.scrollTo(0, 0);
+    }
+
+    function resetPbq() {
+      if (activePbq) openPbq(activePbq);
+    }
+
+    function submitPbq() {
+      if (!activePbq) return;
+      const r = PBQ_IMPL[activePbq].grade();
+      if (!r) return;
+      const pct = Math.round((r.score / r.max) * 100);
+      state.pbqBest = state.pbqBest || {};
+      if (activePbq !== 'cli') state.pbqBest[activePbq] = Math.max(state.pbqBest[activePbq] || 0, pct);
+      saveState();
+      const pass = pct >= 80;
+      const res = document.getElementById('pbq-result');
+      res.innerHTML = `
+        <div class="card" style="border-color:${pass ? 'var(--accent-green-border)' : 'var(--accent-amber-border)'};">
+          <div class="card-header">
+            <div>
+              <div class="mono" style="font-size:11.5px;font-weight:700;color:${pass ? 'var(--accent-green)' : 'var(--accent-amber)'};">${pass ? 'PBQ PASSED' : 'REVIEW NEEDED'}</div>
+              <div style="font-size:24px;font-weight:800;">${r.score} / ${r.max}
+                <span class="text-secondary" style="font-size:14px;font-weight:500;">(${pct}%)</span></div>
+            </div>
+            <button class="btn btn-sm" onclick="resetPbq()">Try again</button>
+          </div>
+          ${r.html}
+        </div>
+      `;
+      res.classList.remove('hidden');
+      replayAnimation(res, 'view-enter');
+      res.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+    }
+
+    function pbqSetup(briefHtml, bodyHtml) {
+      document.getElementById('pbq-brief').innerHTML = briefHtml;
+      document.getElementById('pbq-body').innerHTML = bodyHtml;
+    }
+
+    /* ---------- PBQ 1: SWITCH VLAN & TRUNK CONFIGURATOR ---------- */
+    const VLAN_PORTS = [
+      { port: 'Fa0/1', full: 'FastEthernet0/1', dev: 'HR-PC-01', label: 'HR-PC-01', note: 'HR workstation', ans: { mode: 'access', data: '10', voice: 'none' },
+        why: 'A single PC belongs in an access port in HR VLAN 10. There is no phone, so no voice VLAN.' },
+      { port: 'Fa0/2', full: 'FastEthernet0/2', dev: 'IP phone + HR-PC-02', label: 'Phone + PC', note: 'A VoIP phone with an HR PC daisy-chained through the phone\'s PC port', ans: { mode: 'access', data: '10', voice: '20' },
+        why: 'A phone and PC sharing one jack use an access port with data VLAN 10 plus voice VLAN 20. The phone tags its own voice frames.' },
+      { port: 'Fa0/3', full: 'FastEthernet0/3', dev: 'HR-PRN-01', label: 'HR-PRN-01', note: 'HR network printer', ans: { mode: 'access', data: '10', voice: 'none' },
+        why: 'The printer is an HR end device, so it goes in access VLAN 10 with no voice VLAN.' },
+      { port: 'Fa0/4', full: 'FastEthernet0/4', dev: '(unused)', label: 'Lobby jack', note: 'Live wall jack in the public lobby, nothing approved to connect', ans: { mode: 'disabled' },
+        why: 'Unused ports should be shut down (and parked in the unused VLAN) so a visitor can\'t plug in a rogue device.' },
+      { port: 'Gi0/1', full: 'GigabitEthernet0/1', dev: 'R1 (router-on-a-stick)', label: 'R1', note: 'Uplink to R1, which routes VLAN 10 and 20 on subinterfaces Gi0/0.10 and Gi0/0.20', ans: { mode: 'trunk', native: '999', allowed: '10,20' },
+        why: 'Router-on-a-stick needs an 802.1Q trunk. Move the native VLAN off VLAN 1 (to 999) to block VLAN hopping, and prune the allowed list to only 10,20.' }
+    ];
+
+    const VLAN_OPTS = {
+      mode: [['', '— choose —'], ['access', 'Access'], ['trunk', 'Trunk (802.1Q)'], ['disabled', 'Shutdown']],
+      data: [['', '—'], ['1', 'VLAN 1 (default)'], ['10', 'VLAN 10 · HR'], ['20', 'VLAN 20 · VOICE'], ['999', 'VLAN 999 · BLACKHOLE']],
+      voice: [['none', 'None'], ['10', 'VLAN 10'], ['20', 'VLAN 20']],
+      native: [['', '—'], ['1', 'VLAN 1'], ['10', 'VLAN 10'], ['20', 'VLAN 20'], ['999', 'VLAN 999']],
+      allowed: [['', '—'], ['all', 'All (1–4094)'], ['1,10,20', '1,10,20'], ['10,20', '10,20'], ['10', '10 only']]
+    };
+    const VLAN_FIELD_LABELS = { mode: 'Port mode', data: 'Access / data VLAN', voice: 'Voice VLAN', native: 'Native VLAN', allowed: 'Allowed VLANs' };
+    let vlanCfg = [];
+
+    function vlanDiagramSvg() {
+      const xs = [60, 180, 300, 420];
+      return `
+        <svg class="diagram" viewBox="0 0 480 240" role="img" aria-label="Topology: R1 connects to SW-HR-01 on Gi0/1; four devices hang off Fa0/1 to Fa0/4">
+          <path id="dl-4" class="dg-link" d="M240 52 L240 94"/>
+          ${xs.map((x, i) => `<path id="dl-${i}" class="dg-link" d="M240 130 C240 160 ${x} 152 ${x} 184"/>`).join('')}
+          <rect class="dg-node" x="190" y="12" width="100" height="40" rx="10"/>
+          <text class="dg-text" x="240" y="37" text-anchor="middle">R1</text>
+          <text class="dg-sub" x="250" y="78">Gi0/1</text>
+          <rect class="dg-node" x="160" y="94" width="160" height="36" rx="10" style="stroke:var(--accent-blue);"/>
+          <text class="dg-text" x="240" y="117" text-anchor="middle">SW-HR-01</text>
+          ${xs.map((x, i) => `
+            <rect class="dg-node" x="${x - 54}" y="184" width="108" height="34" rx="9"/>
+            <text class="dg-text" x="${x}" y="206" text-anchor="middle">${VLAN_PORTS[i].label}</text>
+            <text class="dg-sub" x="${x}" y="236" text-anchor="middle">${VLAN_PORTS[i].port}</text>
+          `).join('')}
+        </svg>`;
+    }
+
+    PBQ_IMPL.vlan = {
+      start() {
+        vlanCfg = VLAN_PORTS.map(() => ({ mode: '', data: '', voice: 'none', native: '', allowed: '' }));
+        const sel = (i, field) => `
+          <div>
+            <label for="v-${field}-${i}">${VLAN_FIELD_LABELS[field]}</label>
+            <select id="v-${field}-${i}" class="input-field" onchange="setVlanField(${i}, '${field}', this.value)">
+              ${VLAN_OPTS[field].map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}
+            </select>
+          </div>`;
+        pbqSetup(`
+          <p>Configure <strong>SW-HR-01</strong> for the HR floor. R1 routes between VLANs on subinterfaces Gi0/0.10 and Gi0/0.20.</p>
+          <ul>
+            <li><strong>VLAN 10</strong>: HR data &nbsp;·&nbsp; <strong>VLAN 20</strong>: VOICE &nbsp;·&nbsp; <strong>VLAN 999</strong>: BLACKHOLE (unused)</li>
+          </ul>
+          <p><strong>Security policy:</strong> no user traffic in VLAN 1 · disable unused ports · the native VLAN must not be VLAN 1 · trunks carry only the VLANs in use.</p>
+        `, `
+          <div class="card">
+            ${vlanDiagramSvg()}
+            <div class="legend">
+              <span><i style="background:var(--accent-blue)"></i>VLAN 10</span>
+              <span><i style="background:var(--accent-amber)"></i>VLAN 20</span>
+              <span><i style="background:var(--accent-red)"></i>VLAN 1</span>
+              <span><i style="background:var(--accent-green)"></i>Trunk</span>
+              <span><i style="background:var(--text-muted)"></i>Shutdown / 999</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title" style="margin-bottom:10px;">Interface configuration</div>
+            ${VLAN_PORTS.map((p, i) => `
+              <div class="port-row" id="vr-${i}">
+                <div class="port-head"><span class="port-tag">${p.port}</span><strong style="font-size:14px;">${p.dev}</strong></div>
+                <div class="port-note">${p.note}</div>
+                <div class="cfg-grid">
+                  ${sel(i, 'mode')}${sel(i, 'data')}${sel(i, 'voice')}${sel(i, 'native')}${sel(i, 'allowed')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="card">
+            <div class="card-title" style="margin-bottom:4px;">Running-config preview</div>
+            <div class="text-secondary" style="font-size:12px;">Updates live, so you can see the IOS commands your choices produce.</div>
+            <div class="code-snippet" id="vlan-config"></div>
+          </div>
+        `);
+        VLAN_PORTS.forEach((_, i) => syncVlanRow(i));
+        updateVlanVisuals();
+      },
+      grade() {
+        let score = 0, max = 0;
+        const rows = VLAN_PORTS.map((p, i) => {
+          const c = vlanCfg[i], a = p.ans;
+          const keys = a.mode === 'access' ? ['mode', 'data', 'voice'] : a.mode === 'trunk' ? ['mode', 'native', 'allowed'] : ['mode'];
+          const got = keys.filter(k => String(c[k]) === String(a[k])).length;
+          score += got; max += keys.length;
+          const row = document.getElementById(`vr-${i}`);
+          row.classList.toggle('ok', got === keys.length);
+          row.classList.toggle('bad', got !== keys.length);
+          return `<tr><td class="mono text-blue">${p.port}</td><td class="mono" style="color:${got === keys.length ? 'var(--accent-green)' : 'var(--accent-red)'};">${got}/${keys.length}</td><td>${p.why}</td></tr>`;
+        }).join('');
+        return {
+          score, max,
+          html: `<div class="table-wrap" style="margin:0;"><table class="clean-table"><thead><tr><th>Port</th><th>Pts</th><th>Expected configuration</th></tr></thead><tbody>${rows}</tbody></table></div>`
+        };
+      }
+    };
+
+    function setVlanField(i, field, value) {
+      vlanCfg[i][field] = value;
+      if (field === 'mode') syncVlanRow(i);
+      updateVlanVisuals();
+    }
+
+    function syncVlanRow(i) {
+      const mode = vlanCfg[i].mode;
+      const on = { data: mode === 'access', voice: mode === 'access', native: mode === 'trunk', allowed: mode === 'trunk' };
+      Object.keys(on).forEach(f => {
+        const el = document.getElementById(`v-${f}-${i}`);
+        el.disabled = !on[f];
+        if (!on[f]) { el.value = f === 'voice' ? 'none' : ''; vlanCfg[i][f] = el.value; }
+      });
+      document.getElementById(`vr-${i}`).classList.remove('ok', 'bad');
+    }
+
+    function updateVlanVisuals() {
+      const colors = { '10': 'var(--accent-blue)', '20': 'var(--accent-amber)', '1': 'var(--accent-red)', '999': 'var(--text-muted)' };
+      vlanCfg.forEach((c, i) => {
+        const el = document.getElementById(`dl-${i}`);
+        if (!el) return;
+        let stroke = 'var(--border-strong)', dash = '', width = 3;
+        if (c.mode === 'trunk') { stroke = 'var(--accent-green)'; width = 5; }
+        else if (c.mode === 'access' && c.data) stroke = colors[c.data];
+        else if (c.mode === 'disabled') { stroke = 'var(--text-muted)'; dash = '4 6'; }
+        el.style.stroke = stroke;
+        el.style.strokeDasharray = dash;
+        el.style.strokeWidth = width;
+      });
+
+      const lines = ['! SW-HR-01 — live preview'];
+      VLAN_PORTS.forEach((p, i) => {
+        const c = vlanCfg[i];
+        lines.push(`interface ${p.full}`, ` description ${p.dev}`);
+        if (c.mode === 'access') {
+          lines.push(' switchport mode access');
+          if (c.data) lines.push(` switchport access vlan ${c.data}`);
+          if (c.voice !== 'none') lines.push(` switchport voice vlan ${c.voice}`);
+        } else if (c.mode === 'trunk') {
+          lines.push(' switchport mode trunk');
+          if (c.native) lines.push(` switchport trunk native vlan ${c.native}`);
+          if (c.allowed) lines.push(` switchport trunk allowed vlan ${c.allowed}`);
+        } else if (c.mode === 'disabled') {
+          lines.push(' switchport access vlan 999', ' shutdown');
+        } else {
+          lines.push(' ! (not configured yet)');
+        }
+        lines.push('!');
+      });
+      const pre = document.getElementById('vlan-config');
+      if (pre) pre.textContent = lines.join('\n');
+    }
+
+    /* ---------- PBQ 2: CABLE & CONNECTOR TRIAGE ---------- */
+    const CABLE_OPTS = {
+      media: [['cat6', 'Cat 6'], ['cat6a', 'Cat 6A'], ['om3', 'MMF OM3'], ['om4', 'MMF OM4'], ['os2', 'SMF OS2']],
+      xcvr: [['10GBASE-T', '10GBASE-T'], ['10GBASE-SR', '10GBASE-SR'], ['10GBASE-LR', '10GBASE-LR'], ['1000BASE-LX', '1000BASE-LX']],
+      conn: [['RJ45', 'RJ45'], ['LC', 'LC duplex'], ['SC', 'SC'], ['F-type', 'F-type']],
+      jacket: [['cmp', 'CMP plenum'], ['cmr', 'CMR riser'], ['pvc', 'CM / PVC'], ['osp', 'Outdoor (OSP)']]
+    };
+    const CABLE_FIELD_LABELS = { media: 'Cable / media', xcvr: 'Transceiver / standard', conn: 'Connector', jacket: 'Jacket rating' };
+
+    const CABLE_LINKS = [
+      {
+        id: 'A', title: 'MDF core switch → IDF-3 distribution switch',
+        specs: [['Distance', '350 m'], ['Speed', '10 Gbps'], ['Path', 'Vertical riser shaft'], ['Ports', 'SFP+ cages']],
+        valid: [['om4', '10GBASE-SR'], ['os2', '10GBASE-LR']], conn: 'LC', jackets: ['cmr', 'cmp'],
+        why: 'Copper tops out at 100 m, so this has to be fiber. OM4 with 10GBASE-SR reaches 400 m (OM3 only 300 m). OS2 with 10GBASE-LR also works but costs more. SFP+ optics use duplex LC. Riser shafts need CMR cable, or CMP, which is rated higher.'
+      },
+      {
+        id: 'B', title: 'IDF-3 access switch → engineering workstation',
+        specs: [['Distance', '85 m'], ['Speed', '10 Gbps'], ['Path', 'Above drop ceiling (air plenum)'], ['Ports', 'Copper multigig port & 10G NIC']],
+        valid: [['cat6a', '10GBASE-T']], conn: 'RJ45', jackets: ['cmp'],
+        why: 'Cat 6 carries 10GBASE-T only to about 55 m. Cat 6A carries it the full 100 m. Copper uses RJ45, and air-handling plenum spaces require CMP plenum jackets.'
+      },
+      {
+        id: 'C', title: 'Main building → warehouse (campus link)',
+        specs: [['Distance', '6 km'], ['Speed', '10 Gbps'], ['Path', 'Underground conduit'], ['Ports', 'SFP+ cages']],
+        valid: [['os2', '10GBASE-LR']], conn: 'LC', jackets: ['osp'],
+        why: '6 km is far past any multimode reach. Only single-mode OS2 with 10GBASE-LR (10 km) works. Runs between buildings need outdoor-rated outside-plant (OSP) cable.'
+      }
+    ];
+    let cableSel = {};
+
+    PBQ_IMPL.cable = {
+      start() {
+        cableSel = {};
+        CABLE_LINKS.forEach(l => { cableSel[l.id] = {}; });
+        pbqSetup(`
+          <p>A new building is being cabled. For each link, select the <strong>cable</strong>, <strong>transceiver/standard</strong>, <strong>connector</strong> and <strong>jacket rating</strong>.</p>
+          <p>Every link must run at <strong>10 Gbps</strong> within spec and meet fire code for its path. When two designs both work, either earns full credit.</p>
+        `, CABLE_LINKS.map(l => `
+          <div class="card" id="cl-${l.id}">
+            <div class="port-head"><span class="port-tag">Link ${l.id}</span><strong style="font-size:14.5px;">${l.title}</strong></div>
+            <div class="link-spec">${l.specs.map(([k, v]) => `<span class="spec-pill">${k}: <b>${v}</b></span>`).join('')}</div>
+            ${Object.keys(CABLE_OPTS).map(f => `
+              <div class="chip-label">${CABLE_FIELD_LABELS[f]}</div>
+              <div class="chip-group" role="radiogroup" aria-label="Link ${l.id} ${CABLE_FIELD_LABELS[f]}">
+                ${CABLE_OPTS[f].map(([v, t]) => `<button class="opt-chip" role="radio" aria-checked="false" data-link="${l.id}" data-field="${f}" data-val="${v}" onclick="pickCable('${l.id}', '${f}', '${v}')">${t}</button>`).join('')}
+              </div>
+            `).join('')}
+          </div>
+        `).join(''));
+      },
+      grade() {
+        let score = 0;
+        const rows = CABLE_LINKS.map(l => {
+          const s = cableSel[l.id];
+          const pairOk = l.valid.some(([m, x]) => m === s.media && x === s.xcvr);
+          const mediaOk = l.valid.some(([m]) => m === s.media);
+          const xcvrOk = l.valid.some(([, x]) => x === s.xcvr);
+          const connOk = s.conn === l.conn;
+          const jacketOk = l.jackets.includes(s.jacket);
+          const pts = (pairOk ? 2 : (mediaOk ? 1 : 0) + (xcvrOk ? 1 : 0) > 0 ? 1 : 0) + (connOk ? 1 : 0) + (jacketOk ? 1 : 0);
+          score += pts;
+          const marks = { media: pairOk || mediaOk, xcvr: pairOk || xcvrOk, conn: connOk, jacket: jacketOk };
+          document.querySelectorAll(`#cl-${l.id} .opt-chip`).forEach(ch => {
+            ch.classList.remove('good', 'wrongc');
+            if (ch.classList.contains('sel')) ch.classList.add(marks[ch.dataset.field] ? 'good' : 'wrongc');
+          });
+          const mismatch = mediaOk && xcvrOk && !pairOk ? ' <span class="text-red">Your cable and optic don\'t match: SR needs multimode, LR needs single-mode.</span>' : '';
+          return `<tr><td class="mono text-blue">Link ${l.id}</td><td class="mono" style="color:${pts === 4 ? 'var(--accent-green)' : 'var(--accent-red)'};">${pts}/4</td><td>${l.why}${mismatch}</td></tr>`;
+        }).join('');
+        return {
+          score, max: CABLE_LINKS.length * 4,
+          html: `<div class="table-wrap" style="margin:0;"><table class="clean-table"><thead><tr><th>Link</th><th>Pts</th><th>Why</th></tr></thead><tbody>${rows}</tbody></table></div>
+                 <p class="text-secondary" style="font-size:12px;margin-top:10px;">Scoring: 2 points for a working cable and optic pair (1 if only one of them fits), 1 for the connector, 1 for the jacket.</p>`
+        };
+      }
+    };
+
+    function pickCable(linkId, field, val) {
+      cableSel[linkId][field] = val;
+      document.querySelectorAll(`#cl-${linkId} .opt-chip[data-field="${field}"]`).forEach(ch => {
+        const on = ch.dataset.val === val;
+        ch.classList.toggle('sel', on);
+        ch.classList.remove('good', 'wrongc');
+        ch.setAttribute('aria-checked', on ? 'true' : 'false');
+      });
+    }
+
+    /* ---------- PBQ 3: FIREWALL ACL RULE BUILDER ---------- */
+    const ACL_RULES = {
+      R1: { act: 'deny', proto: 'ip', src: '192.0.2.66', dst: 'any', port: 'any' },
+      R2: { act: 'permit', proto: 'tcp', src: 'any', dst: '203.0.113.10', port: '443' },
+      R3: { act: 'permit', proto: 'tcp', src: '198.51.100.25', dst: '203.0.113.10', port: '22' },
+      R4: { act: 'permit', proto: 'udp', src: 'any', dst: '203.0.113.53', port: '53' },
+      R5: { act: 'deny', proto: 'ip', src: 'any', dst: 'any', port: 'any', log: true },
+      D1: { act: 'permit', proto: 'tcp', src: 'any', dst: '203.0.113.10', port: '22' },
+      D2: { act: 'permit', proto: 'ip', src: 'any', dst: 'any', port: 'any' },
+      D3: { act: 'permit', proto: 'tcp', src: 'any', dst: '203.0.113.10', port: '80' },
+      D4: { act: 'permit', proto: 'tcp', src: 'any', dst: '203.0.113.53', port: '53' },
+      D5: { act: 'deny', proto: 'tcp', src: 'any', dst: '203.0.113.10', port: '443' }
+    };
+    const ACL_BANK_ORDER = ['D2', 'R4', 'D3', 'R1', 'D5', 'R3', 'R5', 'D1', 'R2', 'D4'];
+    const ACL_TESTS = [
+      { d: 'Known-bad host hits the website', src: '192.0.2.66', dst: '203.0.113.10', proto: 'tcp', port: '443', want: 'deny' },
+      { d: 'Customer browses the website (HTTPS)', src: '100.64.7.20', dst: '203.0.113.10', proto: 'tcp', port: '443', want: 'permit' },
+      { d: 'Admin jump host opens SSH', src: '198.51.100.25', dst: '203.0.113.10', proto: 'tcp', port: '22', want: 'permit' },
+      { d: 'Random internet host tries SSH', src: '100.64.7.20', dst: '203.0.113.10', proto: 'tcp', port: '22', want: 'deny' },
+      { d: 'Public DNS query', src: '100.64.7.20', dst: '203.0.113.53', proto: 'udp', port: '53', want: 'permit' },
+      { d: 'Plain HTTP to the web server', src: '100.64.7.20', dst: '203.0.113.10', proto: 'tcp', port: '80', want: 'deny' },
+      { d: 'DNS zone-transfer attempt (TCP 53)', src: '100.64.7.20', dst: '203.0.113.53', proto: 'tcp', port: '53', want: 'deny' },
+      { d: 'RDP scan of the web server', src: '100.64.7.20', dst: '203.0.113.10', proto: 'tcp', port: '3389', want: 'deny' },
+      { d: 'Known-bad host queries DNS', src: '192.0.2.66', dst: '203.0.113.53', proto: 'udp', port: '53', want: 'deny' }
+    ];
+    let aclList = [];
+
+    function aclRuleHtml(r) {
+      return `<span class="acl-act ${r.act}">${r.act.toUpperCase()}</span>${r.proto} ${r.src} → ${r.dst}${r.port === 'any' ? '' : ` eq ${r.port}`}${r.log ? ' <span class="text-amber">log</span>' : ''}`;
+    }
+
+    function aclMatch(r, p) {
+      return (r.proto === 'ip' || r.proto === p.proto) &&
+        (r.src === 'any' || r.src === p.src) &&
+        (r.dst === 'any' || r.dst === p.dst) &&
+        (r.port === 'any' || r.port === p.port);
+    }
+
+    PBQ_IMPL.acl = {
+      start() {
+        aclList = [];
+        pbqSetup(`
+          <p>Build the <strong>inbound ACL on the edge firewall's WAN interface</strong>. Rules are checked <strong>top-down and the first match wins</strong>. Anything that matches no rule hits the <strong>implicit deny</strong>.</p>
+          <ol>
+            <li>Block <em>all</em> traffic from known-malicious host <span class="mono">192.0.2.66</span>.</li>
+            <li>Allow HTTPS from anywhere to web server <span class="mono">203.0.113.10</span>.</li>
+            <li>Allow SSH to <span class="mono">203.0.113.10</span> only from admin jump host <span class="mono">198.51.100.25</span>.</li>
+            <li>Allow DNS queries (UDP 53) to <span class="mono">203.0.113.53</span>.</li>
+            <li>Log every other denied packet (explicit deny at the end).</li>
+          </ol>
+          <p>Use only the rules you need (least privilege).</p>
+        `, `
+          <div class="card">
+            <div class="card-title" style="margin-bottom:10px;">Your ACL: OUTSIDE-IN</div>
+            <div id="acl-list"></div>
+          </div>
+          <div class="card">
+            <div class="card-title" style="margin-bottom:4px;">Rule bank</div>
+            <div class="text-secondary" style="font-size:12px;margin-bottom:10px;">Tap + to append a rule to the bottom of your ACL, then reorder it.</div>
+            <div id="acl-bank"></div>
+          </div>
+        `);
+        renderAcl();
+      },
+      grade() {
+        if (aclList.length === 0) { showToast('Add some rules first.'); return null; }
+        let score = 0;
+        const rows = ACL_TESTS.map(t => {
+          const idx = aclList.findIndex(id => aclMatch(ACL_RULES[id], t));
+          const result = idx >= 0 ? ACL_RULES[aclList[idx]].act : 'deny';
+          const hit = idx >= 0 ? `#${(idx + 1) * 10}` : 'implicit deny';
+          const ok = result === t.want;
+          if (ok) score++;
+          return `<tr>
+            <td>${t.d}<div class="mono text-secondary" style="font-size:11px;">${t.src} → ${t.dst} ${t.proto}/${t.port}</div></td>
+            <td class="mono">${hit}</td>
+            <td class="mono ${result === 'permit' ? 'text-green' : 'text-red'}">${result.toUpperCase()}</td>
+            <td class="mono" style="font-weight:700;color:${ok ? 'var(--accent-green)' : 'var(--accent-red)'};">${ok ? '✓' : `✗ want ${t.want}`}</td>
+          </tr>`;
+        }).join('');
+        const logOk = aclList[aclList.length - 1] === 'R5';
+        if (logOk) score++;
+        return {
+          score, max: ACL_TESTS.length + 1,
+          html: `
+            <div class="card-title" style="font-size:14px;margin-bottom:8px;">Packet trace</div>
+            <div class="table-wrap" style="margin:0 0 10px;"><table class="clean-table"><thead><tr><th>Test packet</th><th>Matched</th><th>Action</th><th>Result</th></tr></thead><tbody>${rows}</tbody></table></div>
+            <div style="font-size:13px;margin-bottom:6px;"><strong style="color:${logOk ? 'var(--accent-green)' : 'var(--accent-red)'};">${logOk ? '✓' : '✗'} Logging:</strong>
+              <span class="text-secondary">${logOk ? 'Explicit "deny ip any any log" is the last rule.' : 'Requirement 5 needs an explicit "deny ip any any log" as the very last rule. The implicit deny never logs.'}</span></div>
+            <div class="callout-box tip" style="margin-bottom:0;"><strong>Model answer:</strong> 10 deny 192.0.2.66 (most specific block first) → 20 permit HTTPS to .10 → 30 permit SSH from 198.51.100.25 → 40 permit UDP 53 to .53 → 50 deny ip any any log. "Permit tcp any → .10 eq 22" would let the whole internet SSH in, and "permit ip any any" undoes everything below it.</div>
+          `
+        };
+      }
+    };
+
+    function renderAcl() {
+      const listEl = document.getElementById('acl-list');
+      listEl.innerHTML = (aclList.length === 0
+        ? '<div class="acl-empty">No rules yet. Add rules from the bank below.</div>'
+        : aclList.map((id, i) => `
+          <div class="acl-rule">
+            <span class="acl-seq">${(i + 1) * 10}</span>
+            <span class="acl-body">${aclRuleHtml(ACL_RULES[id])}</span>
+            <span class="acl-tools">
+              <button class="mini-btn" onclick="moveAcl(${i}, -1)" ${i === 0 ? 'disabled' : ''} aria-label="Move up">↑</button>
+              <button class="mini-btn" onclick="moveAcl(${i}, 1)" ${i === aclList.length - 1 ? 'disabled' : ''} aria-label="Move down">↓</button>
+              <button class="mini-btn" onclick="removeAcl(${i})" aria-label="Remove">✕</button>
+            </span>
+          </div>`).join('')) + `
+        <div class="acl-rule acl-implicit">
+          <span class="acl-seq">—</span>
+          <span class="acl-body"><span class="acl-act deny">DENY</span>ip any → any <span class="text-secondary">(implicit, no log)</span></span>
+          <span></span>
+        </div>`;
+      const bank = ACL_BANK_ORDER.filter(id => !aclList.includes(id));
+      document.getElementById('acl-bank').innerHTML = bank.length === 0
+        ? '<div class="acl-empty">Every rule is in your ACL.</div>'
+        : bank.map(id => `
+          <div class="acl-rule">
+            <span class="acl-seq"></span>
+            <span class="acl-body">${aclRuleHtml(ACL_RULES[id])}</span>
+            <span class="acl-tools"><button class="mini-btn add" onclick="addAcl('${id}')" aria-label="Add rule">+</button></span>
+          </div>`).join('');
+    }
+
+    function addAcl(id) { aclList.push(id); renderAcl(); }
+    function removeAcl(i) { aclList.splice(i, 1); renderAcl(); }
+    function moveAcl(i, dir) {
+      const j = i + dir;
+      if (j < 0 || j >= aclList.length) return;
+      [aclList[i], aclList[j]] = [aclList[j], aclList[i]];
+      renderAcl();
+    }
+
+    /* ---------- PBQ 4: CLI TROUBLESHOOTING TERMINAL ---------- */
+    const isIpv4 = s => /^\d{1,3}(\.\d{1,3}){3}$/.test(s);
+
+    function winPing(target, ip, mode, self) {
+      if (mode === 'general') {
+        return `\nPinging ${ip} with 32 bytes of data:\n` + 'PING: transmit failed. General failure.\n'.repeat(4) +
+          `\nPing statistics for ${ip}:\n    Packets: Sent = 4, Received = 0, Lost = 4 (100% loss),`;
+      }
+      const lines = [], times = [];
+      let rec = 0;
+      for (let i = 0; i < 4; i++) {
+        if (mode === 'ok' || (mode === 'partial' && i !== 1)) {
+          const t = mode === 'partial' ? [41, 0, 87, 63][i] : (i === 0 ? 2 : 1);
+          lines.push(`Reply from ${ip}: bytes=32 time=${t}ms TTL=${/^(10|192|172|127)\./.test(ip) ? 128 : 117}`);
+          rec++; times.push(t);
+        } else if (mode === 'unreach') {
+          lines.push(`Reply from ${self}: Destination host unreachable.`);
+          rec++;
+        } else {
+          lines.push('Request timed out.');
+        }
+      }
+      const lost = 4 - rec;
+      let s = `\nPinging ${target !== ip ? `${target} [${ip}]` : ip} with 32 bytes of data:\n${lines.join('\n')}\n\nPing statistics for ${ip}:\n    Packets: Sent = 4, Received = ${rec}, Lost = ${lost} (${lost * 25}% loss),`;
+      if (times.length) {
+        s += `\nApproximate round trip times in milli-seconds:\n    Minimum = ${Math.min(...times)}ms, Maximum = ${Math.max(...times)}ms, Average = ${Math.round(times.reduce((a, b) => a + b, 0) / times.length)}ms`;
+      }
+      return s;
+    }
+
+    function iosPing(ip, ok) {
+      return `Type escape sequence to abort.\nSending 5, 100-byte ICMP Echos to ${ip}, timeout is 2 seconds:\n${ok ? '!!!!!' : '.....'}\nSuccess rate is ${ok ? '100 percent (5/5), round-trip min/avg/max = 1/1/2 ms' : '0 percent (0/5)'}`;
+    }
+
+    function linuxPing(target, ip, mode) {
+      let s = `PING ${target} (${ip}) 56(84) bytes of data.\n`;
+      if (mode === 'timeout') return s + `\n--- ${target} ping statistics ---\n4 packets transmitted, 0 received, 100% packet loss, time 3059ms`;
+      for (let i = 1; i <= 4; i++) s += `64 bytes from ${ip}: icmp_seq=${i} ttl=64 time=0.${3 + i}1 ms\n`;
+      return s + `\n--- ${target} ping statistics ---\n4 packets transmitted, 4 received, 0% packet loss, time 3004ms`;
+    }
+
+    const IOS_RE = {
+      vlan: /^sh(ow)? vlan( br(ief)?)?$/,
+      intStatus: /^sh(ow)? int(erfaces?)? status$/,
+      ipIntBr: /^sh(ow)? ip int(erface)? br(ief)?$/,
+      run: /^sh(ow)? run(ning-config)?$/,
+      mac: /^sh(ow)? mac( address-table|-address-table)?$/,
+      arp: /^sh(ow)? (ip )?arp$/
+    };
+
+    const CLI_SCENARIOS = [
+      {
+        id: 's1',
+        title: 'Ticket #4471: new hire has no network',
+        ticket: 'A new HR hire at desk 7 (<span class="mono">HR-PC-07</span>, patched to <span class="mono">SW-HR-01 Fa0/7</span>) can\'t reach file shares, email or the internet. Every other HR user is fine. Facilities says the cable run was certified yesterday.',
+        devices: [
+          {
+            name: 'HR-PC-07', os: 'win', prompt: 'C:\\Users\\hr.newhire>', self: '169.254.41.207',
+            ping: { '127.0.0.1': 'ok', default: 'general' }, resolve: () => null,
+            help: ['ipconfig /all', 'ipconfig /renew', 'ping 10.10.10.1', 'ping 127.0.0.1', 'arp -a', 'nslookup intranet'],
+            cmds: [
+              [/^ipconfig$/, `\nWindows IP Configuration\n\nEthernet adapter Ethernet0:\n\n   Connection-specific DNS Suffix  . :\n   Autoconfiguration IPv4 Address. . : 169.254.41.207\n   Subnet Mask . . . . . . . . . . . : 255.255.0.0\n   Default Gateway . . . . . . . . . :`],
+              [/^ipconfig \/all$/, `\nWindows IP Configuration\n\n   Host Name . . . . . . . . . . . . : HR-PC-07\n   Primary Dns Suffix  . . . . . . . : corp.local\n\nEthernet adapter Ethernet0:\n\n   Description . . . . . . . . . . . : Intel(R) Ethernet Connection I219-LM\n   Physical Address. . . . . . . . . : 3C-52-82-1A-7F-07\n   DHCP Enabled. . . . . . . . . . . : Yes\n   Autoconfiguration Enabled . . . . : Yes\n   Autoconfiguration IPv4 Address. . : 169.254.41.207(Preferred)\n   Subnet Mask . . . . . . . . . . . : 255.255.0.0\n   Default Gateway . . . . . . . . . :\n   DNS Servers . . . . . . . . . . . :`],
+              [/^ipconfig \/(renew|release)$/, `\nWindows IP Configuration\n\nAn error occurred while renewing interface Ethernet0 : unable to contact your DHCP server. Request has timed out.`],
+              [/^arp -a$/, `\nInterface: 169.254.41.207 --- 0x7\n  Internet Address      Physical Address      Type\n  169.254.255.255       ff-ff-ff-ff-ff-ff     static\n  224.0.0.22            01-00-5e-00-00-16     static`],
+              [/^nslookup( \S+)*$/, `DNS request timed out.\n    timeout was 2 seconds.\nDefault Server:  UnKnown\nAddress:  ::1\n\n*** UnKnown can't find the name: No response from server`],
+              [/^tracert (\S+)$/, m => isIpv4(m[1]) ? `\nTracing route to ${m[1]} over a maximum of 30 hops\n\n  1  General failure.\n\nTrace complete.` : `Unable to resolve target system name ${m[1]}.`]
+            ]
+          },
+          {
+            name: 'SW-HR-01', os: 'ios', prompt: 'SW-HR-01#',
+            ping: { '10.10.10.1': 'ok', default: 'timeout' },
+            help: ['show vlan brief', 'show interfaces status', 'show interfaces fa0/7', 'show running-config', 'show mac address-table'],
+            cmds: [
+              [IOS_RE.vlan, `\nVLAN Name                             Status    Ports\n---- -------------------------------- --------- -------------------------------\n1    default                          active    Fa0/7, Fa0/9, Fa0/10, Fa0/11\n10   HR                               active    Fa0/1, Fa0/2, Fa0/3, Fa0/5\n                                                Fa0/6, Fa0/8\n20   VOICE                            active    Fa0/2\n999  BLACKHOLE                        active    Fa0/12, Fa0/13, Fa0/14`],
+              [IOS_RE.intStatus, `\nPort      Name         Status       Vlan       Duplex  Speed Type\nFa0/5     HR-PC-05     connected    10         a-full  a-100 10/100BaseTX\nFa0/6     HR-PC-06     connected    10         a-full  a-100 10/100BaseTX\nFa0/7     HR-PC-07     connected    1          a-full  a-100 10/100BaseTX\nFa0/8     HR-PC-08     connected    10         a-full  a-100 10/100BaseTX\nGi0/1     UPLINK-R1    connected    trunk      a-full a-1000 10/100/1000BaseTX`],
+              [/^sh(ow)? int(erfaces?)? (fa|fastethernet) ?0\/7$/, `FastEthernet0/7 is up, line protocol is up (connected)\n  Hardware is Fast Ethernet, address is 0019.e8a2.1c07\n  Description: HR-PC-07\n  MTU 1500 bytes, BW 100000 Kbit/sec, DLY 100 usec\n  Full-duplex, 100Mb/s, media type is 10/100BaseTX\n  5 minute input rate 1000 bits/sec, 2 packets/sec\n     1184 packets input, 98112 bytes, 0 no buffer\n     Received 1121 broadcasts (0 multicasts)\n     0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored\n     0 output errors, 0 collisions, 0 interface resets`],
+              [IOS_RE.run, `Building configuration...\n!\nhostname SW-HR-01\n!\ninterface FastEthernet0/6\n description HR-PC-06\n switchport access vlan 10\n switchport mode access\n spanning-tree portfast\n!\ninterface FastEthernet0/7\n description HR-PC-07\n switchport mode access\n spanning-tree portfast\n!\ninterface FastEthernet0/8\n description HR-PC-08\n switchport access vlan 10\n switchport mode access\n spanning-tree portfast\n!\ninterface GigabitEthernet0/1\n description UPLINK-R1\n switchport trunk native vlan 999\n switchport trunk allowed vlan 10,20\n switchport mode trunk\n!\nend`],
+              [IOS_RE.mac, `          Mac Address Table\n-------------------------------------------\nVlan    Mac Address       Type        Ports\n----    -----------       --------    -----\n   1    3c52.821a.7f07    DYNAMIC     Fa0/7\n  10    3c52.821a.7f05    DYNAMIC     Fa0/5\n  10    3c52.821a.7f06    DYNAMIC     Fa0/6\n  10    0011.32aa.0110    DYNAMIC     Gi0/1\nTotal Mac Addresses for this criterion: 4`]
+            ]
+          },
+          {
+            name: 'R1', os: 'ios', prompt: 'R1#',
+            ping: { '10.10.10.1': 'ok', '10.10.10.21': 'ok', '8.8.8.8': 'ok', default: 'timeout' },
+            help: ['show ip interface brief', 'show ip dhcp pool', 'show running-config', 'ping 10.10.10.21'],
+            cmds: [
+              [IOS_RE.ipIntBr, `Interface              IP-Address      OK? Method Status                Protocol\nGigabitEthernet0/0     unassigned      YES unset  up                    up\nGi0/0.10               10.10.10.1      YES manual up                    up\nGi0/0.20               10.10.20.1      YES manual up                    up\nGigabitEthernet0/1     203.0.113.2     YES manual up                    up`],
+              [/^sh(ow)? ip dhcp pool$/, `\nPool HR :\n Utilization mark (high/low)    : 100 / 0\n Total addresses                : 254\n Leased addresses               : 38\n Excluded addresses             : 10\n 1 subnet is currently in the pool :\n Current index        IP address range                    Leased/Excluded/Total\n 10.10.10.49          10.10.10.1       - 10.10.10.254      38    / 10    / 254\n\nPool VOICE :\n Total addresses                : 254\n Leased addresses               : 22`],
+              [/^sh(ow)? ip dhcp binding$/, `Bindings from all pools not associated with VRF:\nIP address      Client-ID/              Lease expiration        Type\n                Hardware address\n10.10.10.21     013c.5282.1a7f.05       Mar 02 2026 09:12 AM    Automatic\n10.10.10.22     013c.5282.1a7f.06       Mar 02 2026 09:14 AM    Automatic\n10.10.10.23     013c.5282.1a7f.08       Mar 02 2026 09:20 AM    Automatic`],
+              [IOS_RE.run, `Building configuration...\n!\nhostname R1\n!\nip dhcp excluded-address 10.10.10.1 10.10.10.10\nip dhcp pool HR\n network 10.10.10.0 255.255.255.0\n default-router 10.10.10.1\n dns-server 10.10.10.5\n!\ninterface GigabitEthernet0/0.10\n encapsulation dot1Q 10\n ip address 10.10.10.1 255.255.255.0\n!\ninterface GigabitEthernet0/0.20\n encapsulation dot1Q 20\n ip address 10.10.20.1 255.255.255.0\n!\nend`]
+            ]
+          }
+        ],
+        opts: [
+          'Fa0/7 was left in default VLAN 1, so the PC\'s DHCP Discover never reaches the HR VLAN and R1\'s HR pool',
+          'R1\'s HR DHCP pool is exhausted',
+          'A faulty patch cable is causing physical-layer errors on Fa0/7',
+          'R1 has no DHCP pool configured for the HR subnet'
+        ],
+        ans: 0,
+        explain: '<strong>ipconfig /all</strong> shows an APIPA 169.254.x.x address, so DHCP failed. <strong>show interfaces fa0/7</strong> is up/up with 0 errors, which rules out the cable. <strong>show ip dhcp pool</strong> shows only 38 of 254 leases used, so the pool isn\'t exhausted. <strong>show vlan brief</strong> / <strong>show running-config</strong> show Fa0/7 is missing <span class="mono">switchport access vlan 10</span>, so it sits in VLAN 1, which isn\'t even allowed on the trunk. Fix: <span class="mono">switchport access vlan 10</span>.'
+      },
+      {
+        id: 's2',
+        title: 'Ticket #4502: websites fail, but IP addresses work',
+        ticket: 'An accountant on <span class="mono">ACCT-PC-12</span> reports that no websites load by name. A colleague showed them that typing an IP address into the browser works. The PC was re-imaged by a contractor last week.',
+        devices: [
+          {
+            name: 'ACCT-PC-12', os: 'win', prompt: 'C:\\Users\\acct.user>', self: '10.20.30.45',
+            ping: { '10.20.30.35': 'unreach', default: 'ok' }, resolve: () => null,
+            help: ['ipconfig /all', 'ping 10.20.30.1', 'ping 8.8.8.8', 'ping www.comptia.org', 'nslookup www.comptia.org', 'nslookup www.comptia.org 10.20.30.53', 'tracert 8.8.8.8'],
+            cmds: [
+              [/^ipconfig$/, `\nWindows IP Configuration\n\nEthernet adapter Ethernet0:\n\n   Connection-specific DNS Suffix  . :\n   IPv4 Address. . . . . . . . . . . : 10.20.30.45\n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Default Gateway . . . . . . . . . : 10.20.30.1`],
+              [/^ipconfig \/all$/, `\nWindows IP Configuration\n\n   Host Name . . . . . . . . . . . . : ACCT-PC-12\n   Primary Dns Suffix  . . . . . . . : corp.local\n\nEthernet adapter Ethernet0:\n\n   Description . . . . . . . . . . . : Realtek PCIe GbE Family Controller\n   Physical Address. . . . . . . . . : 70-85-C2-4D-19-12\n   DHCP Enabled. . . . . . . . . . . : No\n   Autoconfiguration Enabled . . . . : Yes\n   IPv4 Address. . . . . . . . . . . : 10.20.30.45(Preferred)\n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Default Gateway . . . . . . . . . : 10.20.30.1\n   DNS Servers . . . . . . . . . . . : 10.20.30.35`],
+              [/^ipconfig \/(renew|release)$/, `\nWindows IP Configuration\n\nThe operation failed as no adapter is in the state permissible for\nthis operation.`],
+              [/^nslookup (\S+)(?: (\S+))?$/, m => {
+                const server = m[2];
+                if (server === '10.20.30.53' || server === 'dns01' || server === 'dns01.corp.local') {
+                  return `Server:  dns01.corp.local\nAddress:  10.20.30.53\n\nNon-authoritative answer:\nName:    ${m[1]}\nAddress:  104.18.20.123`;
+                }
+                return `DNS request timed out.\n    timeout was 2 seconds.\nServer:  UnKnown\nAddress:  ${server || '10.20.30.35'}\n\nDNS request timed out.\n    timeout was 2 seconds.\n*** Request to UnKnown timed-out`;
+              }],
+              [/^tracert (\S+)$/, m => isIpv4(m[1])
+                ? `\nTracing route to ${m[1]} over a maximum of 30 hops\n\n  1    <1 ms    <1 ms    <1 ms  10.20.30.1\n  2     3 ms     2 ms     3 ms  203.0.113.1\n  3     9 ms     8 ms     9 ms  198.51.100.9\n  4    11 ms    10 ms    11 ms  ${m[1]}\n\nTrace complete.`
+                : `Unable to resolve target system name ${m[1]}.`],
+              [/^arp -a$/, `\nInterface: 10.20.30.45 --- 0x9\n  Internet Address      Physical Address      Type\n  10.20.30.1            00-1a-2b-30-00-01     dynamic\n  10.20.30.53           00-1a-2b-30-00-53     dynamic\n  10.20.30.255          ff-ff-ff-ff-ff-ff     static`]
+            ]
+          },
+          {
+            name: 'R1', os: 'ios', prompt: 'R1#',
+            ping: { '10.20.30.53': 'ok', '10.20.30.45': 'ok', '8.8.8.8': 'ok', default: 'timeout' },
+            help: ['show running-config', 'show ip dhcp binding', 'ping 10.20.30.53', 'ping 10.20.30.35', 'show ip interface brief'],
+            cmds: [
+              [IOS_RE.ipIntBr, `Interface              IP-Address      OK? Method Status                Protocol\nGigabitEthernet0/0     10.20.30.1      YES manual up                    up\nGigabitEthernet0/1     203.0.113.2     YES manual up                    up`],
+              [IOS_RE.run, `Building configuration...\n!\nhostname R1\n!\nip dhcp excluded-address 10.20.30.1 10.20.30.60\nip dhcp pool ACCT\n network 10.20.30.0 255.255.255.0\n default-router 10.20.30.1\n dns-server 10.20.30.53\n domain-name corp.local\n!\ninterface GigabitEthernet0/0\n ip address 10.20.30.1 255.255.255.0\n!\nip route 0.0.0.0 0.0.0.0 203.0.113.1\nend`],
+              [/^sh(ow)? ip dhcp binding$/, `Bindings from all pools not associated with VRF:\nIP address      Client-ID/              Lease expiration        Type\n                Hardware address\n10.20.30.61     0170.85c2.4d19.07       Mar 02 2026 10:02 AM    Automatic\n10.20.30.62     0170.85c2.4d19.08       Mar 02 2026 10:05 AM    Automatic\n10.20.30.63     0170.85c2.4d19.11       Mar 02 2026 10:11 AM    Automatic`],
+              [IOS_RE.arp, `Protocol  Address          Age (min)  Hardware Addr   Type   Interface\nInternet  10.20.30.1              -   001a.2b30.0001  ARPA   Gi0/0\nInternet  10.20.30.45             2   7085.c24d.1912  ARPA   Gi0/0\nInternet  10.20.30.53             1   001a.2b30.0053  ARPA   Gi0/0`]
+            ]
+          }
+        ],
+        opts: [
+          'The PC has a static DNS server of 10.20.30.35, which doesn\'t exist. The real DNS server is 10.20.30.53',
+          'The default gateway is wrong, so traffic can\'t leave the subnet',
+          'The company DNS server (dns01) is down',
+          'A firewall is blocking TCP 443 outbound'
+        ],
+        ans: 0,
+        explain: '<strong>ping 8.8.8.8</strong> and <strong>tracert</strong> succeed, so the gateway and routing are fine. <strong>nslookup … 10.20.30.53</strong> resolves, so dns01 is healthy. <strong>ipconfig /all</strong> shows DHCP disabled with DNS set to <span class="mono">10.20.30.35</span>, which returns "Destination host unreachable". R1\'s DHCP pool hands out <span class="mono">10.20.30.53</span>. The contractor mistyped a static DNS address. Fix: set DNS to 10.20.30.53, or re-enable DHCP.'
+      },
+      {
+        id: 's3',
+        title: 'Ticket #4519: file server crawls, with lots of retransmits',
+        ticket: 'Engineers say copying CAD files to <span class="mono">FS-02</span> crawls at a few hundred KB/s, while <span class="mono">FS-01</span> on the same switch is fast. Data-center staff replaced FS-02\'s NIC driver yesterday and "locked the switch port to 100 Mb/s to be safe."',
+        devices: [
+          {
+            name: 'ENG-PC-04', os: 'win', prompt: 'C:\\Users\\eng.user>', self: '10.40.1.44',
+            ping: { '10.30.5.20': 'partial', default: 'ok' },
+            resolve: n => ({ 'fs-02': '10.30.5.20', 'fs-02.corp.local': '10.30.5.20', 'fs-01': '10.30.5.10', 'fs-01.corp.local': '10.30.5.10' }[n] || '104.18.20.123'),
+            help: ['ping fs-02', 'ping fs-01', 'tracert fs-02', 'ipconfig'],
+            cmds: [
+              [/^ipconfig( \/all)?$/, `\nWindows IP Configuration\n\nEthernet adapter Ethernet0:\n\n   IPv4 Address. . . . . . . . . . . : 10.40.1.44\n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Default Gateway . . . . . . . . . : 10.40.1.1\n   DNS Servers . . . . . . . . . . . : 10.30.5.53`],
+              [/^tracert (\S+)$/, m => {
+                const ip = { 'fs-02': '10.30.5.20', 'fs-02.corp.local': '10.30.5.20', 'fs-01': '10.30.5.10' }[m[1]] || m[1];
+                const slow = ip === '10.30.5.20';
+                return `\nTracing route to ${m[1]}${ip !== m[1] ? ` [${ip}]` : ''} over a maximum of 30 hops\n\n  1    <1 ms    <1 ms    <1 ms  10.40.1.1\n  2    ${slow ? '38 ms     *      61 ms' : ' 1 ms     1 ms     1 ms'}  ${ip}\n\nTrace complete.`;
+              }],
+              [/^nslookup (\S+)$/, m => `Server:  dns01.corp.local\nAddress:  10.30.5.53\n\nName:    ${m[1]}.corp.local\nAddress:  ${m[1].startsWith('fs-02') ? '10.30.5.20' : '10.30.5.10'}`]
+            ]
+          },
+          {
+            name: 'SW-DC-02', os: 'ios', prompt: 'SW-DC-02#',
+            ping: { '10.30.5.20': 'ok', '10.30.5.10': 'ok', default: 'timeout' },
+            help: ['show interfaces status', 'show interfaces gi0/5', 'show interfaces gi0/3', 'show spanning-tree vlan 30', 'show vlan brief', 'show running-config'],
+            cmds: [
+              [IOS_RE.intStatus, `\nPort      Name         Status       Vlan       Duplex  Speed Type\nGi0/3     FS-01        connected    30         a-full a-1000 10/100/1000BaseTX\nGi0/4     DB-01        connected    30         a-full a-1000 10/100/1000BaseTX\nGi0/5     FS-02        connected    30           half    100 10/100/1000BaseTX\nGi0/24    UPLINK-CORE  connected    trunk      a-full a-1000 10/100/1000BaseTX`],
+              [/^sh(ow)? int(erfaces?)? (gi|gigabitethernet) ?0\/5$/, `GigabitEthernet0/5 is up, line protocol is up (connected)\n  Hardware is Gigabit Ethernet, address is 0019.e8b4.2205\n  Description: FS-02\n  MTU 1500 bytes, BW 100000 Kbit/sec, DLY 100 usec\n  Half-duplex, 100Mb/s, media type is 10/100/1000BaseTX\n  5 minute input rate 812000 bits/sec, 142 packets/sec\n     2284117 packets input, 1873221551 bytes, 0 no buffer\n     0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored\n     1948226 packets output, 1203384420 bytes, 0 underruns\n     0 output errors, 18342 collisions, 2 interface resets\n     0 babbles, 4127 late collision, 0 deferred`],
+              [/^sh(ow)? int(erfaces?)? (gi|gigabitethernet) ?0\/3$/, `GigabitEthernet0/3 is up, line protocol is up (connected)\n  Description: FS-01\n  Full-duplex, 1000Mb/s, media type is 10/100/1000BaseTX\n     0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored\n     0 output errors, 0 collisions, 0 interface resets\n     0 babbles, 0 late collision, 0 deferred`],
+              [/^sh(ow)? spanning-tree( vlan 30)?$/, `\nVLAN0030\n  Spanning tree enabled protocol rstp\n  Root ID    Priority    24606\n             Address     0011.32aa.0001\n\nInterface           Role Sts Cost      Prio.Nbr Type\n------------------- ---- --- --------- -------- ----------------\nGi0/3               Desg FWD 4         128.3    P2p Edge\nGi0/4               Desg FWD 4         128.4    P2p Edge\nGi0/5               Desg FWD 19        128.5    Shr Edge\nGi0/24              Root FWD 4         128.24   P2p`],
+              [IOS_RE.vlan, `\nVLAN Name                             Status    Ports\n---- -------------------------------- --------- -------------------------------\n1    default                          active\n30   SERVERS                          active    Gi0/3, Gi0/4, Gi0/5\n999  BLACKHOLE                        active    Gi0/6, Gi0/7, Gi0/8`],
+              [IOS_RE.run, `Building configuration...\n!\nhostname SW-DC-02\n!\ninterface GigabitEthernet0/3\n description FS-01\n switchport access vlan 30\n switchport mode access\n!\ninterface GigabitEthernet0/5\n description FS-02\n switchport access vlan 30\n switchport mode access\n speed 100\n duplex half\n!\nend`]
+            ]
+          },
+          {
+            name: 'FS-02', os: 'linux', prompt: 'admin@fs-02:~$',
+            ping: { default: 'ok' }, resolve: () => '10.40.1.1',
+            help: ['ethtool eth0', 'ip addr', 'ping 10.30.5.1'],
+            cmds: [
+              [/^(sudo )?ethtool eth0$/, `Settings for eth0:\n\tSupported link modes:   10baseT/Half 10baseT/Full\n\t                        100baseT/Half 100baseT/Full\n\t                        1000baseT/Full\n\tSpeed: 100Mb/s\n\tDuplex: Full\n\tAuto-negotiation: off\n\tPort: Twisted Pair\n\tLink detected: yes`],
+              [/^ip (a|addr|address)( show)?$/, `1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN\n    inet 127.0.0.1/8 scope host lo\n2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP qlen 1000\n    link/ether 00:50:56:9a:22:05 brd ff:ff:ff:ff:ff:ff\n    inet 10.30.5.20/24 brd 10.30.5.255 scope global eth0`]
+            ]
+          }
+        ],
+        opts: [
+          'Duplex mismatch: Gi0/5 is hard-coded to half duplex while FS-02 runs full duplex',
+          'Spanning Tree is blocking Gi0/5',
+          'FS-02 is in the wrong VLAN',
+          'A damaged cable is causing CRC errors on Gi0/5'
+        ],
+        ans: 0,
+        explain: '<strong>show interfaces gi0/5</strong> shows Half-duplex with <strong>4,127 late collisions</strong>, the classic sign of a duplex mismatch. <strong>ethtool eth0</strong> on FS-02 reports Full duplex with auto-negotiation off. CRC is 0 (not the cable), STP shows Gi0/5 <strong>FWD</strong>, and it is correctly in VLAN 30. Fix: set both sides to auto-negotiate (or both to 1000/full).'
+      },
+      {
+        id: 's4',
+        title: 'Ticket #4533: printer works, nothing else does',
+        ticket: 'A sales rep on <span class="mono">SALES-PC-03</span> can print to the local printer and open the internal file server, but can\'t reach the internet or any other office. The PC was given a static IP during a router replacement on Friday.',
+        devices: [
+          {
+            name: 'SALES-PC-03', os: 'win', prompt: 'C:\\Users\\sales.rep>', self: '192.168.50.14',
+            ping: { '192.168.50.20': 'ok', '192.168.50.1': 'ok', '192.168.50.10': 'ok', '127.0.0.1': 'ok', default: 'unreach' },
+            resolve: n => ({ printer: '192.168.50.20', 'printer.corp.local': '192.168.50.20', fileserver: '192.168.50.10' }[n] || '104.18.20.123'),
+            help: ['ipconfig /all', 'ping 192.168.50.1', 'ping 192.168.50.254', 'ping 8.8.8.8', 'tracert 8.8.8.8', 'arp -a', 'route print'],
+            cmds: [
+              [/^ipconfig$/, `\nWindows IP Configuration\n\nEthernet adapter Ethernet0:\n\n   IPv4 Address. . . . . . . . . . . : 192.168.50.14\n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Default Gateway . . . . . . . . . : 192.168.50.254`],
+              [/^ipconfig \/all$/, `\nWindows IP Configuration\n\n   Host Name . . . . . . . . . . . . : SALES-PC-03\n\nEthernet adapter Ethernet0:\n\n   Description . . . . . . . . . . . : Intel(R) Ethernet Connection I219-V\n   Physical Address. . . . . . . . . : 54-E1-AD-50-00-14\n   DHCP Enabled. . . . . . . . . . . : No\n   IPv4 Address. . . . . . . . . . . : 192.168.50.14(Preferred)\n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Default Gateway . . . . . . . . . : 192.168.50.254\n   DNS Servers . . . . . . . . . . . : 192.168.50.10`],
+              [/^tracert (\S+)$/, m => `\nTracing route to ${m[1]} over a maximum of 30 hops\n\n  1  SALES-PC-03 [192.168.50.14]  reports: Destination host unreachable.\n\nTrace complete.`],
+              [/^arp -a$/, `\nInterface: 192.168.50.14 --- 0x9\n  Internet Address      Physical Address      Type\n  192.168.50.1          00-1a-2b-50-00-01     dynamic\n  192.168.50.10         00-1a-2b-50-00-10     dynamic\n  192.168.50.20         00-1a-2b-50-00-20     dynamic\n  192.168.50.255        ff-ff-ff-ff-ff-ff     static`],
+              [/^route print( -4)?$/, `===========================================================================\nIPv4 Route Table\n===========================================================================\nActive Routes:\nNetwork Destination        Netmask          Gateway       Interface  Metric\n          0.0.0.0          0.0.0.0   192.168.50.254    192.168.50.14     25\n        127.0.0.0        255.0.0.0         On-link         127.0.0.1    331\n     192.168.50.0    255.255.255.0         On-link     192.168.50.14    281\n===========================================================================`],
+              [/^nslookup (\S+)$/, m => `Server:  fileserver.corp.local\nAddress:  192.168.50.10\n\nNon-authoritative answer:\nName:    ${m[1]}\nAddress:  104.18.20.123`]
+            ]
+          },
+          {
+            name: 'R1', os: 'ios', prompt: 'R1#',
+            ping: { '192.168.50.14': 'ok', '8.8.8.8': 'ok', '192.168.50.20': 'ok', default: 'timeout' },
+            help: ['show ip interface brief', 'show arp', 'show running-config', 'ping 8.8.8.8', 'ping 192.168.50.14'],
+            cmds: [
+              [IOS_RE.ipIntBr, `Interface              IP-Address      OK? Method Status                Protocol\nGigabitEthernet0/0     203.0.113.6     YES manual up                    up\nGigabitEthernet0/1     192.168.50.1    YES manual up                    up`],
+              [IOS_RE.arp, `Protocol  Address          Age (min)  Hardware Addr   Type   Interface\nInternet  192.168.50.1            -   001a.2b50.0001  ARPA   Gi0/1\nInternet  192.168.50.10           4   001a.2b50.0010  ARPA   Gi0/1\nInternet  192.168.50.14           1   54e1.ad50.0014  ARPA   Gi0/1\nInternet  192.168.50.20           7   001a.2b50.0020  ARPA   Gi0/1`],
+              [IOS_RE.run, `Building configuration...\n!\nhostname R1\n!\ninterface GigabitEthernet0/0\n description WAN\n ip address 203.0.113.6 255.255.255.252\n ip nat outside\n!\ninterface GigabitEthernet0/1\n description SALES-LAN\n ip address 192.168.50.1 255.255.255.0\n ip nat inside\n!\nip route 0.0.0.0 0.0.0.0 203.0.113.5\nend`]
+            ]
+          }
+        ],
+        opts: [
+          'The PC\'s default gateway is 192.168.50.254, but the new router\'s LAN interface is 192.168.50.1',
+          'The subnet mask is wrong, so the PC can\'t reach local hosts',
+          'The DNS server 192.168.50.10 is down',
+          'DHCP failed and the PC has an APIPA address'
+        ],
+        ans: 0,
+        explain: 'Local hosts (printer, file server, even 192.168.50.1) respond, so the IP and mask are fine. <strong>ipconfig /all</strong> and <strong>route print</strong> point the default route at <span class="mono">192.168.50.254</span>, which answers "Destination host unreachable" and never appears in <strong>arp -a</strong>. <strong>show ip interface brief</strong> on the new R1 shows the LAN gateway is <span class="mono">192.168.50.1</span>. nslookup works, so DNS is fine. Fix: change the default gateway to 192.168.50.1 (or use DHCP).'
+      }
+    ];
+
+    let cliIdx = 0, cliDev = 0, cliHist = [], cliHistPos = 0, cliChoice, cliCount = 0;
+
+    PBQ_IMPL.cli = {
+      start() {
+        const sc = CLI_SCENARIOS[cliIdx];
+        cliDev = 0; cliHist = []; cliHistPos = 0; cliChoice = undefined; cliCount = 0;
+        pbqSetup(`
+          <p><strong>${sc.title}</strong></p>
+          <p>${sc.ticket}</p>
+          <p class="text-secondary">Run commands on each device to gather evidence, then pick the root cause. Type <span class="mono">help</span> to list commands, or tap a suggestion. The devices are read-only.</p>
+        `, `
+          <div class="pill-strip" style="margin-bottom:10px;">
+            ${CLI_SCENARIOS.map((s, i) => `<button class="filter-pill ${i === cliIdx ? 'active' : ''}" onclick="selectCliScenario(${i})">${(state.cliSolved || {})[s.id] ? '✓ ' : ''}Ticket ${i + 1}</button>`).join('')}
+          </div>
+          <div class="term">
+            <div class="term-bar" id="term-bar"></div>
+            <div class="term-out" id="term-out" aria-live="polite"></div>
+            <form class="term-in" onsubmit="event.preventDefault(); submitCli();">
+              <span id="term-prompt"></span>
+              <input id="term-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label="Terminal command" />
+            </form>
+          </div>
+          <div class="chip-label">Suggested commands</div>
+          <div class="term-hints" id="term-hints"></div>
+          <div class="card" style="margin-top:12px;">
+            <div class="card-title" style="margin-bottom:10px;">What is the root cause?</div>
+            ${sc.opts.map((o, i) => `<button class="opt-card" id="cli-opt-${i}" onclick="chooseCli(${i})"><span class="opt-key">${'ABCD'[i]}</span><span>${o}</span></button>`).join('')}
+          </div>
+        `);
+        document.getElementById('term-input').addEventListener('keydown', e => {
+          if (e.key === 'ArrowUp' && cliHist.length) {
+            e.preventDefault();
+            cliHistPos = Math.max(0, cliHistPos - 1);
+            e.target.value = cliHist[cliHistPos] || '';
+          } else if (e.key === 'ArrowDown' && cliHist.length) {
+            e.preventDefault();
+            cliHistPos = Math.min(cliHist.length, cliHistPos + 1);
+            e.target.value = cliHist[cliHistPos] || '';
+          }
+        });
+        setCliDevice(0);
+      },
+      grade() {
+        const sc = CLI_SCENARIOS[cliIdx];
+        if (cliChoice === undefined) { showToast('Pick a root cause first.'); return null; }
+        const ok = cliChoice === sc.ans;
+        sc.opts.forEach((_, i) => {
+          const b = document.getElementById(`cli-opt-${i}`);
+          b.classList.remove('selected', 'correct', 'wrong');
+          if (i === sc.ans) b.classList.add('correct');
+          else if (i === cliChoice) b.classList.add('wrong');
+        });
+        if (ok) {
+          state.cliSolved = state.cliSolved || {};
+          state.cliSolved[sc.id] = true;
+          state.pbqBest = state.pbqBest || {};
+          state.pbqBest.cli = Math.round(CLI_SCENARIOS.filter(s => state.cliSolved[s.id]).length / CLI_SCENARIOS.length * 100);
+        }
+        const nextIdx = CLI_SCENARIOS.findIndex(s => !(state.cliSolved || {})[s.id]);
+        return {
+          score: ok ? 1 : 0, max: 1,
+          html: `
+            <div style="font-size:13.5px;line-height:1.6;color:var(--text-body);margin-bottom:10px;">${sc.explain}</div>
+            <div class="text-secondary" style="font-size:12px;margin-bottom:10px;">You ran ${cliCount} command${cliCount === 1 ? '' : 's'}. On the real exam, gather evidence from both ends before you commit to an answer.</div>
+            ${nextIdx >= 0 && nextIdx !== cliIdx ? `<button class="btn btn-sm btn-blue" onclick="selectCliScenario(${nextIdx})">Next ticket ›</button>` : ''}
+          `
+        };
+      }
+    };
+
+    function selectCliScenario(i) {
+      cliIdx = i;
+      document.getElementById('pbq-result').classList.add('hidden');
+      PBQ_IMPL.cli.start();
+    }
+
+    function chooseCli(i) {
+      cliChoice = i;
+      CLI_SCENARIOS[cliIdx].opts.forEach((_, j) => {
+        const b = document.getElementById(`cli-opt-${j}`);
+        b.classList.remove('correct', 'wrong');
+        b.classList.toggle('selected', j === i);
+      });
+    }
+
+    function cliPrint(text, cls) {
+      const out = document.getElementById('term-out');
+      const div = document.createElement('div');
+      if (cls) div.className = cls;
+      div.textContent = text;
+      out.appendChild(div);
+      out.scrollTop = out.scrollHeight;
+    }
+
+    function cliEcho(prompt, cmd) {
+      const out = document.getElementById('term-out');
+      const div = document.createElement('div');
+      div.innerHTML = `<span class="p">${escapeHtml(prompt)}</span> ${escapeHtml(cmd)}`;
+      out.appendChild(div);
+      out.scrollTop = out.scrollHeight;
+    }
+
+    function setCliDevice(i) {
+      const sc = CLI_SCENARIOS[cliIdx];
+      cliDev = i;
+      const dev = sc.devices[i];
+      document.getElementById('term-bar').innerHTML = sc.devices.map((d, j) =>
+        `<button class="term-dev ${j === i ? 'active' : ''}" onclick="setCliDevice(${j})">${d.name}</button>`).join('');
+      document.getElementById('term-prompt').textContent = dev.prompt;
+      document.getElementById('term-hints').innerHTML = dev.help.map(h =>
+        `<button class="hint-chip" onclick="runCli(this.textContent)">${escapeHtml(h)}</button>`).join('');
+      const kind = dev.os === 'win' ? 'Windows 11 workstation' : dev.os === 'ios' ? 'Cisco IOS console, privileged EXEC' : 'Linux server, SSH session';
+      cliPrint(`── ${dev.name} · ${kind} ──`, 'sys');
+    }
+
+    function submitCli() {
+      const input = document.getElementById('term-input');
+      runCli(input.value);
+      input.value = '';
+    }
+
+    function cliPing(dev, target) {
+      let ip = target;
+      if (!isIpv4(target)) {
+        ip = dev.resolve ? dev.resolve(target) : null;
+        if (!ip) {
+          if (dev.os === 'win') return `Ping request could not find host ${target}. Please check the name and try again.`;
+          if (dev.os === 'ios') return '% Unrecognized host or address, or protocol not running.';
+          return `ping: ${target}: Name or service not known`;
+        }
+      }
+      const mode = dev.ping[ip] || dev.ping.default || 'timeout';
+      if (dev.os === 'win') return winPing(target, ip, mode, dev.self);
+      if (dev.os === 'ios') return iosPing(ip, mode === 'ok' || mode === 'partial');
+      return linuxPing(target, ip, mode);
+    }
+
+    function runCli(raw) {
+      const dev = CLI_SCENARIOS[cliIdx].devices[cliDev];
+      const cmd = String(raw || '').trim().replace(/\s+/g, ' ');
+      cliEcho(dev.prompt, cmd);
+      if (!cmd) return;
+      cliHist.push(cmd);
+      cliHistPos = cliHist.length;
+      cliCount++;
+      const lc = cmd.toLowerCase();
+
+      if (lc === 'clear' || lc === 'cls') { document.getElementById('term-out').innerHTML = ''; return; }
+      if (lc === 'help' || lc === '?') {
+        cliPrint(`Commands available on ${dev.name}:\n  ${dev.help.join('\n  ')}\n  ping <ip or name>   clear`);
+        return;
+      }
+      for (const [re, out] of dev.cmds) {
+        const m = lc.match(re);
+        if (m) { cliPrint(typeof out === 'function' ? out(m) : out); return; }
+      }
+      const parts = lc.split(' ');
+      if (parts[0] === 'ping' && parts.length > 1) { cliPrint(cliPing(dev, parts[parts.length - 1])); return; }
+      if (dev.os === 'ios') {
+        if (/^(en|enable|terminal length 0)$/.test(lc)) return;
+        if (/^conf(igure)?( t(erminal)?)?$/.test(lc)) { cliPrint('% This lab is read-only: diagnose the fault, then choose the root cause below.'); return; }
+        cliPrint(`${cmd}\n^\n% Invalid input detected at '^' marker.`);
+        return;
+      }
+      if (dev.os === 'win') {
+        cliPrint(`'${parts[0]}' is not recognized as an internal or external command,\noperable program or batch file.`);
+        return;
+      }
+      cliPrint(`bash: ${parts[0]}: command not found`);
+    }
+
+    /* ==========================================================================
+       13. 60-SECOND PORT & PROTOCOL DRILL (REVIEW TAB)
+       ========================================================================== */
+    const PORT_DATA = [
+      { name: 'FTP', full: 'File Transfer Protocol', port: '20/21', tr: 'TCP', sec: 'Cleartext', note: '20 = data, 21 = control.' },
+      { name: 'SSH', full: 'Secure Shell · SCP · SFTP', port: '22', tr: 'TCP', sec: 'Encrypted' },
+      { name: 'Telnet', full: 'Remote terminal', port: '23', tr: 'TCP', sec: 'Cleartext' },
+      { name: 'SMTP', full: 'Simple Mail Transfer Protocol', port: '25', tr: 'TCP', sec: 'Cleartext', note: '587 = submission with STARTTLS.' },
+      { name: 'DNS', full: 'Domain Name System', port: '53', tr: 'TCP/UDP', sec: 'Cleartext', note: 'UDP for queries, TCP for zone transfers.' },
+      { name: 'DHCP', full: 'Dynamic Host Configuration', port: '67/68', tr: 'UDP', sec: 'Cleartext', note: '67 = server, 68 = client.' },
+      { name: 'TFTP', full: 'Trivial File Transfer', port: '69', tr: 'UDP', sec: 'Cleartext' },
+      { name: 'HTTP', full: 'Hypertext Transfer Protocol', port: '80', tr: 'TCP', sec: 'Cleartext' },
+      { name: 'NTP', full: 'Network Time Protocol', port: '123', tr: 'UDP', sec: 'Cleartext' },
+      { name: 'SNMP', full: 'Simple Network Mgmt Protocol', port: '161/162', tr: 'UDP', sec: 'Cleartext', note: '161 = polling, 162 = traps. v1/v2c are cleartext; only SNMPv3 authPriv encrypts.' },
+      { name: 'LDAP', full: 'Directory queries', port: '389', tr: 'TCP', sec: 'Cleartext' },
+      { name: 'HTTPS', full: 'HTTP over TLS', port: '443', tr: 'TCP', sec: 'Encrypted' },
+      { name: 'SMB', full: 'Windows file sharing', port: '445', tr: 'TCP', sec: 'Cleartext', note: 'Treat SMB as unencrypted for the exam.' },
+      { name: 'Syslog', full: 'Centralized logging', port: '514', tr: 'UDP', sec: 'Cleartext', note: 'Syslog over TLS uses TCP 6514.' },
+      { name: 'LDAPS', full: 'LDAP over TLS', port: '636', tr: 'TCP', sec: 'Encrypted' },
+      { name: 'RDP', full: 'Remote Desktop Protocol', port: '3389', tr: 'TCP/UDP', accept: ['TCP', 'TCP/UDP'], sec: 'Encrypted', note: 'TCP 3389 (UDP 3389 also used), TLS-encrypted.' },
+      { name: 'VXLAN', full: 'Virtual Extensible LAN', port: '4789', tr: 'UDP', sec: 'Cleartext', note: 'VXLAN encapsulates. It does not encrypt.' }
+    ];
+    const PD_SECONDS = 60;
+    let pd = null;
+
+    function portDrillState() {
+      state.portDrill = state.portDrill || {};
+      state.portDrill.best = state.portDrill.best || { name: 0, port: 0 };
+      state.portDrill.misses = state.portDrill.misses || {};
+      state.portDrill.rounds = state.portDrill.rounds || 0;
+      return state.portDrill;
+    }
+
+    function setPdMode(mode) {
+      state.portDrillMode = mode;
+      saveState();
+      renderPortDrillHome();
+    }
+
+    function renderPortDrillHome() {
+      const s = portDrillState();
+      const mode = state.portDrillMode || 'name';
+      const missed = Object.entries(s.misses).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
+      document.getElementById('review-ports-view').innerHTML = `
+        <div class="card pd-hero">
+          <div class="pbq-kicker" style="color:var(--accent-blue);">60-SECOND DRILL</div>
+          <div class="upnext-title" style="margin:4px 0 6px;">Port &amp; Protocol Speed Match</div>
+          <p class="text-secondary" style="font-size:13px;max-width:440px;margin:0 auto;">For each prompt, tap the matching ${mode === 'name' ? 'port' : 'protocol'}, its transport (TCP/UDP) and whether it's cleartext or encrypted. All three must be right to score.</p>
+          <div class="segmented-control" style="max-width:380px;margin:16px auto 0;">
+            <button class="seg-btn ${mode === 'name' ? 'active' : ''}" onclick="setPdMode('name')">Protocol → Port</button>
+            <button class="seg-btn ${mode === 'port' ? 'active' : ''}" onclick="setPdMode('port')">Port → Protocol</button>
+          </div>
+          <div class="pd-statrow">
+            <div class="kpi-box"><div class="kpi-label">Best (this mode)</div><div class="kpi-val">${s.best[mode] || 0}</div></div>
+            <div class="kpi-box"><div class="kpi-label">Rounds played</div><div class="kpi-val">${s.rounds}</div></div>
+            <div class="kpi-box"><div class="kpi-label">Ports in deck</div><div class="kpi-val">${PORT_DATA.length}</div></div>
+          </div>
+          <button class="btn btn-blue btn-full" style="min-height:48px;font-size:15px;" onclick="startPortDrill(false)">Start 60-second round</button>
+          ${missed.length ? `<button class="btn btn-full" style="margin-top:8px;" onclick="startPortDrill(true)">Drill my misses only (${missed.length})</button>` : ''}
+        </div>
+        ${missed.length ? `
+          <div class="card">
+            <div class="card-title" style="margin-bottom:8px;">Most-missed</div>
+            <div class="chip-group" style="margin:0;">
+              ${missed.slice(0, 8).map(([n, c]) => {
+                const p = PORT_DATA.find(x => x.name === n);
+                return p ? `<span class="spec-pill"><b>${p.name}</b> ${p.port} · ${p.tr} · ${p.sec} <span class="text-red">×${c}</span></span>` : '';
+              }).join('')}
+            </div>
+          </div>` : ''}
+      `;
+    }
+
+    function startPortDrill(missedOnly) {
+      stopPortDrill(false);
+      const s = portDrillState();
+      let pool = missedOnly ? PORT_DATA.filter(p => (s.misses[p.name] || 0) > 0) : PORT_DATA;
+      if (pool.length < 2) pool = PORT_DATA;
+      pd = {
+        mode: state.portDrillMode || 'name', pool, missedOnly, item: null, sel: {},
+        score: 0, answered: 0, streak: 0, bestStreak: 0, results: [], locked: false,
+        endAt: Date.now() + PD_SECONDS * 1000, timer: null
+      };
+      nextPdItem();
+      pd.timer = setInterval(tickPd, 100);
+    }
+
+    function stopPortDrill(render) {
+      if (pd && pd.timer) clearInterval(pd.timer);
+      pd = null;
+      if (render) renderPortDrillHome();
+    }
+
+    function nextPdItem() {
+      if (!pd) return;
+      let item;
+      do { item = pd.pool[Math.floor(Math.random() * pd.pool.length)]; }
+      while (pd.pool.length > 1 && pd.item && item.name === pd.item.name);
+      const key = pd.mode === 'name' ? 'port' : 'name';
+      const others = shuffle(PORT_DATA.filter(p => p.name !== item.name)).slice(0, 3).map(p => p[key]);
+      pd.item = item;
+      pd.choices = shuffle([item[key], ...others]);
+      pd.sel = {};
+      pd.locked = false;
+      renderPdRound();
+    }
+
+    function renderPdRound() {
+      const it = pd.item;
+      const remain = Math.max(0, pd.endAt - Date.now());
+      const g1Label = pd.mode === 'name' ? 'Port' : 'Protocol';
+      document.getElementById('review-ports-view').innerHTML = `
+        <div class="card" id="pd-card">
+          <div class="pd-stats">
+            <span>Score <span class="text-blue">${pd.score}</span></span>
+            <span>Streak <span class="text-amber">${pd.streak}</span></span>
+            <span id="pd-time">${Math.ceil(remain / 1000)}s</span>
+          </div>
+          <div class="pd-timer" id="pd-timer"><span id="pd-timer-fill" style="width:${(remain / (PD_SECONDS * 1000)) * 100}%;"></span></div>
+          <div class="pd-prompt ${pd.mode === 'port' ? 'mono' : ''}">${pd.mode === 'name' ? it.name : `Port ${it.port}`}</div>
+          <div class="pd-sub">${pd.mode === 'name' ? it.full : 'Which protocol?'}</div>
+
+          <div class="chip-label">${g1Label}</div>
+          <div class="pd-grid c4">
+            ${pd.choices.map(c => `<button class="pd-btn ${pd.mode === 'name' ? 'mono' : ''}" data-g="main" data-v="${c}" onclick="pickPd('main', '${c}')">${c}</button>`).join('')}
+          </div>
+          <div class="chip-label">Transport</div>
+          <div class="pd-grid c3">
+            ${['TCP', 'UDP', 'TCP/UDP'].map(c => `<button class="pd-btn mono" data-g="tr" data-v="${c}" onclick="pickPd('tr', '${c}')">${c === 'TCP/UDP' ? 'Both' : c}</button>`).join('')}
+          </div>
+          <div class="chip-label">Security</div>
+          <div class="pd-grid c2">
+            ${['Cleartext', 'Encrypted'].map(c => `<button class="pd-btn" data-g="sec" data-v="${c}" onclick="pickPd('sec', '${c}')">${c === 'Encrypted' ? 'Encrypted' : 'Cleartext'}</button>`).join('')}
+          </div>
+          <button class="btn btn-sm" onclick="endPortDrill()" style="width:100%;">End round</button>
+        </div>
+      `;
+    }
+
+    function tickPd() {
+      if (!pd) return;
+      const remain = Math.max(0, pd.endAt - Date.now());
+      const fill = document.getElementById('pd-timer-fill');
+      const t = document.getElementById('pd-time');
+      if (fill) fill.style.width = `${(remain / (PD_SECONDS * 1000)) * 100}%`;
+      if (t) t.textContent = `${Math.ceil(remain / 1000)}s`;
+      const bar = document.getElementById('pd-timer');
+      if (bar) bar.classList.toggle('low', remain < 10000);
+      if (remain <= 0) endPortDrill();
+    }
+
+    function pickPd(group, val) {
+      if (!pd || pd.locked) return;
+      pd.sel[group] = val;
+      document.querySelectorAll(`#pd-card .pd-btn[data-g="${group}"]`).forEach(b => b.classList.toggle('sel', b.dataset.v === val));
+      if (pd.sel.main && pd.sel.tr && pd.sel.sec) evalPd();
+    }
+
+    function evalPd() {
+      const it = pd.item;
+      const want = { main: pd.mode === 'name' ? it.port : it.name, tr: it.tr, sec: it.sec };
+      const okMain = pd.sel.main === want.main;
+      const okTr = (it.accept || [it.tr]).includes(pd.sel.tr);
+      const okSec = pd.sel.sec === it.sec;
+      const ok = okMain && okTr && okSec;
+      pd.locked = true;
+      pd.answered++;
+      const s = portDrillState();
+      if (ok) {
+        pd.score++; pd.streak++;
+        pd.bestStreak = Math.max(pd.bestStreak, pd.streak);
+        if (s.misses[it.name]) s.misses[it.name] = Math.max(0, s.misses[it.name] - 1);
+      } else {
+        pd.streak = 0;
+        s.misses[it.name] = (s.misses[it.name] || 0) + 1;
+      }
+      pd.results.push({ item: it, ok });
+
+      document.querySelectorAll('#pd-card .pd-btn').forEach(b => {
+        const g = b.dataset.g, v = b.dataset.v;
+        const correct = g === 'tr' ? (it.accept || [it.tr]).includes(v) && (v === it.tr || v === pd.sel.tr) : v === want[g];
+        b.classList.remove('sel');
+        if (correct) b.classList.add('good');
+        else if (pd.sel[g] === v) b.classList.add('bad');
+      });
+      const card = document.getElementById('pd-card');
+      replayAnimation(card, ok ? 'pd-flash-ok' : 'pd-flash-bad');
+      setTimeout(() => { if (pd && Date.now() < pd.endAt) nextPdItem(); }, ok ? 450 : 1400);
+    }
+
+    function endPortDrill() {
+      if (!pd) return;
+      clearInterval(pd.timer);
+      const run = pd;
+      pd = null;
+      const s = portDrillState();
+      const prevBest = s.best[run.mode] || 0;
+      const newBest = !run.missedOnly && run.score > prevBest;
+      if (newBest) s.best[run.mode] = run.score;
+      s.rounds++;
+      saveState();
+      const acc = run.answered ? Math.round((run.score / run.answered) * 100) : 0;
+      const missedItems = [...new Map(run.results.filter(r => !r.ok).map(r => [r.item.name, r.item])).values()];
+      document.getElementById('review-ports-view').innerHTML = `
+        <div class="card pd-hero">
+          <div class="pbq-kicker" style="color:${newBest ? 'var(--accent-green)' : 'var(--accent-blue)'};">${newBest ? 'NEW PERSONAL BEST' : 'ROUND COMPLETE'}</div>
+          <div class="pd-hero-num" style="margin-top:8px;">${run.score}</div>
+          <div class="text-secondary" style="font-size:13px;margin-top:6px;">correct of ${run.answered} answered · ${acc}% accuracy · best streak ${run.bestStreak}</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;">
+            <button class="btn" onclick="renderPortDrillHome()">Done</button>
+            <button class="btn btn-blue" onclick="startPortDrill(${run.missedOnly})">Play again</button>
+          </div>
+        </div>
+        ${missedItems.length ? `
+          <div class="card">
+            <div class="card-title" style="margin-bottom:10px;">Review your misses</div>
+            <div class="table-wrap" style="margin:0;">
+              <table class="clean-table">
+                <thead><tr><th>Protocol</th><th>Port</th><th>Transport</th><th>Security</th></tr></thead>
+                <tbody>${missedItems.map(p => `
+                  <tr>
+                    <td><strong>${p.name}</strong>${p.note ? `<div class="text-secondary" style="font-size:11.5px;">${p.note}</div>` : ''}</td>
+                    <td class="mono text-blue">${p.port}</td>
+                    <td class="mono">${p.tr}</td>
+                    <td class="${p.sec === 'Encrypted' ? 'text-green' : 'text-amber'}">${p.sec}</td>
+                  </tr>`).join('')}</tbody>
+              </table>
+            </div>
+          </div>` : ''}
+      `;
+    }
+
+    /* ==========================================================================
+       14. KEYBOARD SHORTCUTS
        ========================================================================== */
     document.addEventListener('keydown', e => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -4648,7 +6023,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       }
 
       // Exam runner
-      if (state.activeTab === 'practice' && activeExam) {
+      if (state.activeTab === 'practice' && activeExam && state.practiceSubtab !== 'pbq') {
         if (e.key === 'ArrowRight') { e.preventDefault(); nextQuestion(); return; }
         if (e.key === 'ArrowLeft') { e.preventDefault(); prevQuestion(); return; }
         const k = e.key.toLowerCase();
@@ -4665,7 +6040,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
     });
 
     /* ==========================================================================
-       13. INITIALIZATION
+       15. INITIALIZATION
        ========================================================================== */
     window.addEventListener('DOMContentLoaded', () => {
       applyTheme(false);
@@ -4679,6 +6054,8 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       switchLabSubtab(state.labSubtab || 'drill');
       filterFlashcards();
       renderCramSheets();
+      portDrillState();
+      switchPracticeSubtab(state.practiceSubtab || 'exams');
       switchReviewSubtab(state.reviewSubtab || 'fc');
       initFlashcardSwipe();
 
