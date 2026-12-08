@@ -1548,13 +1548,17 @@
       border: 1px solid var(--border-strong);
       color: var(--text-primary);
       padding: 9px 16px;
-      border-radius: 99px;
+      border-radius: 20px;
       font-size: 13px;
       font-weight: 500;
       z-index: 90;
       box-shadow: var(--float-shadow);
       display: none;
-      white-space: nowrap;
+      width: max-content;
+      max-width: min(520px, calc(100vw - 32px));
+      white-space: normal;
+      text-align: center;
+      line-height: 1.4;
       animation: toastIn 0.25s var(--ease-out);
     }
     @keyframes toastIn { from { opacity: 0; transform: translate(-50%, 10px); } to { opacity: 1; transform: translate(-50%, 0); } }
@@ -1968,6 +1972,86 @@
     .rd-how ul { margin: 8px 0 0; padding-left: 18px; line-height: 1.5; }
     .rd-how li { margin-bottom: 4px; }
 
+    /* Lesson ↔ objective links */
+    .lo-strip { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: -4px 0 12px; }
+    .lo-k { font-size: 11.5px; font-weight: 600; color: var(--text-secondary); margin-right: 2px; }
+    .lo-chip { font: 700 11.5px var(--font-mono); color: var(--accent-blue); background: var(--accent-blue-dim); border: 1px solid transparent; border-radius: 99px; padding: 3px 9px; cursor: pointer; }
+    .lo-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--border-subtle); }
+    .lo-id { font-size: 12.5px; font-weight: 700; color: var(--accent-blue); width: 28px; flex-shrink: 0; }
+    .lo-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .lo-name { font-size: 13.5px; line-height: 1.3; }
+    .lo-sub { font-size: 11.5px; color: var(--text-muted); }
+    .lo-row .rd-acc { font-size: 12.5px; color: var(--text-muted); flex-shrink: 0; }
+    .lo-tags { display: flex; gap: 4px; margin-top: 4px; flex-wrap: wrap; }
+    .lo-tags span { font: 600 10.5px var(--font-mono); color: var(--text-secondary); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 1px 5px; }
+    .lo-links { display: flex; flex-wrap: wrap; gap: 6px; }
+    .lo-drill-lesson { margin-left: 6px; }
+    .lo-cell-btns { display: inline-flex; gap: 6px; }
+    .rd-obj-wrap { display: flex; gap: 6px; align-items: center; }
+    .rd-obj-wrap .rd-obj { flex: 1; min-width: 0; }
+    .rd-obj-lesson { flex-shrink: 0; font-size: 12px; padding: 0 8px; min-width: 80px; height: 34px; justify-content: center; }
+    .rd-focus-split { cursor: default; }
+    .rd-focus-btns { display: flex; gap: 6px; flex-shrink: 0; }
+
+    /* Weekly progress */
+    .wk-score { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin: 4px 0 12px; }
+    .wk-big { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+    .wk-lbl { font-size: 13px; color: var(--text-secondary); }
+    .wk-d { font-size: 11.5px; color: var(--text-muted); font-weight: 600; }
+    .wk-d.up { color: var(--accent-green); }
+    .wk-d.down { color: var(--accent-red); }
+    .wk-score .wk-d { font-size: 13px; }
+    .wk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .wk-tile { background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 9px 10px; display: flex; flex-direction: column; gap: 1px; }
+    .wk-tile b { font-size: 19px; font-variant-numeric: tabular-nums; }
+    .wk-tile b small { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+    .wk-tile > span:not(.wk-d):not(.wk-dots) { font-size: 12px; color: var(--text-secondary); }
+    .wk-dots { display: flex; gap: 4px; margin-top: 4px; }
+    .wk-dots i { width: 10px; height: 10px; border-radius: 3px; background: var(--border-subtle); }
+    .wk-dots i.on { background: var(--accent-green); }
+    .wk-line { display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 1.4; padding: 8px 0; border-top: 1px solid var(--border-subtle); color: var(--text-secondary); flex-wrap: wrap; }
+    .wk-line b { color: var(--text-primary); }
+    .wk-line > span:nth-child(2) { flex: 1; min-width: 180px; }
+    .wk-ico { width: 20px; height: 20px; border-radius: 6px; display: grid; place-items: center; font-size: 11px; font-weight: 800; flex-shrink: 0; background: var(--bg-elevated); color: var(--text-secondary); }
+    .wk-line.up .wk-ico { background: var(--accent-green-dim); color: var(--accent-green); }
+    .wk-line.warn .wk-ico { background: var(--accent-amber-dim); color: var(--accent-amber); }
+    .wk-btns { display: flex; gap: 6px; margin-left: auto; }
+
+    /* Mistake notebook */
+    .mn-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+    .mn-stats div { background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 8px 10px; display: flex; flex-direction: column; }
+    .mn-stats b { font-size: 20px; font-variant-numeric: tabular-nums; }
+    .mn-stats span { font-size: 11.5px; color: var(--text-secondary); }
+    .mn-lead { font-size: 12.5px; color: var(--text-secondary); margin: 0 0 10px; line-height: 1.45; }
+    .mn-lead b { color: var(--text-primary); }
+    .mn-ghead { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; }
+    .mn-oid { font-weight: 700; }
+    .mn-gsub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .mn-gactions { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
+    .mn-item { border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-elevated); margin-top: 8px; }
+    .mn-item.fixed { opacity: .75; }
+    .mn-item > summary { list-style: none; cursor: pointer; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+    .mn-item > summary::-webkit-details-marker { display: none; }
+    .mn-q { font-size: 13.5px; line-height: 1.45; font-weight: 500; }
+    .mn-meta { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--text-muted); flex-wrap: wrap; }
+    .mn-tag { font-weight: 600; padding: 2px 7px; border-radius: 99px; border: 1px solid var(--accent-red-border); color: var(--accent-red); background: var(--accent-red-dim); }
+    .mn-tag.warn { border-color: var(--accent-amber-border); color: var(--accent-amber); background: var(--accent-amber-dim); }
+    .mn-tag.ok { border-color: var(--accent-green-border); color: var(--accent-green); background: var(--accent-green-dim); }
+    .mn-show { margin-left: auto; color: var(--accent-blue); font-weight: 600; }
+    .mn-show::after { content: ' ▸'; }
+    .mn-item[open] .mn-show::after { content: ' ▾'; }
+    .mn-item[open] .mn-show { visibility: hidden; }
+    .mn-body { padding: 0 12px 12px; display: flex; flex-direction: column; gap: 6px; }
+    .mn-ans { font-size: 13px; padding: 7px 10px; border-radius: 8px; border: 1px solid; line-height: 1.4; }
+    .mn-ans span { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 1px; }
+    .mn-ans.bad { border-color: var(--accent-red-border); background: var(--accent-red-dim); }
+    .mn-ans.bad span { color: var(--accent-red); }
+    .mn-ans.ok { border-color: var(--accent-green-border); background: var(--accent-green-dim); }
+    .mn-ans.ok span { color: var(--accent-green); }
+    .mn-exp { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+    .mn-note-l { font-size: 11.5px; font-weight: 600; color: var(--text-secondary); margin-top: 4px; }
+    .mn-note { font-size: 13px; resize: vertical; }
+
     /* Backup reminders */
     .bk-nudge { border-color: var(--accent-blue); background: linear-gradient(0deg, var(--accent-blue-dim), var(--accent-blue-dim)), var(--bg-card); }
     .bk-nudge.urgent { border-color: var(--accent-amber-border); background: linear-gradient(0deg, var(--accent-amber-dim), var(--accent-amber-dim)), var(--bg-card); }
@@ -2065,6 +2149,55 @@
     .sim-tag { font: 700 11px var(--font-mono); color: var(--accent-blue); letter-spacing: 0.04em; }
     .sim-clock { margin-left: auto; font-size: 15px; font-weight: 800; }
     .sim-clock.low { color: var(--accent-red); }
+    .sim-row2 { display: flex; align-items: center; gap: 8px; width: 100%; }
+    .sim-row2 .btn:first-of-type { margin-left: auto; }
+    .sim-ret { margin-left: auto; }
+    .pace-chip { font-size: 11.5px; font-weight: 600; padding: 3px 8px; border-radius: 99px; border: 1px solid var(--border-subtle); color: var(--text-secondary); white-space: nowrap; }
+    .pace-chip.ok { color: var(--accent-green); border-color: var(--accent-green-border); background: var(--accent-green-dim); }
+    .pace-chip.ahead { color: var(--accent-blue); border-color: var(--accent-blue); background: var(--accent-blue-dim); }
+    .pace-chip.behind { color: var(--accent-amber); border-color: var(--accent-amber-border); background: var(--accent-amber-dim); }
+    .sim-plan { border: 1px solid var(--border-subtle); background: var(--bg-elevated); border-radius: var(--radius-md); padding: 10px 12px; margin-bottom: 12px; font-size: 13px; display: flex; flex-direction: column; gap: 5px; }
+    .sim-plan-row { display: flex; align-items: center; gap: 8px; color: var(--text-secondary); }
+    .sim-plan-row b { color: var(--text-primary); font-variant-numeric: tabular-nums; min-width: 56px; }
+    .sp-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .sim-plan-note { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    /* Review screen */
+    .rv-clock { font-size: 18px; font-weight: 800; }
+    .rv-clock.low { color: var(--accent-red); }
+    .rv-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 8px; margin-bottom: 12px; }
+    .rv-stat { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; font: inherit; color: var(--text-primary); background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 8px 10px; cursor: pointer; }
+    .rv-stat:disabled { cursor: default; }
+    .rv-stat b { font-size: 20px; font-variant-numeric: tabular-nums; }
+    .rv-stat span { font-size: 12px; color: var(--text-secondary); }
+    .rv-stat.warn { border-color: var(--accent-amber-border); background: var(--accent-amber-dim); }
+    .rv-stat.warn b { color: var(--accent-amber); }
+    .rv-stat.flag b { color: var(--accent-amber); }
+    .rv-pbqs { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .rv-pbq { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; padding: 7px 10px; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); }
+    .rv-done { font-size: 12px; font-weight: 600; color: var(--accent-green); }
+    .rv-legend { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-muted); margin-bottom: 8px; flex-wrap: wrap; }
+    .rv-legend .q-dot { width: 22px; height: 22px; min-width: 22px; font-size: 10px; pointer-events: none; }
+    .rv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); gap: 6px; margin-bottom: 12px; }
+    .rv-grid .q-dot { width: 100%; }
+    .rv-tip { font-size: 12.5px; color: var(--accent-amber); margin: 0 0 10px; }
+    .rv-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .rv-warn { font-size: 12.5px; color: var(--text-secondary); margin: 8px 0 0; text-align: center; }
+    .btn-amber { background: var(--accent-amber-dim); border-color: var(--accent-amber-border); color: var(--accent-amber); }
+    /* Time & strategy */
+    .st-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .st-box { background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
+    .st-box b { font-size: 16px; font-variant-numeric: tabular-nums; }
+    .st-box span { font-size: 11.5px; color: var(--text-secondary); }
+    .st-split { font-size: 12.5px; color: var(--text-secondary); margin-bottom: 10px; }
+    .st-split b { color: var(--text-primary); }
+    .st-slow { display: flex; flex-direction: column; gap: 4px; }
+    .st-q { display: grid; grid-template-columns: 48px 1fr auto 20px; gap: 8px; align-items: center; font: inherit; font-size: 13px; text-align: left; color: var(--text-primary); background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+    .st-q.ok span:last-child { color: var(--accent-green); }
+    .st-q.bad span:last-child { color: var(--accent-red); }
+    .st-q-obj { color: var(--text-secondary); font-size: 12px; }
+    .st-tips { margin: 4px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.5; color: var(--text-secondary); }
+    .st-tips li { margin-bottom: 4px; }
+    .st-tips b { color: var(--text-primary); }
     body.sim-on .pbq-top .btn,
     body.sim-on #pbq-stage .pill-strip { display: none; }
 
@@ -2156,7 +2289,7 @@
     </div>
     <div class="splash-eyebrow">CompTIA Network+ · N10-009</div>
     <div class="splash-title">Zero-to-Pass</div>
-    <div class="splash-sub">90-day plan · 16 lessons · 316 exam questions · 12 PBQs · 289 flashcards</div>
+    <div class="splash-sub">90-day plan · 16 lessons · 345 exam questions · 12 PBQs · 289 flashcards</div>
     <div class="splash-loader"><span></span></div>
     <div class="splash-welcome" id="splash-welcome"></div>
     <div class="splash-foot">
@@ -2236,6 +2369,7 @@
 
         </div>
 
+        <div class="card hidden" id="week-card"></div>
         <div class="card" id="activity-card"></div>
 
         <div class="section-label">12-Week Roadmap</div>
@@ -2289,6 +2423,12 @@
               Like test day: PBQs first with no feedback, then 85 multiple-choice questions weighted by domain, all on one clock.
               Scored 100–900 (pass 720). Each PBQ counts like 5 questions.
             </p>
+            <div class="sim-plan">
+              <div class="sim-plan-row"><span class="sp-dot" style="background:var(--accent-blue);"></span><b>~24 min</b> PBQs (8 each) · skip any that stall</div>
+              <div class="sim-plan-row"><span class="sp-dot" style="background:var(--accent-green);"></span><b>~56 min</b> 85 questions (~40 s each)</div>
+              <div class="sim-plan-row"><span class="sp-dot" style="background:var(--accent-amber);"></span><b>~10 min</b> review flagged & blank questions</div>
+              <div class="sim-plan-note">Pace alerts at 30, 60 and 80 minutes. A time &amp; strategy report follows your score.</div>
+            </div>
             <button class="btn btn-blue btn-full" onclick="startSim()">Start full simulation</button>
           </div>
 
@@ -2358,6 +2498,7 @@
               <span class="mono text-blue" style="font-size:12.5px;font-weight:700;" id="q-progress-label">Q 1 / 20</span>
               <span class="mono" style="font-size:13px;font-weight:700;" id="q-timer-label">25:00</span>
               <div style="display:flex;gap:6px;">
+                <button class="btn btn-sm hidden" id="q-review-btn" onclick="openExamReview()">Review</button>
                 <button class="btn btn-sm" id="q-flag-btn" onclick="toggleFlagQuestion()">Flag</button>
                 <button class="btn btn-sm" onclick="exitExam()">Exit</button>
               </div>
@@ -2376,10 +2517,13 @@
             <div style="display:flex;justify-content:space-between;gap:10px;margin-top:16px;">
               <button class="btn" id="q-prev-btn" onclick="prevQuestion()">Previous</button>
               <button class="btn btn-blue" id="q-next-btn" onclick="nextQuestion()">Next</button>
-              <button class="btn btn-green hidden" id="q-submit-btn" onclick="finishExam()">Submit Exam</button>
+              <button class="btn btn-green hidden" id="q-submit-btn" onclick="submitOrReview()">Submit Exam</button>
             </div>
           </div>
         </div>
+
+        <!-- Review screen before submitting a timed exam -->
+        <div id="exam-review" class="hidden"></div>
 
         <!-- Exam Score Report -->
         <div id="practice-results" class="hidden"></div>
@@ -2526,7 +2670,11 @@
         <div class="segmented-control">
           <button class="seg-btn active" id="seg-rev-fc" onclick="switchReviewSubtab('fc')">Flashcards</button>
           <button class="seg-btn" id="seg-rev-cram" onclick="switchReviewSubtab('cram')">Cram Sheets</button>
+          <button class="seg-btn" id="seg-rev-mist" onclick="switchReviewSubtab('mist')">Mistakes</button>
         </div>
+
+        <!-- Sub-tab C: Mistake notebook -->
+        <div id="review-mist-view" class="hidden"></div>
 
         <!-- Sub-tab A: Flashcards -->
         <div id="review-fc-view">
@@ -2788,6 +2936,8 @@
       theme: 'system',         // 'system' | 'light' | 'dark'
       showSplash: true,
       lastBackup: null,        // { at: ms, tick, done, method }
+      mistakes: null,          // { Q04: { n, last, picked, fixed, fixedOn, note } }; seeded from missedQuestionIds
+      mistakeFilter: 'open',
       backupReminders: true,
       backupSnoozeUntil: ''    // dayKey
       // progressTick (work units, never decreases) is initialized after load
@@ -2830,7 +2980,7 @@
       void el.offsetWidth;
       el.style.display = 'block';
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2600);
+      window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, Math.min(6000, 2600 + Math.max(0, msg.length - 50) * 45));
     }
 
     function hideToast() {
@@ -2967,6 +3117,7 @@
     function renderMore() {
       const due = dueCards().length;
       const ICO = {
+        mist: '<svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="8" x2="15" y2="12"/><line x1="15" y1="8" x2="9" y2="12"/></svg>',
         fc: '<svg viewBox="0 0 24 24"><rect x="3" y="6" width="15" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg>',
         cram: '<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>',
         set: '<svg viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>'
@@ -2980,6 +3131,9 @@
             pill: due ? `${due} due` : 'Up to date', tone: due ? 'mid' : 'good', onclick: "moreGo('fc')" }, here('fc'))}
           ${row({ icon: ICO.cram, title: 'Cram Sheets', sub: 'Ports, cables, Wi-Fi, subnets, commands',
             pill: `${CRAM_SHEETS.length} sheets`, tone: 'tool', onclick: "moreGo('cram')" }, here('cram'))}
+          ${(() => { const o = openMistakeIds().length, all = Object.keys(mistakeBook()).length; return row({ icon: ICO.mist, title: 'Mistake Notebook',
+            sub: all ? 'Every question you missed, by objective' : 'Fills up as you take exams and drills',
+            pill: o ? `${o} open` : all ? 'All fixed' : 'Empty', tone: o ? 'mid' : all ? 'good' : 'tool', onclick: "moreGo('mist')" }, here('mist')); })()}
         </div>
         <div class="section-label">App</div>
         <div class="ex-list">
@@ -3967,7 +4121,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
     LESSONS_DATA.forEach(l => { (QUICK_CHECK_EXTRA[l.id] || []).forEach(item => l.quickCheck.push(item)); });
 
     /* ==========================================================================
-       4. 316-QUESTION PRACTICE EXAM BANK (N10-009), weighted like the exam
+       4. 345-QUESTION PRACTICE EXAM BANK (N10-009), weighted like the exam
        ========================================================================== */
     const QUESTION_BANK = [
       { id: 'Q01', domain: '1.0', obj: '1.7', prompt: 'A workstation connects to an Ethernet switch port and self-assigns 169.254.42.19/16. Which network service is unreachable?', options: ['DNS', 'NTP', 'RADIUS', 'DHCP'], answer: 3, explanation: '169.254.0.0/16 is APIPA, assigned automatically when DHCP Discover broadcasts receive no DHCP Offer.' },
@@ -4289,7 +4443,36 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       { id: 'Q313', domain: '1.0', obj: '1.1', prompt: 'Which OSI layer sets up, maintains and tears down dialogs between applications, for example with RPC or NetBIOS sessions?', options: ['Layer 6 (Presentation)', 'Layer 7 (Application)', 'Layer 4 (Transport)', 'Layer 5 (Session)'], answer: 3, explanation: 'The Session layer (5) manages dialog control: opening, maintaining and closing sessions between applications.' },
       { id: 'Q314', domain: '1.0', obj: '1.1', prompt: 'A technician finds a cable with bent pins and no link light. Where in the OSI model is this problem?', options: ['Layer 2 (Data Link)', 'Layer 3 (Network)', 'Layer 1 (Physical)', 'Layer 7 (Application)'], answer: 2, explanation: 'Cables, connectors, pins, signals and link lights are all Layer 1 (Physical). Bottom-up troubleshooting starts here.' },
       { id: 'Q315', domain: '1.0', obj: '1.1', prompt: 'As data moves down the OSI stack on the sending host, each layer adds its own header. What is this process called?', options: ['Decapsulation', 'Encapsulation', 'Fragmentation', 'Multiplexing'], answer: 1, explanation: 'Encapsulation wraps data in a header at each layer on the way down: data, segment, packet, frame, bits. The receiver reverses it (decapsulation).' },
-      { id: 'Q316', domain: '1.0', obj: '1.1', prompt: 'Which OSI layer adds the source and destination MAC addresses and the FCS trailer used for error detection?', options: ['Layer 2 (Data Link)', 'Layer 3 (Network)', 'Layer 4 (Transport)', 'Layer 1 (Physical)'], answer: 0, explanation: 'The Data Link layer (2) frames data with MAC addresses in the header and a Frame Check Sequence (CRC) in the trailer.' }
+      { id: 'Q316', domain: '1.0', obj: '1.1', prompt: 'Which OSI layer adds the source and destination MAC addresses and the FCS trailer used for error detection?', options: ['Layer 2 (Data Link)', 'Layer 3 (Network)', 'Layer 4 (Transport)', 'Layer 1 (Physical)'], answer: 0, explanation: 'The Data Link layer (2) frames data with MAC addresses in the header and a Frame Check Sequence (CRC) in the trailer.' },
+      { id: 'Q317', domain: '1.0', obj: '1.6', prompt: 'Every PC in an office connects to one central switch. If that switch fails, every PC loses the network. Which topology is this?', options: ['Full mesh', 'Ring', 'Point-to-point', 'Star'], answer: 3, explanation: 'In a star, every node connects to a central device. It is easy to manage and expand, but the central switch is a single point of failure.' },
+      { id: 'Q318', domain: '1.0', obj: '1.6', prompt: 'In a spine-and-leaf data center, what does each leaf switch connect to?', options: ['Only one spine switch', 'Every other leaf switch', 'Every spine switch, but not to other leaf switches', 'The core router only'], answer: 2, explanation: 'Each leaf uplinks to every spine, so any server reaches any other in the same number of hops (leaf → spine → leaf) with predictable latency.' },
+      { id: 'Q319', domain: '1.0', obj: '1.6', prompt: 'In a three-tier campus design, which tier connects end devices and provides PoE and port security?', options: ['Core', 'Distribution', 'Access', 'Spine'], answer: 2, explanation: 'The access tier is where users, phones and APs plug in, so it provides PoE, VLAN assignment and port security.' },
+      { id: 'Q320', domain: '1.0', obj: '1.6', prompt: 'Which tier of a three-tier design should switch traffic as fast as possible between distribution blocks with minimal policy?', options: ['Access', 'Distribution', 'Core', 'Edge'], answer: 2, explanation: 'The core is the high-speed backbone. Filtering and policy are kept out of it so it can forward quickly and reliably.' },
+      { id: 'Q321', domain: '1.0', obj: '1.6', prompt: 'A user\'s wireless earbuds connect to their phone over Bluetooth. Which network type is this?', options: ['LAN', 'MAN', 'WAN', 'PAN'], answer: 3, explanation: 'A personal area network covers a few meters around one person, such as Bluetooth headsets, watches and phones.' },
+      { id: 'Q322', domain: '1.0', obj: '1.6', prompt: 'A city links its government buildings across town with its own fiber ring. Which network type is this?', options: ['PAN', 'LAN', 'SAN', 'MAN'], answer: 3, explanation: 'A metropolitan area network spans a city: larger than a campus LAN, smaller than a WAN.' },
+      { id: 'Q323', domain: '1.0', obj: '1.6', prompt: 'Headquarters and the two largest branches each link to each other, while smaller branches link only to headquarters. Which topology is this?', options: ['Hybrid (partial mesh core with hub-and-spoke branches)', 'Full mesh', 'Star only', 'Bus'], answer: 0, explanation: 'Combining a partial mesh between key sites with hub-and-spoke links to small sites is a hybrid topology, balancing redundancy against cost.' },
+      { id: 'Q324', domain: '1.0', obj: '1.6', prompt: 'A company leases one dedicated circuit that connects only its two data centers. Which topology is this?', options: ['Hub-and-spoke', 'Star', 'Point-to-point', 'Partial mesh'], answer: 2, explanation: 'A single link between exactly two endpoints is point-to-point, common for leased lines and site-to-site connections.' },
+      { id: 'Q325', domain: '5.0', obj: '5.1', prompt: 'Early in a ticket, the technician asks whether anything changed on the network recently. Which methodology step is this part of?', options: ['Identify the problem', 'Establish a theory of probable cause', 'Test the theory', 'Implement the solution'], answer: 0, explanation: 'Identifying the problem includes gathering information, questioning users, identifying symptoms, determining if anything changed and duplicating the problem.' },
+      { id: 'Q326', domain: '5.0', obj: '5.1', prompt: 'A user reports slow Wi-Fi, a failing printer and a locked account all at once. What does the methodology advise?', options: ['Approach multiple problems individually', 'Fix the easiest one and close the ticket', 'Assume one root cause and test it', 'Escalate all three immediately'], answer: 0, explanation: 'When several problems appear together, separate them and work each one on its own so one fix doesn\'t hide another fault.' },
+      { id: 'Q327', domain: '5.0', obj: '5.1', prompt: 'The theory is confirmed, but the fix means rebooting the core switch during business hours. What should happen before implementing it?', options: ['Implement it immediately', 'Establish a plan of action, identify potential effects and follow change management', 'Document the findings', 'Re-establish a new theory'], answer: 1, explanation: 'Step 4 plans the fix and its effects: schedule a maintenance window, get approval and prepare a rollback before touching production.' },
+      { id: 'Q328', domain: '5.0', obj: '5.1', prompt: 'A technician cannot confirm their theory and has no other ideas within their access level. What should they do?', options: ['Close the ticket', 'Implement a random fix', 'Skip to documentation', 'Escalate the problem'], answer: 3, explanation: 'If the theory isn\'t confirmed, establish a new theory or escalate to someone with more access or expertise.' },
+      { id: 'Q329', domain: '5.0', obj: '5.1', prompt: 'After the fix, the technician adds monitoring that alerts if the problem returns. Which step does this belong to?', options: ['Identify the problem', 'Test the theory', 'Verify full system functionality and implement preventive measures', 'Document findings'], answer: 2, explanation: 'Step 6 confirms everything works and, where possible, adds preventive measures so the issue doesn\'t recur.' },
+      { id: 'Q330', domain: '5.0', obj: '5.1', prompt: 'A technician uses the top-to-bottom OSI approach. Where do they start?', options: ['Layer 1, the cable', 'Layer 3, with ping', 'Layer 7, the application', 'Layer 2, the switch port'], answer: 2, explanation: 'Top-to-bottom starts at the application and works down. Bottom-to-top starts at the physical layer.' },
+      { id: 'Q331', domain: '5.0', obj: '5.1', prompt: 'A technician starts troubleshooting by pinging the default gateway, then moves up or down the OSI model depending on the result. Which approach is this?', options: ['Divide and conquer', 'Top-to-bottom', 'Bottom-to-top', 'Follow the path'], answer: 0, explanation: 'Divide and conquer starts in the middle (often Layer 3 with ping) and uses the result to decide which half of the stack holds the fault.' },
+      { id: 'Q332', domain: '5.0', obj: '5.1', prompt: 'Why is documenting findings, actions and outcomes the final step?', options: ['It is required before testing a theory', 'It replaces verifying the fix', 'It is only needed when the problem was escalated', 'It builds a record that helps solve similar problems faster later'], answer: 3, explanation: 'Documentation feeds the knowledge base and ticket history, so the next technician can recognize and fix the same issue quickly.' },
+      { id: 'Q333', domain: '4.0', obj: '4.2', prompt: 'Employees get an email that looks like it comes from IT and links to a fake sign-in page. Which attack is this?', options: ['Vishing', 'Phishing', 'Tailgating', 'Evil twin'], answer: 1, explanation: 'Phishing uses deceptive email to steal credentials or deliver malware. Vishing is the voice-call version, and smishing uses text messages.' },
+      { id: 'Q334', domain: '4.0', obj: '4.2', prompt: 'An employee plugs a personal wireless router into an office wall jack so they can use their phone at their desk. What has been created?', options: ['An evil twin', 'A rogue access point', 'A honeypot', 'A screened subnet'], answer: 1, explanation: 'An unauthorized AP on the wired network creates a backdoor around security controls. An evil twin is a rogue AP that imitates the real SSID.' },
+      { id: 'Q335', domain: '4.0', obj: '4.2', prompt: 'An attacker changes their laptop\'s MAC address to match an approved printer so a MAC-filtered port lets them in. Which attack is this?', options: ['MAC spoofing', 'MAC flooding', 'ARP poisoning', 'VLAN hopping'], answer: 0, explanation: 'MAC spoofing copies a trusted device\'s MAC address. This is why MAC filtering alone is a weak control and 802.1X is preferred.' },
+      { id: 'Q336', domain: '4.0', obj: '4.2', prompt: 'File servers suddenly show every document encrypted, with a note demanding payment for the key. What kind of attack is this?', options: ['Ransomware', 'DDoS', 'On-path attack', 'DNS poisoning'], answer: 0, explanation: 'Ransomware is malware that encrypts data and demands payment. Offline, tested backups are the key recovery control.' },
+      { id: 'Q337', domain: '4.0', obj: '4.2', prompt: 'An attacker places themselves between a user and a web server, reading and altering the traffic in transit. Which attack is this?', options: ['Brute-force attack', 'On-path attack', 'Dumpster diving', 'Deauthentication attack'], answer: 1, explanation: 'An on-path (man-in-the-middle) attack intercepts and can modify traffic between two parties, often using ARP poisoning or a rogue AP to get into the path.' },
+      { id: 'Q338', domain: '4.0', obj: '4.2', prompt: 'Printouts listing employee usernames and temporary passwords are found in the building\'s recycling bin. Which social engineering technique does this enable?', options: ['Shoulder surfing', 'Tailgating', 'Dumpster diving', 'Phishing'], answer: 2, explanation: 'Dumpster diving recovers useful information from trash. Shredding and clean-desk policies prevent it.' },
+      { id: 'Q339', domain: '4.0', obj: '4.2', prompt: 'Wireless clients in one area are repeatedly kicked off the network by forged management frames. Which attack is this?', options: ['Deauthentication attack', 'Evil twin', 'MAC flooding', 'Jamming by a microwave oven'], answer: 0, explanation: 'Spoofed deauthentication frames disconnect clients, often to force them onto an evil twin. 802.11w protected management frames (required by WPA3) stop it.' },
+      { id: 'Q340', domain: '3.0', obj: '3.5', prompt: 'Which protocol should replace Telnet for remote command-line management of switches and routers?', options: ['HTTP', 'SNMPv1', 'TFTP', 'SSH'], answer: 3, explanation: 'SSH (TCP 22) encrypts the session, including credentials. Telnet (TCP 23) sends everything in cleartext.' },
+      { id: 'Q341', domain: '3.0', obj: '3.5', prompt: 'A remote employee\'s laptop connects to headquarters through VPN software on that laptop. Which VPN type is this?', options: ['Site-to-site VPN', 'Client-to-site (remote access) VPN', 'Clientless VPN', 'Full mesh VPN'], answer: 1, explanation: 'A client-to-site VPN runs on the user\'s device. A site-to-site VPN joins whole networks through gateways, and a clientless VPN runs in a browser.' },
+      { id: 'Q342', domain: '3.0', obj: '3.5', prompt: 'Device management traffic runs over a separate, dedicated network that users\' traffic never touches. What is this called?', options: ['In-band management', 'Out-of-band management', 'Split tunneling', 'Port mirroring'], answer: 1, explanation: 'Out-of-band management uses a separate path, such as a management network or console servers, so devices stay reachable even if the production network fails.' },
+      { id: 'Q343', domain: '3.0', obj: '3.5', prompt: 'An administrator manages a firewall through its web interface. Which protocol should the management page use?', options: ['HTTP', 'Telnet', 'FTP', 'HTTPS'], answer: 3, explanation: 'A web GUI should use HTTPS so credentials and configuration changes are encrypted in transit.' },
+      { id: 'Q344', domain: '3.0', obj: '3.5', prompt: 'A script pushes the same VLAN changes to 200 switches through each device\'s REST interface. Which management method is this?', options: ['Console cable', 'API', 'GUI', 'Jump box'], answer: 1, explanation: 'APIs let automation tools manage many devices programmatically and consistently, without logging into each one.' },
+      { id: 'Q345', domain: '3.0', obj: '3.5', prompt: 'An administrator needs the full graphical desktop of a remote Windows server. Which method fits best?', options: ['SSH', 'SNMP', 'Remote Desktop Protocol (RDP)', 'Syslog'], answer: 2, explanation: 'RDP (TCP 3389) provides a remote graphical session. It should be reached through a VPN or jump box, never exposed directly to the internet.' }
     ];
 
     /* ==========================================================================
@@ -5081,11 +5264,12 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       { code: '5.0', name: 'Network Troubleshooting' }
     ];
 
-    function daysAgo(key) {
+    function daysAgo(key, ref) {
       if (!key) return 999;
       const [y, m, d] = key.split('-').map(Number);
       const then = new Date(y, m - 1, d);
-      const now = new Date(); now.setHours(0, 0, 0, 0);
+      let now = new Date(); now.setHours(0, 0, 0, 0);
+      if (ref) { const [ry, rm, rd] = ref.split('-').map(Number); now = new Date(ry, rm - 1, rd); }
       return Math.max(0, Math.round((now - then) / 86400000));
     }
 
@@ -5096,24 +5280,25 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       return z > 0 ? 1 - p : p;
     }
 
-    function computePrediction() {
-      const log = state.answerLog || [];
+    // asOf (a dayKey) recomputes the estimate as it stood at the end of that day
+    function computePrediction(asOf) {
+      const log = (state.answerLog || []).filter(e => !asOf || e.t <= asOf);
       const dom = {};
       READY_DOMAINS.forEach(d => dom[d.code] = { C: 0, N: 0, raw: 0, rawOk: 0, logRaw: 0, logOk: 0 });
       let lastDay = null;
       log.forEach(e => {
         const x = dom[e.d]; if (!x) return;
-        const w = Math.pow(0.5, daysAgo(e.t) / 21) * (e.m === 'drill' ? 0.6 : 1);
+        const w = Math.pow(0.5, daysAgo(e.t, asOf) / 21) * (e.m === 'drill' ? 0.6 : 1);
         x.C += w * e.ok; x.N += w; x.raw++; x.rawOk += e.ok; x.logRaw++; x.logOk += e.ok;
         if (!lastDay || e.t > lastDay) lastDay = e.t;
       });
-      // answers from before the log existed
+      // answers from before the log existed (undated, so they count the same at any date)
       Object.entries(dom).forEach(([code, x]) => {
         const ds = state.domainScores[code] || { correct: 0, total: 0 };
         const n = Math.max(0, ds.total - x.logRaw), c = Math.min(n, Math.max(0, ds.correct - x.logOk));
         x.C += 0.4 * c; x.N += 0.4 * n; x.raw += n; x.rawOk += c;
       });
-      if (!lastDay && state.examHistory.length && state.examHistory[0].day) lastDay = state.examHistory[0].day;
+      if (!lastDay && !asOf && state.examHistory.length && state.examHistory[0].day) lastDay = state.examHistory[0].day;
 
       let knowledge = 0, nEff = 0, rawTotal = 0;
       // Overall accuracy (pulled toward 50% while thin) is the starting guess for each domain
@@ -5133,7 +5318,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         return sum + (b !== undefined ? 0.9 * b / 100 : Math.max(0, knowledge - 0.10));
       }, 0) / PBQ_LIST.length;
 
-      const idle = lastDay ? daysAgo(lastDay) : null;
+      const idle = lastDay ? daysAgo(lastDay, asOf) : null;
       const decay = idle !== null && idle > 7 ? Math.min(0.06, (idle - 7) * 0.004) : 0;
       const acc = Math.max(0, 0.82 * knowledge + 0.18 * pbqAcc - decay);
       const score = Math.round((100 + 800 * acc) / 5) * 5;
@@ -5233,6 +5418,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       renderUpNext();
       renderDueCard();
       renderActivity();
+      renderWeekly();
       renderBackupNudge();
     }
 
@@ -5241,12 +5427,14 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       const pct = x.acc === null ? null : Math.round(x.acc * 100);
       const tone = thin ? '' : pct >= 80 ? 'green' : pct >= 65 ? 'amber' : 'red';
       return `
+        <div class="rd-obj-wrap">
         <button class="rd-obj" onclick="switchTab('practice'); startExam('drill', 'obj:${x.id}', 10)" title="Drill objective ${x.id}">
           <span class="rd-obj-id mono">${x.id}</span>
           <span class="rd-obj-main"><span class="rd-obj-name">${x.name}</span>
             <span class="rd-obj-sub">${x.n ? `${x.ok}/${x.n} correct` : 'not tried'} · ${x.bank} questions</span></span>
           <span class="mono rd-acc ${tone}">${thin ? (x.n ? 'few' : '—') : pct + '%'}</span>
-        </button>`;
+        </button>${lessonBtn(x.id, 'rd-obj-lesson')}
+        </div>`;
     }
 
     function toggleObjDomain(code, open) {
@@ -5261,6 +5449,75 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         .map(x => ({ ...x, gain: EXAM_WEIGHTS[x.domain] / OBJECTIVES.filter(o => o.id[0] === x.id[0]).length * (0.85 - x.acc) }))
         .sort((a, b) => b.gain - a.gain)
         .slice(0, limit);
+    }
+
+    /* ---------- Weekly progress: last 7 days vs the 7 before ---------- */
+    function renderWeekly() {
+      const el = document.getElementById('week-card');
+      if (!el) return;
+      const log = state.answerLog || [];
+      const act = state.activity || {};
+      const hasAny = log.length || Object.values(act).some(d => d.q || d.m);
+      if (!hasAny) { el.classList.add('hidden'); return; }
+      el.classList.remove('hidden');
+
+      const today = dayKey(), start = addDays(-6), prevStart = addDays(-13), prevEnd = addDays(-7);
+      const inThis = t => t >= start && t <= today, inPrev = t => t >= prevStart && t <= prevEnd;
+      const lThis = log.filter(e => inThis(e.t)), lPrev = log.filter(e => inPrev(e.t));
+      const acc = l => l.length ? l.reduce((a, e) => a + e.ok, 0) / l.length : null;
+      const sumAct = (f, k) => Object.entries(act).filter(([d]) => f(d)).reduce((a, [, v]) => a + (v[k] || 0), 0);
+      const daysActive = Object.entries(act).filter(([d, v]) => inThis(d) && (v.q || v.m)).length;
+      const minThis = sumAct(inThis, 'm'), minPrev = sumAct(inPrev, 'm');
+      const fmtD = d => new Date(d + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+
+      const delta = (a, b, unit = '', digits = 0) => {
+        if (b === null || b === undefined || a === null) return '<span class="wk-d">—</span>';
+        const d = +(a - b).toFixed(digits);
+        if (d === 0) return '<span class="wk-d">same as last week</span>';
+        return `<span class="wk-d ${d > 0 ? 'up' : 'down'}">${d > 0 ? '▲' : '▼'} ${Math.abs(d)}${unit} vs last week</span>`;
+      };
+
+      if (!lThis.length && !minThis) {
+        el.innerHTML = `
+          <div class="pbq-kicker" style="color:var(--accent-blue);">THIS WEEK · ${fmtD(start)} – ${fmtD(today)}</div>
+          <div class="card-title" style="margin:2px 0 6px;">A quiet week</div>
+          <p class="text-secondary" style="font-size:13px;margin:0 0 12px;">Nothing practiced in the last 7 days. After a week away your predicted score starts to slip, so a short session now protects it.</p>
+          <button class="btn btn-blue btn-sm" onclick="switchTab('practice'); startExam('mock', 'ALL', 20)">20-question Quick Mock</button>`;
+        return;
+      }
+
+      const now = computePrediction(), then = computePrediction(prevEnd);
+      const scoreLine = now.enough
+        ? `<div class="wk-score"><span class="wk-big">${now.score}</span><span class="wk-lbl">predicted score</span>${then.enough ? delta(now.score, then.score) : '<span class="wk-d">first estimate this week</span>'}</div>`
+        : `<div class="wk-score"><span class="wk-lbl">Predicted score unlocks after ${READY_MIN_ANSWERS} answers (${now.rawTotal} so far)</span></div>`;
+
+      // Objectives: this week's accuracy vs everything before this week
+      const byObj = (l) => { const m = {}; l.forEach(e => { const o = e.o || (e.q && questionObj(e.q)); if (!o) return; (m[o] = m[o] || { n: 0, ok: 0 }); m[o].n++; m[o].ok += e.ok; }); return m; };
+      const oThis = byObj(lThis), oBefore = byObj(log.filter(e => e.t < start));
+      const rows = Object.entries(oThis).filter(([, x]) => x.n >= 4).map(([o, x]) => ({ o, n: x.n, a: x.ok / x.n, b: oBefore[o] && oBefore[o].n >= 4 ? oBefore[o].ok / oBefore[o].n : null }));
+      const improved = rows.filter(r => r.b !== null && r.a - r.b >= 0.1).sort((p, q) => (q.a - q.b) - (p.a - p.b))[0];
+      const weakest = rows.filter(r => r.a < 0.8).sort((p, q) => p.a - q.a)[0];
+
+      const book = mistakeBook();
+      const fixedWk = Object.values(book).filter(m => m.fixed && m.fixedOn && inThis(m.fixedOn)).length;
+      const newWk = Object.values(book).filter(m => !m.fixed && m.last && inThis(m.last)).length;
+      const pct = x => Math.round(x * 100) + '%';
+
+      el.innerHTML = `
+        <div class="pbq-kicker" style="color:var(--accent-blue);">THIS WEEK · ${fmtD(start)} – ${fmtD(today)}</div>
+        ${scoreLine}
+        <div class="wk-grid">
+          <div class="wk-tile"><b>${lThis.length}</b><span>questions answered</span>${delta(lThis.length, lPrev.length)}</div>
+          <div class="wk-tile"><b>${lThis.length ? pct(acc(lThis)) : '—'}</b><span>accuracy</span>${lThis.length && lPrev.length ? delta(Math.round(acc(lThis) * 100), Math.round(acc(lPrev) * 100), ' pts') : '<span class="wk-d">—</span>'}</div>
+          <div class="wk-tile"><b>${minThis}<small> min</small></b><span>study time</span>${delta(minThis, minPrev, ' min')}</div>
+          <div class="wk-tile"><b>${daysActive}<small>/7</small></b><span>days active</span><span class="wk-dots">${Array.from({ length: 7 }, (_, i) => { const d = addDays(i - 6); const v = act[d]; return `<i class="${v && (v.q || v.m) ? 'on' : ''}" title="${fmtD(d)}"></i>`; }).join('')}</span></div>
+        </div>
+        ${improved ? `<div class="wk-line up"><span class="wk-ico">▲</span><span><b>Most improved:</b> ${improved.o} ${OBJ_NAME[improved.o]} — ${pct(improved.b)} → ${pct(improved.a)}</span></div>` : ''}
+        ${weakest ? `<div class="wk-line warn"><span class="wk-ico">!</span><span><b>Needs work:</b> ${weakest.o} ${OBJ_NAME[weakest.o]} — ${pct(weakest.a)} this week (${weakest.n} answers)</span>
+          <span class="wk-btns">${lessonBtn(weakest.o)}<button class="btn btn-sm btn-blue" onclick="switchTab('practice'); startExam('drill', 'obj:${weakest.o}', 10)">Drill</button></span></div>` : ''}
+        ${fixedWk || newWk ? `<div class="wk-line"><span class="wk-ico">✎</span><span><b>Mistakes:</b> ${fixedWk} fixed · ${newWk} new or repeated</span>
+          <span class="wk-btns"><button class="btn btn-sm" onclick="moreGo('mist')">Notebook</button></span></div>` : ''}
+      `;
     }
 
     function renderPrediction(p) {
@@ -5314,10 +5571,10 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         ${weakestObjectives(3).length >= 2 ? `
           <div class="rd-focus-label">BIGGEST GAINS · BY OBJECTIVE</div>
           ${weakestObjectives(3).map(x => `
-            <button class="rd-focus" onclick="switchTab('practice'); startExam('drill', 'obj:${x.id}', 10)">
+            <div class="rd-focus rd-focus-split">
               <span><b>${x.id} ${x.name}</b><small>${x.ok}/${x.n} correct · ${Math.round(x.acc * 100)}% estimated</small></span>
-              <span class="rd-go">Drill →</span>
-            </button>`).join('')}` : p.focus.length ? `
+              <span class="rd-focus-btns">${lessonBtn(x.id)}<button class="btn btn-sm btn-blue" onclick="switchTab('practice'); startExam('drill', 'obj:${x.id}', 10)">Drill</button></span>
+            </div>`).join('')}` : p.focus.length ? `
           <div class="rd-focus-label">BIGGEST GAINS</div>
           ${p.focus.map(d => `
             <button class="rd-focus" onclick="switchTab('practice'); startExam('drill', '${d.code}', 12)">
@@ -5678,13 +5935,40 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       return String(str).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
 
+    function lessonObjectivesCard(lid) {
+      const objs = lessonObjectives(lid);
+      if (!objs.length) return '';
+      const st = computeObjectiveStats();
+      return `
+        <div class="card" id="lesson-objs">
+          <div class="card-title" style="margin-bottom:4px;">Practice this lesson's objectives</div>
+          <div class="text-secondary" style="font-size:12.5px;margin-bottom:10px;">Drill each exam objective this lesson covers. Your accuracy updates as you practice.</div>
+          ${objs.map(o => {
+            const x = st[o];
+            const thin = x.n < 3;
+            const pct = x.acc === null ? null : Math.round(x.acc * 100);
+            const tone = thin ? '' : pct >= 80 ? 'green' : pct >= 65 ? 'amber' : 'red';
+            const others = (OBJ_LESSONS[o] || []).filter(id => id !== lid).map(id => LESSONS_DATA.find(l => l.id === id)).filter(Boolean);
+            return `
+              <div class="lo-row">
+                <span class="mono lo-id">${o}</span>
+                <span class="lo-main"><span class="lo-name">${OBJ_NAME[o]}</span>
+                  <span class="lo-sub">${x.n ? `${x.ok}/${x.n} correct` : 'not practiced yet'} · ${x.bank} questions${others.length ? ` · also in Lesson ${others.map(l => l.num).join(', ')}` : ''}</span></span>
+                <span class="mono rd-acc ${tone}">${thin ? (x.n ? 'few' : '—') : pct + '%'}</span>
+                <button class="btn btn-sm btn-blue" onclick="switchTab('practice'); startExam('drill', 'obj:${o}', 10)">Drill</button>
+              </div>`;
+          }).join('')}
+        </div>`;
+    }
+
     function renderLessonList() {
       const query = (document.getElementById('lesson-search-input').value || '').trim().toLowerCase();
       const container = document.getElementById('lessons-container');
 
       const filtered = LESSONS_DATA.filter(l => {
         const matchDomain = state.lessonDomainFilter === 'ALL' || l.domain === state.lessonDomainFilter;
-        const matchQuery = !query || l.title.toLowerCase().includes(query) || l.summary.toLowerCase().includes(query) || l.body.toLowerCase().includes(query);
+        const matchQuery = !query || l.title.toLowerCase().includes(query) || l.summary.toLowerCase().includes(query) || l.body.toLowerCase().includes(query)
+          || lessonObjectives(l.id).some(o => o === query || OBJ_NAME[o].toLowerCase().includes(query));
         return matchDomain && matchQuery;
       });
 
@@ -5702,6 +5986,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
               <div style="min-width:0;">
                 <div style="font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${l.title}</div>
                 <div style="font-size:12px;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${l.domainLabel} • ${l.summary}</div>
+                <div class="lo-tags">${lessonObjectives(l.id).map(o => `<span title="${escapeHtml(OBJ_NAME[o])}">${o}</span>`).join('')}</div>
               </div>
             </div>
             <svg class="chev" viewBox="0 0 24 24" style="transform:rotate(-90deg);flex-shrink:0;"><polyline points="6 9 12 15 18 9"/></svg>
@@ -5737,6 +6022,11 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
           <span class="mono text-secondary" style="font-size:12px;font-weight:600;">Lesson ${lesson.num} of ${LESSONS_DATA.length}</span>
           <span class="domain-chip">${lesson.domainLabel}</span>
         </div>
+        ${(() => { const objs = lessonObjectives(lesson.id); return objs.length ? `
+        <div class="lo-strip">
+          <span class="lo-k">Exam objectives</span>
+          ${objs.map(o => `<button class="lo-chip" onclick="scrollToEl('lesson-objs')" title="${escapeHtml(OBJ_NAME[o])}">${o}</button>`).join('')}
+        </div>` : ''; })()}
 
         <!-- AUDIO READER & YOUTUBE EXPLANATIONS (collapsible) -->
         <div class="media-action-bar media-collapsible">
@@ -5798,6 +6088,8 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         <div class="card lesson-article">
           ${lesson.body}
         </div>
+
+        ${lessonObjectivesCard(lesson.id)}
 
         <div class="card">
           <div id="qc-area"></div>
@@ -5981,6 +6273,11 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
           showToast('No missed questions recorded yet — starting mixed drill.');
           pool = [...QUESTION_BANK];
         }
+      } else if (filter === 'NOTE' || filter.startsWith('NOTE:')) {
+        const obj = filter.slice(5);
+        const open = openMistakeIds(obj || null);
+        pool = QUESTION_BANK.filter(q => open.includes(q.id));
+        if (pool.length === 0) { showToast('No open mistakes there — starting a mixed drill.'); pool = [...QUESTION_BANK]; }
       } else if (filter.startsWith('obj:')) {
         pool = freshFirst(QUESTION_BANK.filter(q => q.obj === filter.slice(4)));
       } else {
@@ -5998,8 +6295,13 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         idx: 0,
         answers: {},
         flagged: {},
+        first: {},             // first answer picked, to analyse changes
+        time: {},              // seconds spent on each question
+        reviewSecs: 0,
         secondsLeft: mode === 'mock' ? Math.round(pool.length * 75) : mode === 'sim' ? simRemaining() : 0
       };
+      activeExam.allowed = activeExam.secondsLeft;
+      closeExamReview(true);
       focusPeek = false;
 
       document.getElementById('practice-launcher').classList.add('hidden');
@@ -6013,11 +6315,17 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       if (mode === 'mock' || mode === 'sim') {
         updateExamClock();
         examTimer = setInterval(() => {
-          activeExam.secondsLeft--;
+          if (!activeExam) return;
+          if (activeExam.mode === 'sim') activeExam.secondsLeft = simRemaining();
+          else activeExam.secondsLeft--;
+          // Time goes to whatever is on screen: the review page, or the current question (not while a PBQ is open)
+          if (examReviewOpen) activeExam.reviewSecs++;
+          else if (!sim || sim.phase === 'exam') activeExam.time[activeExam.idx] = (activeExam.time[activeExam.idx] || 0) + 1;
           updateExamClock();
+          if (examReviewOpen && activeExam.secondsLeft % 5 === 0) renderExamReview();
           if (activeExam.secondsLeft <= 0) {
             clearInterval(examTimer);
-            finishExam();
+            if (activeExam.mode === 'sim') simTimeUp(); else finishExam();
           }
         }, 1000);
       } else {
@@ -6096,7 +6404,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
           <div style="font-size:13px;color:var(--text-secondary);margin-bottom:10px;">${q.explanation}</div>
           <a class="btn btn-sm btn-yt" href="${ytSearchUrl}" target="_blank" rel="noopener noreferrer">
             <span>▶ Watch YouTube Explanation</span>
-          </a>
+          </a>${right ? '' : lessonBtn(q.obj, 'lo-drill-lesson')}
         `;
         expPanel.classList.remove('hidden');
       } else {
@@ -6106,13 +6414,314 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       document.getElementById('q-prev-btn').disabled = i === 0;
 
       const isLast = i === total - 1;
+      const timed = activeExam.mode === 'mock' || activeExam.mode === 'sim';
       document.getElementById('q-next-btn').classList.toggle('hidden', isLast);
       document.getElementById('q-submit-btn').classList.toggle('hidden', !isLast);
+      document.getElementById('q-submit-btn').textContent = timed ? 'Review & submit' : 'Submit Exam';
+      document.getElementById('q-review-btn').classList.toggle('hidden', !timed);
     }
 
     function jumpToExamQ(idx) {
       activeExam.idx = idx;
+      if (examReviewOpen) closeExamReview();
       renderExamQuestion();
+    }
+
+    /* ---------- Mistake notebook ---------- */
+    // Lessons that teach each objective (first one is the main lesson)
+    const OBJ_LESSONS = {
+      '1.1': ['L02'], '1.2': ['L12', 'L01'], '1.3': ['L12'], '1.4': ['L04'], '1.5': ['L03'], '1.6': ['L12', 'L01'], '1.7': ['L05', 'L06'], '1.8': ['L07', 'L12'],
+      '2.1': ['L10'], '2.2': ['L08', 'L09'], '2.3': ['L11'], '2.4': ['L03'],
+      '3.1': ['L13'], '3.2': ['L13'], '3.3': ['L13'], '3.4': ['L04'], '3.5': ['L13', 'L14'],
+      '4.1': ['L14'], '4.2': ['L15'], '4.3': ['L15', 'L14'],
+      '5.1': ['L16'], '5.2': ['L03', 'L16'], '5.3': ['L16'], '5.4': ['L16', 'L11'], '5.5': ['L16']
+    };
+
+    function lessonObjectives(lid) {
+      return OBJECTIVES.map(o => o.id).filter(o => (OBJ_LESSONS[o] || []).includes(lid));
+    }
+    function objLesson(o) {
+      const lid = (OBJ_LESSONS[o] || [])[0];
+      return lid ? LESSONS_DATA.find(l => l.id === lid) : null;
+    }
+    function lessonBtn(o, cls) {
+      const l = objLesson(o);
+      return l ? `<button class="btn btn-sm ${cls || ''}" onclick="event.stopPropagation(); openLesson('${l.id}')" title="${escapeHtml(l.title)}">Lesson ${l.num}</button>` : '';
+    }
+
+    function mistakeBook() {
+      if (!state.mistakes) {
+        // First run: start from the questions already marked as missed
+        state.mistakes = {};
+        Object.keys(state.missedQuestionIds || {}).forEach(id => {
+          if (state.missedQuestionIds[id]) state.mistakes[id] = { n: 1, last: null, picked: null, fixed: false };
+        });
+      }
+      return state.mistakes;
+    }
+
+    function recordMistake(q, picked) {
+      const book = mistakeBook();
+      const m = book[q.id];
+      if (picked === undefined) return;                 // a blank isn't a mistake you can learn from
+      if (picked === q.answer) {
+        if (m && !m.fixed) { m.fixed = true; m.fixedOn = dayKey(); }
+        return;
+      }
+      if (m) { m.n++; m.last = dayKey(); m.picked = picked; m.fixed = false; delete m.fixedOn; }
+      else book[q.id] = { n: 1, last: dayKey(), picked, fixed: false };
+    }
+
+    function openMistakeIds(obj) {
+      const book = mistakeBook();
+      return Object.keys(book).filter(id => !book[id].fixed && (!obj || questionObj(id) === obj) && QUESTION_BANK.some(q => q.id === id));
+    }
+
+    function setMistakeFilter(f) {
+      state.mistakeFilter = f;
+      saveState();
+      renderMistakes();
+    }
+
+    function saveMistakeNote(id, val) {
+      const m = mistakeBook()[id];
+      if (!m) return;
+      m.note = val.slice(0, 500);
+      saveState();
+    }
+
+    function clearFixedMistakes() {
+      const book = mistakeBook();
+      const ids = Object.keys(book).filter(id => book[id].fixed && !book[id].note);
+      if (!ids.length) { showToast('Nothing to clear (fixed mistakes with notes are kept).'); return; }
+      ids.forEach(id => delete book[id]);
+      saveState();
+      renderMistakes();
+      showToast(`Cleared ${ids.length} fixed mistake${ids.length === 1 ? '' : 's'}.`);
+    }
+
+    function renderMistakes() {
+      const el = document.getElementById('review-mist-view');
+      if (!el) return;
+      const book = mistakeBook();
+      const qById = Object.fromEntries(QUESTION_BANK.map(q => [q.id, q]));
+      const ids = Object.keys(book).filter(id => qById[id]);
+      const open = ids.filter(id => !book[id].fixed), fixed = ids.filter(id => book[id].fixed), repeat = ids.filter(id => book[id].n >= 2 && !book[id].fixed);
+      const f = state.mistakeFilter || 'open';
+      const shown = f === 'fixed' ? fixed : f === 'repeat' ? repeat : f === 'all' ? ids : open;
+      const letters = ['A', 'B', 'C', 'D'];
+      const fmtDay = d => d ? new Date(d + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : 'before the notebook';
+
+      if (!ids.length) {
+        el.innerHTML = `
+          <div class="card mn-empty">
+            <div class="card-title">Your mistake notebook is empty</div>
+            <p class="text-secondary" style="font-size:13px;margin:6px 0 12px;">Every question you get wrong in a mock, drill or the full simulation lands here, grouped by exam objective, with your answer, the right one and the explanation. Answer it correctly later and it's marked fixed.</p>
+            <button class="btn btn-blue" onclick="switchTab('practice'); startExam('mock', 'ALL', 20)">Take a Quick Mock</button>
+          </div>`;
+        return;
+      }
+
+      // group by objective, most open first
+      const groups = {};
+      shown.forEach(id => { const o = qById[id].obj; (groups[o] = groups[o] || []).push(id); });
+      const order = Object.keys(groups).sort((a, b) => openMistakeIds(b).length - openMistakeIds(a).length || a.localeCompare(b, undefined, { numeric: true }));
+      const pills = [['open', `Open (${open.length})`], ['repeat', `Missed 2+ (${repeat.length})`], ['fixed', `Fixed (${fixed.length})`], ['all', `All (${ids.length})`]];
+
+      el.innerHTML = `
+        <div class="card">
+          <div class="mn-stats">
+            <div><b>${open.length}</b><span>open</span></div>
+            <div><b class="${repeat.length ? 'text-amber' : ''}">${repeat.length}</b><span>missed 2+ times</span></div>
+            <div><b class="text-green">${fixed.length}</b><span>fixed since</span></div>
+          </div>
+          <p class="mn-lead">Try to recall the answer before you open each one. A mistake is <b>fixed</b> once you answer it correctly in a later drill or exam.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-blue btn-sm" ${open.length ? '' : 'disabled'} onclick="switchTab('practice'); startExam('drill', 'NOTE', 20)">Drill open mistakes (${Math.min(20, open.length)})</button>
+            ${fixed.length ? '<button class="btn btn-sm" onclick="clearFixedMistakes()">Clear fixed</button>' : ''}
+          </div>
+        </div>
+        <div class="pill-strip" style="margin-bottom:10px;">${pills.map(([v, t]) => `<button class="filter-pill ${f === v ? 'active' : ''}" onclick="setMistakeFilter('${v}')">${t}</button>`).join('')}</div>
+        ${order.length ? order.map(o => {
+          const list = groups[o].sort((a, b) => (book[b].fixed ? 0 : 1) - (book[a].fixed ? 0 : 1) || book[b].n - book[a].n);
+          const openHere = openMistakeIds(o).length;
+          const lessons = (OBJ_LESSONS[o] || []).map(lid => LESSONS_DATA.find(l => l.id === lid)).filter(Boolean);
+          return `
+            <div class="card mn-group">
+              <div class="mn-ghead">
+                <div><span class="mono text-blue mn-oid">${o}</span> <b>${OBJ_NAME[o] || ''}</b><div class="mn-gsub">${list.length} shown · ${openHere} open</div></div>
+              </div>
+              <div class="mn-gactions">
+                ${openHere ? `<button class="btn btn-sm btn-blue" onclick="switchTab('practice'); startExam('drill', 'NOTE:${o}', 10)">Drill ${Math.min(10, openHere)}</button>` : ''}
+                ${lessons.map(l => `<button class="btn btn-sm" onclick="openLesson('${l.id}')">Lesson ${l.num}: ${escapeHtml(l.title)}</button>`).join('')}
+              </div>
+              ${list.map(id => {
+                const q = qById[id], m = book[id];
+                const picked = m.picked !== null && m.picked !== undefined ? q.options[m.picked] : null;
+                return `
+                  <details class="mn-item ${m.fixed ? 'fixed' : ''}">
+                    <summary>
+                      <span class="mn-q">${escapeHtml(q.prompt)}</span>
+                      <span class="mn-meta">${m.fixed ? '<span class="mn-tag ok">Fixed</span>' : m.n >= 2 ? `<span class="mn-tag warn">Missed ${m.n}×</span>` : '<span class="mn-tag">Missed</span>'}
+                        <span>last ${fmtDay(m.last)}</span><span class="mn-show">Show answer</span></span>
+                    </summary>
+                    <div class="mn-body">
+                      ${picked !== null ? `<div class="mn-ans bad"><span>You picked</span>${letters[m.picked]}. ${escapeHtml(picked)}</div>` : ''}
+                      <div class="mn-ans ok"><span>Correct</span>${letters[q.answer]}. ${escapeHtml(q.options[q.answer])}</div>
+                      <div class="mn-exp">${escapeHtml(q.explanation)}</div>
+                      <label class="mn-note-l" for="mn-note-${id}">My note: why I missed it</label>
+                      <textarea id="mn-note-${id}" class="input-field mn-note" rows="2" maxlength="500" placeholder="e.g. Mixed up SPF with DKIM; TXT holds both" onchange="saveMistakeNote('${id}', this.value)">${escapeHtml(m.note || '')}</textarea>
+                    </div>
+                  </details>`;
+              }).join('')}
+            </div>`;
+        }).join('') : `<div class="card text-secondary" style="font-size:13px;">Nothing in this filter.${f === 'open' && fixed.length ? ' Every mistake is fixed. Nice work.' : ''}</div>`}
+      `;
+    }
+
+    /* ---------- Time & strategy report ---------- */
+    function examStrategyReport(ex, simRun) {
+      const n = ex.questions.length;
+      const t = i => ex.time[i] || 0;
+      const right = i => ex.answers[i] === ex.questions[i].answer;
+      const mcqSecs = ex.questions.reduce((a, _, i) => a + t(i), 0);
+      const pbqSecs = simRun ? simRun.pbqTime.reduce((a, b) => a + b, 0) : 0;
+      const used = Math.max(0, ex.allowed - Math.max(0, ex.secondsLeft));
+      const avg = list => list.length ? Math.round(list.reduce((a, i) => a + t(i), 0) / list.length) : 0;
+      const idx = ex.questions.map((_, i) => i);
+      const answeredIdx = idx.filter(i => ex.answers[i] !== undefined);
+      const okIdx = answeredIdx.filter(right), badIdx = answeredIdx.filter(i => !right(i));
+      const blanks = n - answeredIdx.length;
+      const slow = [...idx].sort((a, b) => t(b) - t(a)).filter(i => t(i) > 0).slice(0, 5);
+      // answer changes
+      let w2r = 0, r2w = 0, w2w = 0;
+      idx.forEach(i => {
+        const f = ex.first[i], a = ex.answers[i], k = ex.questions[i].answer;
+        if (f === undefined || f === a) return;
+        if (f !== k && a === k) w2r++; else if (f === k && a !== k) r2w++; else w2w++;
+      });
+      const changed = w2r + r2w + w2w;
+      const flagIdx = idx.filter(i => ex.flagged[i]);
+      const flagOk = flagIdx.filter(right).length;
+      const fmtS = x => x >= 60 ? `${Math.floor(x / 60)}m ${String(x % 60).padStart(2, '0')}s` : `${x}s`;
+      const tips = [];
+      const plan = ex.mode === 'sim' ? SIM_PLAN.mcq : 75;
+      if (blanks) tips.push(`You left <b>${blanks}</b> blank. Guessing costs nothing, so always answer before time runs out.`);
+      if (r2w > w2r) tips.push('You changed more right answers to wrong than the reverse. Only change an answer when you find a concrete reason.');
+      else if (w2r > r2w) tips.push('Your answer changes helped. Reviewing flagged questions is paying off.');
+      if (avg(okIdx) && avg(badIdx) > avg(okIdx) * 1.5) tips.push('You spent much longer on questions you got wrong. If you\'re stuck after a minute, pick your best guess, flag it and move on.');
+      if (ex.secondsLeft > 600 && blanks === 0) tips.push(`You finished with ${fmtS(ex.secondsLeft)} left. Use spare time to re-read flagged questions.`);
+      if (simRun && simRun.pbqTime.some(x => x > 720)) tips.push('One PBQ took over 12 minutes. On exam day, skip a PBQ that stalls and come back after the questions.');
+      const pbqRows = simRun ? simRun.pbqs.map((id, k) => {
+        const meta = PBQ_LIST.find(p => p.id === id);
+        const pct = (simRun.scores[k] || {}).pct || 0;
+        return `<tr><td>${meta ? meta.title : id}${simRun.skipped[k] ? ' <span class="text-secondary">(skipped)</span>' : ''}</td><td class="mono">${fmtS(simRun.pbqTime[k] || 0)}</td><td class="mono">${pct}%</td></tr>`;
+      }).join('') : '';
+      return `
+        <div class="card">
+          <div class="card-title" style="font-size:14px;margin-bottom:10px;">Time & strategy</div>
+          <div class="st-grid">
+            <div class="st-box"><b>${fmtS(used)}</b><span>of ${fmtS(ex.allowed)} used</span></div>
+            <div class="st-box"><b>${fmtS(avg(answeredIdx))}</b><span>avg per question (plan ${Math.round(plan)}s)</span></div>
+            <div class="st-box"><b>${fmtS(avg(okIdx))} / ${fmtS(avg(badIdx))}</b><span>avg when right / wrong</span></div>
+            <div class="st-box"><b>${flagOk}/${flagIdx.length}</b><span>flagged correct</span></div>
+          </div>
+          <div class="st-split">${simRun ? `PBQs <b>${fmtS(pbqSecs)}</b> · ` : ''}Questions <b>${fmtS(mcqSecs)}</b> · Review <b>${fmtS(ex.reviewSecs)}</b></div>
+          ${pbqRows ? `<div class="table-wrap" style="margin:0 0 12px;"><table class="clean-table"><thead><tr><th>PBQ</th><th>Time</th><th>Score</th></tr></thead><tbody>${pbqRows}</tbody></table></div>` : ''}
+          ${slow.length ? `<div class="chip-label" style="margin-top:2px;">Slowest questions</div>
+          <div class="st-slow">${slow.map(i => `<button class="st-q ${ex.answers[i] === undefined ? '' : right(i) ? 'ok' : 'bad'}" onclick="scrollToEl('rv-${i}')">
+            <span class="mono">Q${i + 1}</span><span class="st-q-obj">Obj ${ex.questions[i].obj}</span><span class="mono">${fmtS(t(i))}</span><span>${ex.answers[i] === undefined ? '—' : right(i) ? '✓' : '✗'}</span></button>`).join('')}</div>` : ''}
+          <div class="st-split" style="margin-top:10px;">Answer changes: <b>${changed}</b>${changed ? ` · wrong→right <b class="text-green">${w2r}</b> · right→wrong <b class="text-red">${r2w}</b> · wrong→wrong ${w2w}` : ''}</div>
+          ${tips.length ? `<ul class="st-tips">${tips.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}
+        </div>`;
+    }
+
+    /* ---------- Review & submit (timed exams) ---------- */
+    let examReviewOpen = false;
+
+    function submitOrReview() {
+      if (activeExam && (activeExam.mode === 'mock' || activeExam.mode === 'sim')) openExamReview();
+      else finishExam();
+    }
+
+    function openExamReview() {
+      if (!activeExam) return;
+      examReviewOpen = true;
+      document.getElementById('practice-runner').classList.add('hidden');
+      const el = document.getElementById('exam-review');
+      el.classList.remove('hidden');
+      renderExamReview();
+      replayAnimation(el, 'view-enter');
+      window.scrollTo(0, 0);
+    }
+
+    function closeExamReview(silent) {
+      examReviewOpen = false;
+      const el = document.getElementById('exam-review');
+      if (!el) return;
+      el.classList.add('hidden');
+      el.innerHTML = '';
+      if (!silent && activeExam) {
+        document.getElementById('practice-runner').classList.remove('hidden');
+        renderExamQuestion();
+        window.scrollTo(0, 0);
+      }
+    }
+
+    function firstExamQ(kind) {
+      const n = activeExam.questions.length;
+      for (let i = 0; i < n; i++) {
+        if (kind === 'blank' && activeExam.answers[i] === undefined) return i;
+        if (kind === 'flag' && activeExam.flagged[i]) return i;
+      }
+      return -1;
+    }
+
+    function renderExamReview() {
+      const el = document.getElementById('exam-review');
+      if (!el || !activeExam) return;
+      const ex = activeExam, n = ex.questions.length;
+      const answered = Object.keys(ex.answers).length;
+      const blanks = n - answered;
+      const flags = Object.values(ex.flagged).filter(Boolean).length;
+      const pend = sim ? sim.pbqs.map((id, k) => k).filter(k => sim.scores[k] === undefined) : [];
+      const left = ex.secondsLeft;
+      const warn = [];
+      if (blanks) warn.push(`${blanks} unanswered`);
+      if (pend.length) warn.push(`${pend.length} PBQ${pend.length === 1 ? '' : 's'} not done (scored 0)`);
+      el.innerHTML = `
+        <div class="card">
+          <div class="card-header" style="margin-bottom:10px;">
+            <div>
+              <div class="pbq-kicker" style="color:var(--accent-blue);">REVIEW BEFORE SUBMITTING</div>
+              <div class="card-title" style="margin-top:2px;">${answered} of ${n} answered</div>
+            </div>
+            <div class="mono rv-clock ${left < 300 ? 'low' : ''}">${fmtClock(left)}</div>
+          </div>
+          <div class="rv-stats">
+            <button class="rv-stat ${blanks ? 'warn' : ''}" ${blanks ? '' : 'disabled'} onclick="jumpToExamQ(firstExamQ('blank'))"><b>${blanks}</b><span>Unanswered</span></button>
+            <button class="rv-stat ${flags ? 'flag' : ''}" ${flags ? '' : 'disabled'} onclick="jumpToExamQ(firstExamQ('flag'))"><b>${flags}</b><span>Flagged</span></button>
+            ${sim ? `<div class="rv-stat ${pend.length ? 'warn' : ''}"><b>${simPbqsDone()}/${sim.pbqs.length}</b><span>PBQs done</span></div>` : ''}
+          </div>
+          ${sim ? `<div class="rv-pbqs">${sim.pbqs.map((id, k) => {
+            const meta = PBQ_LIST.find(p => p.id === id);
+            const done = sim.scores[k] !== undefined;
+            return `<div class="rv-pbq"><span>${meta ? meta.title : id}</span>${done ? '<span class="rv-done">Saved</span>' : `<button class="btn btn-sm btn-blue" onclick="closeExamReview(true); simOpenPbq(${k})">Open</button>`}</div>`;
+          }).join('')}</div>` : ''}
+          <div class="rv-legend"><span class="q-dot answered">1</span> answered <span class="q-dot">2</span> blank <span class="q-dot flagged">3</span> flagged</div>
+          <div class="rv-grid">${ex.questions.map((_, i) => {
+            const c = ['q-dot'];
+            if (ex.answers[i] !== undefined) c.push('answered');
+            if (ex.flagged[i]) c.push('flagged');
+            return `<button class="${c.join(' ')}" onclick="jumpToExamQ(${i})" aria-label="Question ${i + 1}">${i + 1}</button>`;
+          }).join('')}</div>
+          ${blanks ? '<p class="rv-tip">There\'s no penalty for guessing. Never leave a question blank.</p>' : ''}
+          <div class="rv-actions">
+            <button class="btn" onclick="closeExamReview()">Back to questions</button>
+            <button class="btn ${warn.length ? 'btn-amber' : 'btn-green'}" onclick="closeExamReview(true); finishExam()">${warn.length ? 'Submit anyway' : 'Submit exam'}</button>
+          </div>
+          ${warn.length ? `<p class="rv-warn">Still open: ${warn.join(' · ')}.</p>` : ''}
+        </div>`;
     }
 
     function chooseExamOption(optIdx) {
@@ -6121,7 +6730,9 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       if (optIdx < 0 || optIdx >= q.options.length) return;
       if (activeExam.mode === 'drill' && activeExam.answers[activeExam.idx] !== undefined) return;
       activeExam.answers[activeExam.idx] = optIdx;
+      if (activeExam.first[activeExam.idx] === undefined) activeExam.first[activeExam.idx] = optIdx;
       if (activeExam.mode === 'drill') fx(optIdx === q.answer);
+      if (activeExam.mode === 'sim') { const pe = document.getElementById('sim-pace'); if (pe) pe.innerHTML = simPaceChip(); }
       renderExamQuestion();
     }
 
@@ -6171,6 +6782,11 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       clearInterval(examTimer);
       const ex = activeExam;
       if (!ex) return;
+      closeExamReview(true);
+      if (ex.mode === 'sim' && sim) {
+        if (sim.phase === 'pbq') { simLeavePbq(); simShowExam(); sim.phase = 'exam'; }
+        sim.scores = sim.scores.map((x, k) => x || { id: sim.pbqs[k], pct: 0 });
+      }
       const total = ex.questions.length;
       let correct = 0, answered = 0;
 
@@ -6191,6 +6807,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         } else {
           state.missedQuestionIds[q.id] = true;
         }
+        recordMistake(q, ex.answers[idx]);
         srsRecord('q:' + q.id, isRight);
         // Readiness evidence. A blank in a drill isn't a real attempt; a blank on an exam is a wrong answer.
         if (ex.answers[idx] !== undefined || ex.mode !== 'drill') {
@@ -6234,7 +6851,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       const passed = scaled >= 720;
       const modeLabel = ex.mode === 'mock' ? `Mock (${total}Q)`
         : ex.mode === 'sim' ? `Full sim (${simRun ? simRun.pbqs.length : 0} PBQ + ${total}Q)`
-        : `Drill (${ex.filter === 'DUE' ? 'Due today' : ex.filter.startsWith('obj:') ? 'Obj ' + ex.filter.slice(4) : ex.filter})`;
+        : `Drill (${ex.filter === 'DUE' ? 'Due today' : ex.filter.startsWith('obj:') ? 'Obj ' + ex.filter.slice(4) : ex.filter === 'NOTE' ? 'Mistakes' : ex.filter.startsWith('NOTE:') ? 'Mistakes ' + ex.filter.slice(5) : ex.filter})`;
 
       state.examHistory.unshift({ date: new Date().toLocaleDateString(), day: dayKey(), mode: modeLabel, raw: `${correct}/${total}`, scaled, passed });
       if (state.examHistory.length > 15) state.examHistory.pop();
@@ -6247,6 +6864,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         return `<tr><td>${d.label}</td><td class="mono">${d.correct}/${d.total}</td><td class="mono" style="color:${pct >= 80 ? 'var(--accent-green)' : 'var(--accent-amber)'};">${pct}%</td></tr>`;
       }).join('');
 
+      const strategyHtml = (ex.mode === 'mock' || ex.mode === 'sim') ? examStrategyReport(ex, simRun) : '';
       const objB = {};
       ex.questions.forEach((q, idx) => {
         const x = objB[q.obj] || (objB[q.obj] = { id: q.obj, c: 0, t: 0 });
@@ -6256,7 +6874,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       const objRows = weakObjs.map(x => {
         const pct = Math.round(x.c / x.t * 100);
         return `<tr><td><b class="mono">${x.id}</b> ${OBJ_NAME[x.id]}</td><td class="mono">${x.c}/${x.t}</td>
-          <td><button class="btn btn-sm" onclick="exitExam(); startExam('drill', 'obj:${x.id}', 10)" style="color:${pct >= 80 ? 'var(--accent-green)' : pct >= 50 ? 'var(--accent-amber)' : 'var(--accent-red)'}">Drill</button></td></tr>`;
+          <td><span class="lo-cell-btns">${lessonBtn(x.id)}<button class="btn btn-sm" onclick="exitExam(); startExam('drill', 'obj:${x.id}', 10)" style="color:${pct >= 80 ? 'var(--accent-green)' : pct >= 50 ? 'var(--accent-amber)' : 'var(--accent-red)'}">Drill</button></span></td></tr>`;
       }).join('');
 
       const reviewCards = ex.questions.map((q, idx) => {
@@ -6264,7 +6882,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         const isRight = uAns === q.answer;
         const ytUrl = buildYoutubeSearchUrl(questionYtQuery(q));
         return `
-          <div class="rv-card ${isRight ? 'ok' : 'miss'}" style="padding:12px;border:1px solid ${isRight ? 'var(--accent-green-border)' : 'var(--accent-red-border)'};border-radius:var(--radius-md);margin-bottom:10px;background:var(--bg-elevated);">
+          <div class="rv-card ${isRight ? 'ok' : 'miss'}" id="rv-${idx}" style="padding:12px;border:1px solid ${isRight ? 'var(--accent-green-border)' : 'var(--accent-red-border)'};border-radius:var(--radius-md);margin-bottom:10px;background:var(--bg-elevated);">
             <div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:4px;">
               <span class="mono text-blue">Q${idx + 1} • Obj ${q.obj}</span>
               <span class="mono" style="color:${isRight ? 'var(--accent-green)' : 'var(--accent-red)'};font-weight:700;">${isRight ? '✓ CORRECT' : '✕ INCORRECT'}</span>
@@ -6275,7 +6893,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
               Correct: <strong class="text-green">${letters[q.answer]}. ${q.options[q.answer]}</strong>
             </div>
             <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">${q.explanation}</div>
-            <a class="btn btn-sm btn-yt" href="${ytUrl}" target="_blank" rel="noopener noreferrer">▶ Watch YouTube Explanation</a>
+            <div class="lo-links"><a class="btn btn-sm btn-yt" href="${ytUrl}" target="_blank" rel="noopener noreferrer">▶ Watch YouTube Explanation</a>${isRight ? '' : lessonBtn(q.obj)}</div>
           </div>
         `;
       }).join('');
@@ -6304,7 +6922,8 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
             </table>
           </div>
           ${objRows ? `
-          <div class="card-title" style="font-size:14px;margin:14px 0 8px;">Objectives with misses</div>
+          <div class="card-title" style="font-size:14px;margin:14px 0 8px;display:flex;justify-content:space-between;align-items:center;gap:8px;">Objectives with misses
+            <button class="btn btn-sm" onclick="exitExam(true); switchTab('review'); switchReviewSubtab('mist')">Mistake notebook →</button></div>
           <div class="table-wrap" style="margin:0;">
             <table class="clean-table">
               <thead><tr><th>Objective</th><th>Score</th><th></th></tr></thead>
@@ -6312,6 +6931,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
             </table>
           </div>` : ''}
         </div>
+        ${strategyHtml}
         <div class="card" id="res-review">
           <div class="card-header">
             <div class="card-title">Question review</div>
@@ -6684,12 +7304,13 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
     let fcSuppressClick = false;
 
     function switchReviewSubtab(sub) {
-      if (sub !== 'fc' && sub !== 'cram') sub = 'fc';   // the port drill moved to Exercise
+      if (!['fc', 'cram', 'mist'].includes(sub)) sub = 'fc';   // the port drill moved to Exercise
       state.reviewSubtab = sub;
-      document.getElementById('seg-rev-fc').classList.toggle('active', sub === 'fc');
-      document.getElementById('seg-rev-cram').classList.toggle('active', sub === 'cram');
-      document.getElementById('review-fc-view').classList.toggle('hidden', sub !== 'fc');
-      document.getElementById('review-cram-view').classList.toggle('hidden', sub !== 'cram');
+      ['fc', 'cram', 'mist'].forEach(k => {
+        document.getElementById('seg-rev-' + k).classList.toggle('active', sub === k);
+        document.getElementById('review-' + k + '-view').classList.toggle('hidden', sub !== k);
+      });
+      if (sub === 'mist') renderMistakes();
       saveState();
     }
 
@@ -6962,7 +7583,8 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       }
       if (sim && sim.phase === 'pbq') {
         // Exam conditions: no feedback until the end
-        sim.scores.push({ id: activePbq, pct });
+        sim.scores[sim.idx] = { id: activePbq, pct };
+        delete sim.skipped[sim.idx];
         saveState();
         simNextPbq();
         return;
@@ -9667,7 +10289,8 @@ C  203.0.113.0/30 connected, Gi0/2`;
       if (activeExam) exitExam(true);
       if (sim) endSim();
       const ids = shuffle(PBQ_LIST.map(p => p.id)).slice(0, SIM_PBQS);
-      sim = { pbqs: ids, idx: 0, scores: [], endAt: Date.now() + SIM_MINUTES * 60000, timer: null, phase: 'pbq' };
+      sim = { pbqs: ids, idx: 0, scores: new Array(ids.length).fill(undefined), endAt: Date.now() + SIM_MINUTES * 60000, timer: null, phase: 'pbq',
+        examStarted: false, pbqTime: new Array(ids.length).fill(0), pbqOpenedAt: Date.now(), skipped: {}, nudged: {}, cp: {} };
       if (ids.includes('cli')) cliIdx = Math.floor(Math.random() * CLI_SCENARIOS.length);
       document.body.classList.add('sim-on');
       document.getElementById('pbq-submit-btn').textContent = 'Save & next';
@@ -9680,50 +10303,148 @@ C  203.0.113.0/30 connected, Gi0/2`;
       updateFocusMode();
     }
 
+    // Pacing plan: ~8 min per PBQ, ~40 s per multiple-choice question, 10 min left over for review
+    const SIM_PLAN = { pbq: 480, mcq: (SIM_MINUTES * 60 - SIM_PBQS * 480 - 600) / 85, review: 600 };
+
+    function simElapsed() { return sim ? SIM_MINUTES * 60 - simRemaining() : 0; }
+    function simPbqsDone() { return sim ? sim.scores.filter(x => x !== undefined).length : 0; }
+    function simAnswered() { return activeExam && activeExam.mode === 'sim' ? Object.keys(activeExam.answers).length : 0; }
+    function simCurrentPbqSecs() { return sim && sim.phase === 'pbq' ? Math.round((Date.now() - sim.pbqOpenedAt) / 1000) : 0; }
+
+    // Seconds ahead (+) or behind (−) the plan, crediting the PBQ in progress up to its budget
+    function simPace() {
+      const planned = simPbqsDone() * SIM_PLAN.pbq + Math.min(simCurrentPbqSecs(), SIM_PLAN.pbq) + simAnswered() * SIM_PLAN.mcq;
+      return planned - simElapsed();
+    }
+    function simPaceChip() {
+      const d = simPace();
+      if (simElapsed() < 120) return '<span class="pace-chip">Pace: just started</span>';
+      if (d < -180) return `<span class="pace-chip behind">${Math.round(-d / 60)} min behind pace</span>`;
+      if (d > 180) return `<span class="pace-chip ahead">${Math.round(d / 60)} min ahead</span>`;
+      return '<span class="pace-chip ok">On pace</span>';
+    }
+
     function renderSimBar() {
       const el = document.getElementById('sim-bar');
-      if (!sim || sim.phase !== 'pbq') { el.classList.add('hidden'); el.innerHTML = ''; return; }
+      if (!sim) { el.classList.add('hidden'); el.innerHTML = ''; return; }
       const s = simRemaining();
+      const pending = sim.pbqs.map((id, k) => k).filter(k => sim.scores[k] === undefined);
       el.classList.remove('hidden');
-      el.innerHTML = `
-        <span class="sim-tag">FULL SIMULATION</span>
-        <span>PBQ ${sim.idx + 1} of ${sim.pbqs.length}</span>
-        <span class="mono sim-clock ${s < 600 ? 'low' : ''}" id="sim-clock">${fmtClock(s)}</span>
-        <button class="btn btn-sm" id="sim-quit" onclick="quitSim()">Quit</button>`;
+      if (sim.phase === 'pbq') {
+        const canSkip = !sim.examStarted ? true : pending.length > 1;
+        el.innerHTML = `
+          <span class="sim-tag">FULL SIMULATION</span>
+          <span>PBQ ${sim.idx + 1} of ${sim.pbqs.length}${sim.examStarted ? ' · back from questions' : ''}</span>
+          <span class="mono sim-clock ${s < 600 ? 'low' : ''}" id="sim-clock">${fmtClock(s)}</span>
+          <span class="sim-row2">
+            <span id="sim-pace">${simPaceChip()}</span>
+            <button class="btn btn-sm" onclick="simSkipPbq()" title="Skipped PBQs start fresh when you come back">${sim.examStarted && !canSkip ? 'Back to questions' : 'Skip for now'}</button>
+            <button class="btn btn-sm" id="sim-quit" onclick="quitSim()">Quit</button>
+          </span>`;
+      } else {
+        el.innerHTML = `
+          <span class="sim-tag">FULL SIMULATION</span>
+          <span>PBQs ${simPbqsDone()}/${sim.pbqs.length} done</span>
+          <span id="sim-pace">${simPaceChip()}</span>
+          ${pending.length ? `<button class="btn btn-sm btn-blue sim-ret" onclick="simOpenPbq(${pending[0]})">Return to PBQ${pending.length > 1 ? 's' : ''} (${pending.length})</button>` : ''}`;
+      }
     }
 
     function simTick() {
       if (!sim) return;
+      const s = simRemaining();
       if (sim.phase === 'pbq') {
-        const s = simRemaining();
         const c = document.getElementById('sim-clock');
         if (c) { c.textContent = fmtClock(s); c.classList.toggle('low', s < 600); }
-        if (s <= 0) {
-          // Time's up during PBQs: unanswered PBQs score 0, then the exam closes out
-          while (sim.scores.length < sim.pbqs.length) sim.scores.push({ id: sim.pbqs[sim.scores.length], pct: 0 });
-          simToExam();
+        if (simCurrentPbqSecs() > 600 && !sim.nudged[sim.idx]) {
+          sim.nudged[sim.idx] = true;
+          showToast('10 minutes on this PBQ. Consider "Skip for now" and coming back after the questions.');
         }
       }
+      const pe = document.getElementById('sim-pace');
+      if (pe && s % 5 === 0) pe.innerHTML = simPaceChip();
+      // Checkpoints
+      const el = simElapsed();
+      [30, 60, 80].forEach(m => {
+        if (el >= m * 60 && !sim.cp[m]) {
+          sim.cp[m] = true;
+          const done = simPbqsDone();
+          // Where you'd be on the plan, given the PBQs you've actually finished
+          const target = Math.min(85, Math.max(0, Math.round((m * 60 - done * SIM_PLAN.pbq) / SIM_PLAN.mcq)));
+          const owe = sim.pbqs.length - done;
+          showToast(`⏱ ${m} min · on pace: ~${target} answered${owe ? ` (${owe} PBQ${owe === 1 ? '' : 's'} still to do)` : ''} · you: ${simAnswered()} answered`);
+          const pe = document.getElementById('sim-pace'); if (pe) pe.innerHTML = simPaceChip();
+        }
+      });
+      if (s <= 0) simTimeUp();
     }
 
+    function simTimeUp() {
+      if (!sim || sim.timeUp) return;
+      sim.timeUp = true;
+      if (sim.phase === 'pbq') sim.pbqTime[sim.idx] += simCurrentPbqSecs();
+      sim.scores = sim.scores.map((x, k) => x || { id: sim.pbqs[k], pct: 0 });
+      if (!sim.examStarted) { simToExam(); }
+      if (activeExam) { simShowExam(); finishExam(); }
+    }
+
+    function simLeavePbq() {
+      sim.pbqTime[sim.idx] += simCurrentPbqSecs();
+    }
+
+    // After saving or skipping: the next PBQ in the first pass, otherwise back to the questions
     function simNextPbq() {
-      sim.idx++;
-      if (sim.idx < sim.pbqs.length) {
+      simLeavePbq();
+      if (!sim.examStarted && sim.idx + 1 < sim.pbqs.length) {
+        sim.idx++;
+        sim.pbqOpenedAt = Date.now();
         openPbq(sim.pbqs[sim.idx]);
         renderSimBar();
-      } else {
-        simToExam();
+        return;
       }
+      simToExam();
+    }
+
+    function simSkipPbq() {
+      if (!sim || sim.phase !== 'pbq') return;
+      sim.skipped[sim.idx] = true;
+      if (!sim.examStarted || sim.scores.filter(x => x === undefined).length > 1) showToast('PBQ skipped. Come back from the bar at the top.');
+      simNextPbq();
+    }
+
+    function simOpenPbq(k) {
+      if (!sim || sim.scores[k] !== undefined) return;
+      sim.phase = 'pbq';
+      sim.idx = k;
+      sim.pbqOpenedAt = Date.now();
+      document.getElementById('pbq-submit-btn').textContent = 'Save & return';
+      openPbq(sim.pbqs[k]);
+      renderSimBar();
+      updateFocusMode();
+    }
+
+    function simShowExam() {
+      activePbq = null;
+      document.getElementById('pbq-stage').classList.add('hidden');
+      switchPracticeSubtab('exams');
     }
 
     function simToExam() {
       sim.phase = 'exam';
+      simShowExam();
+      document.getElementById('pbq-submit-btn').textContent = 'Save & next';
+      if (!sim.examStarted) {
+        sim.examStarted = true;
+        const skipped = sim.scores.filter(x => x === undefined).length;
+        showToast(skipped ? `On to the 85 questions. ${skipped} PBQ${skipped === 1 ? '' : 's'} waiting — return from the bar at the top.` : 'PBQs saved. On to the 85 multiple-choice questions.');
+        startExam('sim', 'SIM', 85);
+      } else {
+        document.getElementById('practice-runner').classList.remove('hidden');
+        renderExamQuestion();
+        window.scrollTo(0, 0);
+      }
       renderSimBar();
-      activePbq = null;
-      document.getElementById('pbq-stage').classList.add('hidden');
-      document.getElementById('pbq-submit-btn').textContent = 'Submit answer';
-      showToast('PBQs saved. On to the 85 multiple-choice questions.');
-      startExam('sim', 'SIM', 85);
+      updateFocusMode();
     }
 
     function quitSim() {
@@ -9748,6 +10469,7 @@ C  203.0.113.0/30 connected, Gi0/2`;
       document.getElementById('pbq-submit-btn').textContent = 'Submit answer';
       renderSimBar();
       updateFocusMode();
+      closeExamReview(true);
     }
 
     /* ---------- Quick Check: 2 questions at a time from each lesson's pool ---------- */
