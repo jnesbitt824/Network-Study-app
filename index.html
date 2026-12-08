@@ -1367,6 +1367,37 @@
     /* ==========================================================================
        MODAL (SETTINGS SHEET) & TOAST
        ========================================================================== */
+    /* More drawer (slides in from the right) */
+    .drawer-backdrop {
+      position: fixed; inset: 0; z-index: 75;
+      background: rgba(0, 0, 0, 0); transition: background 0.25s var(--ease-out);
+    }
+    .drawer-backdrop.open { background: var(--backdrop); }
+    .drawer {
+      position: absolute; top: 0; right: 0; bottom: 0;
+      width: min(340px, 86vw);
+      background: var(--bg-base);
+      border-left: 1px solid var(--border-subtle);
+      box-shadow: -12px 0 40px rgba(0, 0, 0, 0.18);
+      display: flex; flex-direction: column;
+      padding: calc(env(safe-area-inset-top, 0px) + 14px) 16px calc(env(safe-area-inset-bottom, 0px) + 14px);
+      transform: translateX(100%);
+      transition: transform 0.26s var(--ease-out);
+      overflow-y: auto; overscroll-behavior: contain;
+    }
+    .drawer-backdrop.open .drawer { transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .drawer, .drawer-backdrop { transition: none; }
+    }
+    .drawer-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+    .drawer-body { flex: 1; }
+    .drawer-body .ex-row { padding: 11px 12px; }
+    .drawer-body .ex-row .pbq-ico { width: 34px; height: 34px; border-radius: 10px; }
+    .drawer-body .ex-row .pbq-ico svg { width: 18px; height: 18px; }
+    .drawer-body .ex-row-t { font-size: 14.5px; }
+    .ex-row.current { background: var(--accent-blue-dim); }
+    .drawer-foot { display: flex; justify-content: center; padding-top: 16px; }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -2003,13 +2034,6 @@
       </div>
       <div class="header-right">
         <span class="readiness-pill" id="header-readiness-pill" onclick="switchTab('plan')" title="Go to plan">0% Ready</span>
-        <button class="icon-btn" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle light / dark theme" title="Toggle theme">
-          <svg class="ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><line x1="12" y1="1.5" x2="12" y2="3.5"/><line x1="12" y1="20.5" x2="12" y2="22.5"/><line x1="4.6" y1="4.6" x2="6" y2="6"/><line x1="18" y1="18" x2="19.4" y2="19.4"/><line x1="1.5" y1="12" x2="3.5" y2="12"/><line x1="20.5" y1="12" x2="22.5" y2="12"/><line x1="4.6" y1="19.4" x2="6" y2="18"/><line x1="18" y1="6" x2="19.4" y2="4.6"/></svg>
-          <svg class="ico-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        </button>
-        <button class="icon-btn" onclick="openSettings()" aria-label="Settings and backup" title="Settings &amp; Backup">
-          <svg viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
-        </button>
       </div>
       <div class="read-progress" id="read-progress"><span id="read-progress-fill"></span></div>
     </header>
@@ -2438,12 +2462,26 @@
         <span class="tab-ico"><svg viewBox="0 0 24 24"><rect x="5" y="6" width="3.5" height="12" rx="1"/><rect x="15.5" y="6" width="3.5" height="12" rx="1"/><path d="M2.5 9.5v5"/><path d="M21.5 9.5v5"/><path d="M8.5 12h7"/></svg></span>
         <span>Exercise</span>
       </button>
-      <button class="tab-btn" data-tab="review" onclick="onTabPress('review')" title="Review (5)">
-        <span class="tab-ico"><svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
-        <span>Review</span>
+      <button class="tab-btn" data-tab="review" id="more-tab-btn" onclick="openMore()" title="More (5)" aria-haspopup="dialog" aria-controls="more-drawer">
+        <span class="tab-ico"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></span>
+        <span>More</span>
       </button>
     </div>
   </nav>
+
+  <!-- MORE: right-side drawer with Review and Settings -->
+  <div class="drawer-backdrop hidden" id="more-drawer" onclick="if(event.target===this) closeMore()">
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="more-title">
+      <div class="drawer-head">
+        <div class="card-title" id="more-title" style="font-size:20px;">More</div>
+        <button class="icon-btn" onclick="closeMore()" aria-label="Close menu">×</button>
+      </div>
+      <div class="drawer-body" id="more-body"></div>
+      <div class="drawer-foot">
+        <div class="dev-tag"><span class="dev-dot" aria-hidden="true"></span>Developed by <strong>Omighty AI</strong></div>
+      </div>
+    </aside>
+  </div>
 
   <!-- SETTINGS / BACKUP / RESET SHEET -->
   <div class="modal-backdrop hidden" id="backup-modal" onclick="if(event.target===this) closeSettings()">
@@ -2756,6 +2794,73 @@
     // Backwards-compatible names
     const openBackupModal = openSettings;
     const closeBackupModal = closeSettings;
+
+    /* ---------- More drawer (Review + Settings) ---------- */
+    let moreCloseTimer = null;
+
+    function renderMore() {
+      const due = dueCards().length;
+      const ICO = {
+        fc: '<svg viewBox="0 0 24 24"><rect x="3" y="6" width="15" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg>',
+        cram: '<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>',
+        set: '<svg viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>'
+      };
+      const here = sub => state.activeTab === 'review' && state.reviewSubtab === sub;
+      const row = (o, active) => exRow(o).replace('class="ex-row"', `class="ex-row${active ? ' current' : ''}"`);
+      document.getElementById('more-body').innerHTML = `
+        <div class="section-label" style="margin-top:4px;">Review</div>
+        <div class="ex-list">
+          ${row({ icon: ICO.fc, title: 'Flashcards', sub: `${FLASHCARDS_DATA.length} active-recall cards`,
+            pill: due ? `${due} due` : 'Up to date', tone: due ? 'mid' : 'good', onclick: "moreGo('fc')" }, here('fc'))}
+          ${row({ icon: ICO.cram, title: 'Cram Sheets', sub: 'Ports, cables, Wi-Fi, subnets, commands',
+            pill: `${CRAM_SHEETS.length} sheets`, tone: 'tool', onclick: "moreGo('cram')" }, here('cram'))}
+        </div>
+        <div class="section-label">App</div>
+        <div class="ex-list">
+          ${row({ icon: ICO.set, title: 'Settings', sub: 'Appearance, sounds, backup & reset',
+            pill: resolveTheme(state.theme || 'system') === 'light' ? 'Light' : 'Dark', onclick: 'moreSettings()' }, false)}
+        </div>
+      `;
+    }
+
+    function openMore() {
+      if (isMoreOpen()) { closeMore(); return; }
+      renderMore();
+      clearTimeout(moreCloseTimer);
+      const el = document.getElementById('more-drawer');
+      el.classList.remove('hidden');
+      void el.offsetWidth;
+      el.classList.add('open');
+      document.getElementById('more-tab-btn').setAttribute('aria-expanded', 'true');
+      const first = el.querySelector('.ex-row');
+      if (first) first.focus({ preventScroll: true });
+    }
+
+    function closeMore(instant) {
+      const el = document.getElementById('more-drawer');
+      if (el.classList.contains('hidden')) return;
+      el.classList.remove('open');
+      document.getElementById('more-tab-btn').setAttribute('aria-expanded', 'false');
+      clearTimeout(moreCloseTimer);
+      if (instant || prefersReducedMotion()) el.classList.add('hidden');
+      else moreCloseTimer = setTimeout(() => el.classList.add('hidden'), 260);
+    }
+
+    function isMoreOpen() {
+      const el = document.getElementById('more-drawer');
+      return !!el && el.classList.contains('open');
+    }
+
+    function moreGo(sub) {
+      closeMore();
+      switchTab('review');
+      switchReviewSubtab(sub);
+    }
+
+    function moreSettings() {
+      closeMore(true);
+      openSettings();
+    }
 
     function isSettingsOpen() {
       return !document.getElementById('backup-modal').classList.contains('hidden');
@@ -4142,10 +4247,12 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
 
     window.addEventListener('popstate', () => {
       if (isSettingsOpen()) closeSettings();
+      closeMore(true);
       routeFromHash();
     });
 
     function onTabPress(tabName) {
+      if (tabName === 'review') { openMore(); return; }
       if (tabName === state.activeTab) {
         // iOS pattern: tapping the active tab pops to root / scrolls to top
         if (tabName === 'study' && isReaderOpen()) {
@@ -4167,6 +4274,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       if (prev === 'lab' && tabName !== 'lab' && typeof pd !== 'undefined' && pd) stopPortDrill(true);
 
       stopLessonAudio();
+      closeMore(true);
       state.activeTab = tabName;
       Object.keys(TAB_HEADERS).forEach(t => {
         document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tabName);
@@ -8253,12 +8361,13 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       if (e.key === 'Escape') {
         if (document.getElementById('splash')) { dismissSplash(); return; }
         if (isSettingsOpen()) { closeSettings(); return; }
+        if (isMoreOpen()) { closeMore(); return; }
         if (inField) { e.target.blur(); return; }
         if (state.activeTab === 'study' && isReaderOpen()) { closeLessonReader(); return; }
         return;
       }
 
-      if (inField || isSettingsOpen()) return;
+      if (inField || isSettingsOpen() || isMoreOpen()) return;
 
       if (/^[1-5]$/.test(e.key)) {
         onTabPress(TAB_ORDER[Number(e.key) - 1]);
