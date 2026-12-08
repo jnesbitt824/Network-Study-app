@@ -1141,6 +1141,48 @@
 
     table.clean-table tr:last-child td { border-bottom: none; }
 
+    .cram-toolbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin: -2px 0 12px; font-size: 12px;
+    }
+    .cram-toolbar .btn { flex-shrink: 0; }
+    .cram-intro {
+      font-size: 13.5px; line-height: 1.6; color: var(--text-body);
+      margin: 0 0 12px;
+    }
+    table.cram-table th, table.cram-table td { padding-left: 10px; padding-right: 10px; }
+    @media (max-width: 400px) {
+      table.cram-table th, table.cram-table td { padding-left: 8px; padding-right: 8px; font-size: 12.5px; }
+    }
+    table.cram-table tr.has-x td { border-bottom: none; padding-bottom: 3px; }
+    table.cram-table tr.cram-x td {
+      font-size: 12.5px; line-height: 1.55; color: var(--text-secondary);
+      padding-top: 0; padding-bottom: 11px;
+    }
+    /* Explanations stay inside the visible width even if the table scrolls sideways. */
+    .cram-wrap { container-type: inline-size; }
+    .cram-x-in { width: calc(100cqw - 20px); position: sticky; left: 10px; }
+    @media (max-width: 400px) { .cram-x-in { width: calc(100cqw - 16px); left: 8px; } }
+    .cram-terms {
+      display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 0 0 6px;
+    }
+    .cram-term {
+      font-size: 12px; line-height: 1.4; color: var(--text-body);
+      background: var(--bg-elevated); border: 1px solid var(--border-subtle);
+      border-radius: 6px; padding: 2px 7px;
+    }
+    .cram-term b { color: var(--accent-blue); font-weight: 700; }
+    .cram-tips {
+      margin-top: 12px; padding: 11px 13px; border-radius: var(--radius-md);
+      background: var(--bg-elevated); border: 1px solid var(--border-subtle);
+    }
+    .cram-tips-h {
+      font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+      color: var(--text-secondary); margin-bottom: 6px;
+    }
+    .cram-tips ul { margin: 0; padding-left: 18px; }
+    .cram-tips li { font-size: 13px; line-height: 1.55; color: var(--text-body); margin: 4px 0; }
+
     .lesson-pager {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1602,6 +1644,52 @@
     .pbq-brief p { margin-bottom: 8px; }
     .pbq-brief ul, .pbq-brief ol { margin: 4px 0 8px 20px; }
     .pbq-brief li { margin-bottom: 3px; }
+    /* Exercise hub */
+    .ex-intro .ex-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .ex-stats > div {
+      background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
+      padding: 10px 8px; text-align: center; display: flex; flex-direction: column; gap: 2px;
+    }
+    .ex-stat-v { font-size: 20px; font-weight: 700; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+    .ex-stat-v small { font-size: 13px; color: var(--text-secondary); font-weight: 600; }
+    .ex-stat-k { font-size: 11.5px; color: var(--text-secondary); }
+    .ex-group-h {
+      font-size: 13px; font-weight: 600; color: var(--text-primary); margin: 12px 2px 6px;
+    }
+    .ex-list {
+      background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);
+      box-shadow: var(--card-shadow); overflow: hidden; margin-bottom: 6px;
+    }
+    .ex-row {
+      display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+      padding: 12px 14px; background: none; border: 0; border-bottom: 1px solid var(--border-subtle);
+      color: inherit; font: inherit; cursor: pointer;
+    }
+    .ex-row:last-child { border-bottom: 0; }
+    .ex-row:hover { background: var(--bg-elevated); }
+    .ex-row:active { background: var(--bg-elevated); }
+    .ex-row-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .ex-row-t { font-size: 15px; font-weight: 600; color: var(--text-primary); }
+    .ex-row-s { font-size: 12px; color: var(--text-secondary); }
+    .ex-row-b {
+      font-size: 12.5px; line-height: 1.45; color: var(--text-body); margin-top: 2px;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .ex-pill {
+      flex-shrink: 0; font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      background: var(--bg-elevated); color: var(--text-secondary); border: 1px solid var(--border-subtle);
+      font-variant-numeric: tabular-nums; white-space: nowrap;
+    }
+    .ex-pill.good { background: var(--accent-green-dim); color: var(--accent-green); border-color: transparent; }
+    .ex-pill.mid { background: var(--accent-amber-dim); color: var(--accent-amber); border-color: transparent; }
+    .ex-pill.tool { background: var(--accent-blue-dim); color: var(--accent-blue); border-color: transparent; }
+    .ex-chev { flex-shrink: 0; font-size: 20px; line-height: 1; color: var(--text-muted); }
+    .ex-moved {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%;
+      text-align: left; font: inherit; font-size: 13px; color: var(--text-body); cursor: pointer;
+      background: var(--accent-blue-dim); border: 1px solid var(--accent-blue-border); border-radius: var(--radius-md);
+      padding: 12px 14px; margin-bottom: 14px;
+    }
     .pbq-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
     .pbq-actions { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; margin-bottom: 14px; }
 
@@ -2019,14 +2107,10 @@
       </section>
 
       <!-- ====================================================================
-           TAB 3: PRACTICE (90-QUESTION EXAM ENGINE, PBQs & FULL SIMULATION)
+           TAB 3: PRACTICE (FULL SIMULATION, MOCK EXAMS & DOMAIN PRACTICE)
            ==================================================================== -->
       <section id="view-practice" class="hidden">
         <div id="sim-bar" class="sim-bar hidden" role="status"></div>
-        <div class="segmented-control">
-          <button class="seg-btn active" id="seg-prac-exams" onclick="switchPracticeSubtab('exams')">Exams &amp; Drills</button>
-          <button class="seg-btn" id="seg-prac-pbq" onclick="switchPracticeSubtab('pbq')">PBQ Simulator</button>
-        </div>
         <div id="practice-exams-view">
         <!-- Mode Selector -->
         <div id="practice-launcher">
@@ -2058,7 +2142,7 @@
           <div class="card">
             <div class="card-header">
               <div>
-                <div class="card-title">Domain Drill Mode</div>
+                <div class="card-title">Practice by Domain</div>
                 <div class="text-secondary" style="font-size:13px;margin-top:2px;">
                   Immediate grading and detailed explanations after every single question.
                 </div>
@@ -2076,7 +2160,7 @@
                 <option value="5.0">Domain 5.0 — Network Troubleshooting (24%)</option>
               </select>
             </div>
-            <button class="btn btn-full" onclick="startDrill()">Start Domain Drill</button>
+            <button class="btn btn-full" onclick="startDrill()">Start practice set</button>
           </div>
 
           <div class="card hidden" id="exam-history-card">
@@ -2090,6 +2174,11 @@
               </table>
             </div>
           </div>
+
+          <button class="ex-moved" onclick="switchTab('lab'); switchLabSubtab('home')">
+            <span>Looking for PBQs, the subnet drill or the port drill? They're in <b>Exercise</b>.</span>
+            <span class="ex-chev">&rsaquo;</span>
+          </button>
         </div>
 
         <!-- Active Exam Runner -->
@@ -2126,40 +2215,46 @@
         <div id="practice-results" class="hidden"></div>
         </div>
 
-        <!-- PBQ SIMULATOR -->
+        <!-- Full simulation: the PBQ stage is moved here while the simulation's PBQ phase runs -->
         <div id="practice-pbq-view" class="hidden">
-          <div id="pbq-launcher"></div>
-          <div id="pbq-stage" class="hidden">
-            <div class="pbq-top">
-              <button class="btn btn-sm" onclick="closePbq()">&lsaquo; All PBQs</button>
-              <span class="domain-chip" id="pbq-domain"></span>
-            </div>
-            <div class="card">
-              <div class="pbq-kicker">PERFORMANCE-BASED QUESTION</div>
-              <div class="card-title" id="pbq-title" style="margin-top:4px;font-size:18px;"></div>
-              <div class="pbq-brief" id="pbq-brief"></div>
-            </div>
-            <div id="pbq-body"></div>
-            <div class="pbq-actions">
-              <button class="btn" onclick="resetPbq()">Reset</button>
-              <button class="btn btn-blue" id="pbq-submit-btn" onclick="submitPbq()">Submit answer</button>
-            </div>
-            <div id="pbq-result" class="hidden"></div>
-          </div>
         </div>
       </section>
 
       <!-- ====================================================================
-           TAB 4: LAB (SUBNETTING DRILL GENERATOR & CIDR CALCULATOR)
+           TAB 4: EXERCISE (PBQs BY CATEGORY, SPEED DRILLS & TOOLS)
+           Internal key stays 'lab' so saved progress and #lab links keep working.
            ==================================================================== -->
       <section id="view-lab" class="hidden">
-        <div class="segmented-control">
-          <button class="seg-btn active" id="seg-lab-drill" onclick="switchLabSubtab('drill')">Subnet Drill Generator</button>
-          <button class="seg-btn" id="seg-lab-calc" onclick="switchLabSubtab('calc')">Instant CIDR Calculator</button>
+        <!-- Hub: categorized list of every exercise -->
+        <div id="ex-home"></div>
+
+        <!-- PBQ stage (moved to Practice only while a full simulation runs) -->
+        <div id="ex-pbq-view" class="hidden">
+            <div id="pbq-stage" class="hidden">
+              <div class="pbq-top">
+                <button class="btn btn-sm" onclick="closePbq()">&lsaquo; All exercises</button>
+                <span class="domain-chip" id="pbq-domain"></span>
+              </div>
+              <div class="card">
+                <div class="pbq-kicker">PERFORMANCE-BASED QUESTION</div>
+                <div class="card-title" id="pbq-title" style="margin-top:4px;font-size:18px;"></div>
+                <div class="pbq-brief" id="pbq-brief"></div>
+              </div>
+              <div id="pbq-body"></div>
+              <div class="pbq-actions">
+                <button class="btn" onclick="resetPbq()">Reset</button>
+                <button class="btn btn-blue" id="pbq-submit-btn" onclick="submitPbq()">Submit answer</button>
+              </div>
+              <div id="pbq-result" class="hidden"></div>
+            </div>
         </div>
 
-        <!-- Sub-tab A: Subnet Drill Generator -->
-        <div id="lab-drill-view">
+        <!-- Speed drill: subnetting -->
+        <div id="lab-drill-view" class="hidden">
+          <div class="pbq-top">
+            <button class="btn btn-sm" onclick="switchLabSubtab('home')">&lsaquo; All exercises</button>
+            <span class="domain-chip">1.0 Concepts · Subnetting</span>
+          </div>
           <div class="card">
             <div class="card-header">
               <div>
@@ -2217,8 +2312,12 @@
           </div>
         </div>
 
-        <!-- Sub-tab B: Instant CIDR Reference Calculator -->
+        <!-- Tool: CIDR calculator -->
         <div id="lab-calc-view" class="hidden">
+          <div class="pbq-top">
+            <button class="btn btn-sm" onclick="switchLabSubtab('home')">&lsaquo; All exercises</button>
+            <span class="domain-chip">Tool</span>
+          </div>
           <div class="card">
             <div class="card-title" style="margin-bottom:4px;">Instant IPv4 CIDR Calculator</div>
             <p class="text-secondary" style="font-size:13px;margin-bottom:14px;">
@@ -2239,6 +2338,15 @@
             <div id="calc-output-container"></div>
           </div>
         </div>
+
+        <!-- Speed drill: 60-second port drill -->
+        <div id="ex-ports-view" class="hidden">
+          <div class="pbq-top">
+            <button class="btn btn-sm" onclick="switchLabSubtab('home')">&lsaquo; All exercises</button>
+            <span class="domain-chip">Ports & protocols</span>
+          </div>
+          <div id="review-ports-view"></div>
+        </div>
       </section>
 
       <!-- ====================================================================
@@ -2248,7 +2356,6 @@
         <div class="segmented-control">
           <button class="seg-btn active" id="seg-rev-fc" onclick="switchReviewSubtab('fc')">Flashcards</button>
           <button class="seg-btn" id="seg-rev-cram" onclick="switchReviewSubtab('cram')">Cram Sheets</button>
-          <button class="seg-btn" id="seg-rev-ports" onclick="switchReviewSubtab('ports')">Port Drill</button>
         </div>
 
         <!-- Sub-tab A: Flashcards -->
@@ -2294,11 +2401,13 @@
           <div style="margin-bottom:12px;">
             <input type="search" id="cram-filter-input" class="input-field" placeholder="Filter cram sheets (e.g. 443, Cat6A, WPA3, Syslog)..." oninput="renderCramSheets()" />
           </div>
+          <div class="cram-toolbar">
+            <span class="text-secondary">Each row explains why it matters on the exam.</span>
+            <button class="btn btn-sm" id="cram-detail-btn" onclick="toggleCramDetail()">Hide explanations</button>
+          </div>
           <div id="cram-sheets-container"></div>
         </div>
 
-        <!-- Sub-tab C: 60-Second Port Drill -->
-        <div id="review-ports-view" class="hidden"></div>
       </section>
 
     </main>
@@ -2325,9 +2434,9 @@
         <span>Practice</span>
         <span class="tab-badge hidden" id="badge-practice" title="Exam in progress"></span>
       </button>
-      <button class="tab-btn" data-tab="lab" onclick="onTabPress('lab')" title="Lab (4)">
-        <span class="tab-ico"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="10" y2="10"/><line x1="14" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></svg></span>
-        <span>Lab</span>
+      <button class="tab-btn" data-tab="lab" onclick="onTabPress('lab')" title="Exercise (4)">
+        <span class="tab-ico"><svg viewBox="0 0 24 24"><rect x="5" y="6" width="3.5" height="12" rx="1"/><rect x="15.5" y="6" width="3.5" height="12" rx="1"/><path d="M2.5 9.5v5"/><path d="M21.5 9.5v5"/><path d="M8.5 12h7"/></svg></span>
+        <span>Exercise</span>
       </button>
       <button class="tab-btn" data-tab="review" onclick="onTabPress('review')" title="Review (5)">
         <span class="tab-ico"><svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
@@ -2433,7 +2542,7 @@
          2.  Roadmap data          3. Lesson data          4. Question bank (90)
          5.  Flashcards & cram     5b. PBQ catalog & port drill data
          6.  Navigation            7. Readiness & Up Next  8. Study tab
-         9.  Exam engine           10. Subnet lab          11. Review tab
+         9.  Exam engine           10. Exercise tab         11. Review tab
          12. PBQ simulator (VLAN, cable, ACL, CLI)
          13. Port drill            14. Activity, spaced review, feedback, focus, results
          15. More PBQs (subnet, wireless, methodology)     16. Full exam simulation
@@ -2463,7 +2572,7 @@
         '4.0': { correct: 0, total: 0 },
         '5.0': { correct: 0, total: 0 }
       },
-      labSubtab: 'drill',
+      labSubtab: 'home',
       reviewSubtab: 'fc',
       masteredCards: {},       // { "FC01": true }
       audioRate: 1.0,
@@ -2513,8 +2622,8 @@
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
-      const pbqOpen = state.activeTab === 'practice' && state.practiceSubtab === 'pbq' &&
-        !document.getElementById('pbq-stage').classList.contains('hidden');
+      const stageEl = document.getElementById('pbq-stage');
+      const pbqOpen = !stageEl.classList.contains('hidden') && stageEl.offsetParent !== null;
       el.classList.toggle('top', pbqOpen);
       el.style.display = 'none';
       void el.offsetWidth;
@@ -2734,7 +2843,7 @@
         tasks: [
           { id: 'w2-t1', text: 'Read Lesson 03: Copper, Fiber & Physical Layer' },
           { id: 'w2-t2', text: 'Memorize Cat6 (55m @ 10G) vs Cat6A (100m @ 10G) and SMF vs MMF specs' },
-          { id: 'w2-t3', text: 'Score 100% on the Cable & Connector Triage PBQ (Practice → PBQ Simulator)' }
+          { id: 'w2-t3', text: 'Score 100% on the Cable & Connector Triage PBQ (Exercise → PBQs)' }
         ]
       },
       {
@@ -2746,8 +2855,8 @@
         jumpAction: () => openLesson('L04'),
         tasks: [
           { id: 'w3-t1', text: 'Read Lesson 04: Essential Ports & Protocols' },
-          { id: 'w3-t2', text: 'Score 15+ on the 60-Second Port Drill in Review (both directions)' },
-          { id: 'w3-t3', text: 'Complete a Domain 1.0 Practice Drill in the Practice tab' }
+          { id: 'w3-t2', text: 'Score 15+ on the 60-Second Port Drill in Exercise (both directions)' },
+          { id: 'w3-t3', text: 'Complete a Domain 1.0 practice set in the Practice tab' }
         ]
       },
       {
@@ -2755,11 +2864,11 @@
         title: 'IPv4 Addressing, CIDR Subnetting & IPv6',
         objective: 'Master RFC 1918 private ranges, APIPA, Magic-Number IPv4 subnetting, and IPv6 address compression & SLAAC.',
         topics: 'RFC 1918 Private IPs • APIPA 169.254.0.0/16 • Magic Number Subnetting • IPv6 fe80:: & 2000::/3',
-        jumpLabel: 'Open Subnet Lab',
-        jumpAction: () => switchTab('lab'),
+        jumpLabel: 'Open Subnet Drill',
+        jumpAction: () => { switchTab('lab'); switchLabSubtab('drill'); },
         tasks: [
           { id: 'w4-t1', text: 'Read Lessons 05, 06, and 07 (IPv4, Subnetting, and IPv6)' },
-          { id: 'w4-t2', text: 'Solve 10 IPv4 CIDR problems accurately in the Lab tab' },
+          { id: 'w4-t2', text: 'Solve 10 IPv4 subnet problems with the Subnet Drill (Exercise tab)' },
           { id: 'w4-t3', text: 'Verify subnet calculations using the Instant CIDR Calculator' }
         ]
       },
@@ -2851,7 +2960,7 @@
         tasks: [
           { id: 'w11-t1', text: 'Read Lesson 16: CompTIA 7-Step Troubleshooting & CLI Tools' },
           { id: 'w11-t2', text: 'Complete a Domain 5.0 Troubleshooting Drill in Practice' },
-          { id: 'w11-t3', text: 'Solve all 8 CLI Troubleshooting Terminal tickets in the PBQ Simulator' }
+          { id: 'w11-t3', text: 'Solve all 8 CLI Troubleshooting Terminal tickets in Exercise → PBQs' }
         ]
       },
       {
@@ -3732,75 +3841,165 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       { id: 'FC42', domain: '5.0', cat: 'Process', front: 'CompTIA 7 Troubleshooting Steps', back: '1.Identify 2.Theory 3.Test 4.Plan 5.Implement 6.Verify 7.Document.' }
     ];
 
+    // Each row: { c: [cells...], x: 'plain-English explanation shown under the row' }.
+    // `intro` explains the sheet's core idea; `tips` are exam traps shown at the bottom.
     const CRAM_SHEETS = [
       {
         title: 'Common Ports & Protocols',
+        intro: 'The IP address gets a packet to the right device. The port number gets it to the right application on that device. <b>TCP</b> (Transmission Control Protocol) sets up a connection and confirms delivery (reliable, a little slower). <b>UDP</b> (User Datagram Protocol) just sends, with no handshake or delivery check (fast, low overhead). Ports 0–1023 are the "well-known" ports the exam expects you to memorize.',
         headers: ['Port', 'Proto', 'Service', 'Exam Notes'],
         rows: [
-          ['20 / 21', 'TCP', 'FTP', '20=Data, 21=Control (cleartext)'],
-          ['22', 'TCP', 'SSH / SFTP', 'Encrypted remote CLI & file copy'],
-          ['23', 'TCP', 'Telnet', 'Cleartext remote CLI'],
-          ['25 / 587', 'TCP', 'SMTP', 'Email routing & submission'],
-          ['53', 'UDP/TCP', 'DNS', 'UDP=Queries; TCP=Zone transfers'],
-          ['67 / 68', 'UDP', 'DHCP', '67=Server, 68=Client (DORA)'],
-          ['69', 'UDP', 'TFTP', 'PXE boot, no authentication'],
-          ['80 / 443', 'TCP', 'HTTP/S', 'Web traffic (443 uses TLS)'],
-          ['123', 'UDP', 'NTP', 'Network clock synchronization'],
-          ['161 / 162', 'UDP', 'SNMP', '161=Polling, 162=Traps'],
-          ['389 / 636', 'TCP', 'LDAP/S', 'Active Directory queries'],
-          ['445', 'TCP', 'SMB', 'Windows file & printer sharing'],
-          ['514 / 6514', 'UDP/TCP', 'Syslog', 'Centralized event logs'],
-          ['3389', 'TCP/UDP', 'RDP', 'Windows Remote Desktop'],
-          ['4789', 'UDP', 'VxLAN', 'L2 overlay over L3 (24-bit VNI)']
+          { f: "FTP = File Transfer Protocol · SFTP = SSH File Transfer Protocol · FTPS = FTP Secure (FTP over TLS)", c: ['20 / 21', 'TCP', 'FTP', '20=Data, 21=Control (cleartext)'],
+            x: 'FTP uses two channels: 21 carries commands (login, directory listings) and 20 carries the file data in active mode. Usernames, passwords and files all cross the wire unencrypted, so a packet capture can read them. Use SFTP (22) or FTPS instead.' },
+          { f: "SSH = Secure Shell · SFTP = SSH File Transfer Protocol · SCP = Secure Copy Protocol · CLI = Command-Line Interface", c: ['22', 'TCP', 'SSH / SFTP', 'Encrypted remote CLI & file copy'],
+            x: 'SSH gives you an encrypted command line on a remote device. SFTP and SCP run inside SSH, so they share port 22. If a question asks for secure remote management of a switch or router, the answer is SSH.' },
+          { f: "Telnet = Teletype Network (remote terminal) · CLI = Command-Line Interface", c: ['23', 'TCP', 'Telnet', 'Cleartext remote CLI'],
+            x: 'Same job as SSH, but every keystroke, including the password, is sent in plaintext. On the exam Telnet is the usual answer to "which service should be disabled" or "what could an attacker capture".' },
+          { f: "SMTP = Simple Mail Transfer Protocol · STARTTLS = command that upgrades a plain connection to TLS encryption · POP3 = Post Office Protocol version 3 · IMAP = Internet Message Access Protocol", c: ['25 / 587', 'TCP', 'SMTP', 'Email routing & submission'],
+            x: 'SMTP only sends mail. Servers relay to each other on 25. Mail clients submit outgoing mail on 587 and upgrade to encryption with STARTTLS. Reading mail uses a different protocol: POP3 (110 / 995) or IMAP (143 / 993).' },
+          { f: "DNS = Domain Name System · DNSSEC = DNS Security Extensions", c: ['53', 'UDP/TCP', 'DNS', 'UDP=Queries; TCP=Zone transfers'],
+            x: 'DNS turns names into IP addresses. Normal lookups are small, so they use fast UDP. Zone transfers copy a whole zone between DNS servers and need reliability, so they use TCP. Very large replies (such as DNSSEC) also fall back to TCP.' },
+          { f: "DHCP = Dynamic Host Configuration Protocol · DORA = Discover, Offer, Request, Acknowledge · APIPA = Automatic Private IP Addressing", c: ['67 / 68', 'UDP', 'DHCP', '67=Server, 68=Client (DORA)'],
+            x: 'DHCP hands out IP address, subnet mask, default gateway and DNS server automatically. The four steps are DORA: Discover, Offer, Request, Acknowledge. A client showing 169.254.x.x (APIPA) never got a DHCP answer. Across subnets, routers need an IP helper (DHCP relay) to forward the broadcasts.' },
+          { f: "TFTP = Trivial File Transfer Protocol · PXE = Preboot Execution Environment (booting a computer over the network)", c: ['69', 'UDP', 'TFTP', 'PXE boot, no authentication'],
+            x: 'A stripped-down file transfer with no login and no encryption. Used to load boot images during PXE network boot and to back up or push switch and router configs on a trusted network.' },
+          { f: "HTTP = Hypertext Transfer Protocol · HTTPS = HTTP Secure · TLS = Transport Layer Security · CA = Certificate Authority", c: ['80 / 443', 'TCP', 'HTTP/S', 'Web traffic (443 uses TLS)'],
+            x: 'HTTP on 80 is plaintext. HTTPS on 443 wraps HTTP in TLS, which encrypts the traffic and uses a certificate to prove the server\'s identity. Browser certificate warnings usually mean an expired certificate, a name mismatch or an untrusted CA.' },
+          { f: "NTP = Network Time Protocol · Stratum = distance (in hops) from the reference clock", c: ['123', 'UDP', 'NTP', 'Network clock synchronization'],
+            x: 'Keeps every device\'s clock in sync. Correct time matters for matching up logs across devices, for Kerberos logins (they fail if clocks drift more than about 5 minutes) and for certificate validity. Stratum is the number of hops from the reference clock: stratum 1 is closest.' },
+          { f: "SNMP = Simple Network Management Protocol · Trap = an alert the device sends on its own · Community string = SNMP's shared password", c: ['161 / 162', 'UDP', 'SNMP', '161=Polling, 162=Traps'],
+            x: 'A monitoring server (manager) polls devices (agents) on 161 to read stats like CPU and interface counters. Agents push unsolicited alerts called traps to the manager on 162. SNMP v1/v2c send community strings in plaintext; SNMPv3 adds authentication and encryption.' },
+          { f: "LDAP = Lightweight Directory Access Protocol · LDAPS = LDAP Secure (LDAP over TLS) · AD = Active Directory", c: ['389 / 636', 'TCP', 'LDAP/S', 'Active Directory queries'],
+            x: 'LDAP looks up and authenticates users and groups in a directory such as Active Directory. Plain LDAP on 389 is unencrypted; LDAPS on 636 adds TLS.' },
+          { f: "SMB = Server Message Block", c: ['445', 'TCP', 'SMB', 'Windows file & printer sharing'],
+            x: 'SMB powers mapped drives and \\\\server\\share paths. It should never be reachable from the internet (WannaCry spread through it), so blocking 445 at the perimeter firewall is a common hardening answer.' },
+          { f: "Syslog = System Logging Protocol · SIEM = Security Information and Event Management", c: ['514 / 6514', 'UDP/TCP', 'Syslog', 'Centralized event logs'],
+            x: 'Devices send their log messages to a central syslog server or SIEM so you can search them in one place. Classic syslog is UDP 514: messages can be lost and are readable in transit. Syslog over TLS uses TCP 6514.' },
+          { f: "RDP = Remote Desktop Protocol · VPN = Virtual Private Network · Jump box = a hardened server you log in to first, then hop to other systems", c: ['3389', 'TCP/UDP', 'RDP', 'Windows Remote Desktop'],
+            x: 'Graphical remote control of a Windows desktop or server. RDP is encrypted, but leaving 3389 open to the internet invites brute-force attacks. Put it behind a VPN or a jump box.' },
+          { f: "VXLAN = Virtual Extensible LAN · LAN = Local Area Network · VNI = VXLAN Network Identifier · L2 / L3 = OSI Layer 2 (switching) / Layer 3 (routing) · VLAN = Virtual LAN", c: ['4789', 'UDP', 'VxLAN', 'L2 overlay over L3 (24-bit VNI)'],
+            x: 'VXLAN wraps Layer 2 Ethernet frames inside UDP packets so one VLAN can stretch across a routed (Layer 3) data center. Its 24-bit VNI allows about 16 million segments, compared with 4,094 usable VLANs. It encapsulates but does not encrypt.' }
+        ],
+        tips: [
+          'The secure version of a protocol usually moves to a new port: HTTP 80 → 443, LDAP 389 → 636, Syslog 514 → 6514, SIP 5060 → 5061. SSH (22) replaces both Telnet and FTP.',
+          'The words "connectionless" or "low overhead" point to UDP: DNS queries, DHCP, TFTP, NTP, SNMP and Syslog.',
+          'Firewall questions: allowing only TCP 53 breaks normal DNS lookups, because they use UDP 53.'
         ]
       },
       {
         title: 'Cable & Fiber Standards (TIA/EIA-568, SMF/MMF, SFP)',
+        intro: 'Copper twisted pair (UTP, Unshielded Twisted Pair) is rated by <b>category</b>. Higher categories cut crosstalk (signal bleeding between wire pairs), so they carry faster speeds. Copper Ethernet tops out at <b>100 m</b> (90 m in the wall plus 10 m of patch cords). Fiber sends light instead of electricity, so electrical interference can\'t affect it and it runs much farther.',
         headers: ['Standard', 'Speed', 'Distance', 'Key Details'],
         rows: [
-          ['Cat 5e (1000BASE-T)', '1 Gbps', '100 m', '4 pairs, RJ45'],
-          ['Cat 6 (10GBASE-T)', '10 Gbps', '55 m (100m @ 1G)', 'Internal spline'],
-          ['Cat 6A (10GBASE-T)', '10 Gbps', '100 m', 'Full 10G distance'],
-          ['Cat 8 (40GBASE-T)', '25/40 Gbps', '30 m', 'Data center Top-of-Rack'],
-          ['MMF OM3/OM4 (SR)', '10 Gbps', '300 m / 400 m', '50µm core, LED/VCSEL, Aqua, LC'],
-          ['SMF OS2 (LR)', '10 Gbps', '10 km', '9µm core, Laser, Yellow, LC'],
-          ['SFP / SFP+ / QSFP28', '1G / 10G / 100G', 'Transceivers', 'APC (Green 8°) vs UPC (Blue flat)']
+          { f: "Cat = Category · 1000BASE-T = 1,000 Mbps, baseband, Twisted pair · RJ45 = Registered Jack 45 (the 8-pin Ethernet plug) · Gbps = gigabits per second", c: ['Cat 5e (1000BASE-T)', '1 Gbps', '100 m', '4 pairs, RJ45'],
+            x: 'The minimum cable for gigabit Ethernet. Gigabit uses all 4 twisted pairs. Fine for desk drops, but it is not rated for 10 Gbps.' },
+          { f: "10GBASE-T = 10 Gbps, baseband, Twisted pair · Crosstalk = signal leaking from one wire pair or cable into another · Spline = plastic divider inside the cable", c: ['Cat 6 (10GBASE-T)', '10 Gbps', '55 m (100m @ 1G)', 'Internal spline'],
+            x: 'Can run 10 Gbps, but only up to about 55 m because of crosstalk from neighboring cables. At 1 Gbps it still reaches the full 100 m. The plastic spline inside keeps the pairs apart to reduce crosstalk.' },
+          { f: "6A = Category 6 Augmented", c: ['Cat 6A (10GBASE-T)', '10 Gbps', '100 m', 'Full 10G distance'],
+            x: '"Augmented" Cat 6. This is the answer whenever a question needs 10 Gbps over a full 100 m copper run. The cable is thicker and often shielded.' },
+          { f: "40GBASE-T = 40 Gbps over twisted pair · Top-of-Rack (ToR) = a switch mounted at the top of each server rack", c: ['Cat 8 (40GBASE-T)', '25/40 Gbps', '30 m', 'Data center Top-of-Rack'],
+            x: 'Very fast but very short. Built for links between a top-of-rack switch and servers in the same or the next rack, not for desk drops.' },
+          { f: "MMF = Multimode Fiber · OM3 / OM4 = Optical Multimode grades 3 and 4 · SR = Short Reach · LED = Light-Emitting Diode · VCSEL = Vertical-Cavity Surface-Emitting Laser · LC = Lucent Connector (small push-pull fiber connector) · µm = micrometer", c: ['MMF OM3/OM4 (SR)', '10 Gbps', '300 m / 400 m', '50µm core, LED/VCSEL, Aqua, LC'],
+            x: 'Multimode fiber has a wider core, so light travels down several paths (modes) at once. The paths arrive at slightly different times, which limits distance to a few hundred meters. Optics are cheaper. Used inside buildings and data centers. An aqua jacket means OM3/OM4.' },
+          { f: "SMF = Singlemode Fiber · OS2 = Optical Singlemode grade 2 · LR = Long Reach · WAN = Wide Area Network", c: ['SMF OS2 (LR)', '10 Gbps', '10 km', '9µm core, Laser, Yellow, LC'],
+            x: 'Singlemode fiber\'s tiny core carries a single path of laser light, so the signal stays clean over kilometers. Used between buildings, across a campus and for WAN links. A yellow jacket means singlemode.' },
+          { f: "SFP = Small Form-factor Pluggable · SFP+ = enhanced SFP (10G) · QSFP28 = Quad SFP, 4 lanes × 25–28 Gbps (100G) · APC = Angled Physical Contact · UPC = Ultra Physical Contact", c: ['SFP / SFP+ / QSFP28', '1G / 10G / 100G', 'Transceivers', 'APC (Green 8°) vs UPC (Blue flat)'],
+            x: 'Hot-swappable modules that plug into a switch port and set the media type: SFP = 1G, SFP+ = 10G, QSFP28 = 100G. Both ends must match on speed, wavelength and fiber type (an SR module on singlemode won\'t work). APC connectors are polished at an angle (green) and UPC flat (blue). Never mate the two.' },
+          { f: "T568A / T568B = the two wiring color orders in the TIA/EIA-568 standard · TIA/EIA = Telecommunications Industry Association / Electronic Industries Alliance · MDIX = Medium Dependent Interface Crossover", c: ['T568A vs T568B', 'Wiring', 'Pin-out', 'Color order on RJ45'],
+            x: 'Two color orders for terminating RJ45. The same standard on both ends makes a straight-through cable (PC to switch). A on one end and B on the other makes a crossover. Modern ports with auto-MDIX detect and fix this, so crossovers are rarely needed.' },
+          { f: "Plenum = air-handling space in a building · CMP = Communications Multipurpose Plenum cable · CMR = Communications Multipurpose Riser cable · PVC = Polyvinyl Chloride", c: ['Plenum (CMP) vs PVC', 'Jacket', 'Fire rating', 'Required in air spaces'],
+            x: 'Plenum cable is required in air-handling spaces, such as above a drop ceiling or under a raised floor, because its jacket gives off less toxic smoke when it burns. PVC (CMR/CM) is cheaper but not allowed there.' }
+        ],
+        tips: [
+          '10 Gbps over 100 m of copper → Cat 6A. Anything longer than 100 m → fiber.',
+          'A few hundred meters inside a building → multimode. Kilometers or between sites → singlemode.',
+          'Next to motors, elevators or fluorescent lights (EMI, electromagnetic interference) → fiber or shielded twisted pair (STP).'
         ]
       },
       {
         title: 'Wi-Fi Standards & Frequencies',
+        intro: 'Wi-Fi standards are the IEEE 802.11 letters; the Wi-Fi Alliance later added simple generation numbers. <b>2.4 GHz</b> travels farther and through walls better but is crowded and slower. <b>5 GHz</b> and <b>6 GHz</b> are faster and have more channels, but shorter range.',
         headers: ['Standard', 'Gen', 'Band', 'Key Specs'],
         rows: [
-          ['802.11n', 'Wi-Fi 4', '2.4 & 5 GHz', '600 Mbps, MIMO'],
-          ['802.11ac', 'Wi-Fi 5', '5 GHz only', '6.9 Gbps, Downlink MU-MIMO'],
-          ['802.11ax', 'Wi-Fi 6 / 6E', '2.4, 5 & 6 GHz', '9.6 Gbps, OFDMA, WPA3-SAE'],
-          ['802.11be', 'Wi-Fi 7', '2.4, 5 & 6 GHz', '46 Gbps, 320 MHz, MLO'],
-          ['2.4 GHz Channels', 'Non-overlap', 'Channels 1, 6, 11', '22 MHz channel width']
+          { f: "802.11 = the IEEE family of Wi-Fi standards · IEEE = Institute of Electrical and Electronics Engineers · MIMO = Multiple Input, Multiple Output · Mbps = megabits per second · MHz / GHz = megahertz / gigahertz", c: ['802.11n', 'Wi-Fi 4', '2.4 & 5 GHz', '600 Mbps, MIMO'],
+            x: 'The first dual-band standard and the first to use MIMO: several antennas send multiple data streams at once. It can bond two channels into one 40 MHz channel for more speed.' },
+          { f: "MU-MIMO = Multi-User MIMO · Downlink = from the AP to the client · AP = Access Point", c: ['802.11ac', 'Wi-Fi 5', '5 GHz only', '6.9 Gbps, Downlink MU-MIMO'],
+            x: '5 GHz only, so older 2.4 GHz-only devices need a separate radio. Multi-user MIMO lets the AP send to several clients at the same time (downlink only). Channels can be up to 160 MHz wide.' },
+          { f: "OFDMA = Orthogonal Frequency-Division Multiple Access · WPA3 = Wi-Fi Protected Access 3 · SAE = Simultaneous Authentication of Equals · 6E = Wi-Fi 6 Extended (adds the 6 GHz band)", c: ['802.11ax', 'Wi-Fi 6 / 6E', '2.4, 5 & 6 GHz', '9.6 Gbps, OFDMA, WPA3-SAE'],
+            x: 'OFDMA splits one channel into small pieces so many clients share a single transmission. This helps most in crowded places like offices, lecture halls and stadiums. Wi-Fi 6E adds the 6 GHz band, and 6 GHz requires WPA3.' },
+          { f: "MLO = Multi-Link Operation", c: ['802.11be', 'Wi-Fi 7', '2.4, 5 & 6 GHz', '46 Gbps, 320 MHz, MLO'],
+            x: 'Multi-Link Operation (MLO) lets one device use several bands at once for more speed and a more reliable connection. Supports 320 MHz channels in 6 GHz.' },
+          { f: "Non-overlapping = channels far enough apart that they don't interfere with each other", c: ['2.4 GHz Channels', 'Non-overlap', 'Channels 1, 6, 11', '22 MHz channel width'],
+            x: 'Channel numbers are only 5 MHz apart, but each channel is about 20–22 MHz wide, so neighboring channels overlap and interfere. In North America only 1, 6 and 11 don\'t overlap. Give APs that are near each other different channels from that set.' },
+          { f: "Channel bonding = combining neighboring channels into one wider channel", c: ['Channel width', '20–320 MHz', 'Bonding', 'Wider = faster, fewer channels'],
+            x: 'Bonding channels together raises throughput but leaves fewer separate channels for neighboring APs. In dense deployments, narrower 20 or 40 MHz channels usually perform better overall.' },
+          { f: "WPA2 / WPA3 = Wi-Fi Protected Access 2 / 3 · PSK = Pre-Shared Key · AES = Advanced Encryption Standard · CCMP = Counter Mode with CBC-MAC Protocol · SAE = Simultaneous Authentication of Equals · 802.1X = port-based network access control · RADIUS = Remote Authentication Dial-In User Service", c: ['WPA2 vs WPA3', 'Security', 'All bands', 'PSK/AES vs SAE'],
+            x: 'WPA2-Personal uses a pre-shared key with AES-CCMP. An attacker who captures the handshake can try to crack the key offline. WPA3-Personal replaces this with SAE, which resists offline guessing. The Enterprise versions log each user in individually with 802.1X and a RADIUS server.' }
+        ],
+        tips: [
+          'Needs the 6 GHz band → Wi-Fi 6E or Wi-Fi 7. Supports 5 GHz only → 802.11ac.',
+          'Strong signal but slow → suspect co-channel interference (APs on the same channel) or adjacent-channel interference (overlapping channels). Fix it with a channel plan.',
+          'Weak signal far from the AP → 2.4 GHz reaches farther, but the real fix is a site survey and better AP placement.'
         ]
       },
       {
         title: 'Subnetting Magic Number Cheat Table',
-        headers: ['CIDR', 'Subnet Mask (4th Octet)', 'Block Size', 'Usable Hosts'],
+        intro: 'The CIDR (Classless Inter-Domain Routing) number, such as /26, is how many bits belong to the network; the rest are host bits. <b>Block size</b> = 256 minus the mask\'s interesting octet (the last one that isn\'t 255), and subnets start at multiples of it. <b>Usable hosts</b> = 2<sup>host bits</sup> − 2, because the first address is the network ID and the last is the broadcast.',
+        headers: ['CIDR', 'Subnet Mask', 'Block Size', 'Usable Hosts'],
         rows: [
-          ['/24', '255.255.255.0', '256', '254'],
-          ['/25', '255.255.255.128', '128', '126'],
-          ['/26', '255.255.255.192', '64', '62'],
-          ['/27', '255.255.255.224', '32', '30'],
-          ['/28', '255.255.255.240', '16', '14'],
-          ['/29', '255.255.255.248', '8', '6'],
-          ['/30', '255.255.255.252', '4', '2 (P2P Links)']
+          { f: "Octet = one of the four 8-bit numbers in an IPv4 address", c: ['/23', '255.255.254.0', '2 (3rd octet)', '510'],
+            x: 'The mask now ends in the 3rd octet, so a /23 covers two /24s. Example: 10.1.4.0/23 runs from 10.1.4.0 to 10.1.5.255. Hosts are 10.1.4.1–10.1.5.254, which means 10.1.4.255 is a valid host here (a common trick question).' },
+          { f: "LAN = Local Area Network · Broadcast = the address that reaches every host on the subnet", c: ['/24', '255.255.255.0', '256', '254'],
+            x: '8 host bits → 2⁸ = 256 addresses, minus 2 = 254 hosts. The classic single-office LAN. Example: 192.168.1.0/24 has hosts .1–.254 and broadcast .255.' },
+          { c: ['/25', '255.255.255.128', '128', '126'],
+            x: 'Splits a /24 in half; subnets start at .0 and .128. Example: 10.0.0.128/25 has hosts .129–.254 and broadcast .255.' },
+          { c: ['/26', '255.255.255.192', '64', '62'],
+            x: 'Four subnets per /24, starting at .0, .64, .128 and .192. Example: 10.0.0.64/26 has hosts .65–.126 and broadcast .127.' },
+          { c: ['/27', '255.255.255.224', '32', '30'],
+            x: 'Eight subnets, one every 32 addresses (.0, .32, .64, .96 …). Example: 10.0.0.96/27 has hosts .97–.126 and broadcast .127.' },
+          { c: ['/28', '255.255.255.240', '16', '14'],
+            x: 'Sixteen subnets of 16 addresses. Example: 10.0.0.48/28 has hosts .49–.62 and broadcast .63. A good size for a small server or management segment.' },
+          { f: "ISP = Internet Service Provider", c: ['/29', '255.255.255.248', '8', '6'],
+            x: 'Blocks of 8 with 6 usable hosts; ISPs often hand out small public ranges this size. Example: 10.0.0.8/29 has hosts .9–.14 and broadcast .15.' },
+          { f: "P2P = Point-to-Point (a link with exactly two ends)", c: ['/30', '255.255.255.252', '4', '2 (P2P Links)'],
+            x: 'Exactly 2 usable hosts, one for each end of a router-to-router link. Example: 10.0.0.4/30 has hosts .5 and .6 and broadcast .7. A /31 can also be used on point-to-point links because they need no broadcast address.' }
+        ],
+        tips: [
+          'Size for hosts: pick the smallest block whose usable count fits. 50 hosts → /26 (62), because a /27 only gives 30.',
+          'To find a host\'s subnet, divide the last octet by the block size and round down. 10.1.1.77/27: 77 ÷ 32 = 2, so the subnet is .64 (2 × 32) and the broadcast is .95.',
+          '169.254.x.x = APIPA (Automatic Private IP Addressing: DHCP failed). 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16 = private (RFC 1918, a Request for Comments standard). 127.0.0.1 = loopback (the device itself).'
         ]
       },
       {
-        title: 'Syslog Severity Levels (0–7) & CLI Commands',
+        title: 'Syslog Severity Levels & Troubleshooting Commands',
+        intro: 'Syslog (System Logging Protocol) severity runs backwards: the <b>lower the number, the more severe</b> the event. Setting a logging level captures that level and everything more severe, so "logging level 4" sends 0 through 4. Mnemonic: <i>Every Awesome Cisco Engineer Will Need Ice-cream Daily</i>.',
         headers: ['Code / Command', 'Name / Syntax', 'Meaning / Use Case'],
         rows: [
-          ['0 / 1 / 2 / 3', 'Emerg / Alert / Crit / Error', '0 = System unusable (highest severity)'],
-          ['4 / 5 / 6 / 7', 'Warn / Notice / Info / Debug', '7 = Debug verbose output (lowest severity)'],
-          ['ping & tracert', 'ICMP & TTL hops', 'Isolate which Layer 3 router hop drops traffic'],
-          ['nslookup & dig', 'DNS queries', 'Test A, AAAA, MX, PTR, TXT DNS resolution'],
-          ['ss -tulnp / netstat -ano', 'Socket stats', 'View listening ports & owning PIDs'],
-          ['arp -a & tcpdump', 'L2 cache & Packet capture', 'Check MAC bindings & inspect raw frames']
+          { f: "Emerg = Emergency · Crit = Critical", c: ['0 / 1 / 2 / 3', 'Emerg / Alert / Crit / Error', '0 = System unusable (highest severity)'],
+            x: '0 Emergency: the system is unusable. 1 Alert: act immediately. 2 Critical: a serious failure, such as hardware. 3 Error: an operation failed, such as an interface error.' },
+          { f: "Warn = Warning · Info = Informational · Debug = Debugging", c: ['4 / 5 / 6 / 7', 'Warn / Notice / Info / Debug', '7 = Debug verbose output (lowest severity)'],
+            x: '4 Warning: something may go wrong soon. 5 Notice: normal but worth noting, such as an interface going up or down. 6 Informational: routine events. 7 Debugging: extremely detailed output that can overload a busy device\'s CPU, so use it briefly in production.' },
+          { f: "ipconfig = IP Configuration (Windows) · ip addr = the Linux equivalent · IP = Internet Protocol · DHCP = Dynamic Host Configuration Protocol · DNS = Domain Name System", c: ['ipconfig / ip addr', 'Host IP config', 'Check IP, mask, gateway, DNS'],
+            x: 'The first command on a broken PC. 169.254.x.x means DHCP failed. A wrong mask or gateway explains "can reach some things but not others". On Windows, /release and /renew request a new lease and /flushdns clears cached DNS answers.' },
+          { f: "ping = Packet Internet Groper · ICMP = Internet Control Message Protocol · TTL = Time To Live (hops left before a packet is discarded) · tracert = trace route", c: ['ping & tracert', 'ICMP & TTL hops', 'Isolate which Layer 3 router hop drops traffic'],
+            x: 'ping checks whether a host answers (ICMP echo) and shows round-trip time. tracert (Windows) or traceroute (Linux) lists each router hop by sending packets with increasing TTL. The last hop that answers shows where traffic stops. Some firewalls block ICMP, so a failed ping isn\'t always proof the host is down.' },
+          { f: "nslookup = name server lookup · dig = Domain Information Groper · A = Address · AAAA = IPv6 address (\"quad-A\") · MX = Mail Exchanger · PTR = Pointer · CNAME = Canonical Name · TXT = Text · SPF = Sender Policy Framework", c: ['nslookup & dig', 'DNS queries', 'Test A, AAAA, MX, PTR, TXT DNS resolution'],
+            x: 'If ping by IP works but ping by name fails, the problem is DNS. nslookup (Windows) and dig (Linux) ask a DNS server directly what it returns. Record types: A = IPv4, AAAA = IPv6, MX = mail server, PTR = reverse lookup (IP to name), CNAME = alias, TXT = text (SPF, verification).' },
+          { f: "Next hop = the next router a packet is handed to · 0.0.0.0/0 = default route (\"everything else\")", c: ['route print / show ip route', 'Routing table', 'Where traffic is sent'],
+            x: 'Lists the networks a device knows and the next hop for each. If a destination isn\'t listed and there\'s no default route (0.0.0.0/0), the traffic is dropped. The most specific match (longest prefix) wins.' },
+          { f: "ss = socket statistics (Linux) · netstat = network statistics · -tulnp = TCP, UDP, listening, numeric, process · -ano = all, numeric, owning process · PID = Process ID", c: ['ss -tulnp / netstat -ano', 'Socket stats', 'View listening ports & owning PIDs'],
+            x: 'Shows which ports a machine is listening on and which connections are open, plus the process that owns each. Use it to confirm a service is actually running on the port you expect, such as a web server listening on 443.' },
+          { f: "IOS = Internetwork Operating System (Cisco) · int = interface · CRC = Cyclic Redundancy Check (catches corrupted frames) · err-disabled = error-disabled", c: ['show ip int brief / show interfaces', 'Cisco IOS', 'Port status & error counters'],
+            x: 'Shows each interface as up/up, administratively down (shut down on purpose), down/down (no link) or err-disabled (shut down by a violation such as port security). Rising CRC errors point to a bad cable or a duplex mismatch.' },
+          { f: "VLAN = Virtual Local Area Network · MAC = Media Access Control (a device's hardware address)", c: ['show vlan / show mac address-table', 'Cisco IOS', 'VLAN membership & MAC learning'],
+            x: 'Confirms which VLAN each port is in and which MAC addresses the switch has learned on which port. These are the go-to commands when one user can\'t reach the rest of their VLAN.' },
+          { f: "ARP = Address Resolution Protocol (finds the MAC address for an IP) · L2 = Layer 2 · tcpdump = command-line packet capture tool", c: ['arp -a & tcpdump', 'L2 cache & Packet capture', 'Check MAC bindings & inspect raw frames'],
+            x: 'arp -a lists the IP-to-MAC mappings a host has learned. The same MAC showing up for several IPs (often the gateway) can mean ARP spoofing. tcpdump (Linux) and Wireshark capture packets so you can see exactly what is on the wire.' }
+        ],
+        tips: [
+          'Lower number = higher severity. "Log warnings and above" = level 4, which captures 0–4.',
+          'Work bottom-up: link lights and interface status → IP config → ping the gateway → ping a remote IP → ping by name (DNS).',
+          'Works by IP but not by name → DNS. Works on the local subnet but not remote ones → gateway or routing. Nothing works → physical link or IP config.'
         ]
       }
     ];
@@ -3901,7 +4100,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       plan: '90-Day Plan',
       study: 'Study Lessons',
       practice: 'Practice Exams',
-      lab: 'Subnetting Lab',
+      lab: 'Exercises',
       review: 'Active Review'
     };
     const TAB_ORDER = ['plan', 'study', 'practice', 'lab', 'review'];
@@ -3951,6 +4150,8 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         // iOS pattern: tapping the active tab pops to root / scrolls to top
         if (tabName === 'study' && isReaderOpen()) {
           closeLessonReader();
+        } else if (tabName === 'lab' && state.labSubtab !== 'home' && !sim) {
+          if (activePbq) closePbq(); else switchLabSubtab('home');
         } else {
           window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
         }
@@ -3963,7 +4164,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       if (!TAB_HEADERS[tabName]) tabName = 'plan';
       const prev = currentViewTab;
       if (prev && prev !== tabName) scrollMemory[prev] = window.scrollY;
-      if (prev === 'review' && tabName !== 'review' && typeof pd !== 'undefined' && pd) stopPortDrill(true);
+      if (prev === 'lab' && tabName !== 'lab' && typeof pd !== 'undefined' && pd) stopPortDrill(true);
 
       stopLessonAudio();
       state.activeTab = tabName;
@@ -4145,10 +4346,10 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
           <button class="chip" onclick="switchTab('lab'); switchLabSubtab('drill')">
             <svg viewBox="0 0 24 24"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>Subnet drill
           </button>
-          <button class="chip" onclick="switchTab('practice'); switchPracticeSubtab('pbq')">
-            <svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>PBQ simulator
+          <button class="chip" onclick="switchTab('lab'); switchLabSubtab('home')">
+            <svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>PBQs
           </button>
-          <button class="chip" onclick="switchTab('review'); switchReviewSubtab('ports')">
+          <button class="chip" onclick="switchTab('lab'); switchLabSubtab('ports')">
             <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>60s port drill
           </button>
           <button class="chip" onclick="quickMissedDrill()">
@@ -5055,13 +5256,116 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
        ========================================================================== */
     let currentSubnet = null;
 
+    // Exercise tab views. 'home' is the categorized hub.
+    const EX_VIEWS = { pbq: 'ex-pbq-view', drill: 'lab-drill-view', calc: 'lab-calc-view', ports: 'ex-ports-view' };
+
     function switchLabSubtab(sub) {
+      if (sub === 'pbq' && !activePbq) sub = 'home';
+      if (sub !== 'home' && !EX_VIEWS[sub]) sub = 'home';
+      const prev = state.labSubtab;
+      if (prev === 'ports' && sub !== 'ports' && typeof pd !== 'undefined' && pd) stopPortDrill(true);
+      if (prev === 'pbq' && sub !== 'pbq' && activePbq && !sim) {
+        activePbq = null;
+        document.getElementById('pbq-stage').classList.add('hidden');
+      }
       state.labSubtab = sub;
-      document.getElementById('seg-lab-drill').classList.toggle('active', sub === 'drill');
-      document.getElementById('seg-lab-calc').classList.toggle('active', sub === 'calc');
-      document.getElementById('lab-drill-view').classList.toggle('hidden', sub !== 'drill');
-      document.getElementById('lab-calc-view').classList.toggle('hidden', sub !== 'calc');
+      document.getElementById('ex-home').classList.toggle('hidden', sub !== 'home');
+      Object.entries(EX_VIEWS).forEach(([k, id]) => document.getElementById(id).classList.toggle('hidden', k !== sub));
+      if (sub === 'home') renderExerciseHub();
+      if (sub === 'ports' && typeof pd !== 'undefined' && !pd) renderPortDrillHome();
+      if (prev !== sub && state.activeTab === 'lab') {
+        const v = document.getElementById(sub === 'home' ? 'ex-home' : EX_VIEWS[sub]);
+        replayAnimation(v, 'view-enter');
+        window.scrollTo(0, 0);
+      }
       saveState();
+    }
+
+    const EX_GROUPS = [
+      { title: 'Build & configure', ids: ['vlan', 'cable', 'subnet', 'wifi'] },
+      { title: 'Secure', ids: ['acl'] },
+      { title: 'Troubleshoot', ids: ['cli', 'method'] }
+    ];
+
+    function pbqPassed(id) {
+      if (id === 'cli') return CLI_SCENARIOS.every(sc => (state.cliSolved || {})[sc.id]);
+      return ((state.pbqBest || {})[id] || 0) >= 80;
+    }
+
+    function exRow({ icon, title, sub, blurb, pill, tone, onclick }) {
+      return `
+        <button class="ex-row" onclick="${onclick}">
+          <span class="pbq-ico">${icon}</span>
+          <span class="ex-row-main">
+            <span class="ex-row-t">${title}</span>
+            <span class="ex-row-s">${sub}</span>
+            ${blurb ? `<span class="ex-row-b">${blurb}</span>` : ''}
+          </span>
+          <span class="ex-pill ${tone || ''}">${pill}</span>
+          <span class="ex-chev">&rsaquo;</span>
+        </button>`;
+    }
+
+    function pbqRow(p) {
+      let pill = 'New', tone = '';
+      if (p.id === 'cli') {
+        const n = CLI_SCENARIOS.filter(sc => (state.cliSolved || {})[sc.id]).length;
+        if (n) { pill = `${n}/${CLI_SCENARIOS.length}`; tone = n === CLI_SCENARIOS.length ? 'good' : 'mid'; }
+      } else {
+        const b = (state.pbqBest || {})[p.id];
+        if (b !== undefined) { pill = b >= 80 ? `✓ ${b}%` : `${b}%`; tone = b >= 80 ? 'good' : 'mid'; }
+      }
+      return exRow({ icon: p.icon, title: p.title, sub: `${p.domain} · ${p.mins}`, blurb: p.blurb, pill, tone, onclick: `openPbq('${p.id}')` });
+    }
+
+    function renderExerciseHub() {
+      const passed = PBQ_LIST.filter(p => pbqPassed(p.id)).length;
+      const solved = state.subnetSolved || 0;
+      const pdBest = (state.portDrill && state.portDrill.best) || {};
+      const portBest = Math.max(pdBest.name || 0, pdBest.port || 0);
+      const byId = id => PBQ_LIST.find(p => p.id === id);
+      const ICO = {
+        subnet: '<svg viewBox="0 0 24 24"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>',
+        ports: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>',
+        calc: '<svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8.01" y2="11"/><line x1="12" y1="11" x2="12.01" y2="11"/><line x1="16" y1="11" x2="16.01" y2="11"/><line x1="8" y1="15" x2="8.01" y2="15"/><line x1="12" y1="15" x2="12.01" y2="15"/><line x1="16" y1="15" x2="16.01" y2="15"/><line x1="8" y1="18" x2="16" y2="18"/></svg>'
+      };
+      document.getElementById('ex-home').innerHTML = `
+        <div class="card ex-intro">
+          <div class="pbq-kicker" style="color:var(--accent-blue);">LEARN BY DOING</div>
+          <p class="text-secondary" style="font-size:13px;margin:6px 0 12px;">
+            PBQs copy the hands-on questions at the start of the exam. Each one is worth more than a multiple-choice question and gives partial credit, so aim for 80%+.
+            Speed drills build the facts you need to recall instantly.
+          </p>
+          <div class="ex-stats">
+            <div><span class="ex-stat-v">${passed}<small>/${PBQ_LIST.length}</small></span><span class="ex-stat-k">PBQs passed</span></div>
+            <div><span class="ex-stat-v">${solved}</span><span class="ex-stat-k">Subnets solved</span></div>
+            <div><span class="ex-stat-v">${portBest}</span><span class="ex-stat-k">Port drill best</span></div>
+          </div>
+        </div>
+
+        <div class="section-label">Performance-based questions</div>
+        ${EX_GROUPS.map(g => `
+          <div class="ex-group-h">${g.title}</div>
+          <div class="ex-list">${g.ids.map(id => byId(id)).filter(Boolean).map(pbqRow).join('')}</div>
+        `).join('')}
+
+        <div class="section-label">Speed drills</div>
+        <div class="ex-list">
+          ${exRow({ icon: ICO.subnet, title: 'Subnet Drill', sub: '1.0 Concepts · 1–2 min per problem',
+            blurb: 'Get a random IP and prefix, then work out the mask, network ID, host range, broadcast and host count.',
+            pill: solved ? `${solved} solved` : 'New', tone: solved >= 10 ? 'good' : solved ? 'mid' : '', onclick: "switchLabSubtab('drill')" })}
+          ${exRow({ icon: ICO.ports, title: '60-Second Port Drill', sub: 'Ports & protocols · 60 sec rounds',
+            blurb: 'Name the port or the protocol against the clock. Missed ports come back for spaced review.',
+            pill: portBest ? `Best ${portBest}` : 'New', tone: portBest >= 15 ? 'good' : portBest ? 'mid' : '', onclick: "switchLabSubtab('ports')" })}
+        </div>
+
+        <div class="section-label">Tools</div>
+        <div class="ex-list">
+          ${exRow({ icon: ICO.calc, title: 'CIDR Calculator', sub: 'Check any IPv4 address and prefix',
+            blurb: 'See the binary mask, usable range, broadcast and whether an address is private. Use it to check your drill answers.',
+            pill: 'Tool', tone: 'tool', onclick: "switchLabSubtab('calc')" })}
+        </div>
+      `;
     }
 
     function intToIp(int) {
@@ -5130,7 +5434,15 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
 
       const fb = document.getElementById('lab-drill-feedback');
       if (ok) {
-        fb.innerHTML = `<strong class="text-green">All 6 values verified accurate.</strong>`;
+        if (!currentSubnet.counted) {
+          currentSubnet.counted = true;
+          state.subnetSolved = (state.subnetSolved || 0) + 1;
+          logActivity(1);
+          saveState();
+        }
+        fb.innerHTML = `<strong class="text-green">All 6 values verified accurate.</strong>
+          <span class="text-secondary"> ${state.subnetSolved} solved so far.</span>
+          <button class="btn btn-sm btn-blue" style="margin-left:6px;" onclick="generateSubnetProblem()">Next problem</button>`;
         fb.classList.remove('hidden');
       } else {
         showSubnetBreakdown(true);
@@ -5224,12 +5536,10 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
     let fcSuppressClick = false;
 
     function switchReviewSubtab(sub) {
+      if (sub !== 'fc' && sub !== 'cram') sub = 'fc';   // the port drill moved to Exercise
       state.reviewSubtab = sub;
       document.getElementById('seg-rev-fc').classList.toggle('active', sub === 'fc');
       document.getElementById('seg-rev-cram').classList.toggle('active', sub === 'cram');
-      document.getElementById('seg-rev-ports').classList.toggle('active', sub === 'ports');
-      document.getElementById('review-ports-view').classList.toggle('hidden', sub !== 'ports');
-      if (sub === 'ports') { if (!pd) renderPortDrillHome(); } else if (pd) stopPortDrill(true);
       document.getElementById('review-fc-view').classList.toggle('hidden', sub !== 'fc');
       document.getElementById('review-cram-view').classList.toggle('hidden', sub !== 'cram');
       saveState();
@@ -5348,24 +5658,49 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       }, { passive: true });
     }
 
+    function toggleCramDetail() {
+      state.cramDetail = state.cramDetail === false;
+      saveState();
+      renderCramSheets();
+    }
+
+    // "FTP = File Transfer Protocol · SFTP = …" → bolded term, plain meaning.
+    function cramTerms(f) {
+      return f.split(' · ').map(p => {
+        const i = p.indexOf(' = ');
+        return i < 0 ? escapeHtml(p) : `<span class="cram-term"><b>${escapeHtml(p.slice(0, i))}</b> = ${escapeHtml(p.slice(i + 3))}</span>`;
+      }).join('');
+    }
+
     function renderCramSheets() {
       const query = (document.getElementById('cram-filter-input').value || '').trim().toLowerCase();
       const container = document.getElementById('cram-sheets-container');
+      const detail = state.cramDetail !== false;
+      const btn = document.getElementById('cram-detail-btn');
+      if (btn) btn.textContent = detail ? 'Hide explanations' : 'Show explanations';
+      const cols = s => s.headers.length;
 
       const html = CRAM_SHEETS.map(sheet => {
-        const rows = sheet.rows.filter(r => !query || r.some(c => c.toLowerCase().includes(query)));
+        const rows = sheet.rows.filter(r => !query || r.c.some(c => c.toLowerCase().includes(query)) || r.x.toLowerCase().includes(query) || (r.f || '').toLowerCase().includes(query));
         if (rows.length === 0) return '';
         return `
           <div class="card">
-            <div class="card-title" style="margin-bottom:10px;">${sheet.title}</div>
-            <div class="table-wrap" style="margin:0;">
-              <table class="clean-table">
+            <div class="card-title" style="margin-bottom:8px;">${sheet.title}</div>
+            ${detail && !query && sheet.intro ? `<p class="cram-intro">${sheet.intro}</p>` : ''}
+            <div class="table-wrap cram-wrap" style="margin:0;">
+              <table class="clean-table cram-table">
                 <thead><tr>${sheet.headers.map(h => `<th>${h}</th>`).join('')}</tr></thead>
                 <tbody>
-                  ${rows.map(r => `<tr>${r.map((cell, i) => `<td class="${i === 0 ? 'mono text-blue' : ''}">${cell}</td>`).join('')}</tr>`).join('')}
+                  ${rows.map(r => `<tr class="${detail ? 'has-x' : ''}">${r.c.map((cell, i) => `<td class="${i === 0 ? 'mono text-blue' : ''}">${i === 0 && cell.length <= 12 ? cell.replace(/ \/ /g, '/') : cell}</td>`).join('')}</tr>
+                  ${detail ? `<tr class="cram-x"><td colspan="${cols(sheet)}"><div class="cram-x-in">${r.f ? `<div class="cram-terms">${cramTerms(r.f)}</div>` : ''}${r.x}</div></td></tr>` : ''}`).join('')}
                 </tbody>
               </table>
             </div>
+            ${detail && !query && sheet.tips ? `
+              <div class="cram-tips">
+                <div class="cram-tips-h">Exam traps</div>
+                <ul>${sheet.tips.map(t => `<li>${t}</li>`).join('')}</ul>
+              </div>` : ''}
           </div>
         `;
       }).join('');
@@ -5376,14 +5711,20 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
     /* ==========================================================================
        12. PBQ SIMULATOR — PERFORMANCE-BASED QUESTIONS
        ========================================================================== */
+    // Practice shows exams only. 'pbq' is used just while a full simulation runs its PBQs.
     function switchPracticeSubtab(sub) {
+      if (sub !== 'pbq' || !sim) sub = 'exams';
       state.practiceSubtab = sub;
-      document.getElementById('seg-prac-exams').classList.toggle('active', sub === 'exams');
-      document.getElementById('seg-prac-pbq').classList.toggle('active', sub === 'pbq');
       document.getElementById('practice-exams-view').classList.toggle('hidden', sub !== 'exams');
       document.getElementById('practice-pbq-view').classList.toggle('hidden', sub !== 'pbq');
-      if (sub === 'pbq' && !activePbq) renderPbqLauncher();
       saveState();
+    }
+
+    // The single PBQ stage moves between Exercise (normal use) and Practice (full simulation).
+    function placePbqStage(hostId) {
+      const stage = document.getElementById('pbq-stage');
+      const host = document.getElementById(hostId);
+      if (stage.parentElement !== host) host.appendChild(stage);
     }
 
     const PBQ_IMPL = {};
@@ -5398,41 +5739,21 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       return b === undefined ? 'Not attempted' : `Best: ${b}%`;
     }
 
-    function renderPbqLauncher() {
-      document.getElementById('pbq-launcher').innerHTML = `
-        <div class="card">
-          <div class="pbq-kicker">PERFORMANCE-BASED QUESTIONS</div>
-          <div class="card-title" style="margin-top:4px;">Hands-on simulations, scored like the exam</div>
-          <p class="text-secondary" style="font-size:13px;margin-top:4px;">
-            N10-009 usually opens with 2–5 PBQs, and each one is worth more than a multiple-choice question.
-            Read the brief, configure, then submit. Partial credit is awarded, so a few mistakes still score points. Aim for 80%+.
-          </p>
-        </div>
-        <div class="pbq-grid">
-          ${PBQ_LIST.map(p => `
-            <button class="card pbq-card" onclick="openPbq('${p.id}')">
-              <div style="display:flex;gap:12px;align-items:center;">
-                <span class="pbq-ico">${p.icon}</span>
-                <div style="min-width:0;">
-                  <div class="card-title" style="font-size:15px;">${p.title}</div>
-                  <div class="pbq-dom">${p.domain} · ${p.mins}</div>
-                </div>
-              </div>
-              <div class="pbq-blurb">${p.blurb}</div>
-              <div class="pbq-meta"><span>${pbqBestLabel(p.id)}</span><span class="text-blue">Start ›</span></div>
-            </button>
-          `).join('')}
-        </div>
-      `;
-    }
-
     function openPbq(id) {
       const meta = PBQ_LIST.find(p => p.id === id);
       if (!meta) return;
-      if (state.activeTab !== 'practice') switchTab('practice');
       activePbq = id;
-      if (state.practiceSubtab !== 'pbq') switchPracticeSubtab('pbq');
-      document.getElementById('pbq-launcher').classList.add('hidden');
+      if (sim) {
+        placePbqStage('practice-pbq-view');
+        if (state.activeTab !== 'practice') switchTab('practice');
+        switchPracticeSubtab('pbq');
+      } else {
+        placePbqStage('ex-pbq-view');
+        if (state.activeTab !== 'lab') switchTab('lab');
+        state.labSubtab = 'pbq';
+        document.getElementById('ex-home').classList.add('hidden');
+        Object.entries(EX_VIEWS).forEach(([k, vid]) => document.getElementById(vid).classList.toggle('hidden', k !== 'pbq'));
+      }
       const stage = document.getElementById('pbq-stage');
       stage.classList.remove('hidden');
       replayAnimation(stage, 'view-enter');
@@ -5448,10 +5769,8 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
     function closePbq() {
       activePbq = null;
       document.getElementById('pbq-stage').classList.add('hidden');
-      const launcher = document.getElementById('pbq-launcher');
-      launcher.classList.remove('hidden');
-      renderPbqLauncher();
-      replayAnimation(launcher, 'view-enter');
+      if (state.activeTab === 'practice') switchPracticeSubtab('exams');
+      else switchLabSubtab('home');
       window.scrollTo(0, 0);
     }
 
@@ -6881,8 +7200,8 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       setFcFilter('DUE');
     }
     function startDuePorts() {
-      switchTab('review');
-      switchReviewSubtab('ports');
+      switchTab('lab');
+      switchLabSubtab('ports');
       startPortDrill('due');
     }
 
@@ -7081,7 +7400,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
     function updateFocusMode() {
       const examOn = !!activeExam && state.activeTab === 'practice';
       const simOn = !!sim && state.activeTab === 'practice';
-      const pdOn = typeof pd !== 'undefined' && !!pd && state.activeTab === 'review';
+      const pdOn = typeof pd !== 'undefined' && !!pd && state.activeTab === 'lab';
       const on = state.focusMode !== false && !focusPeek && (examOn || simOn || pdOn);
       document.documentElement.classList.toggle('focus-mode', on);
       const btn = document.getElementById('focus-exit');
@@ -7160,7 +7479,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       filterFlashcards();
       portDrillState();
       if (!pd) renderPortDrillHome();
-      if (!activePbq) renderPbqLauncher();
+      if (!activePbq && state.labSubtab === 'home') renderExerciseHub();
       updateReadinessMetrics();
     }
 
@@ -7712,7 +8031,6 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       renderSimBar();
       activePbq = null;
       document.getElementById('pbq-stage').classList.add('hidden');
-      document.getElementById('pbq-launcher').classList.remove('hidden');
       document.getElementById('pbq-submit-btn').textContent = 'Submit answer';
       showToast('PBQs saved. On to the 85 multiple-choice questions.');
       startExam('sim', 'SIM', 85);
@@ -7983,7 +8301,6 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       renderExamHistory();
       generateSubnetProblem();
       runCidrCalculator();
-      switchLabSubtab(state.labSubtab || 'drill');
       filterFlashcards();
       renderCramSheets();
       portDrillState();
@@ -7991,6 +8308,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       syncLessonTasks(null);   // check off plan tasks for lessons already completed
       switchPracticeSubtab(state.practiceSubtab || 'exams');
       switchReviewSubtab(state.reviewSubtab || 'fc');
+      switchLabSubtab(state.labSubtab || 'home');
       initFlashcardSwipe();
 
       suppressHistory = true;
