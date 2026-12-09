@@ -2039,6 +2039,78 @@
     html.touring { overflow: hidden; }
     @media (prefers-reduced-motion: reduce) { .tour-hole, .tour-card { transition: none; } }
 
+    /* switch anatomy sheet */
+    .sw-sheet { max-width: 780px; }
+    .sw-head { text-align: left; margin: 2px 2px 14px; }
+    .sw-k { font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-blue); font-weight: 600; }
+    .sw-title { font-size: 21px; font-weight: 700; letter-spacing: -.02em; margin-top: 3px; color: var(--text-primary); }
+    .sw-sub { font-size: 13.5px; color: var(--text-secondary); margin-top: 5px; line-height: 1.45; }
+    .sw-fig { overflow-x: auto; overflow-y: hidden; margin: 0 -6px; padding: 0 6px; -webkit-overflow-scrolling: touch; scrollbar-width: thin; transition: opacity .16s, transform .16s; }
+    .sw-fig.flip { opacity: 0; transform: scale(.98); }
+    .sw-svg { display: block; width: 100%; min-width: 640px; height: auto; }
+    .sw-hint { display: none; font-size: 11.5px; color: var(--text-tertiary, var(--text-secondary)); text-align: center; margin-top: 4px; }
+    @media (max-width: 660px) { .sw-hint { display: block; } }
+    .sw-chassis { fill: #2a2d33; stroke: #15171b; stroke-width: 1.5; }
+    .sw-chassis-top { fill: #3a3e46; }
+    html:not(.dark) .sw-chassis { fill: #353a42; }
+    .sw-tiny { font-family: var(--font-mono); font-size: 7.5px; fill: #aab1bd; letter-spacing: .04em; }
+    .sw-jack { fill: #0d0e11; stroke: #5b616c; stroke-width: .9; }
+    .sw-jack.con { stroke: #5aa3ff; }
+    .sw-pins { fill: #b89a4a; opacity: .75; }
+    .sw-led { fill: #4a4f58; }
+    .sw-led.g { fill: #34d058; filter: drop-shadow(0 0 2px #34d058); }
+    .sw-led.a { fill: #ffa31a; filter: drop-shadow(0 0 2px #ffa31a); }
+    .sw-led.b { fill: #3d8bff; filter: drop-shadow(0 0 3px #3d8bff); }
+    .sw-btn { fill: #4c525c; stroke: #1b1d21; }
+    .sw-module { fill: #23262b; stroke: #50565f; stroke-width: 1; }
+    .sw-cage { fill: #0d0e11; stroke: #8d939d; stroke-width: 1; }
+    .sw-optic { fill: #c7ccd4; stroke: #6d737c; stroke-width: .8; }
+    .sw-screw { fill: #6b717b; stroke: #2a2d33; }
+    .sw-lug { fill: #b08a3e; stroke: #5d4719; }
+    .sw-stack { fill: #101216; stroke: #7b8592; stroke-width: 1; }
+    .sw-spwr { fill: #101216; stroke: #c9a227; stroke-width: 1; }
+    .sw-grill { fill: #121417; stroke: #5b616c; stroke-width: 1; }
+    .sw-blade { fill: none; stroke: #6c737d; stroke-width: 2.4; stroke-linecap: round; }
+    .sw-hub { fill: #3d424a; }
+    .sw-vent { fill: #121417; }
+    .sw-handle { fill: none; stroke: #8d939d; stroke-width: 2; }
+    .sw-hl { fill: transparent; stroke: transparent; stroke-width: 2.5; pointer-events: none; transition: stroke .2s, fill .2s; }
+    .sw-hl.on { stroke: var(--accent-blue); fill: rgba(10, 132, 255, .14); animation: swGlow 1.6s ease-in-out infinite; }
+    @keyframes swGlow { 50% { stroke-opacity: .45; } }
+    .sw-pin { cursor: pointer; outline: none; }
+    .sw-leader { stroke: var(--text-secondary); stroke-width: 1.2; stroke-dasharray: 3 3; opacity: .7; }
+    .sw-dot { fill: var(--bg-card); stroke: var(--accent-blue); stroke-width: 2; transition: fill .2s; }
+    .sw-num { font-family: var(--font-sans); font-size: 13px; font-weight: 700; fill: var(--accent-blue); pointer-events: none; }
+    .sw-pin:hover .sw-dot, .sw-pin:focus-visible .sw-dot { stroke-width: 3; }
+    .sw-pin.on .sw-dot { fill: var(--accent-blue); }
+    .sw-pin.on .sw-num { fill: #fff; }
+    .sw-pin.on .sw-leader { stroke: var(--accent-blue); opacity: 1; stroke-dasharray: none; }
+    .sw-list { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+    .sw-item { display: flex; gap: 12px; align-items: flex-start; text-align: left; width: 100%; padding: 11px 13px; border-radius: 14px; border: 1px solid var(--border-subtle); background: var(--bg-elevated, var(--bg-card)); color: var(--text-primary); font-family: var(--font-sans); cursor: pointer; transition: border-color .2s, background .2s; }
+    .sw-item.on { border-color: var(--accent-blue); background: var(--accent-blue-dim); }
+    .sw-badge { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--accent-blue); border: 1.8px solid var(--accent-blue); }
+    .sw-item.on .sw-badge { background: var(--accent-blue); color: #fff; }
+    .sw-it { display: flex; flex-direction: column; min-width: 0; }
+    .sw-it > b { font-size: 14.5px; font-weight: 600; }
+    .sw-spec { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-secondary); margin-top: 2px; }
+    .sw-more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s var(--ease-out); overflow: hidden; }
+    .sw-in { min-height: 0; overflow: hidden; }
+    .sw-item.on .sw-more { grid-template-rows: 1fr; }
+    .sw-in > span { display: block; }
+    .sw-stick { position: sticky; top: -20px; z-index: 3; margin: 0 -20px; padding: 10px 20px 8px; background: var(--bg-card); border-bottom: 1px solid transparent; }
+    .sw-stick .segmented-control { margin-bottom: 8px; }
+    html:not(.no-glass) .sw-stick { background: var(--glass-tint-strong); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%); }
+    @media (max-width: 600px) { html:not(.no-glass) .sw-stick { background: var(--bg-card); } }
+    .sw-d { font-size: 13.5px; line-height: 1.5; color: var(--text-primary); padding-top: 8px; }
+    .sw-tip { font-size: 12.5px; line-height: 1.45; color: var(--text-secondary); margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: var(--seg-track); }
+    .sw-tip b { color: var(--accent-amber); margin-right: 4px; }
+    .sw-item:not(.on) .sw-d, .sw-item:not(.on) .sw-tip { visibility: hidden; }
+    .sw-foot { font-size: 11px; color: var(--text-secondary); margin: 14px 2px 12px; line-height: 1.4; opacity: .8; }
+    .sw-done { width: 100%; }
+    html:not(.no-glass) .sw-item { background: var(--glass-tint); border-color: var(--glass-rim-low); }
+    html:not(.no-glass) .sw-item.on { background: var(--accent-blue-dim); border-color: var(--accent-blue); }
+    @media (prefers-reduced-motion: reduce) { .sw-hl.on { animation: none; } .sw-more, .sw-fig { transition: none; } }
+
     /* floating narration bar */
     .narr-bar {
       position: fixed; z-index: 60; left: 12px; right: 12px; margin: 0 auto; max-width: 480px;
@@ -2573,7 +2645,12 @@
     .bk-status.due, .bk-status.urgent { border-color: var(--accent-amber-border); background: var(--accent-amber-dim); }
     .bk-persist { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
     #more-tab-btn { position: relative; }
-    #more-tab-btn.has-dot .tab-ico::after { content: ''; position: absolute; top: 4px; right: calc(50% - 16px); width: 8px; height: 8px; border-radius: 50%; background: var(--accent-amber); box-shadow: 0 0 0 2px var(--bg-base, var(--bg-card)); }
+    .tab-btn.has-dot .tab-ico::after { content: ''; position: absolute; top: 3px; right: calc(50% - 15px); width: 9px; height: 9px; border-radius: 50%; background: var(--accent-red); box-shadow: 0 0 0 2px var(--bg-card); animation: dotIn .45s cubic-bezier(.3, 1.6, .5, 1) both; pointer-events: none; }
+    .tab-btn.has-dot:has(.tab-badge:not(.hidden)) .tab-ico::after { display: none; }
+    html:not(.no-glass) .tab-btn.has-dot .tab-ico::after { box-shadow: 0 0 0 2px rgba(255, 255, 255, .55), 0 1px 4px rgba(0, 0, 0, .25); }
+    html.dark:not(.no-glass) .tab-btn.has-dot .tab-ico::after { box-shadow: 0 0 0 2px rgba(20, 20, 24, .7), 0 1px 4px rgba(0, 0, 0, .4); }
+    @keyframes dotIn { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .tab-btn.has-dot .tab-ico::after { animation: none; } }
 
     .readiness-note { font-size: 11.5px; color: var(--text-muted); margin: -6px 0 12px; }
 
@@ -3785,6 +3862,12 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- FIRST-RUN WELCOME -->
+  <div class="modal-backdrop hidden" id="switch-modal" onclick="if(event.target===this) closeSwitchRef()">
+    <div class="modal-sheet sw-sheet" role="dialog" aria-modal="true" aria-labelledby="sw-title">
+      <div class="sheet-grabber"></div>
+      <div id="switch-body"></div>
+    </div>
+  </div>
   <div class="modal-backdrop hidden" id="welcome-modal" onclick="if(event.target===this) closeWelcome(false)">
     <div class="modal-sheet welcome-sheet" role="dialog" aria-modal="true" aria-labelledby="wel-title">
       <div class="sheet-grabber"></div>
@@ -3853,8 +3936,14 @@
        VERSION & CHANGELOG — bump APP_VERSION and add an entry on EVERY update.
        Returning users see the newest entry once, in a "What's New" sheet.
        ========================================================================== */
-    const APP_VERSION = '2.13';
+    const APP_VERSION = '2.15';
     const CHANGELOG = [
+      { v: '2.15', date: '2026-12-09', title: 'Switch anatomy', items: [
+        { ic: 'cable', t: 'Cisco switch diagram', d: 'More → Reference: front and rear panels of a modern 48-port access switch with 14 tappable callouts, from PoE+ ports and SFP+ uplinks to console, StackWise and redundant PSUs.', tag: 'New' }
+      ] },
+      { v: '2.14', date: '2026-12-09', title: 'Dock notification dots', items: [
+        { ic: 'bell', t: 'Due-today dots', d: 'A dot on a dock tab means something is waiting there: lessons this week, questions or ports due for review, flashcards due, or a streak to keep.', tag: 'New' }
+      ] },
       { v: '2.13', date: '2026-12-09', title: 'Welcome & guided tour', items: [
         { ic: 'people', t: 'First-run welcome', d: 'New users get a one-time overview of everything the app includes.', tag: 'New' },
         { ic: 'magnify', t: 'Guided tour', d: 'An 11-step spotlight tour of the plan, lessons, exams, exercises and review tools. Replay it from Settings → Help.', tag: 'New' }
@@ -3967,6 +4056,229 @@
       if (splash && !splash.classList.contains('out')) { setTimeout(() => maybeShowWelcome(false), 400); return; }
       setTimeout(() => openWelcome(true), 450);
     }
+
+    /* ---------- Switch anatomy reference (More → Reference) ---------- */
+    const SW_ITEMS = [
+      { n: 1, face: 'front', t: 'System & mode LEDs', spec: 'SYST · STAT · SPEED · DUPLX · STACK · PoE',
+        d: 'SYST is green when the switch is healthy and amber during POST or after a fault. The mode LEDs show what the port LEDs currently mean: status, speed, duplex, stack membership or PoE.',
+        tip: 'Amber SYST after boot means POST failed. Console in and read the boot messages.',
+        r: [18, 55, 66, 50], pin: [46, 'top'] },
+      { n: 2, face: 'front', t: 'Mode button & beacon', spec: 'Cycle LED modes · blue locator LED',
+        d: 'Press MODE to step the port LEDs through status, speed, duplex, stack and PoE. The blue beacon lights on the front and back so a tech can find the right switch in a full rack.',
+        tip: 'Holding MODE for about 10 seconds at boot starts a factory reset. Never do it on a production switch.',
+        r: [89, 55, 34, 46], pin: [106, 'top'] },
+      { n: 3, face: 'front', t: 'USB-A storage port', spec: 'usbflash0:',
+        d: 'Takes a USB flash drive for copying software images and configuration backups on and off the switch.',
+        tip: 'Back up the running-config before any upgrade: copy running-config usbflash0:backup.cfg.',
+        r: [24, 112, 36, 22], pin: [40, 'bottom'] },
+      { n: 4, face: 'front', t: 'USB mini-B console', spec: 'Console over a plain USB cable',
+        d: 'A second way into the CLI without a rollover cable. When both are connected, the USB console takes priority over the RJ45 console on the back.',
+        tip: 'Console access is out-of-band: it works even when the network or the management IP is down.',
+        r: [64, 112, 32, 22], pin: [86, 'bottom'] },
+      { n: 5, face: 'front', t: 'Access ports 1–48', spec: '10/100/1000BASE-T RJ45 · PoE+ / UPoE',
+        d: 'Copper ports for PCs, phones, access points and cameras. They support up to 100 m on Cat5e/Cat6, auto-negotiation and auto-MDIX, so straight-through or crossover both work. PoE models power devices over the cable: 802.3af PoE 15.4 W, 802.3at PoE+ 30 W, 802.3bt UPoE 60–90 W. Odd ports are on top and even ports on the bottom. They are named GigabitEthernet1/0/1–48 (switch / module / port).',
+        tip: 'A duplex mismatch shows up as late collisions and CRC errors. Fix it by setting both ends to auto.',
+        r: [143, 58, 638, 64], pin: [460, 'top'] },
+      { n: 6, face: 'front', t: 'Port status LEDs', spec: 'One LED per port',
+        d: 'In STAT mode: off = no link, solid green = link up, blinking green = traffic, alternating green/amber = link fault, solid amber = blocked by STP or err-disabled.',
+        tip: 'Amber on a new uplink is often STP blocking a loop. Check show spanning-tree before you pull cables.',
+        r: [143, 85, 638, 10], pin: [300, 'bottom'] },
+      { n: 7, face: 'front', t: 'Uplink network module', spec: 'SFP / SFP+ · SFP28 · QSFP+',
+        d: 'A hot-swappable module of transceiver cages for uplinks to the distribution or core layer: SFP 1 G, SFP+ 10 G, SFP28 25 G or QSFP+ 40 G. The optic sets the media. SR is multimode fibre for short runs and LR is single-mode fibre for about 10 km. Ports are named TenGigabitEthernet1/1/1 and up.',
+        tip: 'Both ends of a fibre link need matching optics: same wavelength and the same fibre type.',
+        r: [796, 50, 186, 90], pin: [890, 'top'] },
+      { n: 8, face: 'rear', t: 'RJ45 console port', spec: 'Rollover cable · 9600 8N1',
+        d: 'Out-of-band CLI access with a rollover (console) cable or a USB-to-serial adapter. The defaults are 9600 baud, 8 data bits, no parity and 1 stop bit. This port is used for first-time setup and password recovery.',
+        tip: 'Garbled text on the console almost always means the wrong baud rate.',
+        r: [30, 60, 40, 38], pin: [42, 'top'] },
+      { n: 9, face: 'rear', t: 'Management Ethernet', spec: 'GigabitEthernet0/0 · Mgmt-vrf',
+        d: 'A dedicated out-of-band management port in its own VRF. It does not switch user traffic. Connect it to a separate management network for SSH, SNMP, syslog and file transfers.',
+        tip: 'Out-of-band management keeps you in control of the switch even when the production network is down.',
+        r: [76, 60, 46, 38], pin: [104, 'top'] },
+      { n: 10, face: 'rear', t: 'StackWise ports', spec: 'Up to 8 switches · one logical switch',
+        d: 'Stack cables join up to 8 switches into one logical switch with a single management IP and control plane: one active member, one standby, the rest members. Cabled as a ring, so one failed cable doesn\'t split the stack.',
+        tip: 'A stack is managed as one device. Interface names start with the member number: Gi2/0/1 is switch 2.',
+        r: [192, 54, 184, 40], pin: [284, 'top'] },
+      { n: 11, face: 'rear', t: 'StackPower ports', spec: 'Shared power budget',
+        d: 'Pools the power supplies across the stack, so a failed PSU or a heavy PoE load can draw on its neighbours.',
+        tip: 'Power redundancy is an availability design choice, just like redundant links.',
+        r: [192, 100, 184, 34], pin: [284, 'bottom'] },
+      { n: 12, face: 'rear', t: 'Fan modules', spec: '3 × hot-swappable · front-to-back airflow',
+        d: 'Each fan can be replaced while the switch is running. Air enters at the front and leaves at the back.',
+        tip: 'Rack it so the intake faces the cold aisle and the exhaust faces the hot aisle.',
+        r: [398, 50, 246, 90], pin: [521, 'top'] },
+      { n: 13, face: 'rear', t: 'Redundant power supplies', spec: '2 × hot-swappable · AC or DC',
+        d: 'Two field-replaceable PSUs share the load, and either can carry the switch if the other fails. Size them for the PoE budget: 48 ports × 30 W of PoE+ is about 1.4 kW for PoE alone.',
+        tip: 'Feed each PSU from a different PDU or circuit (A + B power) so one tripped breaker can\'t take the switch down.',
+        r: [658, 50, 326, 90], pin: [820, 'top'] },
+      { n: 14, face: 'rear', t: 'Ground lug', spec: 'Chassis earth bond',
+        d: 'Bonds the chassis to the rack\'s earth ground, protecting people and equipment from electrical faults and ESD.',
+        tip: 'Grounding is part of physical installation, along with rack units, airflow and cable management.',
+        r: [130, 108, 46, 30], pin: [153, 'bottom'] }
+    ];
+    let swFace = 'front', swSel = 0;
+
+    function swPort(x, y, flip) {
+      // RJ45 jack: the latch notch points away from the LED strip
+      const w = 20, h = 15, nw = 8, nh = 3.5;
+      const ny = flip ? y + h : y - nh;
+      return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1.5" class="sw-jack"/>` +
+        `<rect x="${x + (w - nw) / 2}" y="${ny}" width="${nw}" height="${nh}" class="sw-jack"/>` +
+        `<rect x="${x + 3}" y="${flip ? y + 2 : y + h - 5}" width="${w - 6}" height="3" class="sw-pins"/>`;
+    }
+    function swFrontSvg() {
+      let g = '';
+      // left control block
+      const leds = [['SYST', 26, 64, 'g'], ['STAT', 26, 80, 'g'], ['SPD', 26, 96, ''], ['DPLX', 58, 64, ''], ['STK', 58, 80, 'g'], ['PoE', 58, 96, '']];
+      leds.forEach(([l, x, y, c]) => { g += `<circle cx="${x}" cy="${y}" r="3.2" class="sw-led ${c}"/><text x="${x + 6}" y="${y + 2.6}" class="sw-tiny">${l}</text>`; });
+      g += `<circle cx="106" cy="63" r="4" class="sw-led b"/><text x="106" y="76" class="sw-tiny" text-anchor="middle">BEACON</text>`;
+      g += `<rect x="94" y="80" width="24" height="9" rx="4.5" class="sw-btn"/><text x="106" y="98" class="sw-tiny" text-anchor="middle">MODE</text>`;
+      g += `<rect x="28" y="117" width="26" height="11" rx="1.5" class="sw-jack"/><rect x="32" y="120" width="18" height="4" class="sw-pins"/>`;
+      g += `<path d="M68 118h20l-3 9h-14z" class="sw-jack"/><text x="78" y="136" class="sw-tiny" text-anchor="middle">CON</text><text x="41" y="136" class="sw-tiny" text-anchor="middle">USB</text>`;
+      // 48 ports, 4 groups of 6 columns
+      for (let grp = 0; grp < 4; grp++) {
+        const gx = 150 + grp * 160;
+        g += `<text x="${gx}" y="56" class="sw-tiny">${grp * 12 + 1}</text><text x="${gx + 5 * 25 + 20}" y="56" class="sw-tiny" text-anchor="end">${grp * 12 + 11}</text>`;
+        g += `<text x="${gx}" y="133" class="sw-tiny">${grp * 12 + 2}</text><text x="${gx + 5 * 25 + 20}" y="133" class="sw-tiny" text-anchor="end">${grp * 12 + 12}</text>`;
+        for (let c = 0; c < 6; c++) {
+          const x = gx + c * 25, n = grp * 12 + c * 2 + 1;
+          g += swPort(x, 66, false) + swPort(x, 101, true);
+          const lit = [1, 2, 5, 8, 13, 14, 21, 30, 37, 38, 45].includes(n), lit2 = [2, 6, 14, 22, 30, 40, 46].includes(n + 1);
+          g += `<rect x="${x + 2}" y="87" width="7" height="3" rx="1" class="sw-led ${lit ? 'g' : ''}"/><rect x="${x + 11}" y="92" width="7" height="3" rx="1" class="sw-led ${lit2 ? (n + 1 === 22 ? 'a' : 'g') : ''}"/>`;
+        }
+      }
+      // uplink module
+      g += `<rect x="798" y="52" width="182" height="86" rx="4" class="sw-module"/><circle cx="806" cy="60" r="2.4" class="sw-screw"/><circle cx="972" cy="130" r="2.4" class="sw-screw"/>`;
+      for (let i = 0; i < 4; i++) {
+        const x = 812 + i * 40;
+        g += `<rect x="${x}" y="68" width="32" height="15" rx="1.5" class="sw-cage"/><rect x="${x}" y="104" width="32" height="15" rx="1.5" class="sw-cage"/>`;
+        g += `<rect x="${x + 12}" y="88" width="8" height="3" rx="1" class="sw-led ${i < 2 ? 'g' : ''}"/><rect x="${x + 12}" y="96" width="8" height="3" rx="1" class="sw-led"/>`;
+      }
+      g += `<text x="889" y="62" class="sw-tiny" text-anchor="middle">NETWORK MODULE · 8 × SFP+</text>`;
+      g += `<rect x="852" y="70" width="12" height="11" rx="1" class="sw-optic"/>`;
+      return g;
+    }
+    function swRearSvg() {
+      let g = '';
+      // console + mgmt
+      g += `<rect x="36" y="68" width="28" height="22" rx="2" class="sw-jack con"/><rect x="45" y="64.5" width="10" height="3.5" class="sw-jack con"/><text x="50" y="100" class="sw-tiny" text-anchor="middle">CONSOLE</text>`;
+      g += `<rect x="85" y="68" width="28" height="22" rx="2" class="sw-jack"/><rect x="94" y="64.5" width="10" height="3.5" class="sw-jack"/><rect x="88" y="71" width="5" height="3" class="sw-led g"/><text x="99" y="100" class="sw-tiny" text-anchor="middle">MGMT</text>`;
+      g += `<rect x="36" y="112" width="20" height="9" rx="1.5" class="sw-jack"/><text x="46" y="132" class="sw-tiny" text-anchor="middle">USB</text>`;
+      // ground lug
+      g += `<rect x="136" y="113" width="34" height="20" rx="3" class="sw-lug"/><circle cx="145" cy="123" r="3.2" class="sw-screw"/><circle cx="161" cy="123" r="3.2" class="sw-screw"/><text x="153" y="108" class="sw-tiny" text-anchor="middle">⏚</text>`;
+      // stack ports
+      [[200, 'STACK 1'], [290, 'STACK 2']].forEach(([x, l]) => { g += `<rect x="${x}" y="60" width="78" height="22" rx="6" class="sw-stack"/><rect x="${x + 10}" y="66" width="58" height="10" rx="3" class="sw-pins"/><text x="${x + 39}" y="92" class="sw-tiny" text-anchor="middle">${l}</text>`; });
+      [[205, 'PWR 1'], [295, 'PWR 2']].forEach(([x, l]) => { g += `<rect x="${x}" y="104" width="68" height="20" rx="4" class="sw-spwr"/><circle cx="${x + 22}" cy="114" r="4" class="sw-pins"/><circle cx="${x + 46}" cy="114" r="4" class="sw-pins"/><text x="${x + 34}" y="134" class="sw-tiny" text-anchor="middle">${l}</text>`; });
+      // fans
+      for (let i = 0; i < 3; i++) {
+        const x = 404 + i * 80, cx = x + 36, cy = 95;
+        g += `<rect x="${x}" y="54" width="72" height="82" rx="4" class="sw-module"/><circle cx="${cx}" cy="${cy}" r="27" class="sw-grill"/>`;
+        for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; g += `<path d="M${cx} ${cy} Q ${(cx + 16 * Math.cos(a + .6)).toFixed(1)} ${(cy + 16 * Math.sin(a + .6)).toFixed(1)} ${(cx + 24 * Math.cos(a)).toFixed(1)} ${(cy + 24 * Math.sin(a)).toFixed(1)}" class="sw-blade"/>`; }
+        g += `<circle cx="${cx}" cy="${cy}" r="6" class="sw-hub"/><circle cx="${x + 64}" cy="62" r="2.6" class="sw-led g"/><text x="${x + 6}" y="64" class="sw-tiny">FAN ${i + 1}</text>`;
+      }
+      // PSUs
+      for (let i = 0; i < 2; i++) {
+        const x = 662 + i * 162;
+        g += `<rect x="${x}" y="54" width="154" height="82" rx="4" class="sw-module"/>`;
+        for (let r = 0; r < 5; r++) for (let c = 0; c < 8; c++) g += `<circle cx="${x + 14 + c * 9}" cy="${68 + r * 13}" r="3" class="sw-vent"/>`;
+        g += `<path d="M${x + 96} ${y0(80)}h32v24h-32z" class="sw-jack"/><rect x="${x + 103}" y="86" width="4" height="8" class="sw-pins"/><rect x="${x + 117}" y="86" width="4" height="8" class="sw-pins"/><rect x="${x + 110}" y="96" width="4" height="5" class="sw-pins"/>`;
+        g += `<circle cx="${x + 140}" cy="66" r="2.8" class="sw-led g"/><text x="${x + 112}" y="72" class="sw-tiny" text-anchor="middle">PS${i + 1} · 1100W</text>`;
+        g += `<path d="M${x + 132} ${118} h14 v10 h-14" class="sw-handle"/>`;
+      }
+      return g;
+      function y0(v) { return v; }
+    }
+    function swSvg(face) {
+      const items = SW_ITEMS.filter(i => i.face === face);
+      const hl = items.map(i => `<rect class="sw-hl${swSel === i.n ? ' on' : ''}" data-n="${i.n}" x="${i.r[0]}" y="${i.r[1]}" width="${i.r[2]}" height="${i.r[3]}" rx="6"/>`).join('');
+      const pins = items.map(i => {
+        const [px, side] = i.pin, cy = side === 'top' ? 20 : 172, ly = side === 'top' ? i.r[1] : i.r[1] + i.r[3];
+        return `<g class="sw-pin${swSel === i.n ? ' on' : ''}" data-n="${i.n}" role="button" tabindex="0" aria-label="${i.n}. ${i.t}" onclick="swSelect(${i.n}, true)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();swSelect(${i.n}, true)}">
+          <line x1="${px}" y1="${side === 'top' ? cy + 13 : cy - 13}" x2="${px}" y2="${ly}" class="sw-leader"/>
+          <circle cx="${px}" cy="${cy}" r="14" class="sw-dot"/><text x="${px}" y="${cy + 5}" text-anchor="middle" class="sw-num">${i.n}</text></g>`;
+      }).join('');
+      return `<svg class="sw-svg" viewBox="0 0 1000 192" role="img" aria-label="${face === 'front' ? 'Front' : 'Rear'} panel of a 48-port access switch">
+        <rect x="10" y="44" width="980" height="104" rx="7" class="sw-chassis"/>
+        <rect x="10" y="44" width="980" height="6" rx="3" class="sw-chassis-top"/>
+        <circle cx="16" cy="96" r="2.6" class="sw-screw"/><circle cx="984" cy="96" r="2.6" class="sw-screw"/>
+        ${face === 'front' ? swFrontSvg() : swRearSvg()}
+        ${hl}${pins}
+      </svg>`;
+    }
+    function swListHtml() {
+      return SW_ITEMS.filter(i => i.face === swFace).map(i => `
+        <button class="sw-item${swSel === i.n ? ' on' : ''}" id="sw-item-${i.n}" aria-expanded="${swSel === i.n}" onclick="swSelect(${i.n}, false)">
+          <span class="sw-badge">${i.n}</span>
+          <span class="sw-it"><b>${i.t}</b><span class="sw-spec">${i.spec}</span>
+            <span class="sw-more"><span class="sw-in"><span class="sw-d">${i.d}</span><span class="sw-tip"><b>Exam tip</b> ${i.tip}</span></span></span>
+          </span>
+        </button>`).join('');
+    }
+    function renderSwitchRef() {
+      const el = document.getElementById('switch-body');
+      el.innerHTML = `
+        <div class="sw-head">
+          <div class="sw-k">Reference · Hardware</div>
+          <div class="sw-title" id="sw-title">Anatomy of a modern Cisco switch</div>
+          <div class="sw-sub">A 48-port PoE+ access switch in the style of the Catalyst 9300 family. Tap a number to learn what each part does.</div>
+        </div>
+        <div class="sw-stick">
+        <div class="segmented-control sw-seg" role="tablist">
+          <button class="seg-btn${swFace === 'front' ? ' active' : ''}" role="tab" aria-selected="${swFace === 'front'}" onclick="swSetFace('front')">Front panel</button>
+          <button class="seg-btn${swFace === 'rear' ? ' active' : ''}" role="tab" aria-selected="${swFace === 'rear'}" onclick="swSetFace('rear')">Rear panel</button>
+        </div>
+        <div class="sw-fig" id="sw-fig">${swSvg(swFace)}</div>
+        <div class="sw-hint">Swipe the switch sideways to see all of it</div>
+        </div>
+        <div class="sw-list" id="sw-list">${swListHtml()}</div>
+        <div class="sw-foot">Illustration, not to scale. Port counts and layout vary by model. Cisco and Catalyst are trademarks of Cisco Systems, Inc.</div>
+        <button class="btn btn-blue sw-done" onclick="closeSwitchRef()">Done</button>`;
+      initSegLenses();
+    }
+    function swSetFace(f) {
+      if (swFace === f) return;
+      swFace = f; swSel = 0;
+      const fig = document.getElementById('sw-fig');
+      fig.classList.add('flip');
+      setTimeout(() => {
+        fig.innerHTML = swSvg(f); fig.scrollLeft = 0;
+        document.getElementById('sw-list').innerHTML = swListHtml();
+        fig.classList.remove('flip');
+      }, prefersReducedMotion() ? 0 : 160);
+      document.querySelectorAll('.sw-seg .seg-btn').forEach((b, i) => { const on = (i === 0) === (f === 'front'); b.classList.toggle('active', on); b.setAttribute('aria-selected', on); });
+    }
+    function swSelect(n, fromFig) {
+      const it = SW_ITEMS.find(i => i.n === n);
+      if (!it) return;
+      if (it.face !== swFace) swSetFace(it.face);
+      swSel = swSel === n && !fromFig ? 0 : n;
+      document.querySelectorAll('#sw-fig .sw-hl, #sw-fig .sw-pin').forEach(e => e.classList.toggle('on', +e.dataset.n === swSel));
+      document.querySelectorAll('#sw-list .sw-item').forEach(e => { const on = e.id === 'sw-item-' + swSel; e.classList.toggle('on', on); e.setAttribute('aria-expanded', on); });
+      const smooth = prefersReducedMotion() ? 'auto' : 'smooth';
+      if (!swSel) return;
+      const fig = document.getElementById('sw-fig');
+      if (fig.scrollWidth > fig.clientWidth + 4) {
+        const scale = fig.scrollWidth / 1000, cx = (it.r[0] + it.r[2] / 2) * scale;
+        fig.scrollTo({ left: Math.max(0, cx - fig.clientWidth / 2), behavior: smooth });
+      }
+      if (fromFig) {
+        const item = document.getElementById('sw-item-' + n), sheet = item?.closest('.modal-sheet'), stick = document.querySelector('.sw-stick');
+        if (item && sheet) {
+          const ir = item.getBoundingClientRect(), sr = sheet.getBoundingClientRect(), top = stick.getBoundingClientRect().bottom + 8;
+          if (ir.top < top || ir.bottom > sr.bottom - 12) sheet.scrollBy({ top: ir.top - top, behavior: smooth });
+        }
+      }
+    }
+    function openSwitchRef() {
+      swFace = 'front'; swSel = 0;
+      renderSwitchRef();
+      document.getElementById('switch-modal').classList.remove('hidden');
+      document.getElementById('switch-body').parentElement.scrollTop = 0;
+    }
+    function closeSwitchRef() { document.getElementById('switch-modal').classList.add('hidden'); }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !document.getElementById('switch-modal').classList.contains('hidden')) { e.stopImmediatePropagation(); e.preventDefault(); closeSwitchRef(); }
+    }, true);
 
     const TOUR_STEPS = [
       { tab: 'plan', sel: '#up-next-card', t: 'Your next step', d: 'Up Next always points at the most useful thing to do today, whether that\'s a lesson, a review or an exam.' },
@@ -4367,6 +4679,7 @@
         mist: '<svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="8" x2="15" y2="12"/><line x1="15" y1="8" x2="9" y2="12"/></svg>',
         fc: '<svg viewBox="0 0 24 24"><rect x="3" y="6" width="15" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg>',
         cram: '<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>',
+        sw: '<svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M5.5 11h2M9.5 11h2M13.5 11h2"/><path d="M5.5 14h2M9.5 14h2M13.5 14h2"/><circle cx="18.5" cy="12.5" r="1"/></svg>',
         set: '<svg viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>'
       };
       const here = sub => state.activeTab === 'review' && state.reviewSubtab === sub;
@@ -4381,6 +4694,11 @@
           ${(() => { const o = openMistakeIds().length, all = Object.keys(mistakeBook()).length; return row({ icon: ICO.mist, title: 'Mistake Notebook',
             sub: all ? 'Every question you missed, by objective' : 'Fills up as you take exams and drills',
             pill: o ? `${o} open` : all ? 'All fixed' : 'Empty', tone: o ? 'mid' : all ? 'good' : 'tool', onclick: "moreGo('mist')" }, here('mist')); })()}
+        </div>
+        <div class="section-label">Reference</div>
+        <div class="ex-list">
+          ${row({ icon: ICO.sw, title: 'Switch Anatomy', sub: 'A modern Cisco access switch, port by port',
+            pill: '14 parts', tone: 'tool', onclick: 'openSwitchRef()' }, false)}
         </div>
         <div class="section-label">System</div>
         <div class="ex-list">
@@ -7880,6 +8198,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       gateway: '<path d="M4 21V9l8-6 8 6v12" class="s ol"/><rect x="9" y="13" width="6" height="8" rx="1" class="b"/><path d="M15.5 17h6M19 15l2.5 2-2.5 2" class="ln lg" style="stroke-width:1.6"/>',
       apipa: '<rect x="4" y="5" width="16" height="10" rx="1.5" class="s ol"/><path d="M2 18h20l-2-3H4z" class="e ol"/><path d="M12 7.5v4" class="ln la" style="stroke-width:2"/><circle cx="12" cy="13" r=".9" class="a"/>',
       ipv6: '<rect x="2" y="6" width="20" height="12" rx="3" class="g"/><text x="12" y="14.6" text-anchor="middle" class="pic-num" style="font-size:7px">v6</text>',
+      bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" class="b"/><path d="M10 20.5a2 2 0 0 0 4 0z" class="g"/><circle cx="18" cy="5.5" r="2.6" class="g"/>',
       people: '<circle cx="8" cy="8" r="3" class="b"/><path d="M2.5 19a5.5 5.5 0 0 1 11 0z" class="b"/><circle cx="16.5" cy="9" r="2.6" class="g"/><path d="M12.5 19.5a4.5 4.5 0 0 1 9 0z" class="g"/>',
       reverse: '<path d="M20 12a8 8 0 1 1-2.3-5.6" class="ln lb" style="stroke-width:2.2"/><path d="M18.5 2.5v4.5H14" class="ln lb" style="stroke-width:2.2"/><text x="12" y="14.5" text-anchor="middle" class="pic-num b-txt" style="font-size:6px">IP</text>',
       link: '<rect x="2.5" y="8.5" width="10" height="7" rx="3.5" class="ln lb" style="stroke-width:2.2;transform:rotate(-20deg);transform-origin:7.5px 12px"/><rect x="11.5" y="8.5" width="10" height="7" rx="3.5" class="ln la" style="stroke-width:2.2;transform:rotate(-20deg);transform-origin:16.5px 12px"/>',
@@ -12492,11 +12811,46 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       return parts.join(', ');
     }
 
+    /* Dock notification dots: something is due in that tab today */
+    function dockDueInfo(b) {
+      const wk = getCurrentWeek();
+      const lessonIds = wk ? [...new Set(wk.tasks.filter(t => !state.completedTasks[t.id])
+        .map(t => (t.text.match(/Lesson (\d{2})/) || [])[1]).filter(Boolean).map(n => 'L' + n))]
+        .filter(id => LESSONS_DATA.some(l => l.id === id) && !state.completedLessons[id]) : [];
+      const act = state.activity || {};
+      const y = new Date(); y.setDate(y.getDate() - 1);
+      const did = a => a && (a.q || a.m);
+      const streakRisk = !did(act[dayKey()]) && did(act[dayKey(y)]) ? studyStreak() : 0;
+      const q = dueQuestions().length, pt = duePorts().length, fc = dueCards().length;
+      const bk = (b || backupStatus()).show;
+      const plur = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+      return {
+        plan: streakRisk ? `Study today to keep your ${streakRisk}-day streak` : '',
+        study: lessonIds.length ? `${plur(lessonIds.length, 'lesson')} due this week` : '',
+        practice: q ? `${plur(q, 'question')} due for review` : '',
+        lab: pt ? `${plur(pt, 'port')} due for review` : '',
+        more: [fc ? `${plur(fc, 'flashcard')} due` : '', bk ? 'Backup recommended' : ''].filter(Boolean).join(' · ')
+      };
+    }
+    function updateDockDots(b) {
+      let info;
+      try { info = dockDueInfo(b); } catch (e) { return; }
+      document.querySelectorAll('.tabbar-inner .tab-btn').forEach(btn => {
+        const tab = btn.dataset.tab, msg = info[tab] || '';
+        if (!btn.dataset.baseTitle) btn.dataset.baseTitle = btn.title;
+        btn.classList.toggle('has-dot', !!msg);
+        btn.title = msg ? `${btn.dataset.baseTitle} · ${msg}` : btn.dataset.baseTitle;
+        const label = btn.querySelector('span:not(.tab-ico):not(.tab-badge)');
+        btn.setAttribute('aria-label', (label ? label.textContent : tab) + (msg ? `, ${msg}` : ''));
+      });
+    }
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) updateDockDots(); });
+
     function renderBackupNudge() {
       const el = document.getElementById('backup-nudge');
       if (!el) return;
       const b = backupStatus();
-      document.getElementById('more-tab-btn')?.classList.toggle('has-dot', b.show);
+      updateDockDots(b);
       if (!b.show) { el.classList.add('hidden'); el.innerHTML = ''; return; }
       el.classList.remove('hidden');
       el.classList.toggle('urgent', b.level === 'urgent');
