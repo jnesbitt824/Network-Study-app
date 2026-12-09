@@ -140,6 +140,8 @@
       overflow-x: hidden;
       min-height: 100%;
     }
+    /* clip (not hidden) so body isn't a scroll container — keeps position: sticky working */
+    @supports (overflow-x: clip) { html, body { overflow-x: clip; } }
 
     /* Smooth cross-fade only while switching themes */
     html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
@@ -2040,10 +2042,11 @@
     @media (prefers-reduced-motion: reduce) { .tour-hole, .tour-card { transition: none; } }
 
     /* switch anatomy sheet */
-    .sw-sheet { max-width: 780px; }
+    .switch-page { max-width: 820px; margin: 0 auto; }
     .sw-head { text-align: left; margin: 2px 2px 14px; }
     .sw-k { font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-blue); font-weight: 600; }
     .sw-title { font-size: 21px; font-weight: 700; letter-spacing: -.02em; margin-top: 3px; color: var(--text-primary); }
+    .switch-page .sw-head { margin-top: 4px; }
     .sw-sub { font-size: 13.5px; color: var(--text-secondary); margin-top: 5px; line-height: 1.45; }
     .sw-fig { overflow-x: auto; overflow-y: hidden; margin: 0 -6px; padding: 0 6px; -webkit-overflow-scrolling: touch; scrollbar-width: thin; transition: opacity .16s, transform .16s; }
     .sw-fig.flip { opacity: 0; transform: scale(.98); }
@@ -2097,16 +2100,14 @@
     .sw-in { min-height: 0; overflow: hidden; }
     .sw-item.on .sw-more { grid-template-rows: 1fr; }
     .sw-in > span { display: block; }
-    .sw-stick { position: sticky; top: -20px; z-index: 3; margin: 0 -20px; padding: 10px 20px 8px; background: var(--bg-card); border-bottom: 1px solid transparent; }
+    .sw-stick { position: sticky; top: var(--hdr-h, 64px); z-index: 30; margin: 0 -16px; padding: 8px 16px 8px; background: var(--bg-base); }
     .sw-stick .segmented-control { margin-bottom: 8px; }
-    html:not(.no-glass) .sw-stick { background: var(--glass-tint-strong); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%); }
-    @media (max-width: 600px) { html:not(.no-glass) .sw-stick { background: var(--bg-card); } }
+    html:not(.no-glass) .sw-stick { background: var(--bg-base); border-radius: 0 0 20px 20px; box-shadow: inset 0 -1px 0 var(--glass-edge); }
     .sw-d { font-size: 13.5px; line-height: 1.5; color: var(--text-primary); padding-top: 8px; }
     .sw-tip { font-size: 12.5px; line-height: 1.45; color: var(--text-secondary); margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: var(--seg-track); }
     .sw-tip b { color: var(--accent-amber); margin-right: 4px; }
     .sw-item:not(.on) .sw-d, .sw-item:not(.on) .sw-tip { visibility: hidden; }
     .sw-foot { font-size: 11px; color: var(--text-secondary); margin: 14px 2px 12px; line-height: 1.4; opacity: .8; }
-    .sw-done { width: 100%; }
     html:not(.no-glass) .sw-item { background: var(--glass-tint); border-color: var(--glass-rim-low); }
     html:not(.no-glass) .sw-item.on { background: var(--accent-blue-dim); border-color: var(--accent-blue); }
     @media (prefers-reduced-motion: reduce) { .sw-hl.on { animation: none; } .sw-more, .sw-fig { transition: none; } }
@@ -3684,6 +3685,9 @@
       </section>
 
 
+      <!-- SWITCH ANATOMY (pushed from More) -->
+      <section id="view-switch" class="hidden switch-page"><div id="switch-body"></div></section>
+
       <!-- SETTINGS (pushed from More) -->
       <section id="view-settings" class="hidden settings-page">
         <div class="set-hero">
@@ -3862,12 +3866,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- FIRST-RUN WELCOME -->
-  <div class="modal-backdrop hidden" id="switch-modal" onclick="if(event.target===this) closeSwitchRef()">
-    <div class="modal-sheet sw-sheet" role="dialog" aria-modal="true" aria-labelledby="sw-title">
-      <div class="sheet-grabber"></div>
-      <div id="switch-body"></div>
-    </div>
-  </div>
   <div class="modal-backdrop hidden" id="welcome-modal" onclick="if(event.target===this) closeWelcome(false)">
     <div class="modal-sheet welcome-sheet" role="dialog" aria-modal="true" aria-labelledby="wel-title">
       <div class="sheet-grabber"></div>
@@ -4219,7 +4217,7 @@
       el.innerHTML = `
         <div class="sw-head">
           <div class="sw-k">Reference · Hardware</div>
-          <div class="sw-title" id="sw-title">Anatomy of a modern Cisco switch</div>
+          <div class="sw-title">Anatomy of a modern Cisco switch</div>
           <div class="sw-sub">A 48-port PoE+ access switch in the style of the Catalyst 9300 family. Tap a number to learn what each part does.</div>
         </div>
         <div class="sw-stick">
@@ -4231,9 +4229,9 @@
         <div class="sw-hint">Swipe the switch sideways to see all of it</div>
         </div>
         <div class="sw-list" id="sw-list">${swListHtml()}</div>
-        <div class="sw-foot">Illustration, not to scale. Port counts and layout vary by model. Cisco and Catalyst are trademarks of Cisco Systems, Inc.</div>
-        <button class="btn btn-blue sw-done" onclick="closeSwitchRef()">Done</button>`;
+        <div class="sw-foot">Illustration, not to scale. Port counts and layout vary by model. Cisco and Catalyst are trademarks of Cisco Systems, Inc.</div>`;
       initSegLenses();
+      swSyncHeaderH();
     }
     function swSetFace(f) {
       if (swFace === f) return;
@@ -4262,23 +4260,25 @@
         fig.scrollTo({ left: Math.max(0, cx - fig.clientWidth / 2), behavior: smooth });
       }
       if (fromFig) {
-        const item = document.getElementById('sw-item-' + n), sheet = item?.closest('.modal-sheet'), stick = document.querySelector('.sw-stick');
-        if (item && sheet) {
-          const ir = item.getBoundingClientRect(), sr = sheet.getBoundingClientRect(), top = stick.getBoundingClientRect().bottom + 8;
-          if (ir.top < top || ir.bottom > sr.bottom - 12) sheet.scrollBy({ top: ir.top - top, behavior: smooth });
+        const item = document.getElementById('sw-item-' + n), stick = document.querySelector('.sw-stick');
+        if (item && stick) {
+          const ir = item.getBoundingClientRect(), top = stick.getBoundingClientRect().bottom + 10;
+          const dock = document.querySelector('.bottom-tabbar'), dr = dock ? dock.getBoundingClientRect() : null;
+          const bottom = dr && dr.top > window.innerHeight / 2 ? dr.top - 10 : window.innerHeight - 10;
+          if (ir.top < top || ir.bottom > bottom) window.scrollBy({ top: ir.top - top, behavior: smooth });
         }
       }
     }
     function openSwitchRef() {
-      swFace = 'front'; swSel = 0;
-      renderSwitchRef();
-      document.getElementById('switch-modal').classList.remove('hidden');
-      document.getElementById('switch-body').parentElement.scrollTop = 0;
+      if (state.activeTab !== 'switch') { swFace = 'front'; swSel = 0; renderSwitchRef(); scrollMemory.switch = 0; }
+      switchTab('switch', { dir: 'push' });
     }
-    function closeSwitchRef() { document.getElementById('switch-modal').classList.add('hidden'); }
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && !document.getElementById('switch-modal').classList.contains('hidden')) { e.stopImmediatePropagation(); e.preventDefault(); closeSwitchRef(); }
-    }, true);
+    function closeSwitchRef() { if (state.activeTab === 'switch') headerBack(); }
+    function swSyncHeaderH() {
+      const h = document.getElementById('top-header');
+      if (h) document.documentElement.style.setProperty('--hdr-h', Math.round(h.getBoundingClientRect().height) + 'px');
+    }
+    window.addEventListener('resize', swSyncHeaderH);
 
     const TOUR_STEPS = [
       { tab: 'plan', sel: '#up-next-card', t: 'Your next step', d: 'Up Next always points at the most useful thing to do today, whether that\'s a lesson, a review or an exam.' },
@@ -7122,11 +7122,12 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       lab: 'Exercises',
       review: 'Active Review',
       more: 'More',
-      settings: 'Settings'
+      settings: 'Settings',
+      switch: 'Switch Anatomy'
     };
     const TAB_ORDER = ['plan', 'study', 'practice', 'lab', 'more'];
-    const SUBPAGES = { review: 'more', settings: 'more' };          // pushed pages → parent tab
-    const PAGE_RANK = { plan: 0, study: 1, practice: 2, lab: 3, more: 4, review: 5, settings: 5 };
+    const SUBPAGES = { review: 'more', settings: 'more', switch: 'more' };          // pushed pages → parent tab
+    const PAGE_RANK = { plan: 0, study: 1, practice: 2, lab: 3, more: 4, review: 5, settings: 5, switch: 5 };
     const navTabOf = t => SUBPAGES[t] || t;
 
     /* Page transitions: lateral slide between tabs, iOS push/pop for sub-pages */
@@ -7205,6 +7206,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       stopLessonAudio();
       state.activeTab = tabName;
       if (tabName === 'more') renderMore();
+      if (tabName === 'switch' && !document.querySelector('#switch-body .sw-fig')) renderSwitchRef();
       Object.keys(TAB_HEADERS).forEach(t => {
         document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tabName);
       });
