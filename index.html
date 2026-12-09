@@ -2597,6 +2597,40 @@
       .jr-scroll { scroll-behavior: auto; }
     }
 
+    /* ---------- Exercise pictures ---------- */
+    .pic { display: inline-grid; place-items: center; flex: none; width: 38px; height: 38px; padding: 6px; border-radius: 11px; vertical-align: middle; }
+    .pic .art { width: 100%; height: 100%; }
+    .pic-sm { width: 30px; height: 30px; padding: 4px; border-radius: 9px; }
+    .pic-xs { width: 24px; height: 24px; padding: 3px; border-radius: 7px; }
+    .pic-b { background: var(--accent-blue-dim); } .pic-g { background: var(--accent-green-dim); }
+    .pic-a { background: var(--accent-amber-dim); } .pic-r { background: var(--accent-red-dim); }
+    .pic-n { background: var(--bg-card); border: 1px solid var(--border-subtle); }
+    .pic-row { display: flex !important; align-items: center; gap: 10px; }
+    .pic-row > .pic-txt { flex: 1; min-width: 0; }
+    .sp-q.pic-row { align-items: flex-start; }
+    .sp-q.pic-row > .pic { margin-top: 1px; }
+    .port-head > .pic { margin-right: 2px; }
+    .port-sum > .pic { margin-right: 2px; }
+    .acl-rule.has-pic { grid-template-columns: auto auto minmax(0, 1fr) auto; }
+    .term-ico { width: 14px; height: 14px; vertical-align: -2px; margin-right: 5px; }
+    .term-dev { display: inline-flex; align-items: center; }
+    .art .pic-num { font: 800 6.5px var(--font-sans); fill: #fff; }
+    .art .pic-num.b-txt { fill: var(--accent-blue); } .art .pic-num.t-txt { fill: var(--text-secondary); }
+
+    /* Scene labels */
+    .art .lbl { font: 600 8px var(--font-mono); fill: var(--text-secondary); }
+    .art .lbl-k { font: 700 8.5px var(--font-sans); fill: var(--text-primary); }
+    .art .lbl-w { font: 800 8px var(--font-sans); fill: #fff; letter-spacing: .02em; }
+    .pbq-scene { margin: 14px 0 0; padding: 10px 10px 8px; border-radius: 14px; background: var(--bg-elevated); border: 1px solid var(--border-subtle); }
+    .pbq-scene .art { width: 100%; height: auto; display: block; }
+    .pbq-scene figcaption { font-size: 12px; color: var(--text-secondary); text-align: center; margin-top: 6px; line-height: 1.4; }
+    #pbq-scene:empty { display: none; }
+
+    /* Per-item diagrams */
+    .dr-tl .lbl { font-size: 9.5px; font-weight: 700; }
+    .dr-tl { width: 100%; max-width: 420px; height: auto; display: block; margin: -2px 0 8px; }
+    .cable-route { width: 100%; max-width: 420px; height: auto; display: block; margin: 6px 0 10px; }
+
   </style>
 </head>
 <body>
@@ -2894,6 +2928,7 @@
                 <div class="pbq-kicker">PERFORMANCE-BASED QUESTION</div>
                 <div class="card-title" id="pbq-title" style="margin-top:4px;font-size:18px;"></div>
                 <div class="pbq-brief" id="pbq-brief"></div>
+                <div id="pbq-scene"></div>
               </div>
               <div id="pbq-body"></div>
               <div class="pbq-actions">
@@ -6436,6 +6471,392 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
     }
     function closeBadge() { document.getElementById('badge-sheet').classList.add('hidden'); }
 
+    /* ==========================================================================
+       EXERCISE PICTURES — small multicolour icons for PBQ items (24×24)
+       ========================================================================== */
+    const PIC = {
+      pc: '<rect x="3" y="4" width="18" height="12" rx="1.5" class="s ol"/><rect x="5" y="6" width="14" height="8" rx="1" class="bd"/><path d="M9 20h6M12 16v4" class="ln"/>',
+      laptop: '<rect x="5" y="5" width="14" height="10" rx="1.5" class="s ol"/><rect x="6.5" y="6.5" width="11" height="7" rx="1" class="bd"/><path d="M2.5 18h19l-2-3h-15z" class="e ol"/>',
+      phone: '<rect x="4" y="9" width="16" height="11" rx="2" class="s ol"/><path d="M5 9c0-3 3-5 7-5s7 2 7 5" class="ln lb" style="stroke-width:2.4"/>' + [0, 1, 2].map(i => `<circle cx="${8.5 + i * 3.5}" cy="14" r="1.1" class="b"/><circle cx="${8.5 + i * 3.5}" cy="17" r="1.1" class="t"/>`).join(''),
+      printer: '<rect x="7" y="3" width="10" height="6" class="s ol"/><rect x="3" y="9" width="18" height="8" rx="2" class="b"/><rect x="7" y="14" width="10" height="7" class="s ol"/><path d="M9 17h6M9 19h4" class="ln" style="stroke-width:1"/><circle cx="18" cy="12" r="1" class="g"/>',
+      jack: '<rect x="4" y="3" width="16" height="18" rx="2.5" class="s ol"/><rect x="8" y="8" width="8" height="7" rx="1" class="ink"/><path d="M10 8v2M12 8v2M14 8v2" class="ln" style="stroke:#d8b54a;stroke-width:1"/><rect x="10.5" y="15" width="3" height="2" class="ink"/><path d="M7 5.5h2" class="ln lr" style="stroke-width:1.4"/>',
+      router: '<ellipse cx="12" cy="15" rx="9" ry="4" class="b" style="filter:brightness(.8)"/><rect x="3" y="10" width="18" height="5" class="b" style="filter:brightness(.8)"/><ellipse cx="12" cy="10" rx="9" ry="4" class="b"/><path d="M8 10h8M14 8.3l2 1.7-2 1.7M10 8.3L8 10l2 1.7" class="ln" style="stroke:var(--on-accent);stroke-width:1.3"/>',
+      switch: '<rect x="2" y="8" width="20" height="9" rx="2" class="s ol"/>' + [0, 1, 2, 3, 4].map(i => `<rect x="${4.5 + i * 3.2}" y="11" width="2.4" height="2.4" rx=".5" class="${i === 2 ? 'g' : 'b'}"/>`).join('') + '<circle cx="20" cy="12.2" r=".9" class="g blink"/>',
+      server: '<rect x="5" y="2.5" width="14" height="6" rx="1.5" class="b"/><rect x="5" y="9.5" width="14" height="6" rx="1.5" class="b" style="filter:brightness(.85)"/><rect x="5" y="16.5" width="14" height="5" rx="1.5" class="b" style="filter:brightness(.7)"/><circle cx="8" cy="5.5" r="1" class="g blink"/><circle cx="8" cy="12.5" r="1" class="g"/><path d="M11 5.5h5M11 12.5h5" class="ln" style="stroke:var(--on-accent);stroke-width:1.2"/>',
+      db: '<ellipse cx="12" cy="5.5" rx="7.5" ry="3" class="b"/><path d="M4.5 5.5v13c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-13" class="b" style="filter:brightness(.8)"/><path d="M4.5 11c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3M4.5 16c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3" class="ln" style="stroke:var(--on-accent);stroke-width:1.1;opacity:.7"/><ellipse cx="12" cy="5.5" rx="7.5" ry="3" class="b"/>',
+      firewall: '<g>' + [0, 1, 2, 3].map(r => [0, 1, 2].map(c => `<rect x="${2.5 + c * 6.5 + (r % 2 ? 3 : 0)}" y="${3 + r * 4.8}" width="${r % 2 && c === 2 ? 3 : 5.6}" height="4" rx=".7" class="r" style="opacity:${.65 + r * .1}"/>`).join('')).join('') + '</g><path d="M12 2c1.6 2 3.2 3.3 3.2 5.4a3.2 3.2 0 0 1-6.4 0c0-1 .6-1.9 1.2-2.6.3 1.2.8 1.6 1.4 1.6-.3-1.6 0-3 .6-4.4z" class="a"/>',
+      cloud: '<path d="M6.5 19a4.5 4.5 0 0 1-.7-8.9A6 6 0 0 1 17.5 9a4.8 4.8 0 0 1 .5 9.6V19z" class="s ol"/><path d="M8 15.5h8" class="ln lb"/>',
+      globe: '<circle cx="12" cy="12" r="9" class="bd" style="stroke:var(--accent-blue);stroke-width:1.6"/><path d="M3 12h18M12 3c-3 3.5-3 14.5 0 18M12 3c3 3.5 3 14.5 0 18M5 7.5h14M5 16.5h14" class="ln lb" style="stroke-width:1.1"/>',
+      ap: '<path d="M5 9a10 10 0 0 1 14 0M8 12a5.5 5.5 0 0 1 8 0" class="ln lb wave" style="stroke-width:1.8"/><rect x="4" y="15" width="16" height="5" rx="2.5" class="s ol"/><circle cx="12" cy="17.5" r="1.1" class="b"/>',
+      wifi: '<path d="M3 9.5a13 13 0 0 1 18 0M6 13a8.5 8.5 0 0 1 12 0M9 16.5a4 4 0 0 1 6 0" class="ln lb" style="stroke-width:2"/><circle cx="12" cy="19.5" r="1.6" class="b"/>',
+      lock: '<rect x="5" y="10" width="14" height="11" rx="2.5" class="a"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10" class="ln la" style="stroke-width:2.2"/><circle cx="12" cy="14.5" r="1.6" class="s"/><path d="M12 15.5v2.5" class="ln" style="stroke:var(--bg-card);stroke-width:1.6"/>',
+      key: '<circle cx="8" cy="12" r="5" class="a"/><circle cx="8" cy="12" r="1.8" class="s"/><path d="M12.5 12H21M18 12v3M21 12v2.5" class="ln la" style="stroke-width:2.4"/>',
+      shield: '<path d="M12 2.5l8 3v6c0 5-3.6 8.5-8 10-4.4-1.5-8-5-8-10v-6z" class="b"/><path d="M8.5 12l2.5 2.5 4.5-5" class="ln" style="stroke:var(--on-accent);stroke-width:2"/>',
+      mail: '<rect x="3" y="5.5" width="18" height="13" rx="2" class="s ol"/><path d="M3.5 6.5L12 13l8.5-6.5" class="ln lb" style="stroke-width:1.6"/>',
+      mailshield: '<rect x="2" y="5" width="15" height="11" rx="2" class="s ol"/><path d="M2.5 6L9.5 11.5 16.5 6" class="ln lb" style="stroke-width:1.4"/><path d="M17.5 11l4.5 1.6v3.2c0 2.8-2 4.6-4.5 5.4-2.5-.8-4.5-2.6-4.5-5.4v-3.2z" class="g"/>',
+      headset: '<path d="M4.5 14v-2a7.5 7.5 0 0 1 15 0v2" class="ln" style="stroke-width:2"/><rect x="3" y="13" width="4" height="6" rx="1.5" class="b"/><rect x="17" y="13" width="4" height="6" rx="1.5" class="b"/><path d="M19 19c0 2-2 2.5-5 2.5" class="ln"/><circle cx="13" cy="21.5" r="1.3" class="a"/>',
+      radar: '<circle cx="12" cy="12" r="9" class="gd" style="stroke:var(--art-g);stroke-width:1.4"/><circle cx="12" cy="12" r="5" class="ln lg" style="stroke-width:1"/><path d="M12 12L18.5 6" class="ln lg spin" style="stroke-width:2;transform-origin:12px 12px"/><circle cx="16" cy="15" r="1.5" class="r blink"/>',
+      wave: '<rect x="2.5" y="4" width="19" height="16" rx="2" class="ink"/><path d="M4.5 12h3l1.5-4 2 8 2-6 1.5 3h5" class="ln lg" style="stroke-width:1.5"/>',
+      browser: '<rect x="2.5" y="4" width="19" height="16" rx="2" class="s ol"/><path d="M2.5 8h19" class="ln"/><circle cx="5" cy="6" r=".8" class="r"/><circle cx="7.4" cy="6" r=".8" class="a"/><circle cx="9.8" cy="6" r=".8" class="g"/><rect x="5" y="10.5" width="14" height="2.5" rx="1" class="bd"/><rect x="5" y="15" width="9" height="2" rx="1" class="t"/>',
+      dns: '<circle cx="9" cy="10" r="6.5" class="bd" style="stroke:var(--accent-blue);stroke-width:1.3"/><path d="M2.5 10h13M9 3.5c-2 2.5-2 10.5 0 13M9 3.5c2 2.5 2 10.5 0 13" class="ln lb" style="stroke-width:.9"/><rect x="13" y="13" width="9" height="8" rx="1.5" class="a"/><path d="M15 16h5M15 18.5h3" class="ln" style="stroke:var(--on-accent);stroke-width:1.1"/>',
+      hub: '<rect x="3" y="9" width="18" height="7" rx="1.5" class="e ol"/>' + [0, 1, 2, 3].map(i => `<path d="M${6 + i * 4} 9V4" class="ln la" style="stroke-width:1.6"/><circle cx="${6 + i * 4}" cy="12.5" r="1" class="a blink"/>`).join(''),
+      tag: '<path d="M3 5h9l8.5 8.5-7.5 7.5L4.5 12.5z" class="a"/><circle cx="7.5" cy="9" r="1.6" class="s"/><path d="M10 14l3-3M12 16l3-3" class="ln" style="stroke:var(--on-accent);stroke-width:1.2"/>',
+      segment: '<rect x="2" y="7" width="6" height="10" rx="1.2" class="b"/><rect x="9" y="7" width="6" height="10" rx="1.2" class="b" style="opacity:.75"/><rect x="16" y="7" width="6" height="10" rx="1.2" class="b" style="opacity:.5"/><text x="5" y="14" text-anchor="middle" class="pic-num">1</text><text x="12" y="14" text-anchor="middle" class="pic-num">2</text><text x="19" y="14" text-anchor="middle" class="pic-num">3</text>',
+      dialog: '<path d="M3 4h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H8l-4 3v-3H3a1 1 0 0 1-1-1V6a2 2 0 0 1 2-2z" class="b"/><path d="M19 9h1a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-1v3l-4-3h-5a2 2 0 0 1-2-2v-1" class="g"/>',
+      ping: '<circle cx="5" cy="12" r="2.5" class="b"/><path d="M9 8a6 6 0 0 1 0 8M12.5 5.5a10 10 0 0 1 0 13" class="ln lb wave" style="stroke-width:1.8"/><path d="M17 9l4 6M21 9l-4 6" class="ln lr" style="stroke-width:2"/>',
+      crypt: '<rect x="2" y="6" width="9" height="12" rx="1.5" class="s ol"/><path d="M4 9h5M4 12h5M4 15h3" class="ln" style="stroke-width:1"/><path d="M12 12h3M13.5 10.5L15 12l-1.5 1.5" class="ln lb" style="stroke-width:1.4"/><rect x="16" y="10" width="6.5" height="7" rx="1.5" class="a"/><path d="M17.5 10V8.5a1.8 1.8 0 0 1 3.6 0V10" class="ln la" style="stroke-width:1.4"/>',
+      // OSI layer pictures
+      l7: '<rect x="3" y="4" width="18" height="16" rx="2.5" class="b"/><rect x="5.5" y="9" width="5" height="4.5" rx="1" class="s"/><rect x="12.5" y="9" width="6" height="4.5" rx="1" class="s" style="opacity:.8"/><rect x="5.5" y="15" width="13" height="2.5" rx="1" class="s" style="opacity:.6"/><circle cx="6" cy="6.5" r=".9" class="s"/>',
+      l6: '<rect x="2" y="5" width="9" height="11" rx="1.5" class="s ol"/><path d="M3.5 14l2.5-3 2 2 1.5-1.5 1 2.5" class="ln lg" style="stroke-width:1.2"/><path d="M11.5 10.5h2.5M13 9l1.5 1.5L13 12" class="ln lb" style="stroke-width:1.3"/><rect x="15" y="7" width="7" height="11" rx="1.5" class="a"/><text x="18.5" y="14.6" text-anchor="middle" class="pic-num" style="font-size:4.4px">JPG</text>',
+      l5: '<path d="M4 13l4-4 3 2 3-2 4 4-4.5 4.5a1.5 1.5 0 0 1-2 0z" class="a"/><path d="M2 11l3-4 4 2M22 11l-3-4-4 2" class="ln la" style="stroke-width:1.6"/><circle cx="12" cy="4.5" r="1.6" class="g blink"/>',
+      l4: '<rect x="2" y="8" width="12" height="8" rx="1" class="b"/><path d="M14 10h4l3 3v3h-7z" class="b" style="filter:brightness(.8)"/><circle cx="6" cy="17.5" r="2" class="ink"/><circle cx="17.5" cy="17.5" r="2" class="ink"/><path d="M5 11h6M5 13.5h4" class="ln" style="stroke:var(--on-accent);stroke-width:1.1"/>',
+      l3: '<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z" class="r"/><circle cx="12" cy="10" r="2.5" class="s"/><path d="M2 21h20" class="ln" style="stroke-dasharray:2 2"/>',
+      l2: '<rect x="2" y="8" width="7" height="8" rx="3.5" class="ln lb" style="stroke-width:2.2"/><rect x="15" y="8" width="7" height="8" rx="3.5" class="ln lb" style="stroke-width:2.2"/><path d="M7 12h10" class="ln lg" style="stroke-width:2.4"/>',
+      l1: '<path d="M2 16c4 0 4-8 8-8s4 8 8 8 3-4 4-4" class="ln la" style="stroke-width:2.4"/><rect x="2" y="17" width="5" height="4" rx="1" class="b"/><rect x="17" y="3" width="5" height="4" rx="1" class="b"/>',
+      // Troubleshooting steps & actions
+      magnify: '<circle cx="10" cy="10" r="6.5" class="bd" style="stroke:var(--accent-blue);stroke-width:2.4"/><path d="M15 15l6 6" class="ln lb" style="stroke-width:3.4"/>',
+      bulb: '<path d="M12 2.5a6.5 6.5 0 0 0-3.8 11.8c.6.5.8 1.2.8 2v.7h6v-.7c0-.8.2-1.5.8-2A6.5 6.5 0 0 0 12 2.5z" class="a"/><rect x="9" y="18" width="6" height="2" rx=".8" class="t"/><rect x="10" y="20.5" width="4" height="1.5" rx=".7" class="t"/><path d="M10.5 10.5l1.5 2 1.5-2" class="ln" style="stroke:var(--on-accent);stroke-width:1.2"/>',
+      flask: '<path d="M9 2.5h6M10 2.5v6L4.5 18.5A2 2 0 0 0 6.3 21.5h11.4a2 2 0 0 0 1.8-3L14 8.5v-6" class="s ol"/><path d="M7 15h10l2.2 4a1 1 0 0 1-.9 1.5H5.7a1 1 0 0 1-.9-1.5z" class="g"/><circle cx="10" cy="17.5" r=".9" class="s"/><circle cx="13.5" cy="16.5" r=".7" class="s"/>',
+      plan: '<rect x="4" y="3" width="16" height="18" rx="2" class="s ol"/><rect x="8.5" y="1.5" width="7" height="3.5" rx="1" class="b"/><path d="M7 9.5h2M7 13.5h2M7 17.5h2" class="ln lg" style="stroke-width:2"/><path d="M11 9.5h6M11 13.5h6M11 17.5h4" class="ln" style="stroke-width:1.3"/>',
+      wrench: '<path d="M14.5 3a5 5 0 0 0-4.6 6.9L3 16.8 5.2 19l6.9-6.9A5 5 0 0 0 19 7.5l-3 3-2.5-.5-.5-2.5 3-3a5 5 0 0 0-1.5-1.5z" class="b"/>',
+      verify: '<circle cx="12" cy="12" r="9.5" class="g"/><path d="M7.5 12.3l3 3 6-6.5" class="ln" style="stroke:var(--on-accent);stroke-width:2.4"/>',
+      notebook: '<rect x="5" y="2.5" width="14" height="19" rx="2" class="a"/><rect x="7.5" y="5" width="9" height="14" rx="1" class="s"/><path d="M9 8.5h6M9 11.5h6M9 14.5h4" class="ln" style="stroke-width:1.1"/><path d="M3.5 6h3M3.5 10h3M3.5 14h3M3.5 18h3" class="ln" style="stroke-width:1.6"/>',
+      cable: '<path d="M3 19c3-1 4-6 8-7s6 2 8-3" class="ln lb" style="stroke-width:2.4"/><rect x="16" y="3" width="6" height="7" rx="1.2" class="b"/><rect x="17.5" y="1.5" width="3" height="2" class="t"/><circle cx="3" cy="19" r="2" class="g"/>',
+      calendar: '<rect x="3" y="5" width="18" height="16" rx="2.5" class="s ol"/><path d="M3 9.5h18" class="ln"/><rect x="3" y="5" width="18" height="4.5" rx="2" class="r"/><path d="M8 3v4M16 3v4" class="ln" style="stroke-width:1.8"/><rect x="14.5" y="13.5" width="4" height="4" rx="1" class="b"/>',
+      ticket: '<path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2.5a2.5 2.5 0 0 0 0 5V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2.5a2.5 2.5 0 0 0 0-5z" class="b"/><path d="M8 9h6M8 12h8M8 15h5" class="ln" style="stroke:var(--on-accent);stroke-width:1.3"/>',
+      monitor: '<rect x="2.5" y="3.5" width="19" height="13" rx="1.5" class="s ol"/><path d="M5 13l3.5-3.5 3 2L16 7l3 3" class="ln lg" style="stroke-width:1.6"/><path d="M8 20.5h8M12 16.5v4" class="ln"/>',
+      osi: '<rect x="5" y="3" width="14" height="3.6" rx="1" class="b"/><rect x="5" y="7.6" width="14" height="3.6" rx="1" class="b" style="opacity:.75"/><rect x="5" y="12.2" width="14" height="3.6" rx="1" class="b" style="opacity:.55"/><rect x="5" y="16.8" width="14" height="3.6" rx="1" class="g"/><path d="M21.5 19V5M20 6.5L21.5 5 23 6.5" class="ln lg" style="stroke-width:1.3"/>',
+      // DHCP & DNS
+      pool: '<rect x="2" y="4" width="13" height="6" rx="1.5" class="b"/><rect x="5" y="9" width="13" height="6" rx="1.5" class="b" style="opacity:.75"/><rect x="8" y="14" width="13" height="6" rx="1.5" class="b" style="opacity:.55"/><path d="M4.5 7h7M11 17h7" class="ln" style="stroke:var(--on-accent);stroke-width:1.2"/>',
+      mask: '<rect x="2" y="6" width="20" height="12" rx="2" class="s ol"/>' + [0, 1, 2, 3].map(i => `<rect x="${3.5 + i * 4.6}" y="9" width="3.8" height="6" rx=".8" class="${i < 3 ? 'b' : 'e ol'}"/>`).join(''),
+      gateway: '<path d="M4 21V9l8-6 8 6v12" class="s ol"/><rect x="9" y="13" width="6" height="8" rx="1" class="b"/><path d="M15.5 17h6M19 15l2.5 2-2.5 2" class="ln lg" style="stroke-width:1.6"/>',
+      apipa: '<rect x="4" y="5" width="16" height="10" rx="1.5" class="s ol"/><path d="M2 18h20l-2-3H4z" class="e ol"/><path d="M12 7.5v4" class="ln la" style="stroke-width:2"/><circle cx="12" cy="13" r=".9" class="a"/>',
+      ipv6: '<rect x="2" y="6" width="20" height="12" rx="3" class="g"/><text x="12" y="14.6" text-anchor="middle" class="pic-num" style="font-size:7px">v6</text>',
+      people: '<circle cx="8" cy="8" r="3" class="b"/><path d="M2.5 19a5.5 5.5 0 0 1 11 0z" class="b"/><circle cx="16.5" cy="9" r="2.6" class="g"/><path d="M12.5 19.5a4.5 4.5 0 0 1 9 0z" class="g"/>',
+      reverse: '<path d="M20 12a8 8 0 1 1-2.3-5.6" class="ln lb" style="stroke-width:2.2"/><path d="M18.5 2.5v4.5H14" class="ln lb" style="stroke-width:2.2"/><text x="12" y="14.5" text-anchor="middle" class="pic-num b-txt" style="font-size:6px">IP</text>',
+      link: '<rect x="2.5" y="8.5" width="10" height="7" rx="3.5" class="ln lb" style="stroke-width:2.2;transform:rotate(-20deg);transform-origin:7.5px 12px"/><rect x="11.5" y="8.5" width="10" height="7" rx="3.5" class="ln la" style="stroke-width:2.2;transform:rotate(-20deg);transform-origin:16.5px 12px"/>',
+      nsstack: '<rect x="3" y="3" width="13" height="5" rx="1.2" class="a"/><rect x="5" y="9.5" width="13" height="5" rx="1.2" class="a" style="opacity:.8"/><rect x="7" y="16" width="13" height="5" rx="1.2" class="a" style="opacity:.6"/><circle cx="18.5" cy="5.5" r="3" class="g"/><path d="M17.2 5.6l.9.9 1.8-1.9" class="ln" style="stroke:var(--on-accent);stroke-width:1.1"/>',
+      // DR
+      card: '<rect x="2" y="5" width="20" height="14" rx="2.5" class="b"/><rect x="2" y="8.5" width="20" height="3" class="ink" style="opacity:.75"/><rect x="5" y="14" width="6" height="2" rx="1" class="s" style="opacity:.85"/><circle cx="16.5" cy="15" r="2" class="a"/><circle cx="18.5" cy="15" r="2" class="r" style="opacity:.8"/>',
+      archive: '<rect x="2.5" y="4" width="19" height="5" rx="1.2" class="a"/><path d="M4 9h16v10.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19.5z" class="a" style="filter:brightness(.85)"/><rect x="9" y="11.5" width="6" height="2.4" rx="1.2" class="s"/>',
+      // Subnet segments & ACL actors
+      chart: '<rect x="3" y="13" width="4" height="8" rx="1" class="b"/><rect x="10" y="9" width="4" height="12" rx="1" class="b" style="opacity:.8"/><rect x="17" y="5" width="4" height="16" rx="1" class="g"/><path d="M3 9l6-4 4 3 8-6" class="ln la" style="stroke-width:1.6"/>',
+      gear: '<g class="spin" style="transform-origin:12px 12px"><circle cx="12" cy="12" r="6" class="a"/>' + [0, 45, 90, 135, 180, 225, 270, 315].map(a => `<rect x="10.6" y="2.5" width="2.8" height="4" rx=".8" class="a" transform="rotate(${a} 12 12)"/>`).join('') + '<circle cx="12" cy="12" r="2.4" class="s"/></g>',
+      skull: '<path d="M12 3a8 8 0 0 0-5 14.3V20h10v-2.7A8 8 0 0 0 12 3z" class="r"/><circle cx="9" cy="11.5" r="2" class="s"/><circle cx="15" cy="11.5" r="2" class="s"/><path d="M10 20v-2.5M12 20v-2.5M14 20v-2.5" class="ln" style="stroke:var(--bg-card);stroke-width:1"/>',
+      admin: '<rect x="5" y="6" width="14" height="9" rx="1.5" class="s ol"/><path d="M7.5 9l2 1.5-2 1.5M11 12.5h3" class="ln lg" style="stroke-width:1.3"/><path d="M2.5 18h19l-2-3h-15z" class="e ol"/><circle cx="18.5" cy="5.5" r="3.5" class="a"/><path d="M18.5 4v2.2M18.5 7.4v.1" class="ln" style="stroke:var(--on-accent);stroke-width:1.4"/>',
+      webserver: '<rect x="3" y="3" width="18" height="18" rx="2.5" class="b"/><circle cx="12" cy="12" r="5.5" class="ln" style="stroke:var(--on-accent);stroke-width:1.3"/><path d="M6.5 12h11M12 6.5c-1.8 2-1.8 9 0 11M12 6.5c1.8 2 1.8 9 0 11" class="ln" style="stroke:var(--on-accent);stroke-width:1"/>',
+      any: '<circle cx="12" cy="12" r="9" class="e ol"/><text x="12" y="15" text-anchor="middle" class="pic-num t-txt" style="font-size:8px">*</text>',
+      packet: '<rect x="3" y="6" width="18" height="12" rx="2" class="a"/><path d="M3.5 7l8.5 6.5L20.5 7" class="ln" style="stroke:var(--on-accent);stroke-width:1.4"/><path d="M15 19.5h6M19 17.5l2 2-2 2" class="ln lb" style="stroke-width:1.5"/>',
+      clock: '<circle cx="12" cy="12" r="9" class="s" style="stroke:var(--art-a);stroke-width:2"/><path d="M12 7v5l3.5 2" class="ln la" style="stroke-width:2"/>'
+    };
+    // tone = tinted tile behind the picture
+    const pic = (name, tone = 'b', cls = '') => PIC[name]
+      ? `<span class="pic pic-${tone} ${cls}" aria-hidden="true"><svg class="art" viewBox="0 0 24 24">${PIC[name]}</svg></span>` : '';
+
+    /* ==========================================================================
+       EXERCISE SCENES — one illustrated setting per PBQ (340×150)
+       ========================================================================== */
+    const SCENE = (() => {
+      const W = (inner, cap) => `<figure class="pbq-scene"><svg class="art" viewBox="0 0 340 150" role="img" aria-label="${cap}">${inner}</svg><figcaption>${cap}</figcaption></figure>`;
+      const P = (name, x, y, s = 24) => `<svg x="${x}" y="${y}" width="${s}" height="${s}" viewBox="0 0 24 24" style="overflow:visible">${PIC[name]}</svg>`;
+      const T = (x, y, t, c = 'lbl', a = 'middle') => `<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${t}</text>`;
+      const ground = (y = 138) => `<path d="M6 ${y}H334" class="ln" style="opacity:.5"/>`;
+      const tower = (x, y, n, w, h, colors) => Array.from({ length: n }, (_, i) =>
+        `<rect x="${x}" y="${y + i * (h + 3)}" width="${w}" height="${h}" rx="3" style="fill:${colors[i]}"/>`).join('');
+
+      return {
+        osi: () => W(`
+          <rect x="0" y="0" width="340" height="150" rx="10" class="bd" style="opacity:.5"/>
+          ${tower(40, 14, 7, 74, 13, ['#5E5CE6', '#7D7AFF', '#0A84FF', '#30B0C7', '#34C759', '#FF9F0A', '#FF6B5E'])}
+          ${Array.from({ length: 7 }, (_, i) => T(30, 24 + i * 16, 'L' + (7 - i), 'lbl', 'end')).join('')}
+          ${T(77, 136, 'OSI · 7 layers', 'lbl-k')}
+          ${tower(226, 14, 4, 74, 25.5, ['#7D7AFF', '#30B0C7', '#34C759', '#FF8A5E'])}
+          ${T(263, 136, 'TCP/IP · 4 layers', 'lbl-k')}
+          <path d="M120 20C160 20 170 120 220 120M120 120C160 120 170 20 220 20" class="ln dash" style="opacity:.6"/>
+          <g><rect x="158" y="58" width="24" height="17" rx="3" class="a"/><path d="M158.5 59l11.5 8.5 11.5-8.5" class="ln" style="stroke:var(--on-accent);stroke-width:1.5"/></g>
+          ${T(170, 92, 'map one to the other', 'lbl')}
+          <circle r="3" class="b"><animateMotion dur="4s" repeatCount="indefinite" path="M77 14V122"/></circle>`, 'Two models of the same network: OSI has 7 layers, TCP/IP has 4.'),
+
+        vlan: () => W(`
+          <rect x="4" y="8" width="332" height="128" rx="10" class="e"/>
+          <rect x="236" y="12" width="96" height="66" rx="6" class="s ol"/>${T(284, 24, 'WIRING CLOSET', 'lbl')}
+          ${P('router', 246, 30, 26)}${T(259, 66, 'R1', 'lbl-k')}
+          ${P('switch', 286, 28, 36)}${T(304, 66, 'SW-HR-01', 'lbl-k')}
+          <path d="M272 43H288" class="ln" style="stroke-width:2"/>${T(280, 38, 'Gi0/1', 'lbl')}
+          ${[['pc', 'HR-PC-01', 'Fa0/1', 24], ['phone', 'Phone + PC', 'Fa0/2', 86], ['printer', 'HR-PRN-01', 'Fa0/3', 148], ['jack', 'Lobby jack', 'Fa0/4', 210]].map(([ic, n, port, x], i) => `
+            <rect x="${x - 4}" y="${i === 3 ? 92 : 96}" width="52" height="${i === 3 ? 40 : 36}" rx="6" class="${i === 3 ? 'ad' : 's'} ol"/>
+            ${P(ic, x + 10, i === 3 ? 96 : 99, 24)}${i === 1 ? P('pc', x + 26, 105, 16) : ''}
+            ${T(x + 22, 128, n, 'lbl-k')}
+            <path d="M${x + 22} ${i === 3 ? 92 : 96}C${x + 22} 84 300 92 304 72" class="ln" style="stroke-width:1.6;opacity:.55"/>
+            ${T(x + 22, 88, port, 'lbl')}`).join('')}
+          ${T(16, 26, 'HR FLOOR', 'lbl-k', 'start')}${T(16, 38, 'Lobby is public — anyone can plug in', 'lbl', 'start')}`, 'The HR floor: four switch ports, one uplink to R1.'),
+
+        cable: () => W(`
+          <rect x="10" y="12" width="150" height="120" rx="4" class="s ol"/>${T(10, 7, 'MAIN BUILDING', 'lbl-k', 'start')}
+          ${[0, 1, 2].map(i => `<path d="M10 ${50 + i * 28}H160" class="ln" style="opacity:.5"/>`).join('')}
+          <rect x="18" y="109" width="40" height="18" rx="3" class="b"/>${T(38, 121, 'MDF', 'lbl-w')}
+          <rect x="18" y="30" width="40" height="16" rx="3" class="b" style="opacity:.8"/>${T(38, 41, 'IDF-3', 'lbl-w')}
+          <rect x="62" y="28" width="10" height="100" class="bd"/>${T(67, 26, 'riser', 'lbl')}
+          <path d="M58 118H67V38H58" class="ln la" style="stroke-width:2.6"/><circle cx="67" cy="78" r="8" class="a"/>${T(67, 81, 'A', 'lbl-w')}
+          <path d="M60 34H80V18H140V34" class="ln lg dash" style="stroke-width:2.2"/>
+          <path d="M80 15H156" class="ln" style="opacity:.5"/>${T(100, 34, 'plenum', 'lbl')}
+          ${P('pc', 128, 33, 22)}<circle cx="110" cy="18" r="8" class="g"/>${T(110, 21, 'B', 'lbl-w')}
+          <path d="M8 138H332" class="ln"/><rect x="0" y="139" width="340" height="11" class="ad" style="opacity:.6"/>
+          <path d="M30 127V144H250V122" class="ln lb" style="stroke-width:2.6"/><circle cx="150" cy="144" r="8" class="b"/>${T(150, 147, 'C', 'lbl-w')}
+          <path d="M196 140l6-6M202 140l6-6" class="ln" style="stroke-width:1.4"/>${T(205, 132, 'not to scale', 'lbl')}
+          <path d="M228 80h84v42h-84z" class="e ol"/><path d="M222 82l48-26 48 26z" class="s ol"/>${T(270, 104, 'WAREHOUSE', 'lbl-k')}
+          ${T(270, 116, 'switch room', 'lbl')}
+          <g class="leg">${T(186, 26, 'A · 350 m riser', 'lbl', 'start')}${T(186, 40, 'B · 85 m over ceiling', 'lbl', 'start')}${T(186, 54, 'C · 6 km underground', 'lbl', 'start')}</g>`, 'Three links to cable: up the riser (A), over the ceiling (B) and out to the warehouse (C).'),
+
+        subnet: () => W(`
+          <path d="M40 132V40l70-22 70 22v92z" class="s ol"/>${T(110, 34, 'BRANCH', 'lbl-k')}
+          ${[['#0A84FF', 'Sales'], ['#FF7A3D', 'Engineering'], ['#14B8A6', 'Guest Wi-Fi'], ['#F5A400', 'Management']].map(([c, n], i) => `
+            <rect x="50" y="${46 + i * 21}" width="120" height="17" rx="3" style="fill:${c};opacity:.88"/>${T(60, 58 + i * 21, n, 'lbl-w', 'start')}`).join('')}
+          ${P('cloud', 228, 26, 52)}${T(254, 84, 'ISP', 'lbl-k')}
+          <path d="M170 60C200 60 205 52 232 52" class="ln" style="stroke:#E0408A;stroke-width:2.6"/>${T(200, 48, 'WAN', 'lbl')}
+          <rect x="196" y="104" width="134" height="16" rx="4" class="e ol"/>
+          ${[[0, 50, '#0A84FF'], [50, 25, '#FF7A3D'], [75, 12.5, '#14B8A6'], [87.5, 6.25, '#F5A400'], [93.75, 1.6, '#E0408A']].map(([a, w, c]) => `<rect x="${197 + a * 1.32}" y="106" width="${w * 1.32 - 1}" height="12" rx="2" style="fill:${c};opacity:.25"/>`).join('')}
+          ${T(196, 132, '.0', 'lbl', 'start')}${T(330, 132, '.255', 'lbl', 'end')}${T(263, 98, '10.20.0.0/24 to share', 'lbl-k')}`, 'One /24 shared by five segments — biggest first.'),
+
+        wifi: () => W(`
+          <rect x="120" y="22" width="210" height="112" rx="6" class="s ol"/>${T(128, 34, 'YOUR FLOOR', 'lbl-k', 'start')}
+          ${[[170, 66, 'Lobby'], [270, 66, 'Open office'], [220, 106, 'Conference']].map(([x, y, n], i) => `
+            <circle cx="${x}" cy="${y}" r="44" class="bd" style="opacity:.55"/>${P('ap', x - 11, y - 12, 22)}${T(x, y + 18, n, 'lbl-k')}`).join('')}
+          <rect x="10" y="62" width="90" height="72" rx="4" class="e ol"/>${T(55, 76, 'NEIGHBOR', 'lbl-k')}
+          ${P('wifi', 43, 84, 24)}${T(55, 122, '5 GHz ch 36 + 40', 'lbl')}
+          <path d="M18 10l22 8 12-4-8 8 8 10-14-6-20 4z" class="t" style="opacity:.8"/>
+          ${P('radar', 66, 14, 26)}${T(56, 54, 'airport radar (DFS)', 'lbl')}`, 'Three overlapping APs, a noisy neighbor and an airport next door.'),
+
+        acl: () => W(`
+          ${P('cloud', 8, 40, 70)}${T(43, 118, 'INTERNET', 'lbl-k')}
+          ${P('skull', 14, 12, 20)}${T(24, 42, '192.0.2.66', 'lbl')}
+          ${P('admin', 52, 12, 20)}${T(62, 42, '198.51.100.25', 'lbl', 'start')}
+          <rect x="132" y="18" width="34" height="112" rx="4" class="rd ol"/>${P('firewall', 137, 54, 24)}
+          ${T(149, 142, 'EDGE FIREWALL', 'lbl-k')}${T(149, 30, 'WAN in', 'lbl')}
+          <path d="M80 76H128M124 72l4 4-4 4" class="ln flow" style="stroke-width:2"/>
+          <path d="M170 76H214" class="ln dash" style="stroke-width:2"/>
+          <rect x="216" y="12" width="118" height="124" rx="6" class="e ol"/>${T(275, 26, 'PUBLIC SERVERS', 'lbl-k')}
+          ${P('webserver', 228, 38, 30)}${T(266, 50, 'Web', 'lbl-k', 'start')}${T(266, 62, '203.0.113.10', 'lbl', 'start')}
+          ${P('dns', 228, 86, 30)}${T(266, 98, 'DNS', 'lbl-k', 'start')}${T(266, 110, '203.0.113.53', 'lbl', 'start')}`, 'Who wants in, and what sits behind the firewall.'),
+
+        cli: () => W(`
+          <rect x="8" y="10" width="110" height="128" rx="8" class="e"/>
+          ${P('headset', 40, 22, 44)}${T(63, 84, 'HELP DESK', 'lbl-k')}
+          ${P('ticket', 44, 92, 38)}
+          ${[[150, 'pc', 'PC'], [210, 'switch', 'Switch'], [270, 'router', 'Router']].map(([x, ic, n]) => `${P(ic, x - 16, 56, 32)}${T(x, 102, n, 'lbl-k')}`).join('')}
+          <path d="M166 72H194M226 72H254" class="ln" style="stroke-width:2"/>${P('server', 300, 18, 28)}${T(314, 58, 'Servers', 'lbl-k')}<path d="M286 66L304 50" class="ln" style="stroke-width:2"/>
+          <g class="pbq-scene-mag">${P('magnify', 140, 108, 26)}</g>
+          ${T(172, 125, 'gather evidence, then decide', 'lbl', 'start')}`, 'Gather evidence device by device, then pick the root cause.'),
+
+        route: () => W(`
+          ${P('router', 148, 56, 44)}${T(170, 112, 'R1', 'lbl-k')}
+          <path d="M152 80L74 112M188 80L266 112M184 64L262 34" class="ln" style="stroke-width:2.2"/>
+          ${T(108, 90, 'Gi0/0', 'lbl')}${T(236, 90, 'Gi0/1', 'lbl')}${T(224, 46, 'Gi0/2', 'lbl')}
+          ${P('router', 44, 104, 30)}${T(59, 144, '10.1.1.3', 'lbl-k')}
+          ${P('router', 262, 104, 30)}${T(277, 144, '10.1.2.2', 'lbl-k')}
+          ${P('cloud', 264, 6, 54)}${T(291, 64, 'ISP 203.0.113.1', 'lbl-k')}
+          ${T(28, 24, 'Next hops from', 'lbl', 'start')}${T(28, 36, 'show ip route', 'lbl-k', 'start')}
+          <g>${P('packet', 0, 0, 20)}<animateMotion dur="3.2s" repeatCount="indefinite" path="M28 60L150 68L248 30"/></g>`, 'R1 and the three neighbors its routes point to.'),
+
+        svc: () => W(`
+          <rect x="6" y="16" width="118" height="118" rx="8" class="e ol"/>${T(65, 30, 'SALES · VLAN 30', 'lbl-k')}
+          ${P('laptop', 18, 40, 26)}${P('laptop', 50, 40, 26)}${P('laptop', 82, 40, 26)}${P('printer', 34, 80, 26)}${P('laptop', 70, 80, 26)}
+          ${T(65, 124, '10.30.0.0/24', 'lbl')}
+          ${P('switch', 142, 54, 52)}${T(168, 100, 'CORE SWITCH', 'lbl-k')}${T(168, 112, 'SVI 10.30.0.1', 'lbl')}
+          <path d="M124 78H144M194 78H214" class="ln" style="stroke-width:2.2"/>
+          <rect x="214" y="16" width="120" height="118" rx="8" class="e ol"/>${T(274, 30, 'SERVERS · VLAN 10', 'lbl-k')}
+          ${P('server', 226, 40, 26)}${T(258, 52, 'DHCP', 'lbl-k', 'start')}${T(258, 62, '10.10.0.20', 'lbl', 'start')}
+          ${P('dns', 226, 74, 26)}${T(258, 86, 'DNS', 'lbl-k', 'start')}${T(258, 96, '10.10.0.53', 'lbl', 'start')}
+          ${P('webserver', 226, 106, 22)}${T(258, 118, 'intranet', 'lbl-k', 'start')}${T(258, 128, '10.10.0.80', 'lbl', 'start')}`, 'The new Sales VLAN, the core switch and the server VLAN.'),
+
+        attack: () => W(`
+          <rect x="70" y="10" width="200" height="92" rx="6" class="ink" style="stroke:var(--border-strong);stroke-width:1.5"/>
+          ${[[96, 40], [130, 34], [160, 52], [196, 36], [226, 58], [246, 44], [112, 66]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 ? 2 : 3.5}" class="${i % 3 ? 't' : 'r blink'}"/>`).join('')}
+          <path d="M80 86l14-10 12 6 18-16 14 8 20-14 18 10 16-6 20 12 18-8" class="ln lg" style="stroke-width:1.4"/>
+          <rect x="196" y="16" width="66" height="14" rx="3" class="r"/>${T(229, 26, '8 INCIDENTS', 'lbl-w')}
+          <path d="M150 102v14M120 120h100" class="ln" style="stroke-width:2"/>
+          ${[['server', 8, 14], ['wifi', 8, 56], ['radar', 8, 98], ['switch', 34, 120], ['headset', 300, 14], ['wave', 300, 56], ['firewall', 300, 98], ['phone', 276, 120]].map(([ic, x, y]) => P(ic, x, y, 28)).join('')}
+          ${T(170, 140, 'SECURITY OPERATIONS', 'lbl-k')}`, 'Eight incidents from servers, Wi-Fi, switches, logs and the help desk.'),
+
+        dr: () => W(`
+          <rect x="8" y="16" width="74" height="70" rx="5" class="s ol"/>${P('server', 18, 30, 26)}${P('server', 46, 30, 26)}
+          <path d="M44 4l-8 16h8l-6 14 14-20h-8l6-10z" class="a"/>${T(45, 72, 'PRIMARY', 'lbl-k')}
+          ${[['HOT', 'g', 3], ['WARM', 'a', 2], ['COLD', 't', 0]].map(([n, c, k], i) => `
+            <rect x="${120 + i * 74}" y="16" width="64" height="70" rx="5" class="s ol"/>
+            ${[0, 1, 2].map(j => `<rect x="${130 + i * 74 + j * 16}" y="32" width="12" height="26" rx="2" class="${j < k ? 'b' : 'e ol'}"/>${j < k ? `<circle cx="${136 + i * 74 + j * 16}" cy="38" r="1.6" class="g blink"/>` : ''}`).join('')}
+            <circle cx="${174 + i * 74}" cy="22" r="4" class="${c}"/>${T(152 + i * 74, 76, n, 'lbl-k')}`).join('')}
+          <path d="M84 50h30" class="ln dash"/>
+          <path d="M20 120H320" class="ln" style="stroke-width:2"/>
+          <path d="M60 114v12M170 108v24M280 114v12" class="ln" style="stroke-width:2"/>
+          <path d="M60 104h108M172 104h108" class="ln" style="stroke-width:6;opacity:.25"/>
+          <path d="M60 104h108" class="ln la" style="stroke-width:6"/><path d="M172 104h108" class="ln lr" style="stroke-width:6"/>
+          ${T(114, 97, 'RPO: data lost', 'lbl', 'middle')}${T(226, 97, 'RTO: downtime', 'lbl', 'middle')}
+          ${T(60, 140, 'last backup', 'lbl')}${T(170, 144, 'disaster', 'lbl-k')}${T(280, 140, 'back online', 'lbl')}`, 'Recovery sites from ready-to-run to empty, and what RPO and RTO measure.'),
+
+        method: () => W(`
+          ${P('headset', 8, 90, 36)}${T(26, 140, 'ticket in', 'lbl')}
+          <path d="M44 112C80 112 80 70 120 70S170 112 210 100 250 40 300 44" class="ln dash" style="stroke-width:2.4"/>
+          ${[[64, 106], [94, 82], [128, 70], [162, 90], [196, 102], [234, 76], [266, 50]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="10" class="s" style="stroke:var(--accent-blue);stroke-width:2"/>${T(x, y + 3.5, String(i + 1), 'lbl-k')}`).join('')}
+          ${P('verify', 292, 28, 34)}${T(309, 78, 'resolved', 'lbl')}
+          ${P('bulb', 112, 14, 30)}${P('magnify', 60, 46, 26)}${P('wrench', 210, 116, 24)}
+          ${T(170, 20, '7 steps, in order', 'lbl-k')}`, 'Seven steps from ticket in to resolved — in the right order.')
+      };
+    })();
+
+    /* ==========================================================================
+       PBQ DECORATOR — adds pictures to exercise items after every re-render
+       ========================================================================== */
+    const PBQ_PICS = (() => {
+      const byText = (map, dflt) => el => { const t = el.textContent; for (const [re, v] of map) if (re.test(t)) return v; return dflt; };
+      const LAYER = byText([[/Application/, ['l7', 'b']], [/Presentation/, ['l6', 'a']], [/Session/, ['l5', 'a']], [/Transport/, ['l4', 'b']], [/Network/, ['l3', 'r']], [/Data Link/, ['l2', 'b']], [/Physical/, ['l1', 'a']]]);
+      const OSI_EVT = { 0: ['browser', 'b'], 1: ['dns', 'b'], 2: ['crypt', 'a'], 3: ['dialog', 'g'], 4: ['segment', 'b'], 5: ['router', 'b'], 6: ['ping', 'r'], 7: ['switch', 'b'], 8: ['tag', 'a'], 9: ['hub', 'a'] };
+      const STEP = byText([[/^\s*Identify/, ['magnify', 'b']], [/theory of probable/, ['bulb', 'a']], [/Test the theory/, ['flask', 'g']], [/plan of action/, ['plan', 'b']], [/^\s*Implement/, ['wrench', 'b']], [/^\s*Verify/, ['verify', 'g']], [/^\s*Document/, ['notebook', 'a']]]);
+      const ACTION = { 0: ['dialog', 'b'], 1: ['osi', 'b'], 2: ['cable', 'b'], 3: ['calendar', 'r'], 4: ['switch', 'b'], 5: ['monitor', 'g'], 6: ['ticket', 'b'] };
+      const SVC = { d1: ['pool', 'b'], d2: ['mask', 'b'], d3: ['gateway', 'g'], d4: ['dns', 'b'], d5: ['printer', 'b'], d6: ['apipa', 'a'],
+        n1: ['webserver', 'b'], n2: ['ipv6', 'g'], n3: ['link', 'b'], n4: ['mail', 'b'], n5: ['reverse', 'b'], n6: ['mailshield', 'g'], n7: ['people', 'b'], n8: ['nsstack', 'a'] };
+      const ATTACK = byText([[/^\s*Web server/, ['server', 'r']], [/^\s*Wireless/, ['wifi', 'r']], [/^\s*IDS/, ['radar', 'r']], [/caller/, ['phone', 'r']], [/^\s*Help desk/, ['headset', 'r']], [/^\s*Wireshark/, ['wave', 'r']], [/^\s*Firewall/, ['firewall', 'r']], [/^\s*SW-/, ['switch', 'r']]], ['shield', 'r']);
+      const DR = { r1: ['card', 'b'], r2: ['mail', 'b'], r3: ['archive', 'a'], r4: ['firewall', 'r'], r5: ['db', 'b'] };
+      const SEG = byText([[/Sales/, ['chart', 'b']], [/Engineering/, ['gear', 'a']], [/Guest/, ['wifi', 'g']], [/Management/, ['key', 'a']], [/WAN/, ['globe', 'r']]]);
+      const ACL = byText([[/192\.0\.2\.66/, ['skull', 'r']], [/198\.51\.100\.25/, ['admin', 'a']], [/203\.0\.113\.53/, ['dns', 'b']], [/203\.0\.113\.10/, ['webserver', 'b']]], ['globe', 'n']);
+      const DEV = name => /SW/i.test(name) ? 'switch' : /^R\d|RTR|ROUTER|EDGE|CORE|GW/i.test(name) ? 'router' : /FW|ASA/i.test(name) ? 'firewall' : /SRV|SERVER|DC\d|DNS|DHCP|FS/i.test(name) ? 'server' : /AP\d|-AP/i.test(name) ? 'ap' : 'pc';
+      const VLAN = { 0: ['pc', 'b'], 1: ['phone', 'b'], 2: ['printer', 'b'], 3: ['jack', 'a'], 4: ['router', 'b'] };
+      const num = id => +String(id).replace(/\D/g, '');
+      return { LAYER, OSI_EVT, STEP, ACTION, SVC, ATTACK, DR, SEG, ACL, DEV, VLAN, num };
+    })();
+
+    // put a picture in front of an element's existing content
+    function picLead(host, p, size = '') {
+      if (!host || !p || host.dataset.pic) return;
+      host.dataset.pic = '1';
+      const txt = document.createElement('span');
+      txt.className = 'pic-txt';
+      while (host.firstChild) txt.appendChild(host.firstChild);
+      host.classList.add('pic-row');
+      host.insertAdjacentHTML('afterbegin', pic(p[0], p[1], size));
+      host.appendChild(txt);
+    }
+
+    // hours from "4 hours", "under 5 minutes", "1 week", "0 (no lost…)"
+    function durHours(s) {
+      const m = /(\d+(?:\.\d+)?)\s*(min|hour|day|week)?/i.exec(s || '');
+      if (!m) return null;
+      const n = +m[1], u = (m[2] || '').toLowerCase();
+      return u === 'min' ? n / 60 : u === 'day' ? n * 24 : u === 'week' ? n * 168 : n;
+    }
+    function drTimeline(rpoTxt, rtoTxt) {
+      const rpo = durHours(rpoTxt), rto = durHours(rtoTxt);
+      if (rpo === null || rto === null) return '';
+      const f = h => Math.log10(1 + h * 12) / Math.log10(1 + 336 * 12);
+      const L = 128, c = 160;
+      const a = Math.max(2, f(rpo) * L), b = Math.max(2, f(rto) * L);
+      return `<svg class="art dr-tl" viewBox="0 0 320 44" aria-hidden="true">
+        <path d="M24 22H296" class="ln" style="opacity:.4"/>
+        <rect x="${c - a}" y="16" width="${a}" height="12" rx="3" class="a" style="opacity:.85"/>
+        <rect x="${c}" y="16" width="${b}" height="12" rx="3" class="r" style="opacity:.85"/>
+        <path d="M${c} 8v28" class="ln" style="stroke-width:2"/><path d="M${c - 4} 2l-3 6h4l-2 5 6-7h-4l2-4z" class="a"/>
+        <text x="${c - a - 4}" y="25.5" text-anchor="end" class="lbl">RPO ${escapeHtml(rpoTxt.replace(/\s*\(.*\)/, ''))}</text>
+        <text x="${c + b + 4}" y="25.5" text-anchor="start" class="lbl">RTO ${escapeHtml(rtoTxt)}</text>
+      </svg>`;
+    }
+    const CABLE_ROUTE = {
+      A: ['switch', 'MDF core', 'riser', 'switch', 'IDF-3'],
+      B: ['switch', 'IDF-3 access', 'plenum', 'pc', 'workstation'],
+      C: ['switch', 'Main building', 'ground', 'switch', 'Warehouse']
+    };
+    function cableRoute(k) {
+      const r = CABLE_ROUTE[k];
+      if (!r) return '';
+      const [i1, n1, path, i2, n2] = r;
+      const P = (name, x) => `<svg x="${x}" y="6" width="28" height="28" viewBox="0 0 24 24">${PIC[name]}</svg>`;
+      const mid = path === 'riser'
+        ? '<rect x="120" y="4" width="80" height="34" rx="4" class="bd"/><path d="M128 30H160V10H192" class="ln la" style="stroke-width:2.6"/><text x="160" y="46" text-anchor="middle" class="lbl">vertical riser shaft</text>'
+        : path === 'plenum'
+          ? '<path d="M110 8H210" class="ln" style="stroke-width:2"/><path d="M110 12H210" class="ln dash"/><path d="M118 30V16H202V30" class="ln lg" style="stroke-width:2.6"/><text x="160" y="46" text-anchor="middle" class="lbl">air-handling space above the ceiling</text>'
+          : '<rect x="96" y="22" width="128" height="16" rx="3" class="ad"/><path d="M100 20H220" class="ln" style="stroke-width:2"/><path d="M104 30H216" class="ln lb" style="stroke-width:2.6"/><path d="M152 34l6-8M160 34l6-8" class="ln" style="stroke-width:1.4"/><text x="160" y="50" text-anchor="middle" class="lbl">outdoor conduit · kilometres</text>';
+      return `<svg class="art cable-route" viewBox="0 0 320 54" aria-hidden="true">
+        ${P(i1, 40)}<text x="54" y="46" text-anchor="middle" class="lbl-k">${n1}</text>
+        <path d="M70 20H${path === 'ground' ? 100 : 120}M${path === 'ground' ? 220 : 200} 20H250" class="ln" style="stroke-width:2.4"/>
+        ${mid}
+        ${P(i2, 252)}<text x="266" y="46" text-anchor="middle" class="lbl-k">${n2}</text>
+      </svg>`;
+    }
+
+    function decoratePbq() {
+      const body = document.getElementById('pbq-body');
+      if (!body || !activePbq) return;
+      const X = PBQ_PICS, id = activePbq, $$ = s => body.querySelectorAll(s);
+      const lead = (el, p, sz) => picLead(el, p, sz);
+      if (id === 'osi') {
+        $$('#osi-list .acl-rule').forEach(r => r.querySelector('.acl-body') && lead(r.querySelector('.acl-body'), X.LAYER(r), 'pic-sm'));
+        $$('.port-row[id^="om-"]').forEach(r => lead(r.firstElementChild, X.LAYER(r.firstElementChild), 'pic-sm'));
+        $$('.port-row[id^="oi-"]').forEach(r => lead(r.firstElementChild, X.OSI_EVT[X.num(r.id)]));
+      } else if (id === 'method') {
+        $$('#method-list .acl-rule').forEach(r => r.querySelector('.acl-body') && lead(r.querySelector('.acl-body'), X.STEP(r.querySelector('.acl-body')), 'pic-sm'));
+        $$('.port-row[id^="ma-"]').forEach(r => lead(r.firstElementChild, X.ACTION[X.num(r.id)]));
+      } else if (id === 'route') {
+        $$('.sp-item').forEach(r => lead(r.querySelector('.sp-q'), /sp-s/.test(r.id) ? ['router', 'b'] : ['packet', 'a']));
+      } else if (id === 'svc') {
+        $$('.sp-item').forEach(r => lead(r.querySelector('.sp-q'), X.SVC[r.id.replace('sp-', '')]));
+      } else if (id === 'attack') {
+        $$('.sp-item').forEach(r => lead(r.querySelector('.sp-q'), X.ATTACK(r.querySelector('.sp-q') || r)));
+      } else if (id === 'dr') {
+        $$('.sp-item').forEach(r => {
+          const q = r.querySelector('.sp-q');
+          if (!q || q.dataset.pic) return;
+          const t = q.textContent;
+          const rpo = (/RPO:\s*(.+?)(?=RTO:)/.exec(t) || [])[1], rto = (/RTO:\s*(.+?)(?=Budget:|$)/.exec(t) || [])[1];
+          lead(q, X.DR[r.id.replace('sp-', '')]);
+          if (rpo && rto) q.insertAdjacentHTML('afterend', drTimeline(rpo.trim(), rto.trim()));
+        });
+      } else if (id === 'subnet') {
+        $$('.card[id^="sn-"] .port-head').forEach(h => { if (!h.dataset.pic) { h.dataset.pic = '1'; h.insertAdjacentHTML('afterbegin', pic(...X.SEG(h), 'pic-sm')); } });
+      } else if (id === 'wifi') {
+        $$('.card[id^="wf-card-"] .port-head').forEach(h => { if (!h.dataset.pic) { h.dataset.pic = '1'; h.insertAdjacentHTML('afterbegin', pic(/global/.test(h.parentElement.id) ? 'lock' : 'ap', /global/.test(h.parentElement.id) ? 'a' : 'b', 'pic-sm')); } });
+      } else if (id === 'cable') {
+        $$('.card[id^="cl-"]').forEach(c => {
+          const h = c.querySelector('.port-head'), spec = c.querySelector('.link-spec');
+          if (!h || h.dataset.pic) return;
+          h.dataset.pic = '1';
+          h.insertAdjacentHTML('afterbegin', pic('cable', 'b', 'pic-sm'));
+          if (spec) spec.insertAdjacentHTML('afterend', cableRoute(c.id.slice(3)));
+        });
+      } else if (id === 'vlan') {
+        $$('.port-row[id^="vr-"] .port-sum').forEach(s => {
+          if (s.dataset.pic) return;
+          s.dataset.pic = '1';
+          const m = s.querySelector('.port-sum-main');
+          if (m) m.insertAdjacentHTML('beforebegin', pic(...X.VLAN[X.num(s.closest('.port-row').id)], 'pic-sm'));
+        });
+      } else if (id === 'acl') {
+        $$('.acl-rule').forEach(r => {
+          const b = r.querySelector('.acl-body');
+          if (!b || r.dataset.pic) return;
+          r.dataset.pic = '1';
+          r.classList.add('has-pic');
+          b.insertAdjacentHTML('beforebegin', pic(...X.ACL(b), 'pic-xs'));
+        });
+      } else if (id === 'cli') {
+        document.querySelectorAll('#term-bar .term-dev').forEach(d => {
+          if (d.dataset.pic) return;
+          d.dataset.pic = '1';
+          d.insertAdjacentHTML('afterbegin', `<svg class="art term-ico" viewBox="0 0 24 24" aria-hidden="true">${PIC[X.DEV(d.textContent)]}</svg>`);
+        });
+      }
+    }
+
+    function paintPbqScene() {
+      const el = document.getElementById('pbq-scene');
+      if (!el) return;
+      el.innerHTML = activePbq && SCENE[activePbq] ? SCENE[activePbq]() : '';
+    }
+
+    function initPbqDecor() {
+      let queued = false;
+      const run = () => { queued = false; try { decoratePbq(); } catch (e) {} };
+      const obs = new MutationObserver(() => { if (!queued) { queued = true; requestAnimationFrame(run); } });
+      ['pbq-body', 'term-bar'].forEach(i => { const el = document.getElementById(i); if (el) obs.observe(el, { childList: true, subtree: true }); });
+    }
+
     function paintStaticArt() {
       document.querySelectorAll('[data-art]').forEach(el => { if (!el.firstChild && ART[el.dataset.art]) el.innerHTML = ART[el.dataset.art](); });
     }
@@ -8486,6 +8907,8 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       res.classList.add('hidden');
       res.innerHTML = '';
       PBQ_IMPL[id].start();
+      paintPbqScene();
+      decoratePbq();
       window.scrollTo(0, 0);
     }
 
@@ -11665,6 +12088,7 @@ C  203.0.113.0/30 connected, Gi0/2`;
       switchReviewSubtab(state.reviewSubtab || 'fc');
       switchLabSubtab(state.labSubtab || 'home');
       initFlashcardSwipe();
+      initPbqDecor();
 
       suppressHistory = true;
       if (!routeFromHash()) {
