@@ -265,6 +265,26 @@
       animation: loadBar 1.4s var(--ease-out) 0.7s forwards;
     }
 
+    .splash { cursor: pointer; }
+    .splash-enter {
+      margin-top: 26px; display: inline-flex; align-items: center; gap: 10px;
+      padding: 12px 22px 12px 18px; border-radius: 99px; border: 1px solid var(--accent-blue-border);
+      background: var(--accent-blue-dim); color: var(--accent-blue);
+      font: 700 15px var(--font-sans); letter-spacing: -.01em; cursor: pointer; position: relative;
+      animation: fadeUp .5s var(--ease-out) 1.5s both;
+    }
+    .splash-enter::before {
+      content: ''; position: absolute; inset: -1px; border-radius: inherit; border: 2px solid var(--accent-blue);
+      opacity: 0; animation: enterRing 2.2s ease-out 2.1s infinite;
+    }
+    .splash-enter svg { width: 18px; height: 18px; flex: none; animation: enterTap 2.2s ease-in-out 2.1s infinite; }
+    .splash-enter:hover { background: var(--accent-blue); color: var(--on-accent, #fff); }
+    .splash-enter:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 3px; }
+    .splash-hint { margin-top: 10px; font-size: 11.5px; color: var(--text-muted); animation: fadeUp .5s ease 1.7s both; }
+    @keyframes enterRing { 0% { opacity: .7; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.18, 1.45); } }
+    @keyframes enterTap { 0%, 60%, 100% { transform: translateY(0); } 70% { transform: translateY(2px) scale(.9); } 80% { transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) { .splash-enter::before, .splash-enter svg { animation: none; } }
+
     .splash-welcome {
       margin-top: 14px;
       font-size: 13px;
@@ -309,6 +329,34 @@
     .about-card { text-align: center; padding: 16px 12px; }
     .about-name { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
     .about-meta { font-size: 12px; color: var(--text-muted); margin-top: 10px; }
+    .about-ver { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border-subtle); font-size: 13px; color: var(--text-secondary); }
+    .about-ver .btn { padding: 7px 12px; font-size: 13px; }
+    /* What's New */
+    .wn-hero { position: relative; display: flex; align-items: center; gap: 14px; padding: 4px 0 14px; }
+    .wn-hero .wn-badge { width: 58px; height: 58px; flex: none; border-radius: 16px; display: grid; place-items: center; background: linear-gradient(140deg, var(--accent-blue), #7C5CFF); box-shadow: 0 8px 22px -8px var(--accent-blue); }
+    .wn-hero .wn-badge svg { width: 34px; height: 34px; }
+    .wn-k { font: 700 11px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent-blue); }
+    .wn-title { font-size: 21px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; margin-top: 2px; }
+    .wn-date { font-size: 12.5px; color: var(--text-muted); margin-top: 3px; }
+    .wn-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .wn-item { display: flex; gap: 12px; align-items: flex-start; padding: 11px 12px; border-radius: 14px; background: var(--bg-elevated); border: 1px solid var(--border-subtle); animation: wnIn .4s var(--ease-out) both; }
+    .wn-item .wn-ic { width: 34px; height: 34px; flex: none; border-radius: 10px; display: grid; place-items: center; background: var(--bg-card); border: 1px solid var(--border-subtle); }
+    .wn-item .wn-ic svg { width: 24px; height: 24px; }
+    .wn-item b { display: block; font-size: 14px; color: var(--text-primary); }
+    .wn-item span { display: block; font-size: 12.5px; color: var(--text-secondary); line-height: 1.45; margin-top: 2px; }
+    .wn-tag { display: inline-block; font: 700 9.5px var(--font-mono); letter-spacing: .06em; padding: 2px 6px; border-radius: 6px; margin-left: 6px; vertical-align: 2px; background: var(--accent-green-dim); color: var(--accent-green); }
+    .wn-tag.imp { background: var(--accent-blue-dim); color: var(--accent-blue); }
+    .wn-older { margin-top: 14px; border-top: 1px solid var(--border-subtle); padding-top: 10px; }
+    .wn-older summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--accent-blue); list-style: none; padding: 4px 0; }
+    .wn-older summary::-webkit-details-marker { display: none; }
+    .wn-older summary::after { content: ' ›'; display: inline-block; transition: transform .2s; }
+    .wn-older[open] summary::after { transform: rotate(90deg); }
+    .wn-past { margin-top: 10px; }
+    .wn-past h4 { font-size: 12.5px; font-weight: 700; color: var(--text-primary); margin: 10px 0 4px; }
+    .wn-past h4 small { font-weight: 500; color: var(--text-muted); margin-left: 6px; }
+    .wn-past ul { margin: 0 0 0 18px; font-size: 12.5px; color: var(--text-secondary); line-height: 1.5; }
+    @keyframes wnIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .wn-item { animation: none; } }
 
     @keyframes logoIn { from { opacity: 0; transform: scale(0.7) translateY(10px); } to { opacity: 1; transform: none; } }
     @keyframes drawLink { to { stroke-dashoffset: 0; } }
@@ -2729,9 +2777,13 @@
     <div class="splash-sub">90-day plan · 16 lessons · 345 exam questions · 12 PBQs · 289 flashcards</div>
     <div class="splash-loader"><span></span></div>
     <div class="splash-welcome" id="splash-welcome"></div>
+    <button type="button" class="splash-enter" id="splash-enter" onclick="event.stopPropagation(); dismissSplash()" aria-label="Tap to enter the app">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V6.5a1.5 1.5 0 0 1 3 0V11"/><path d="M12 10.5V9a1.5 1.5 0 0 1 3 0v2"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.5a6 6 0 0 1-4.8-2.4L4.6 15.4a1.5 1.5 0 0 1 2.3-1.9L9 15.5"/></svg>
+      Tap to enter
+    </button>
+    <div class="splash-hint">or press Enter</div>
     <div class="splash-foot">
       <div class="dev-tag"><span class="dev-dot" aria-hidden="true"></span>Developed by <strong>Omighty AI</strong></div>
-      <div>Tap anywhere to skip</div>
     </div>
   </div>
 
@@ -3255,6 +3307,12 @@
       <div id="badge-sheet-body"></div>
     </div>
   </div>
+  <div class="modal-backdrop hidden" id="whatsnew-modal" onclick="if(event.target===this) closeWhatsNew()">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="wn-title">
+      <div class="sheet-grabber"></div>
+      <div id="whatsnew-body"></div>
+    </div>
+  </div>
   <div class="modal-backdrop hidden" id="backup-modal" onclick="if(event.target===this) closeSettings()">
     <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="settings-title">
       <div class="sheet-grabber"></div>
@@ -3347,6 +3405,7 @@
         <div class="text-secondary" style="font-size:12.5px;margin-bottom:10px;">Lessons, PBQs, exam simulation and spaced review for CompTIA Network+</div>
         <div class="dev-tag"><span class="dev-dot" aria-hidden="true"></span>Developed by <strong>Omighty AI</strong></div>
         <div class="about-meta">© <span id="about-year">2026</span> Omighty AI · Independent study tool, not affiliated with CompTIA</div>
+        <div class="about-ver"><span>Version <strong class="mono" id="about-version">—</strong></span><button class="btn" onclick="closeSettings(); openWhatsNew(true)">What's new</button></div>
       </div>
     </div>
   </div>
@@ -3373,6 +3432,76 @@
        1. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
        ========================================================================== */
     const STORAGE_KEY = 'netplus_n10_009_ios_v1';
+
+    /* ==========================================================================
+       VERSION & CHANGELOG — bump APP_VERSION and add an entry on EVERY update.
+       Returning users see the newest entry once, in a "What's New" sheet.
+       ========================================================================== */
+    const APP_VERSION = '2.7';
+    const CHANGELOG = [
+      { v: '2.7', date: '2026-12-09', title: 'Tap to enter', items: [
+        { ic: 'verify', t: 'Splash screen waits for you', d: 'The welcome screen no longer closes by itself. Tap anywhere, or press Enter, when you\'re ready to study.', tag: 'Improved' }
+      ] },
+      { v: '2.6', date: '2026-12-09', title: 'Deeper lessons, new diagrams', items: [
+        { ic: 'notebook', t: 'Lessons rewritten with more context', d: 'All 16 lessons are 4–6× longer, with plain-language explanations, worked examples, pitfalls and exam tips.', tag: 'Improved' },
+        { ic: 'monitor', t: '34 new lesson diagrams', d: 'Encapsulation, subnet blocks, VLAN tags, Spanning Tree, PAT, Wi-Fi channels, Zero Trust zones and more.', tag: 'New' },
+        { ic: 'headset', t: 'Better narration', d: 'Listen to this lesson reads the new text, skips diagrams and says exponents properly.', tag: 'Improved' },
+        { ic: 'bulb', t: 'What\'s New screen', d: 'You\'re looking at it. It appears once after each update; reopen it any time from Settings → About.', tag: 'New' }
+      ] },
+      { v: '2.5', date: '2026-12-08', title: 'Knowledge Check', items: [
+        { t: 'Each lesson ends with a 10-question Knowledge Check' },
+        { t: '10/10 required to complete a lesson; collapses automatically once passed' }
+      ] },
+      { v: '2.4', date: '2026-12-08', title: 'Illustrated exercises', items: [
+        { t: 'Custom scenes and per-item pictures inside every PBQ exercise' }
+      ] },
+      { v: '2.3', date: '2026-12-07', title: 'Badges & journey map', items: [
+        { t: 'Achievement badges, a 12-week journey map and illustrated PBQ tiles' }
+      ] },
+      { v: '2.2', date: '2026-12-07', title: 'Paper flashcards', items: [
+        { t: 'Flashcards redesigned to look and flip like real index cards' }
+      ] },
+      { v: '2.1', date: '2026-12-06', title: 'Illustrations', items: [
+        { t: 'Custom illustrations, score gauge and UI artwork throughout the app' }
+      ] }
+    ];
+    const wnDate = (d) => new Date(d + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+
+    function openWhatsNew(manual) {
+      const cur = CHANGELOG[0];
+      const vnum = v => (v || '0').split('.').reduce((a, x) => a * 1000 + (+x || 0), 0);
+      // show every version the user hasn't seen yet (the popup itself began at 2.6)
+      const fresh = manual ? [cur] : CHANGELOG.filter(e => vnum(e.v) > vnum(state.seenVersion) && vnum(e.v) >= vnum('2.6'));
+      const items = (fresh.length ? fresh : [cur]).flatMap(e => e.items);
+      const span = fresh.length > 1 ? `v${fresh[fresh.length - 1].v} → v${cur.v}` : `v${cur.v}`;
+      const icon = (n) => `<svg class="art" viewBox="0 0 24 24" aria-hidden="true">${(typeof PIC !== 'undefined' && PIC[n]) || ''}</svg>`;
+      const past = CHANGELOG.filter(e => !(fresh.length ? fresh : [cur]).includes(e));
+      document.getElementById('whatsnew-body').innerHTML = `
+        <div class="wn-hero">
+          <div class="wn-badge"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z" opacity=".75"/></svg></div>
+          <div><div class="wn-k">What's new · ${span}</div><div class="wn-title" id="wn-title">${cur.title}</div><div class="wn-date">Updated ${wnDate(cur.date)}</div></div>
+        </div>
+        <ul class="wn-list">${items.map((it, i) => `<li class="wn-item" style="animation-delay:${80 + i * 70}ms"><div class="wn-ic">${icon(it.ic)}</div><div><b>${it.t}${it.tag ? `<em class="wn-tag ${it.tag === 'New' ? '' : 'imp'}">${it.tag.toUpperCase()}</em>` : ''}</b><span>${it.d || ''}</span></div></li>`).join('')}</ul>
+        ${past.length ? `<details class="wn-older"><summary>Earlier updates</summary><div class="wn-past">${past.map(e => `<h4>v${e.v} · ${e.title}<small>${wnDate(e.date)}</small></h4><ul>${e.items.map(it => `<li>${it.t}</li>`).join('')}</ul>`).join('')}</div></details>` : ''}
+        <button class="btn btn-blue" style="width:100%;margin-top:16px;" onclick="closeWhatsNew()">${manual ? 'Close' : 'Let\'s go'}</button>`;
+      document.getElementById('whatsnew-modal').classList.remove('hidden');
+      if (state.seenVersion !== APP_VERSION) { state.seenVersion = APP_VERSION; saveState(); }
+    }
+    function closeWhatsNew() { document.getElementById('whatsnew-modal').classList.add('hidden'); }
+
+    /* Show once per version to returning users; brand-new users just get stamped */
+    function maybeShowWhatsNew(hadSavedState) {
+      if (state.seenVersion === APP_VERSION) return;
+      if (!hadSavedState) { state.seenVersion = APP_VERSION; saveState(); return; }
+      const splash = document.getElementById('splash');
+      if (splash && !splash.classList.contains('out')) { setTimeout(() => maybeShowWhatsNew(true), 400); return; }
+      const wait = 600;
+      setTimeout(() => {
+        const busy = [...document.querySelectorAll('.modal-backdrop')].some(m => m.id !== 'whatsnew-modal' && !m.classList.contains('hidden'));
+        if (busy) { setTimeout(() => maybeShowWhatsNew(true), 4000); return; }
+        openWhatsNew(false);
+      }, wait);
+    }
 
     const DEFAULT_STATE = {
       activeTab: 'plan',
@@ -3414,10 +3543,13 @@
       mistakes: null,          // { Q04: { n, last, picked, fixed, fixedOn, note } }; seeded from missedQuestionIds
       mistakeFilter: 'open',
       backupReminders: true,
-      backupSnoozeUntil: ''    // dayKey
+      backupSnoozeUntil: '',   // dayKey
+      seenVersion: ''          // last APP_VERSION whose What's New sheet was shown
       // progressTick (work units, never decreases) is initialized after load
     };
 
+    let HAD_SAVED_STATE = false;
+    try { HAD_SAVED_STATE = !!localStorage.getItem(STORAGE_KEY); } catch (e) {}
     let state = loadState();
 
     function loadState() {
@@ -3539,7 +3671,6 @@
         : 'Your path to 720+ starts today.';
 
       try { sessionStorage.setItem('np_splash_seen', '1'); } catch (e) {}
-      splashTimer = setTimeout(dismissSplash, prefersReducedMotion() ? 900 : 2300);
     }
 
     function dismissSplash() {
@@ -13135,6 +13266,7 @@ C  203.0.113.0/30 connected, Gi0/2`;
       const tag = (e.target && e.target.tagName) || '';
       const inField = /^(INPUT|SELECT|TEXTAREA)$/.test(tag);
 
+      if ((e.key === 'Enter' || e.key === ' ') && document.getElementById('splash') && !document.getElementById('splash').classList.contains('out')) { e.preventDefault(); dismissSplash(); return; }
       if (e.key === 'Escape') {
         if (document.getElementById('splash')) { dismissSplash(); return; }
         if (isSettingsOpen()) { closeSettings(); return; }
@@ -13223,7 +13355,10 @@ C  203.0.113.0/30 connected, Gi0/2`;
       }
       const yr = document.getElementById('about-year');
       if (yr) yr.textContent = new Date().getFullYear();
+      const av = document.getElementById('about-version');
+      if (av) av.textContent = APP_VERSION;
       initSplash();
+      maybeShowWhatsNew(HAD_SAVED_STATE);
     });
   </script>
 </body>
