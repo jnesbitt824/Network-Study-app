@@ -23,6 +23,7 @@
     })();
   </script>
   <title>Net+ N10-009 — 90-Day Zero-to-Pass Prep</title>
+  <meta name="claude:search" content="A 90-day study app for the CompTIA Network+ N10-009 exam. It has a 12-week plan, 16 lessons with 10-question knowledge checks, 345 exam questions, 12 illustrated performance-based labs and paper-style flashcards. It also tracks a predicted score, mistakes and achievement badges.">
   <meta name="author" content="Omighty AI" />
   <style>
     /* ==========================================================================
@@ -1095,6 +1096,16 @@
       color: var(--text-strong-body);
     }
 
+    .callout-box.why { border-left-color: var(--accent-green); background: var(--accent-green-dim); }
+    .callout-box.warn { border-left-color: var(--accent-red); background: var(--accent-red-dim); }
+    .lesson-fig { margin: 16px 0 18px; padding: 14px 12px 10px; background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); }
+    .lesson-fig .art { max-width: 560px; margin: 0 auto; }
+    .lesson-fig .art .lbl { font-size: 8.6px; }
+    .lesson-fig .art .lbl-k { font-size: 9px; }
+    .lesson-fig .art .lbl-w { font-size: 8.6px; }
+    .lesson-fig figcaption { font-size: 12.5px; line-height: 1.5; color: var(--text-secondary); margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border-subtle); }
+    .lesson-article sup { font-size: 10px; }
+    @media (max-width: 420px) { .lesson-fig { margin-left: -8px; margin-right: -8px; padding: 12px 6px 8px; } }
     .callout-box.tip {
       border-left-color: var(--accent-amber);
       background: var(--accent-amber-dim);
@@ -2631,6 +2642,61 @@
     .dr-tl { width: 100%; max-width: 420px; height: auto; display: block; margin: -2px 0 8px; }
     .cable-route { width: 100%; max-width: 420px; height: auto; display: block; margin: 6px 0 10px; }
 
+    /* ---------- Knowledge Check (collapsible, 10/10 to complete) ---------- */
+    .kc { border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); margin-bottom: 14px; background: var(--bg-card); overflow: hidden; transition: border-color .25s; }
+    .kc.passed { border-color: var(--accent-green-border); }
+    .kc:not(.passed).open { border-color: var(--accent-blue-border); }
+    .kc-head {
+      display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; border: 0; background: none; cursor: pointer;
+      text-align: left; color: var(--text-primary); font-family: var(--font-sans);
+    }
+    .kc.passed .kc-head { background: linear-gradient(90deg, var(--accent-green-dim), transparent 70%); }
+    .kc-ring { width: 38px; height: 38px; flex: none; }
+    .kc-ring-track { fill: none; stroke: var(--seg-track); stroke-width: 3.5; }
+    .kc-ring-arc { fill: none; stroke: var(--accent-blue); stroke-width: 3.5; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 18px 18px; transition: stroke-dashoffset .5s var(--ease-out); }
+    .kc.passed .kc-ring-arc { stroke: var(--accent-green); }
+    .kc-ring-txt { font: 800 11px var(--font-mono); fill: var(--text-primary); }
+    .kc-ring-check { fill: none; stroke: var(--accent-green); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .kc-title { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .kc-title b { font-size: 16px; letter-spacing: -.01em; white-space: nowrap; }
+    @media (max-width: 440px) { .kc-chip { display: none; } .kc-head { gap: 10px; padding: 12px; } .kc-inner { padding: 0 12px; } }
+    .kc-title small { font-size: 12px; color: var(--text-secondary); }
+    .kc-chip { flex: none; font: 700 11px var(--font-mono); padding: 4px 8px; border-radius: 999px; background: var(--bg-elevated); color: var(--text-secondary); border: 1px solid var(--border-subtle); }
+    .kc-chip.pass { background: var(--accent-green-dim); color: var(--accent-green); border-color: var(--accent-green-border); }
+    .kc-chip.fail { background: var(--accent-amber-dim); color: var(--accent-amber); border-color: var(--accent-amber-border); }
+    .kc-chip.req { background: var(--accent-blue-dim); color: var(--accent-blue); border-color: var(--accent-blue-border); }
+    .kc-chev { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--text-muted); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s var(--ease-out); }
+    .kc.open .kc-chev { transform: rotate(180deg); }
+    .kc-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease-out); }
+    .kc.open .kc-body { grid-template-rows: 1fr; }
+    .kc-inner { overflow: hidden; min-height: 0; padding: 0 14px; }
+    .kc.open .kc-inner { padding-bottom: 14px; }
+    .kc-dots { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin: 2px 0 12px; }
+    .kc-dots i { height: 5px; border-radius: 3px; background: var(--seg-track); transition: background .3s; }
+    .kc-dots i.ok { background: var(--accent-green); }
+    .kc-dots i.bad { background: var(--accent-red); }
+    .kc-note { font-size: 12.5px; color: var(--text-secondary); background: var(--accent-amber-dim); border: 1px solid var(--accent-amber-border); border-radius: 10px; padding: 8px 10px; margin-bottom: 12px; line-height: 1.45; }
+    .kc-note.ok { background: var(--accent-green-dim); border-color: var(--accent-green-border); }
+    .kc-link { border: 0; background: none; padding: 0; color: var(--accent-blue); font: inherit; font-weight: 700; cursor: pointer; text-decoration: underline; }
+    .kc-q { padding: 12px 0; border-top: 1px solid var(--border-subtle); }
+    .kc-q-t { display: flex; gap: 10px; font-weight: 600; font-size: 14px; margin-bottom: 8px; line-height: 1.45; }
+    .kc-n { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 800 11px var(--font-mono); background: var(--bg-elevated); color: var(--text-secondary); border: 1px solid var(--border-subtle); margin-top: -1px; }
+    .kc-q.is-ok .kc-n { background: var(--accent-green); border-color: var(--accent-green); color: #fff; }
+    .kc-q.is-bad .kc-n { background: var(--accent-red); border-color: var(--accent-red); color: #fff; }
+    .kc-why { font-size: 12.5px; margin-top: 4px; line-height: 1.5; }
+    .kc-result { display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 12px; margin: 6px 0 10px; }
+    .kc-result.pass { background: var(--accent-green-dim); border: 1px solid var(--accent-green-border); }
+    .kc-result.fail { background: var(--accent-red-dim); border: 1px solid var(--accent-red-border); }
+    .kc-result-big { font: 800 30px var(--font-mono); letter-spacing: -.03em; line-height: 1; }
+    .kc-result-big span { font-size: 15px; color: var(--text-secondary); }
+    .kc-result.pass .kc-result-big { color: var(--accent-green); }
+    .kc-result.fail .kc-result-big { color: var(--accent-red); }
+    .kc-result b { display: block; font-size: 14px; }
+    .kc-result span { font-size: 12.5px; color: var(--text-secondary); }
+    .btn-locked { background: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-secondary); font-size: 13.5px; }
+    .btn-locked .lock-ico { width: 15px; height: 15px; vertical-align: -2px; margin-right: 4px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    @media (prefers-reduced-motion: reduce) { .kc-body, .kc-chev, .kc-ring-arc { transition: none; } }
+
   </style>
 </head>
 <body>
@@ -3664,7 +3730,7 @@
         jumpLabel: 'Open Lesson 01',
         jumpAction: () => openLesson('L01'),
         tasks: [
-          { id: 'w1-t1', text: 'Read Lesson 01: How Networks Actually Work & complete its Quick Check' },
+          { id: 'w1-t1', text: 'Read Lesson 01: How Networks Actually Work & pass its Knowledge Check (10/10)' },
           { id: 'w1-t2', text: 'Read Lesson 02: The OSI & TCP/IP Models and memorize Layers 1–7 + PDUs' },
           { id: 'w1-t3', text: 'Review OSI Layer 1–4 Flashcards (More → Flashcards)' },
           { id: 'w1-t4', text: 'Score 80%+ on the OSI & TCP/IP Model Mapper (Exercise → PBQs)' }
@@ -3830,25 +3896,50 @@
         ytQuery: 'packets frames MAC vs IP switch vs router',
         ytTopics: ['MAC vs IP Address', 'Switch vs Router', 'Collision vs Broadcast Domain'],
         body: `
-          <h2>01. How Networks Actually Work</h2>
-          <p>Every network exists to move digital data reliably from a source device to a destination device. Understanding how devices identify one another is the foundation of everything on the Network+ exam.</p>
-          <div class="callout-box">
-            <strong>Mental Model:</strong> Your <strong>IP Address</strong> is like your street mailing address (it changes when you connect to a different network). Your <strong>MAC Address</strong> is like a hardware fingerprint burned onto your network interface card at the factory.
-          </div>
-          <h3>Core Addressing Identifiers</h3>
-          <ul>
-            <li><strong>MAC Address (Layer 2):</strong> A 48-bit hexadecimal identifier (e.g., <span class="mono text-blue">00:1A:2B:3C:4D:5E</span>). Used by local switches to deliver frames inside the same LAN.</li>
-            <li><strong>IP Address (Layer 3):</strong> A logical hierarchical address (e.g., <span class="mono text-blue">192.168.1.50</span>) used by routers to forward packets across different networks.</li>
-            <li><strong>Port Number (Layer 4):</strong> A 16-bit number (<span class="mono">0–65535</span>) that directs traffic to the exact application service (e.g., TCP <span class="mono">443</span> for HTTPS).</li>
-          </ul>
-          <h3>Switches vs. Routers</h3>
-          <ul>
-            <li><strong>Switch (Layer 2):</strong> Connects devices inside a single LAN. Breaks up <em>collision domains</em> (each port is its own collision domain), while forwarding broadcasts to all ports in the same VLAN.</li>
-            <li><strong>Router (Layer 3):</strong> Connects separate IP networks together. Breaks up <em>broadcast domains</em> because routers do not forward Layer 2 broadcasts by default.</li>
-          </ul>
-          <div class="callout-box tip">
-            <strong>Exam Tip:</strong> A legacy Layer 1 <strong>Hub</strong> repeats electrical bits out of every port, creating one single shared collision domain. Always choose a Switch over a Hub for segmentation.
-          </div>
+<h2>01. How Networks Actually Work</h2>
+<div class="callout-box why"><strong>Why this matters:</strong> Every later topic — subnetting, VLANs, routing, firewalls, troubleshooting — assumes you can picture what happens when one device sends data to another. Get this mental picture right and the rest of the course becomes "details on top of a story you already know."</div>
+<p>A <strong>network</strong> is simply two or more devices connected so they can exchange data. Your phone, a laptop, a printer, a web server in another country — each is called a <strong>host</strong> or <strong>endpoint</strong>. Everything in between (cables, Wi-Fi radios, switches, routers) exists to move that data reliably from a source host to a destination host.</p>
+<p>Data is never sent as one big lump. It is chopped into small, numbered pieces (generically called <strong>packets</strong>), each carrying addressing information — much like an envelope carries a "to" and "from" address. Small pieces let many conversations share the same wire, and if one piece is lost only that piece needs to be resent.</p>
+<div class="callout-box"><strong>Mental Model:</strong> Your <strong>IP Address</strong> is like your street mailing address (it changes when you connect to a different network). Your <strong>MAC Address</strong> is like a hardware fingerprint burned onto your network interface card at the factory. The <strong>Port Number</strong> is the apartment number — it tells the building which resident (application) the letter is for.</div>
+<h3>Core Addressing Identifiers</h3>
+<p>Three different addresses work together on every single transmission. Each one answers a different question:</p>
+<ul>
+<li><strong>MAC Address (Layer 2) — "which device on <em>this</em> local link?"</strong> A 48-bit hexadecimal identifier (e.g., <span class="mono text-blue">00:1A:2B:3C:4D:5E</span>). The first half identifies the manufacturer (the OUI); the second half is the specific card. Used by local switches to deliver frames inside the same LAN. A MAC address is never used to cross a router.</li>
+<li><strong>IP Address (Layer 3) — "which device on <em>which network</em>?"</strong> A logical, hierarchical address (e.g., <span class="mono text-blue">192.168.1.50</span>). "Hierarchical" means part of it names the network and part names the host, exactly like a ZIP code plus a house number. Routers read only the network part to forward packets across different networks.</li>
+<li><strong>Port Number (Layer 4) — "which application on that device?"</strong> A 16-bit number (<span class="mono text-blue">0–65535</span>) that directs traffic to the exact application service (e.g., TCP <span class="mono text-blue">443</span> for HTTPS). A web server can run a website on 443 and SSH on 22 at the same IP address.</li>
+</ul>
+<figure data-fig="addr3"></figure>
+<h3>Putting It Together: Sending a Web Request</h3>
+<p>Here is what happens when your laptop (<span class="mono text-blue">192.168.1.50</span>) opens a website hosted on another network. You will meet every step again in later lessons — for now, just follow the story:</p>
+<ol>
+<li><strong>Name lookup:</strong> The browser asks <strong>DNS</strong> to turn <span class="mono text-blue">example.com</span> into an IP address, because the network moves data by number, not by name.</li>
+<li><strong>Local or remote?</strong> The laptop compares the destination IP with its own network (using its <strong>subnet mask</strong>). The server is on a different network, so the packet must go to the <strong>default gateway</strong> — the local router.</li>
+<li><strong>Find the gateway's MAC:</strong> To put a frame on the local wire, the laptop needs the router's MAC address. It uses <strong>ARP</strong> ("Who has 192.168.1.1? Tell me your MAC") to learn it.</li>
+<li><strong>Switch delivers the frame:</strong> The switch reads the destination MAC and sends the frame out only the port connected to the router.</li>
+<li><strong>Router forwards the packet:</strong> The router removes the old frame, looks at the destination <em>IP</em>, chooses the best path, and builds a <em>new</em> frame for the next hop. This repeats router-by-router across the internet.</li>
+<li><strong>Server answers:</strong> The server's operating system sees TCP port 443 and hands the data to the web server software, which replies along the reverse path.</li>
+</ol>
+<div class="callout-box"><strong>Key insight:</strong> The <strong>IP addresses stay the same end-to-end</strong> (ignoring NAT), but the <strong>MAC addresses change at every router hop</strong>. MAC = local delivery; IP = end-to-end delivery.</div>
+<h3>Switches vs. Routers</h3>
+<p>Two boxes do most of the work, and the exam expects you to know exactly what each one separates:</p>
+<ul>
+<li><strong>Switch (Layer 2):</strong> Connects devices inside a single LAN. It learns which MAC address lives on which port (its <em>MAC address table</em>) and forwards frames only where they need to go. Breaks up <em>collision domains</em> (each port is its own collision domain), while forwarding broadcasts to all ports in the same VLAN.</li>
+<li><strong>Router (Layer 3):</strong> Connects separate IP networks together and chooses paths between them using a <em>routing table</em>. Breaks up <em>broadcast domains</em> because routers do not forward Layer 2 broadcasts by default.</li>
+</ul>
+<figure data-fig="domains"></figure>
+<p>A <strong>collision domain</strong> is a group of devices that would interfere if they transmitted at the same instant (only a concern on shared media like hubs or half-duplex links). A <strong>broadcast domain</strong> is the group of devices that all receive a broadcast message such as an ARP request — in practice, one VLAN or subnet.</p>
+<h3>Common Network Types</h3>
+<div class="table-wrap"><table class="clean-table">
+<thead><tr><th>Type</th><th>Meaning</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td class="mono text-blue">LAN</td><td>Local Area Network — one building or floor</td><td>Office Ethernet + Wi-Fi</td></tr>
+<tr><td class="mono text-blue">WLAN</td><td>Wireless LAN</td><td>Coffee-shop Wi-Fi</td></tr>
+<tr><td class="mono text-blue">MAN</td><td>Metropolitan Area Network — a city</td><td>Campus links across town</td></tr>
+<tr><td class="mono text-blue">WAN</td><td>Wide Area Network — connects distant sites</td><td>Branch offices via SD-WAN / MPLS</td></tr>
+<tr><td class="mono text-blue">SAN</td><td>Storage Area Network — dedicated storage traffic</td><td>Fibre Channel / iSCSI</td></tr>
+</tbody></table></div>
+<div class="callout-box warn"><strong>Common pitfalls:</strong> (1) Thinking a switch stops broadcasts — it does not; only routers (or separate VLANs) do. (2) Thinking your MAC address travels across the internet — it is replaced at every router. (3) Confusing "port" meanings: a <em>switch port</em> is a physical socket; a <em>TCP/UDP port</em> is a number identifying an application.</div>
+<div class="callout-box tip"><strong>Exam Tip:</strong> A legacy Layer 1 <strong>Hub</strong> repeats electrical bits out of every port, creating one single shared collision domain. Always choose a Switch over a Hub for segmentation. If a question asks "which device breaks up broadcast domains?", the answer is a <strong>router</strong> (or Layer 3 switch).</div>
         `,
         quickCheck: [
           {
@@ -3872,27 +3963,61 @@
         ytQuery: 'OSI Model 7 layers encapsulation PDU',
         ytTopics: ['OSI 7 Layers Explained', 'Encapsulation & PDUs', 'TCP/IP vs OSI Model'],
         body: `
-          <h2>02. The OSI &amp; TCP/IP Models</h2>
-          <p>The 7-layer <strong>OSI Model</strong> standardizes how hardware and software interact across a network. CompTIA tests both the layer order and the exact Protocol Data Unit (PDU) at each layer.</p>
-          <div class="table-wrap">
-            <table class="clean-table">
-              <thead><tr><th>Layer</th><th>Name</th><th>PDU</th><th>Protocols &amp; Hardware</th></tr></thead>
-              <tbody>
-                <tr><td class="mono text-blue">L7</td><td>Application</td><td>Data</td><td>HTTPS, DNS, DHCP, SSH, SMTP, SNMP</td></tr>
-                <tr><td class="mono text-blue">L6</td><td>Presentation</td><td>Data</td><td>TLS/SSL encryption, JPEG, ASCII, Compression</td></tr>
-                <tr><td class="mono text-blue">L5</td><td>Session</td><td>Data</td><td>NetBIOS, RPC, Session establishment/teardown</td></tr>
-                <tr><td class="mono text-blue">L4</td><td>Transport</td><td>Segment / Datagram</td><td>TCP, UDP, Port numbers, Stateful Firewalls</td></tr>
-                <tr><td class="mono text-blue">L3</td><td>Network</td><td>Packet</td><td>IPv4, IPv6, ICMP, OSPF, BGP, Routers</td></tr>
-                <tr><td class="mono text-blue">L2</td><td>Data Link</td><td>Frame</td><td>Ethernet (802.3), MAC, ARP, 802.1Q VLAN, Switches</td></tr>
-                <tr><td class="mono text-blue">L1</td><td>Physical</td><td>Bits</td><td>Copper cables, Fiber optics, RJ45, Wi-Fi RF, Hubs</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <h3>Encapsulation &amp; Decapsulation</h3>
-          <p>As data travels down from Layer 7 to Layer 1 on the sender, each layer wraps a header around the payload (<strong>encapsulation</strong>). The receiver strips headers from Layer 1 up to Layer 7 (<strong>decapsulation</strong>).</p>
-          <div class="callout-box tip">
-            <strong>Exam Tip:</strong> CompTIA classifies <strong>ARP</strong> as a <strong>Layer 2</strong> protocol because ARP messages are encapsulated directly inside Ethernet frames without an IP header.
-          </div>
+<h2>02. The OSI &amp; TCP/IP Models</h2>
+<div class="callout-box why"><strong>Why this matters:</strong> Network professionals describe problems by layer: "it's a Layer 1 issue" means a cable or signal problem; "Layer 7" means the application. CompTIA uses the layers in dozens of questions, both directly ("which layer does a router operate at?") and indirectly in troubleshooting scenarios.</div>
+<p>Networking involves many jobs at once: turning bits into electrical signals, addressing devices, splitting data into pieces, retransmitting lost pieces, encrypting, and presenting data to an app. A <strong>networking model</strong> splits those jobs into stacked <strong>layers</strong>. Each layer does one job and only talks to the layer directly above and below it. That separation is why you can swap Wi-Fi for Ethernet (Layer 1/2) without rewriting your web browser (Layer 7).</p>
+<p>The 7-layer <strong>OSI Model</strong> (Open Systems Interconnection) standardizes how hardware and software interact across a network. CompTIA tests both the layer order and the exact <strong>Protocol Data Unit (PDU)</strong> — the name for the "chunk" of data — at each layer.</p>
+<div class="table-wrap">
+<table class="clean-table">
+<thead><tr><th>Layer</th><th>Name</th><th>PDU</th><th>Protocols &amp; Hardware</th></tr></thead>
+<tbody>
+<tr><td class="mono text-blue">L7</td><td>Application</td><td>Data</td><td>HTTPS, DNS, DHCP, SSH, SMTP, SNMP</td></tr>
+<tr><td class="mono text-blue">L6</td><td>Presentation</td><td>Data</td><td>TLS/SSL encryption, JPEG, ASCII, Compression</td></tr>
+<tr><td class="mono text-blue">L5</td><td>Session</td><td>Data</td><td>NetBIOS, RPC, Session establishment/teardown</td></tr>
+<tr><td class="mono text-blue">L4</td><td>Transport</td><td>Segment / Datagram</td><td>TCP, UDP, Port numbers, Stateful Firewalls</td></tr>
+<tr><td class="mono text-blue">L3</td><td>Network</td><td>Packet</td><td>IPv4, IPv6, ICMP, OSPF, BGP, Routers</td></tr>
+<tr><td class="mono text-blue">L2</td><td>Data Link</td><td>Frame</td><td>Ethernet (802.3), MAC, ARP, 802.1Q VLAN, Switches</td></tr>
+<tr><td class="mono text-blue">L1</td><td>Physical</td><td>Bits</td><td>Copper cables, Fiber optics, RJ45, Wi-Fi RF, Hubs</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout-box"><strong>Memory trick:</strong> From Layer 1 up: <strong>P</strong>lease <strong>D</strong>o <strong>N</strong>ot <strong>T</strong>hrow <strong>S</strong>ausage <strong>P</strong>izza <strong>A</strong>way. From Layer 7 down: <strong>A</strong>ll <strong>P</strong>eople <strong>S</strong>eem <strong>T</strong>o <strong>N</strong>eed <strong>D</strong>ata <strong>P</strong>rocessing.</div>
+<h3>What Each Layer Actually Does</h3>
+<ul>
+<li><strong>L1 Physical:</strong> Moves raw bits as voltage, light, or radio. Concerned with cables, connectors, pinouts, signal strength. No addresses at all.</li>
+<li><strong>L2 Data Link:</strong> Delivers frames between devices on the <em>same</em> local link using MAC addresses, and checks each frame for corruption (the FCS/CRC trailer).</li>
+<li><strong>L3 Network:</strong> Delivers packets between <em>different</em> networks using IP addresses; routers choose the path.</li>
+<li><strong>L4 Transport:</strong> Delivers data to the right <em>application</em> using port numbers. TCP adds reliability (ordering, acknowledgments, retransmission); UDP skips that for speed.</li>
+<li><strong>L5 Session:</strong> Opens, maintains, and closes the conversation between two applications.</li>
+<li><strong>L6 Presentation:</strong> Translates the data format — character encoding, compression, and encryption/decryption.</li>
+<li><strong>L7 Application:</strong> The network services an application uses (HTTP, DNS, SMTP). Note: this is the <em>protocol</em>, not the program itself — Chrome is not "at Layer 7," HTTP is.</li>
+</ul>
+<h3>Encapsulation &amp; Decapsulation</h3>
+<p>As data travels down from Layer 7 to Layer 1 on the sender, each layer wraps its own header around the payload it received from above (<strong>encapsulation</strong>) — like putting a letter in an envelope, then that envelope in a shipping box, then the box on a truck. The receiver strips headers from Layer 1 up to Layer 7 (<strong>decapsulation</strong>), each layer reading only the header meant for it.</p>
+<figure data-fig="encap"></figure>
+<p><strong>Worked example — sending a web page request:</strong></p>
+<ol>
+<li>L7 creates the HTTP request (<em>data</em>).</li>
+<li>L4 adds a TCP header with source port (random, e.g. 51544) and destination port 443 → now a <em>segment</em>.</li>
+<li>L3 adds an IP header with source and destination IP addresses → now a <em>packet</em>.</li>
+<li>L2 adds an Ethernet header (source/destination MAC) and a trailer (FCS for error checking) → now a <em>frame</em>.</li>
+<li>L1 converts the frame into <em>bits</em> on the wire.</li>
+</ol>
+<h3>The TCP/IP Model</h3>
+<p>The OSI model is a teaching and troubleshooting reference. The internet actually runs on the simpler <strong>TCP/IP (DoD) model</strong>, which merges some layers. You should be able to map one onto the other:</p>
+<figure data-fig="osimap"></figure>
+<div class="table-wrap"><table class="clean-table">
+<thead><tr><th>Term</th><th>Plain-English meaning</th></tr></thead>
+<tbody>
+<tr><td>PDU</td><td>The name of the data unit at a given layer (bits, frame, packet, segment, data)</td></tr>
+<tr><td>Header</td><td>Control information a layer adds in front of the data (addresses, ports, flags)</td></tr>
+<tr><td>Trailer</td><td>Information added at the end — at Layer 2 this is the FCS used to detect errors</td></tr>
+<tr><td>Payload</td><td>Whatever is being carried inside — the encapsulated data from the layer above</td></tr>
+</tbody></table></div>
+<div class="callout-box warn"><strong>Common pitfalls:</strong> Mixing up the PDU names (a <em>frame</em> is Layer 2, a <em>packet</em> is Layer 3), and placing TLS at Layer 4 — CompTIA places encryption at Layer 6 (Presentation). A "Layer 3 switch" is a switch that can also route.</div>
+<div class="callout-box tip">
+<strong>Exam Tip:</strong> CompTIA classifies <strong>ARP</strong> as a <strong>Layer 2</strong> protocol because ARP messages are encapsulated directly inside Ethernet frames without an IP header. When troubleshooting, the CompTIA approach is often "bottom-up": check Layer 1 (cable, link light) before blaming higher layers.
+</div>
         `,
         quickCheck: [
           {
@@ -3916,27 +4041,44 @@
         ytQuery: 'copper fiber optic cables transceivers PoE',
         ytTopics: ['Cat6 vs Cat6A', 'Single-Mode vs Multimode Fiber', 'PoE 802.3af 802.3at 802.3bt'],
         body: `
-          <h2>03. Copper, Fiber &amp; Physical Layer</h2>
-          <p>Physical layer media carries bits as electrical pulses (copper), light pulses (fiber), or radio waves (wireless).</p>
-          <div class="table-wrap">
-            <table class="clean-table">
-              <thead><tr><th>Cable Type</th><th>Max Speed</th><th>Max Distance</th><th>Key Notes</th></tr></thead>
-              <tbody>
-                <tr><td class="mono">Cat 5e</td><td>1 Gbps</td><td>100 m</td><td>1000BASE-T using all 4 twisted pairs</td></tr>
-                <tr><td class="mono">Cat 6</td><td>10 Gbps</td><td>55 m (100m @ 1G)</td><td>Internal spline reduces crosstalk</td></tr>
-                <tr><td class="mono text-blue">Cat 6A</td><td>10 Gbps</td><td>100 m</td><td>10GBASE-T full 100-meter support</td></tr>
-                <tr><td class="mono">Cat 8</td><td>25 / 40 Gbps</td><td>30 m</td><td>Short Top-of-Rack data center runs</td></tr>
-                <tr><td class="mono">MMF (OM3/OM4)</td><td>10 Gbps</td><td>300 m / 400 m</td><td>50µm core, LED/VCSEL, Aqua jacket, 10GBASE-SR</td></tr>
-                <tr><td class="mono text-blue">SMF (OS2)</td><td>10+ Gbps</td><td>10 km+</td><td>9µm core, Laser, Yellow jacket, 10GBASE-LR</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <h3>Fire Ratings, Connectors &amp; PoE</h3>
-          <ul>
-            <li><strong>Plenum (CMP) vs. Riser (CMR):</strong> CMP is mandatory in air-handling drop ceilings (low toxic smoke). CMR is for vertical floor-to-floor risers.</li>
-            <li><strong>Fiber Connectors &amp; Polish:</strong> <strong>LC</strong> (small square duplex), <strong>SC</strong> (push-pull square), <strong>ST</strong> (round bayonet), <strong>MPO</strong> (multi-fiber 40G/100G). Never mate green <strong>APC</strong> (8° angled) with blue <strong>UPC</strong> (flat)!</li>
-            <li><strong>PoE Standards:</strong> <strong>802.3af</strong> (15.4W), <strong>802.3at PoE+</strong> (30W), <strong>802.3bt PoE++</strong> (60W Type 3 / 100W Type 4).</li>
-          </ul>
+<h2>03. Copper, Fiber &amp; Physical Layer</h2>
+<div class="callout-box why"><strong>Why this matters:</strong> A huge share of real-world outages are Layer 1 problems — a bad cable, the wrong connector, a dirty fiber end, a run that is too long. The exam tests cable categories, distances, connectors, and fire ratings because choosing the wrong medium makes everything above it fail.</div>
+<p>Physical layer media carries bits as electrical pulses (copper), light pulses (fiber), or radio waves (wireless). The choice comes down to four questions: <strong>How fast?</strong> <strong>How far?</strong> <strong>How much interference is there?</strong> and <strong>What does it cost?</strong></p>
+<h3>Twisted-Pair Copper</h3>
+<p>Ethernet copper cable contains <strong>four pairs</strong> of thin wires, each pair twisted together. The twisting makes electrical noise affect both wires equally so it cancels out — this reduces <strong>crosstalk</strong> (signal bleeding between pairs) and <strong>EMI</strong> (interference from motors, lights, power lines). Most cable is <strong>UTP</strong> (Unshielded Twisted Pair); <strong>STP/shielded</strong> cable adds foil for noisy environments like factory floors. Copper Ethernet is limited to about <strong>100 meters</strong> per run.</p>
+<div class="table-wrap">
+<table class="clean-table">
+<thead><tr><th>Cable Type</th><th>Max Speed</th><th>Max Distance</th><th>Key Notes</th></tr></thead>
+<tbody>
+<tr><td class="mono">Cat 5e</td><td>1 Gbps</td><td>100 m</td><td>1000BASE-T using all 4 twisted pairs</td></tr>
+<tr><td class="mono">Cat 6</td><td>10 Gbps</td><td>55 m (100m @ 1G)</td><td>Internal spline reduces crosstalk</td></tr>
+<tr><td class="mono text-blue">Cat 6A</td><td>10 Gbps</td><td>100 m</td><td>10GBASE-T full 100-meter support</td></tr>
+<tr><td class="mono">Cat 8</td><td>25 / 40 Gbps</td><td>30 m</td><td>Short Top-of-Rack data center runs</td></tr>
+<tr><td class="mono">MMF (OM3/OM4)</td><td>10 Gbps</td><td>300 m / 400 m</td><td>50µm core, LED/VCSEL, Aqua jacket, 10GBASE-SR</td></tr>
+<tr><td class="mono text-blue">SMF (OS2)</td><td>10+ Gbps</td><td>10 km+</td><td>9µm core, Laser, Yellow jacket, 10GBASE-LR</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Reading Ethernet names:</strong> In <span class="mono text-blue">1000BASE-T</span>, "1000" is the speed in Mbps, "BASE" means baseband (one signal on the wire), and the suffix is the medium: <strong>T</strong> = twisted pair, <strong>SR</strong> = short reach (multimode fiber), <strong>LR</strong> = long reach (single-mode fiber).</p>
+<h3>RJ45 Pinouts: T568A vs. T568B</h3>
+<p>The 8 wires in an RJ45 plug must land in a standard order. <strong>T568B</strong> is the most common in the U.S.; <strong>T568A</strong> swaps the orange and green pairs. If both ends use the same standard, you have a <strong>straight-through</strong> cable (PC to switch). If one end is A and the other is B, you have a <strong>crossover</strong> cable (historically switch-to-switch). Modern ports support <strong>Auto-MDIX</strong>, which detects and corrects this automatically.</p>
+<figure data-fig="pinout"></figure>
+<h3>Fiber Optics</h3>
+<p>Fiber sends <strong>pulses of light</strong> through a glass core. Because it is light, not electricity, fiber is <strong>immune to EMI</strong>, cannot be easily tapped, and travels much farther than copper. There are two families:</p>
+<ul>
+<li><strong>Multimode (MMF):</strong> A wider core (50 or 62.5 µm) lets light bounce along many paths ("modes"). Cheaper optics, but the bouncing spreads the signal (modal dispersion), limiting runs to a few hundred meters. Used inside buildings and data centers.</li>
+<li><strong>Single-mode (SMF):</strong> A tiny 9 µm core forces light down one straight path driven by a laser. Runs for kilometers. Used between buildings, campuses, and by ISPs.</li>
+</ul>
+<figure data-fig="fiber"></figure>
+<h3>Fire Ratings, Connectors &amp; PoE</h3>
+<ul>
+<li><strong>Plenum (CMP) vs. Riser (CMR):</strong> The <em>plenum</em> is the air-handling space above a drop ceiling or below a raised floor. CMP cable is mandatory there because its jacket produces little toxic smoke in a fire, and that air is circulated to people. CMR is for vertical floor-to-floor risers. PVC (CM) cable is cheapest but not for those spaces.</li>
+<li><strong>Fiber Connectors &amp; Polish:</strong> <strong>LC</strong> (small square duplex — the most common on SFPs), <strong>SC</strong> (push-pull square), <strong>ST</strong> (round bayonet), <strong>MPO</strong> (multi-fiber 40G/100G). Never mate green <strong>APC</strong> (8° angled) with blue <strong>UPC</strong> (flat) — the mismatched faces leave an air gap that causes heavy signal loss and damage.</li>
+<li><strong>Transceivers (SFP / SFP+ / QSFP):</strong> Hot-swappable modules that slot into a switch and determine which medium and speed a port uses. SFP ≈ 1G, SFP+ ≈ 10G, QSFP+ ≈ 40G, QSFP28 ≈ 100G. Both ends must match in wavelength and fiber type.</li>
+<li><strong>PoE Standards:</strong> Power over Ethernet sends DC power over the same cable as data, so phones, APs, and cameras need no wall outlet. <strong>802.3af</strong> (15.4W), <strong>802.3at PoE+</strong> (30W), <strong>802.3bt PoE++</strong> (60W Type 3 / 100W Type 4). The switch (PSE) has a total <em>power budget</em> shared across all ports.</li>
+</ul>
+<div class="callout-box warn"><strong>Common pitfalls:</strong> Running copper past 100 m (link drops or errors), running standard PVC cable through a plenum ceiling (code violation), mixing SMF and MMF optics, and exceeding a switch's PoE budget — new APs simply won't power on even though the ports look fine.</div>
+<div class="callout-box tip"><strong>Exam Tip:</strong> Scenario keywords map straight to answers: "near heavy machinery / EMI" → fiber or STP; "between buildings, several km" → single-mode fiber; "above the drop ceiling" → plenum-rated; "power the AP without an outlet" → PoE+ (802.3at) or higher.</div>
         `,
         quickCheck: [
           {
@@ -3960,18 +4102,39 @@
         ytQuery: 'common ports protocols DHCP DORA DNS records',
         ytTopics: ['TCP 3-Way Handshake', 'Common Network Ports', 'DHCP DORA & DNS Records'],
         body: `
-          <h2>04. Essential Ports &amp; Protocols</h2>
-          <p><strong>TCP</strong> provides reliable, connection-oriented delivery via a <strong>3-Way Handshake (SYN &rarr; SYN-ACK &rarr; ACK)</strong>. <strong>UDP</strong> provides low-latency, connectionless delivery ideal for DNS, DHCP, VoIP, and streaming.</p>
-          <h3>High-Yield Exam Ports</h3>
-          <ul>
-            <li><span class="mono text-blue">20/21</span> FTP (cleartext) • <span class="mono text-blue">22</span> SSH/SCP/SFTP (encrypted) • <span class="mono text-blue">23</span> Telnet (cleartext)</li>
-            <li><span class="mono text-blue">25/587</span> SMTP • <span class="mono text-blue">53</span> DNS (UDP queries / TCP zone transfers) • <span class="mono text-blue">67/68</span> DHCP (UDP)</li>
-            <li><span class="mono text-blue">69</span> TFTP (UDP, PXE boot) • <span class="mono text-blue">80/443</span> HTTP/HTTPS • <span class="mono text-blue">123</span> NTP (UDP time sync)</li>
-            <li><span class="mono text-blue">161/162</span> SNMP (161 Poll / 162 Trap) • <span class="mono text-blue">389/636</span> LDAP/LDAPS • <span class="mono text-blue">445</span> SMB • <span class="mono text-blue">514</span> Syslog • <span class="mono text-blue">3389</span> RDP</li>
-          </ul>
-          <h3>DHCP DORA &amp; DNS Record Types</h3>
-          <p><strong>DHCP DORA:</strong> 1. <em>Discover</em> (client broadcast) &rarr; 2. <em>Offer</em> &rarr; 3. <em>Request</em> &rarr; 4. <em>Acknowledge</em>. Routers require an <span class="mono">ip helper-address</span> (DHCP Relay) to forward broadcasts to another subnet.</p>
-          <p><strong>DNS Records:</strong> <strong>A</strong> (IPv4), <strong>AAAA</strong> (IPv6), <strong>CNAME</strong> (alias), <strong>MX</strong> (mail server), <strong>PTR</strong> (reverse IP-to-name), <strong>TXT</strong> (SPF, DKIM, DMARC).</p>
+<h2>04. Essential Ports &amp; Protocols</h2>
+<div class="callout-box why"><strong>Why this matters:</strong> Firewall rules, troubleshooting, and security questions all assume you know which protocol uses which port and whether it is secure. CompTIA lists a specific set of ports in the objectives — memorizing them is some of the easiest points on the exam.</div>
+<p>A <strong>protocol</strong> is a set of agreed rules for a conversation — what to send, in what order, and what each message means. Applications don't send data directly onto the wire; they hand it to a <strong>transport protocol</strong> — almost always TCP or UDP — which delivers it to the right <strong>port</strong> (application) on the other side.</p>
+<h3>TCP vs. UDP</h3>
+<p><strong>TCP</strong> provides reliable, connection-oriented delivery. Before any data moves, the two sides perform a <strong>3-Way Handshake (SYN &rarr; SYN-ACK &rarr; ACK)</strong> to agree on starting sequence numbers. Every segment is numbered and acknowledged; missing segments are retransmitted and out-of-order segments are reassembled. A connection ends with FIN/ACK (graceful) or RST (abrupt). <strong>UDP</strong> provides low-latency, connectionless "fire-and-forget" delivery — no handshake, no acknowledgments — ideal for DNS, DHCP, VoIP, and streaming, where speed matters more than resending a lost piece.</p>
+<figure data-fig="handshake"></figure>
+<div class="table-wrap"><table class="clean-table">
+<thead><tr><th></th><th>TCP</th><th>UDP</th></tr></thead>
+<tbody>
+<tr><td>Connection</td><td>Handshake first</td><td>None</td></tr>
+<tr><td>Reliability</td><td>ACKs, retransmits, ordering</td><td>Best effort</td></tr>
+<tr><td>Overhead</td><td>20-byte header + ACK traffic</td><td>8-byte header</td></tr>
+<tr><td>Best for</td><td>Web, email, file transfer, SSH</td><td>Voice/video, DNS queries, DHCP, NTP, SNMP</td></tr>
+</tbody></table></div>
+<p>An analogy: TCP is a phone call — you confirm the other person is there and they say "got it." UDP is shouting across a room — fast, but you don't know if they heard.</p>
+<h3>High-Yield Exam Ports</h3>
+<ul>
+<li><span class="mono text-blue">20/21</span> FTP (cleartext) • <span class="mono text-blue">22</span> SSH/SCP/SFTP (encrypted) • <span class="mono text-blue">23</span> Telnet (cleartext)</li>
+<li><span class="mono text-blue">25/587</span> SMTP • <span class="mono text-blue">53</span> DNS (UDP queries / TCP zone transfers) • <span class="mono text-blue">67/68</span> DHCP (UDP)</li>
+<li><span class="mono text-blue">69</span> TFTP (UDP, PXE boot) • <span class="mono text-blue">80/443</span> HTTP/HTTPS • <span class="mono text-blue">123</span> NTP (UDP time sync)</li>
+<li><span class="mono text-blue">161/162</span> SNMP (161 Poll / 162 Trap) • <span class="mono text-blue">389/636</span> LDAP/LDAPS • <span class="mono text-blue">445</span> SMB • <span class="mono text-blue">514</span> Syslog • <span class="mono text-blue">3389</span> RDP</li>
+<li><span class="mono text-blue">1433</span> MS SQL • <span class="mono text-blue">3306</span> MySQL • <span class="mono text-blue">5060/5061</span> SIP (VoIP signaling, 5061 = TLS)</li>
+</ul>
+<div class="callout-box"><strong>Secure-swap pattern:</strong> Many exam questions ask you to replace an insecure protocol. Telnet 23 → <strong>SSH 22</strong>; FTP 20/21 → <strong>SFTP 22</strong> (or FTPS 989/990); HTTP 80 → <strong>HTTPS 443</strong>; LDAP 389 → <strong>LDAPS 636</strong>; SNMPv1/v2c → <strong>SNMPv3</strong>.</div>
+<h3>DHCP: How Devices Get an Address</h3>
+<p><strong>DHCP</strong> (Dynamic Host Configuration Protocol) hands out an IP address, subnet mask, default gateway, and DNS server automatically, for a limited time called a <strong>lease</strong>. A new client has no IP yet, so it must use broadcasts:</p>
+<figure data-fig="dora"></figure>
+<p><strong>DHCP DORA:</strong> 1. <em>Discover</em> (client broadcast: "any DHCP servers out there?") &rarr; 2. <em>Offer</em> (server: "you can have .57") &rarr; 3. <em>Request</em> (client: "I'll take .57") &rarr; 4. <em>Acknowledge</em> (server: "confirmed, lease is 8 hours"). Because routers block broadcasts, a router needs an <span class="mono text-blue">ip helper-address</span> (DHCP Relay) to forward them to a DHCP server on another subnet. Administrators can also create <strong>reservations</strong> (always give this MAC the same IP) and <strong>exclusions</strong> (never hand out these addresses).</p>
+<h3>DNS: Turning Names Into Addresses</h3>
+<p><strong>DNS</strong> (Domain Name System) is the internet's phone book. Your computer asks a <strong>recursive resolver</strong>, which walks the hierarchy — root servers → <span class="mono text-blue">.com</span> servers → the domain's <strong>authoritative</strong> server — then caches the answer for the record's <strong>TTL</strong>.</p>
+<p><strong>DNS Records:</strong> <strong>A</strong> (name → IPv4), <strong>AAAA</strong> (name → IPv6), <strong>CNAME</strong> (alias pointing to another name), <strong>MX</strong> (which server receives the domain's mail), <strong>PTR</strong> (reverse: IP → name), <strong>TXT</strong> (free text — used for SPF, DKIM, DMARC email anti-spoofing), <strong>NS</strong> (which servers are authoritative), <strong>SOA</strong> (zone's master info), <strong>SRV</strong> (location of a service, e.g. SIP or LDAP).</p>
+<div class="callout-box warn"><strong>Common pitfalls:</strong> DNS uses <em>both</em> UDP and TCP on 53 (TCP for zone transfers and large replies). SNMP <em>traps</em> go to 162, not 161. SFTP (22, part of SSH) is not the same as FTPS (FTP + TLS).</div>
+<div class="callout-box tip"><strong>Exam Tip:</strong> A client with a <span class="mono text-blue">169.254.x.x</span> address could not reach a DHCP server — check the DHCP server, scope exhaustion, or a missing helper-address. "Can ping by IP but not by name" points straight at DNS.</div>
         `,
         quickCheck: [
           {
@@ -3995,19 +4158,42 @@
         ytQuery: 'IPv4 addressing RFC 1918 APIPA binary',
         ytTopics: ['RFC 1918 Private IPv4', 'APIPA 169.254.0.0', 'Binary to Decimal IPv4'],
         body: `
-          <h2>05. IPv4 Addressing &amp; Binary Foundations</h2>
-          <p>An IPv4 address consists of 32 bits grouped into four 8-bit octets (values <span class="mono">0–255</span>). CIDR notation (<span class="mono">/24</span>) specifies how many leading bits belong to the network portion.</p>
-          <h3>Special &amp; Private IPv4 Ranges</h3>
-          <ul>
-            <li><strong>RFC 1918 Class A Private:</strong> <span class="mono text-blue">10.0.0.0/8</span> (<span class="mono">10.0.0.0 – 10.255.255.255</span>)</li>
-            <li><strong>RFC 1918 Class B Private:</strong> <span class="mono text-blue">172.16.0.0/12</span> (<span class="mono">172.16.0.0 – 172.31.255.255</span>)</li>
-            <li><strong>RFC 1918 Class C Private:</strong> <span class="mono text-blue">192.168.0.0/16</span> (<span class="mono">192.168.0.0 – 192.168.255.255</span>)</li>
-            <li><strong>APIPA (Link-Local):</strong> <span class="mono text-amber">169.254.0.0/16</span> — self-assigned automatically when DHCP fails.</li>
-            <li><strong>Loopback:</strong> <span class="mono">127.0.0.0/8</span> (<span class="mono">127.0.0.1</span>) — tests the local TCP/IP stack.</li>
-          </ul>
-          <div class="callout-box tip">
-            <strong>Exam Tip:</strong> Watch out for distractors like <span class="mono">172.15.x.x</span> or <span class="mono">172.32.x.x</span>—those are <strong>public</strong> IP addresses outside the <span class="mono">172.16–172.31</span> private range!
-          </div>
+<h2>05. IPv4 Addressing &amp; Binary Foundations</h2>
+<div class="callout-box why"><strong>Why this matters:</strong> Every subnetting question, every "why can't this PC reach the gateway?" scenario, and every firewall rule depends on reading IPv4 addresses fluently. Binary feels intimidating at first, but you only need one simple table to do it in your head.</div>
+<p>An IPv4 address consists of <strong>32 bits</strong> (ones and zeros) grouped into four 8-bit <strong>octets</strong>. We write each octet as a decimal number (values <span class="mono text-blue">0–255</span>) separated by dots — this is called <em>dotted-decimal</em> notation. Computers, however, only see the bits.</p>
+<h3>Binary in Five Minutes</h3>
+<p>Each of the 8 bits in an octet has a fixed value. Read left to right they are <strong>128, 64, 32, 16, 8, 4, 2, 1</strong>. To convert binary to decimal, add up the values wherever there is a 1. To convert decimal to binary, subtract the largest value that fits and repeat.</p>
+<figure data-fig="binary"></figure>
+<p><strong>Worked example — convert 192 to binary:</strong> 192 − 128 = 64 (bit on), 64 − 64 = 0 (bit on), all other bits off → <span class="mono text-blue">11000000</span>. <strong>Convert 10101000 to decimal:</strong> 128 + 32 + 8 = <span class="mono text-blue">168</span>. So <span class="mono text-blue">192.168.1.10</span> in binary is <span class="mono text-blue">11000000.10101000.00000001.00001010</span>.</p>
+<h3>Network Part vs. Host Part</h3>
+<p>Every IPv4 address is split into a <strong>network portion</strong> (which network — shared by every device on the same subnet) and a <strong>host portion</strong> (which device on that network). The <strong>subnet mask</strong> marks the split: mask bits set to 1 are network bits, 0 bits are host bits. <strong>CIDR</strong> notation (<span class="mono text-blue">/24</span>) simply counts how many leading bits are 1s.</p>
+<figure data-fig="netHost"></figure>
+<div class="table-wrap"><table class="clean-table">
+<thead><tr><th>CIDR</th><th>Subnet mask</th><th>Host bits</th><th>Usable hosts</th></tr></thead>
+<tbody>
+<tr><td class="mono text-blue">/8</td><td class="mono">255.0.0.0</td><td>24</td><td>16,777,214</td></tr>
+<tr><td class="mono text-blue">/16</td><td class="mono">255.255.0.0</td><td>16</td><td>65,534</td></tr>
+<tr><td class="mono text-blue">/24</td><td class="mono">255.255.255.0</td><td>8</td><td>254</td></tr>
+</tbody></table></div>
+<p>Two addresses in every subnet are reserved: the <strong>network ID</strong> (all host bits 0 — names the subnet itself) and the <strong>broadcast address</strong> (all host bits 1 — "everyone on this subnet"). That is why usable hosts = 2<sup>host bits</sup> − 2. For <span class="mono text-blue">192.168.1.0/24</span>: network <span class="mono text-blue">.0</span>, broadcast <span class="mono text-blue">.255</span>, usable <span class="mono text-blue">.1–.254</span>.</p>
+<h3>Address Classes (Legacy, Still Tested)</h3>
+<p>Before CIDR, the first octet decided the default mask. You still need to recognize them: <strong>Class A</strong> 1–126 (/8), <strong>Class B</strong> 128–191 (/16), <strong>Class C</strong> 192–223 (/24), <strong>Class D</strong> 224–239 (multicast), <strong>Class E</strong> 240–255 (experimental). 127 is reserved for loopback.</p>
+<h3>Special &amp; Private IPv4 Ranges</h3>
+<p>There are not enough IPv4 addresses for every device on Earth, so <strong>RFC 1918</strong> reserves private ranges anyone can reuse internally. Private addresses are not routed on the public internet; a router performs <strong>NAT</strong> (Network Address Translation) to share one public address.</p>
+<ul>
+<li><strong>RFC 1918 Class A Private:</strong> <span class="mono text-blue">10.0.0.0/8</span> (<span class="mono text-blue">10.0.0.0 – 10.255.255.255</span>)</li>
+<li><strong>RFC 1918 Class B Private:</strong> <span class="mono text-blue">172.16.0.0/12</span> (<span class="mono text-blue">172.16.0.0 – 172.31.255.255</span>)</li>
+<li><strong>RFC 1918 Class C Private:</strong> <span class="mono text-blue">192.168.0.0/16</span> (<span class="mono text-blue">192.168.0.0 – 192.168.255.255</span>)</li>
+<li><strong>APIPA (Link-Local):</strong> <span class="mono text-blue">169.254.0.0/16</span> — self-assigned automatically when DHCP fails. The device can talk only to other APIPA hosts on the same link — no internet.</li>
+<li><strong>Loopback:</strong> <span class="mono text-blue">127.0.0.0/8</span> (<span class="mono text-blue">127.0.0.1</span>) — tests the local TCP/IP stack; traffic never leaves the machine.</li>
+<li><strong>CGNAT shared space:</strong> <span class="mono text-blue">100.64.0.0/10</span> — used by ISPs between their own NAT and your router.</li>
+</ul>
+<h3>Unicast, Broadcast, Multicast</h3>
+<p><strong>Unicast</strong> = one-to-one. <strong>Broadcast</strong> = one-to-all on the local subnet (e.g., <span class="mono text-blue">255.255.255.255</span>). <strong>Multicast</strong> = one-to-a-subscribed-group (<span class="mono text-blue">224.0.0.0/4</span>, used by video streams and routing protocols like OSPF).</p>
+<div class="callout-box warn"><strong>Common pitfalls:</strong> Assigning a host the network ID or broadcast address; forgetting the −2; and treating <span class="mono text-blue">169.254.x.x</span> as a "working" address — it always means DHCP failed.</div>
+<div class="callout-box tip">
+<strong>Exam Tip:</strong> Watch out for distractors like <span class="mono text-blue">172.15.x.x</span> or <span class="mono text-blue">172.32.x.x</span>—those are <strong>public</strong> IP addresses outside the <span class="mono text-blue">172.16–172.31</span> private range!
+</div>
         `,
         quickCheck: [
           {
@@ -4031,21 +4217,48 @@
         ytQuery: 'IPv4 subnetting magic number CIDR VLSM',
         ytTopics: ['Magic Number Subnetting', 'CIDR Notation Explained', 'VLSM Subnetting'],
         body: `
-          <h2>06. Practical IPv4 Subnetting</h2>
-          <p>Subnetting divides a large network into smaller subnetworks to reduce broadcast traffic and conserve IP space.</p>
-          <div class="code-snippet">CIDR Cheat Sheet (4th Octet):
+<h2>06. Practical IPv4 Subnetting</h2>
+<div class="callout-box why"><strong>Why this matters:</strong> Subnetting questions appear on nearly every Network+ exam, and misconfigured masks cause real outages ("the printer works for half the office"). The good news: with the Magic Number method you never need to write out binary during the exam.</div>
+<p>Subnetting divides one large network into smaller subnetworks (<strong>subnets</strong>). Why bother? Smaller subnets mean <strong>smaller broadcast domains</strong> (less noise), <strong>better security</strong> (you can filter traffic between subnets), and <strong>less wasted address space</strong> (a 2-device link doesn't need 254 addresses). You subnet by "borrowing" host bits and turning them into network bits — the mask gets longer, each subnet gets smaller, and you get more of them.</p>
+<div class="code-snippet">CIDR Cheat Sheet (4th Octet):
 /24 = .0   (Block 256 -> 254 hosts)  | /28 = .240 (Block 16 -> 14 hosts)
 /25 = .128 (Block 128 -> 126 hosts)  | /29 = .248 (Block 8  -> 6 hosts)
 /26 = .192 (Block 64  -> 62 hosts)   | /30 = .252 (Block 4  -> 2 hosts)
 /27 = .224 (Block 32  -> 30 hosts)   | /32 = .255 (Single Host Route)
-
 Usable Hosts Formula = 2^(host_bits) - 2</div>
-          <h3>The 3-Step Magic Number Method</h3>
-          <ol>
-            <li>Find the <strong>Block Size</strong>: <span class="mono">256 − Interesting_Octet</span>.</li>
-            <li>Count up from <span class="mono">0</span> in multiples of the Block Size until you bracket the target IP's octet. The lower multiple is the <strong>Network ID</strong>.</li>
-            <li><strong>Broadcast Address</strong> = <span class="mono">Next_Network_ID − 1</span>. Usable hosts sit strictly between Network ID and Broadcast.</li>
-          </ol>
+<p>Notice the pattern: each extra mask bit <strong>halves</strong> the block size. The mask values (128, 192, 224, 240, 248, 252, 254, 255) are just the binary place values added up from the left.</p>
+<h3>The 3-Step Magic Number Method</h3>
+<ol>
+<li>Find the <strong>interesting octet</strong> — the octet where the mask is neither 255 nor 0. Find the <strong>Block Size</strong>: <span class="mono text-blue">256 − mask value in that octet</span>.</li>
+<li>Count up from <span class="mono text-blue">0</span> in multiples of the Block Size until you bracket the target IP's octet. The lower multiple is the <strong>Network ID</strong>.</li>
+<li><strong>Broadcast Address</strong> = <span class="mono text-blue">Next_Network_ID − 1</span>. Usable hosts sit strictly between Network ID and Broadcast.</li>
+</ol>
+<h3>Worked Example: 192.168.10.77/27</h3>
+<ol>
+<li>/27 → mask <span class="mono text-blue">255.255.255.224</span>. Interesting octet is the 4th. Block size = 256 − 224 = <strong>32</strong>.</li>
+<li>Count by 32: 0, 32, 64, <strong>96</strong>… The host octet 77 falls between 64 and 96 → <strong>Network ID = 192.168.10.64</strong>.</li>
+<li>Next network is .96, so <strong>Broadcast = 192.168.10.95</strong>.</li>
+<li>Usable range = <strong>.65 – .94</strong> (30 hosts, matching 2<sup>5</sup> − 2). The first usable (.65) is commonly the default gateway.</li>
+</ol>
+<figure data-fig="blocks"></figure>
+<h3>Working Backward: "I Need N Hosts"</h3>
+<p>Exam questions often give a requirement instead of a mask. Find the smallest power of 2 that is at least <em>N + 2</em>. Need 50 hosts? 50 + 2 = 52 → 64 → 6 host bits → <strong>/26</strong>. Need 2 hosts for a router-to-router link? 4 → <strong>/30</strong> (or <strong>/31</strong> on modern point-to-point links).</p>
+<h3>VLSM: Right-Sizing Each Subnet</h3>
+<p><strong>VLSM</strong> (Variable-Length Subnet Masking) means using different mask lengths inside one address block so each subnet fits its need. Always allocate the <strong>largest subnet first</strong> so blocks line up on proper boundaries.</p>
+<p><strong>Example — carve 192.168.50.0/24 for Sales (100 hosts), IT (25 hosts), and a WAN link (2 hosts):</strong></p>
+<div class="table-wrap"><table class="clean-table">
+<thead><tr><th>Need</th><th>Prefix</th><th>Network</th><th>Usable</th><th>Broadcast</th></tr></thead>
+<tbody>
+<tr><td>Sales 100</td><td class="mono text-blue">/25</td><td class="mono">.0</td><td class="mono">.1–.126</td><td class="mono">.127</td></tr>
+<tr><td>IT 25</td><td class="mono text-blue">/27</td><td class="mono">.128</td><td class="mono">.129–.158</td><td class="mono">.159</td></tr>
+<tr><td>WAN 2</td><td class="mono text-blue">/30</td><td class="mono">.160</td><td class="mono">.161–.162</td><td class="mono">.163</td></tr>
+</tbody></table></div>
+<figure data-fig="vlsm"></figure>
+<p>Everything from <span class="mono text-blue">.164</span> to <span class="mono text-blue">.255</span> remains free for future growth.</p>
+<h3>Are Two Hosts on the Same Subnet?</h3>
+<p>Compute the network ID of each address using its mask. If the IDs match, they can talk directly; if not, traffic must go through a router. Example: <span class="mono text-blue">10.1.1.20/28</span> (network .16) and <span class="mono text-blue">10.1.1.35/28</span> (network .32) are on <strong>different</strong> subnets even though they "look close."</p>
+<div class="callout-box warn"><strong>Common pitfalls:</strong> Forgetting to subtract 2 for usable hosts; counting block sizes from the target number instead of from 0; and using the wrong octet when the mask is in the 3rd octet (e.g., /20 → block 16 in the <em>third</em> octet: <span class="mono text-blue">172.16.37.9/20</span> → network <span class="mono text-blue">172.16.32.0</span>, broadcast <span class="mono text-blue">172.16.47.255</span>).</div>
+<div class="callout-box tip"><strong>Exam Tip:</strong> Write the cheat sheet row "128 192 224 240 248 252 254 255" on your scratch board the moment the exam starts. Most subnetting questions can then be answered in under 30 seconds.</div>
         `,
         quickCheck: [
           {
@@ -4069,17 +4282,36 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         ytQuery: 'IPv6 addressing compression SLAAC link-local',
         ytTopics: ['IPv6 Address Compression', 'Link-Local fe80 vs Global Unicast', 'IPv6 SLAAC & NDP'],
         body: `
-          <h2>07. IPv6 Fundamentals</h2>
-          <p>IPv6 uses <strong>128-bit</strong> hexadecimal addresses written as eight 16-bit groups separated by colons. IPv6 eliminates broadcasts and NAT in favor of Multicast, Anycast, and abundant public address space.</p>
-          <h3>Key IPv6 Address Types</h3>
-          <ul>
-            <li><strong>Global Unicast (<span class="mono text-blue">2000::/3</span>):</strong> Publicly routable internet addresses.</li>
-            <li><strong>Unique Local (<span class="mono text-blue">fc00::/7</span> or <span class="mono text-blue">fd00::/8</span>):</strong> Private internal addresses (analogous to RFC 1918).</li>
-            <li><strong>Link-Local (<span class="mono text-blue">fe80::/10</span>):</strong> Auto-generated on every IPv6 interface; non-routable off the local link.</li>
-            <li><strong>Loopback (<span class="mono text-blue">::1/128</span>):</strong> Local host test address.</li>
-          </ul>
-          <h3>Compression &amp; SLAAC</h3>
-          <p>Leading zeros in any group can be dropped (<span class="mono">0db8 &rarr; db8</span>), and one contiguous run of all-zero groups can be replaced with <span class="mono">::</span> (only <strong>once</strong> per address). <strong>SLAAC</strong> lets hosts auto-configure an IPv6 address via Router Advertisements (NDP) without a DHCPv6 server.</p>
+<h2>07. IPv6 Fundamentals</h2>
+<div class="callout-box why"><strong>Why this matters:</strong> IPv4's ~4.3 billion addresses ran out years ago. Mobile carriers, cloud providers, and modern operating systems run IPv6 by default, and the exam expects you to recognize address types, shorten addresses correctly, and know how hosts configure themselves.</div>
+<p>IPv6 uses <strong>128-bit</strong> addresses — 340 undecillion (3.4 × 10<sup>38</sup>) of them, enough to give every device its own globally unique address. Because 128 bits is long, addresses are written in <strong>hexadecimal</strong> as eight 16-bit groups (called <em>hextets</em>) separated by colons, e.g. <span class="mono text-blue">2001:0db8:0000:0000:0000:ff00:0042:8329</span>. Each hex digit represents 4 bits (0–9 then a–f for 10–15).</p>
+<p>IPv6 eliminates broadcasts in favor of <strong>Multicast</strong> and <strong>Anycast</strong>, and its abundant public address space removes the need for NAT. It also has a simpler fixed-size header and built-in neighbor discovery.</p>
+<h3>Anatomy of an IPv6 Address</h3>
+<p>A typical address is split in half: the first 64 bits are the <strong>network prefix</strong> (assigned by your ISP/organization plus a subnet ID), and the last 64 bits are the <strong>Interface ID</strong> (identifies the device). Subnets are almost always <strong>/64</strong>.</p>
+<figure data-fig="v6anat"></figure>
+<h3>Key IPv6 Address Types</h3>
+<ul>
+<li><strong>Global Unicast (<span class="mono text-blue">2000::/3</span>):</strong> Publicly routable internet addresses — anything starting with 2 or 3.</li>
+<li><strong>Unique Local (<span class="mono text-blue">fc00::/7</span> or <span class="mono text-blue">fd00::/8</span>):</strong> Private internal addresses (analogous to RFC 1918).</li>
+<li><strong>Link-Local (<span class="mono text-blue">fe80::/10</span>):</strong> Auto-generated on every IPv6 interface; non-routable off the local link. Routers use these as next-hop addresses and neighbors use them to find each other.</li>
+<li><strong>Multicast (<span class="mono text-blue">ff00::/8</span>):</strong> One-to-group. <span class="mono text-blue">ff02::1</span> = all nodes, <span class="mono text-blue">ff02::2</span> = all routers — these replace broadcast.</li>
+<li><strong>Anycast:</strong> The same address assigned to several devices; traffic goes to the <em>nearest</em> one (used by DNS root servers and CDNs).</li>
+<li><strong>Loopback (<span class="mono text-blue">::1/128</span>):</strong> Local host test address, like 127.0.0.1.</li>
+</ul>
+<h3>Compression Rules</h3>
+<p>Leading zeros in any group can be dropped (<span class="mono text-blue">0db8 &rarr; db8</span>, <span class="mono text-blue">0000 &rarr; 0</span>), and one contiguous run of all-zero groups can be replaced with <span class="mono text-blue">::</span> (only <strong>once</strong> per address — otherwise you couldn't tell how many zeros each <span class="mono text-blue">::</span> hides).</p>
+<figure data-fig="v6comp"></figure>
+<p><strong>Worked example:</strong> <span class="mono text-blue">2001:0db8:0000:0000:0000:ff00:0042:8329</span> → drop leading zeros → <span class="mono text-blue">2001:db8:0:0:0:ff00:42:8329</span> → collapse the zero run → <span class="mono text-blue">2001:db8::ff00:42:8329</span>. To <em>expand</em>, count the groups present (5) and fill the <span class="mono text-blue">::</span> with 8 − 5 = 3 groups of zeros.</p>
+<h3>How Hosts Get an IPv6 Address</h3>
+<ul>
+<li><strong>SLAAC</strong> (Stateless Address Autoconfiguration): The router sends a <strong>Router Advertisement (RA)</strong> containing the /64 prefix. The host builds its own Interface ID (randomly or with <strong>EUI-64</strong>, which stretches the 48-bit MAC by inserting <span class="mono text-blue">fffe</span> in the middle and flipping the 7th bit). No DHCP server needed.</li>
+<li><strong>DHCPv6:</strong> Stateful assignment like IPv4 DHCP, when administrators want central control and logging.</li>
+<li><strong>NDP</strong> (Neighbor Discovery Protocol): Uses ICMPv6 to replace ARP (Neighbor Solicitation / Advertisement), find routers (Router Solicitation / Advertisement), and run <strong>DAD</strong> — Duplicate Address Detection — before using an address.</li>
+</ul>
+<h3>Running IPv4 and IPv6 Together</h3>
+<p><strong>Dual stack</strong> (both protocols on every interface) is the most common transition method. <strong>Tunneling</strong> (e.g., 6to4) carries IPv6 inside IPv4 across networks that only speak IPv4, and <strong>NAT64/DNS64</strong> lets IPv6-only clients reach IPv4-only servers.</p>
+<div class="callout-box warn"><strong>Common pitfalls:</strong> Using <span class="mono text-blue">::</span> twice in one address (invalid), dropping <em>trailing</em> zeros (only leading zeros may be removed — <span class="mono text-blue">ff00</span> cannot become <span class="mono text-blue">ff</span>), and thinking fe80:: addresses can reach the internet.</div>
+<div class="callout-box tip"><strong>Exam Tip:</strong> Match prefixes on sight: <strong>2xxx/3xxx</strong> = global, <strong>fd</strong> = unique local, <strong>fe80</strong> = link-local, <strong>ff</strong> = multicast, <strong>::1</strong> = loopback. IPv6 has <strong>no broadcast</strong> — any answer choice mentioning an "IPv6 broadcast" is wrong.</div>
         `,
         quickCheck: [
           {
@@ -4103,14 +4335,37 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         ytQuery: 'VLANs 802.1Q trunking inter-VLAN routing',
         ytTopics: ['802.1Q VLAN Tagging', 'Native VLAN Security', 'Router-on-a-Stick & SVI'],
         body: `
-          <h2>08. Switching, VLANs &amp; Trunking</h2>
-          <p><strong>VLANs (Virtual LANs)</strong> logically partition a physical switch into isolated Layer 2 broadcast domains (e.g., Data VLAN 10, Voice VLAN 20).</p>
-          <ul>
-            <li><strong>Access Port:</strong> Connects to an end-user device; carries traffic for a single untagged VLAN.</li>
-            <li><strong>Trunk Port (IEEE 802.1Q):</strong> Carries multiple VLANs between switches or to a router by inserting a 4-byte <strong>802.1Q tag</strong> into each Ethernet frame.</li>
-            <li><strong>Native VLAN:</strong> The single VLAN left <em>untagged</em> on an 802.1Q trunk. Default is VLAN 1; change it to an unused VLAN to prevent VLAN hopping.</li>
-            <li><strong>Inter-VLAN Routing:</strong> Communication between different VLANs requires a Layer 3 device—either a <strong>Layer 3 Switch (SVI)</strong> or a router configured as <strong>Router-on-a-Stick</strong> (subinterfaces).</li>
-          </ul>
+<h2>08. Switching, VLANs &amp; Trunking</h2>
+<div class="callout-box why"><strong>Why this matters:</strong> Almost every enterprise network separates users, phones, servers, and guests into VLANs. Misconfigured VLANs and trunks are among the most common exam troubleshooting scenarios ("users in Finance can't reach the printer after a move").</div>
+<h3>How a Switch Learns and Forwards</h3>
+<p>A switch keeps a <strong>MAC address table</strong> (also called the CAM table) mapping MAC addresses to ports. Its logic is simple:</p>
+<ol>
+<li><strong>Learn:</strong> When a frame arrives, record its <em>source</em> MAC and the incoming port.</li>
+<li><strong>Forward:</strong> Look up the <em>destination</em> MAC. If known, send the frame out only that port.</li>
+<li><strong>Flood:</strong> If unknown — or if it's a broadcast (<span class="mono text-blue">ff:ff:ff:ff:ff:ff</span>) — send it out every port in the same VLAN except the one it came in on.</li>
+<li><strong>Filter:</strong> If the destination is on the same port it arrived on, drop it.</li>
+</ol>
+<h3>What a VLAN Is</h3>
+<p><strong>VLANs (Virtual LANs)</strong> logically partition a physical switch into isolated Layer 2 broadcast domains (e.g., Data VLAN 10, Voice VLAN 20). Devices in different VLANs behave as if they were plugged into completely separate switches, even if they share the same hardware. Each VLAN normally maps to its own IP subnet. Benefits: smaller broadcast domains, security separation (guests can't see servers), and grouping by function rather than physical location.</p>
+<figure data-fig="vlans"></figure>
+<h3>Port Types</h3>
+<ul>
+<li><strong>Access Port:</strong> Connects to an end-user device; carries traffic for a single untagged VLAN. The PC has no idea VLANs exist.</li>
+<li><strong>Trunk Port (IEEE 802.1Q):</strong> Carries multiple VLANs between switches or to a router by inserting a 4-byte <strong>802.1Q tag</strong> into each Ethernet frame. The tag holds a 12-bit VLAN ID (so VLANs 1–4094) so the receiving switch knows which VLAN the frame belongs to.</li>
+<li><strong>Native VLAN:</strong> The single VLAN left <em>untagged</em> on an 802.1Q trunk. Default is VLAN 1; change it to an unused VLAN to prevent VLAN hopping. Both ends of a trunk must agree on the native VLAN, or traffic leaks between VLANs (a "native VLAN mismatch").</li>
+<li><strong>Voice VLAN:</strong> An access port can carry one data VLAN (untagged, for the PC) plus a voice VLAN (tagged, for the IP phone daisy-chained in front of it), so voice traffic can be prioritized with QoS.</li>
+</ul>
+<figure data-fig="tag"></figure>
+<h3>Inter-VLAN Routing</h3>
+<p>Because each VLAN is its own broadcast domain and subnet, VLAN 10 cannot talk to VLAN 20 without a <strong>Layer 3 device</strong>:</p>
+<ul>
+<li><strong>Router-on-a-Stick:</strong> One physical router interface configured as a trunk with <em>subinterfaces</em> (e.g., <span class="mono text-blue">g0/0.10</span>, <span class="mono text-blue">g0/0.20</span>), each acting as the default gateway for one VLAN. Cheap, but all inter-VLAN traffic shares one link.</li>
+<li><strong>Layer 3 Switch (SVI):</strong> A Switched Virtual Interface (<span class="mono text-blue">interface vlan 10</span>) gives each VLAN a gateway IP inside the switch itself — routing at hardware speed. This is the modern standard.</li>
+</ul>
+<h3>Worked Scenario</h3>
+<p>A PC in VLAN 10 (<span class="mono text-blue">10.10.10.25/24</span>, gateway <span class="mono text-blue">10.10.10.1</span>) prints to a printer in VLAN 20 (<span class="mono text-blue">10.10.20.50</span>). The PC sees the printer is on a different subnet, sends the frame to its gateway (the SVI for VLAN 10), the Layer 3 switch routes it to VLAN 20's SVI, and then delivers it out the printer's access port. If the printer was moved to a port still set to VLAN 10, it would get the wrong subnet and be unreachable — a classic exam scenario.</p>
+<div class="callout-box warn"><strong>Common pitfalls:</strong> A trunk that doesn't <em>allow</em> a VLAN (check the allowed-VLAN list), mismatched native VLANs, access ports left in the wrong VLAN after a move, and leaving unused ports active in VLAN 1. Best practice: shut down unused ports and place them in an unused "parking" VLAN.</div>
+<div class="callout-box tip"><strong>Exam Tip:</strong> "Multiple VLANs over one link" = <strong>trunk / 802.1Q</strong>. "Devices in different VLANs can't communicate" = needs <strong>inter-VLAN routing</strong> (SVI or router-on-a-stick). "Only some VLANs work across a trunk" = check the <strong>allowed VLAN list</strong>.</div>
         `,
         quickCheck: [
           {
@@ -4134,13 +4389,41 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         ytQuery: 'Spanning Tree Protocol STP RSTP LACP 802.3ad',
         ytTopics: ['Spanning Tree Protocol STP', 'PortFast & BPDU Guard', 'LACP Link Aggregation'],
         body: `
-          <h2>09. Layer 2 Resiliency &amp; Loop Prevention</h2>
-          <p>Because Ethernet frames have no Time-to-Live (TTL) field, redundant switch links cause infinite broadcast storms unless loop prevention is active.</p>
-          <ul>
-            <li><strong>Spanning Tree Protocol (STP 802.1D / RSTP 802.1w):</strong> Elects a <strong>Root Bridge</strong> (lowest Bridge ID = Priority + MAC) and places redundant links into a <em>Blocking/Discarding</em> state until an active path fails.</li>
-            <li><strong>PortFast &amp; BPDU Guard:</strong> PortFast lets access ports transition immediately to Forwarding for end hosts; <strong>BPDU Guard</strong> immediately disables the port if another switch is plugged in.</li>
-            <li><strong>LACP (IEEE 802.3ad):</strong> Aggregates multiple physical links into one logical high-throughput channel (EtherChannel / Port-Channel) with automatic failover.</li>
-          </ul>
+<h2>09. Layer 2 Resiliency &amp; Loop Prevention</h2>
+<div class="callout-box why"><strong>Why this matters:</strong> Networks use redundant links so a single cable cut doesn't take everyone offline. But at Layer 2, redundancy creates loops that can melt a network in seconds. Spanning Tree and link aggregation are how you get redundancy <em>without</em> the meltdown.</div>
+<h3>The Problem: Switching Loops</h3>
+<p>Because Ethernet frames have no Time-to-Live (TTL) field, redundant switch links cause infinite broadcast storms unless loop prevention is active. Picture three switches wired in a triangle. A PC sends one broadcast (say, an ARP request). Each switch floods it out every other port, so it goes around the triangle in <em>both</em> directions — forever — and every lap creates more copies.</p>
+<figure data-fig="loop"></figure>
+<p>Three symptoms follow: a <strong>broadcast storm</strong> (links and CPUs pinned at 100%), <strong>MAC table instability</strong> (the switch sees the same source MAC arriving on different ports and keeps rewriting its table — "MAC flapping"), and <strong>duplicate frames</strong> reaching hosts. The network becomes unusable within seconds.</p>
+<h3>Spanning Tree Protocol (STP)</h3>
+<p><strong>Spanning Tree Protocol (STP 802.1D / RSTP 802.1w)</strong> elects a <strong>Root Bridge</strong> (lowest Bridge ID = Priority + MAC) and places redundant links into a <em>Blocking/Discarding</em> state until an active path fails. Switches exchange messages called <strong>BPDUs</strong> (Bridge Protocol Data Units) to build a loop-free "tree" with the root at the top.</p>
+<p><strong>How the election works, step by step:</strong></p>
+<ol>
+<li><strong>Elect the Root Bridge:</strong> Lowest Bridge ID wins. The ID is priority (default <span class="mono text-blue">32768</span>) plus the MAC address, so with default priorities the switch with the lowest MAC wins — often the <em>oldest</em> switch, not the best one. Administrators lower the priority (e.g., <span class="mono text-blue">4096</span>) on a powerful core switch to force it to be root.</li>
+<li><strong>Each non-root switch picks one Root Port:</strong> its single best (lowest-cost) path toward the root. Faster links have lower cost (1 Gbps = 4, 10 Gbps = 2 in classic STP).</li>
+<li><strong>Each link segment picks one Designated Port:</strong> the port that forwards toward that segment. All of the root bridge's ports are designated.</li>
+<li><strong>Everything else is blocked</strong> (alternate/backup). It still listens to BPDUs so it can take over if the active path fails.</li>
+</ol>
+<figure data-fig="stp"></figure>
+<div class="table-wrap"><table class="clean-table">
+<thead><tr><th>Version</th><th>Standard</th><th>Convergence</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>STP</td><td class="mono text-blue">802.1D</td><td>30–50 s</td><td>States: Blocking → Listening → Learning → Forwarding</td></tr>
+<tr><td>RSTP</td><td class="mono text-blue">802.1w</td><td>~1–2 s</td><td>States: Discarding → Learning → Forwarding</td></tr>
+<tr><td>MSTP</td><td class="mono text-blue">802.1s</td><td>Fast</td><td>Groups many VLANs into a few spanning-tree instances</td></tr>
+</tbody></table></div>
+<h3>Protecting Spanning Tree</h3>
+<ul>
+<li><strong>PortFast:</strong> Lets access ports transition immediately to Forwarding for end hosts, instead of waiting 30+ seconds (which can make DHCP time out on boot). Only use it on ports facing PCs, printers, or phones.</li>
+<li><strong>BPDU Guard:</strong> Immediately disables (err-disables) the port if a BPDU arrives — i.e., if someone plugs a switch into a user port. Pair it with PortFast.</li>
+<li><strong>Root Guard:</strong> Stops a port from accepting a better BPDU, so a rogue switch can't become the root.</li>
+</ul>
+<h3>Link Aggregation (LACP)</h3>
+<p><strong>LACP (IEEE 802.3ad / 802.1AX)</strong> aggregates multiple physical links into one logical high-throughput channel (EtherChannel / Port-Channel) with automatic failover. Because STP sees the bundle as <em>one</em> link, nothing gets blocked — you get both the extra bandwidth and the redundancy. All member links must match in speed, duplex, and VLAN settings. Traffic is spread per-flow, so a single file transfer still uses only one member link.</p>
+<figure data-fig="lacp"></figure>
+<p>Beyond Layer 2, related resiliency ideas include <strong>NIC teaming</strong> on servers (two network cards acting as one) and <strong>first-hop redundancy</strong> for gateways (covered in Lesson 10).</p>
+<div class="callout-box warn"><strong>Common pitfalls:</strong> Leaving priorities at default so a random access switch becomes root; enabling PortFast on a switch-to-switch link (creates loops); and LACP bundles that fail because one member port has a different speed or VLAN configuration.</div>
+<div class="callout-box tip"><strong>Exam Tip:</strong> "Network slowed to a crawl right after a new cable was added between two switches" = <strong>switching loop / broadcast storm</strong> → check STP. "Port shut down when a user plugged in a small switch" = <strong>BPDU Guard</strong> did its job. "Combine four 1 Gbps links" = <strong>LACP / port aggregation</strong>.</div>
         `,
         quickCheck: [
           {
@@ -4164,22 +4447,51 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         ytQuery: 'routing OSPF BGP administrative distance FHRP',
         ytTopics: ['Administrative Distance & Metrics', 'OSPF vs BGP Routing', 'VRRP & HSRP Gateway Redundancy'],
         body: `
-          <h2>10. Routing Fundamentals &amp; Dynamic Protocols</h2>
-          <p>Routers choose paths in strict order: <strong>1) Longest Prefix Match</strong> (e.g., <span class="mono">/26</span> beats <span class="mono">/24</span>), <strong>2) Administrative Distance (AD)</strong>, and <strong>3) Routing Metric</strong>.</p>
-          <div class="table-wrap">
-            <table class="clean-table">
-              <thead><tr><th>Source / Protocol</th><th>Type</th><th>Default AD</th><th>Metric</th></tr></thead>
-              <tbody>
-                <tr><td>Directly Connected</td><td>Local</td><td class="mono text-blue">0</td><td>None</td></tr>
-                <tr><td>Static Route</td><td>Manual</td><td class="mono text-blue">1</td><td>None</td></tr>
-                <tr><td>eBGP</td><td>Path-Vector (EGP)</td><td class="mono text-blue">20</td><td>AS-Path &amp; Attributes</td></tr>
-                <tr><td>EIGRP</td><td>Advanced Distance-Vector</td><td class="mono text-blue">90</td><td>Bandwidth + Delay</td></tr>
-                <tr><td>OSPF</td><td>Link-State (IGP)</td><td class="mono text-blue">110</td><td>Cost (Bandwidth)</td></tr>
-                <tr><td>RIPv2</td><td>Distance-Vector (IGP)</td><td class="mono text-blue">120</td><td>Hop Count (Max 15)</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p><strong>FHRP (HSRP / VRRP):</strong> Pairs active/standby routers behind a single <strong>Virtual IP (VIP)</strong> for seamless default-gateway failover. <strong>PAT (NAT Overload)</strong> maps many internal private hosts onto one public IP using unique source ports.</p>
+<h2>10. Routing Fundamentals &amp; Dynamic Protocols</h2>
+<div class="callout-box why"><strong>Why this matters:</strong> Routing is what makes the internet an <em>inter</em>-network. Questions ask which route a router will pick, which protocol fits a scenario, and how NAT and gateway redundancy keep users online.</div>
+<p>A router's job is to read a packet's <strong>destination IP</strong>, look it up in its <strong>routing table</strong>, and send the packet toward the next router (the <strong>next hop</strong>) or straight out the interface where the destination lives. Each routing-table entry says: "to reach <em>this network</em>, go via <em>this next hop</em> / <em>this interface</em>." If nothing matches and there's no <strong>default route</strong> (<span class="mono text-blue">0.0.0.0/0</span>, the "gateway of last resort"), the packet is dropped.</p>
+<h3>Where Routes Come From</h3>
+<ul>
+<li><strong>Directly connected:</strong> Networks configured on the router's own interfaces — learned automatically.</li>
+<li><strong>Static routes:</strong> Typed in by an administrator. Predictable and secure, but they don't adapt when a link fails. Great for small sites and default routes.</li>
+<li><strong>Dynamic routes:</strong> Learned from neighboring routers using a routing protocol that automatically adapts to changes.</li>
+</ul>
+<h3>How a Router Picks the Best Route</h3>
+<p>Routers choose paths in strict order: <strong>1) Longest Prefix Match</strong> (e.g., <span class="mono text-blue">/26</span> beats <span class="mono text-blue">/24</span>), <strong>2) Administrative Distance (AD)</strong>, and <strong>3) Routing Metric</strong>.</p>
+<figure data-fig="lpm"></figure>
+<ul>
+<li><strong>Longest prefix match</strong> means the <em>most specific</em> route wins, no matter how it was learned. A /26 describes a smaller, more exact group of addresses than a /24.</li>
+<li><strong>Administrative Distance</strong> is the router's <em>trust level</em> in a route source, used only when two sources offer the <em>same</em> prefix. Lower is more trusted.</li>
+<li><strong>Metric</strong> is a protocol's own measure of "distance" (hops, cost, bandwidth) used to choose between routes from the <em>same</em> protocol.</li>
+</ul>
+<div class="table-wrap">
+<table class="clean-table">
+<thead><tr><th>Source / Protocol</th><th>Type</th><th>Default AD</th><th>Metric</th></tr></thead>
+<tbody>
+<tr><td>Directly Connected</td><td>Local</td><td class="mono text-blue">0</td><td>None</td></tr>
+<tr><td>Static Route</td><td>Manual</td><td class="mono text-blue">1</td><td>None</td></tr>
+<tr><td>eBGP</td><td>Path-Vector (EGP)</td><td class="mono text-blue">20</td><td>AS-Path &amp; Attributes</td></tr>
+<tr><td>EIGRP</td><td>Advanced Distance-Vector</td><td class="mono text-blue">90</td><td>Bandwidth + Delay</td></tr>
+<tr><td>OSPF</td><td>Link-State (IGP)</td><td class="mono text-blue">110</td><td>Cost (Bandwidth)</td></tr>
+<tr><td>RIPv2</td><td>Distance-Vector (IGP)</td><td class="mono text-blue">120</td><td>Hop Count (Max 15)</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Worked example:</strong> A router knows <span class="mono text-blue">10.1.0.0/16</span> via OSPF and <span class="mono text-blue">10.1.5.0/24</span> via RIP. A packet for <span class="mono text-blue">10.1.5.9</span> takes the <strong>RIP /24</strong> route — longest prefix match is checked before AD. Only if both were the same /24 would OSPF (AD 110) beat RIP (AD 120).</p>
+<h3>Types of Routing Protocols</h3>
+<ul>
+<li><strong>IGP vs. EGP:</strong> Interior Gateway Protocols (OSPF, EIGRP, RIP) run <em>inside</em> one organization. The Exterior Gateway Protocol <strong>BGP</strong> runs <em>between</em> organizations (autonomous systems) — it is the routing protocol of the internet.</li>
+<li><strong>Distance-vector (RIP):</strong> "Routing by rumor" — routers share their tables with neighbors and count hops. Simple, slow to converge.</li>
+<li><strong>Link-state (OSPF):</strong> Every router learns the full map (topology) of its area and runs a shortest-path calculation. Fast convergence; uses <em>areas</em> (area 0 = backbone) to scale.</li>
+<li><strong>Path-vector (BGP):</strong> Chooses paths based on policies and the list of autonomous systems a route passes through.</li>
+</ul>
+<h3>NAT &amp; PAT</h3>
+<p>Private RFC 1918 addresses can't travel on the internet, so the edge router translates them. <strong>Static NAT</strong> maps one private IP to one public IP (for a server that must be reachable). <strong>PAT (NAT Overload)</strong> maps many internal private hosts onto one public IP using unique source ports — this is what every home router does.</p>
+<figure data-fig="pat"></figure>
+<h3>First Hop Redundancy (FHRP)</h3>
+<p>Every host has only one default gateway configured. If that router dies, the whole subnet is cut off. <strong>FHRP (HSRP / VRRP)</strong> pairs active/standby routers behind a single <strong>Virtual IP (VIP)</strong> for seamless default-gateway failover. Hosts point at the VIP; whichever router is active answers for it. HSRP is Cisco-proprietary; VRRP is the open standard.</p>
+<div class="callout-box warn"><strong>Common pitfalls:</strong> Choosing by AD before checking prefix length; forgetting a return route (traffic goes out but replies can't come back); and a static route pointing at the wrong next hop, which creates a <strong>routing loop</strong> — visible in traceroute as the same hops repeating until the TTL expires.</div>
+<div class="callout-box tip"><strong>Exam Tip:</strong> "Connect to multiple ISPs / internet routing" → <strong>BGP</strong>. "Large enterprise, fast convergence, open standard" → <strong>OSPF</strong>. "Hosts lose connectivity when the gateway router fails" → <strong>FHRP (VRRP/HSRP)</strong>. "Many users share one public IP" → <strong>PAT</strong>.</div>
         `,
         quickCheck: [
           {
@@ -4203,15 +4515,47 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         ytQuery: 'wireless 802.11 Wi-Fi 6E Wi-Fi 7 WPA3 SAE',
         ytTopics: ['Wi-Fi 6E & Wi-Fi 7 Standards', '2.4 GHz Channels 1 6 11', 'WPA3-SAE & 802.1X Enterprise'],
         body: `
-          <h2>11. Wireless Networking Standards &amp; Security</h2>
-          <p>Wi-Fi operates over half-duplex RF channels using <strong>CSMA/CA</strong> (Collision Avoidance).</p>
-          <ul>
-            <li><strong>802.11n (Wi-Fi 4):</strong> 2.4 &amp; 5 GHz, up to 600 Mbps, introduced MIMO.</li>
-            <li><strong>802.11ac (Wi-Fi 5):</strong> 5 GHz only, up to 6.9 Gbps, downlink MU-MIMO.</li>
-            <li><strong>802.11ax (Wi-Fi 6 / 6E):</strong> 2.4, 5 &amp; <strong>6 GHz (6E)</strong>, 9.6 Gbps, OFDMA, bidirectional MU-MIMO.</li>
-            <li><strong>802.11be (Wi-Fi 7):</strong> 2.4, 5 &amp; 6 GHz, 46 Gbps, 320 MHz channels, Multi-Link Operation (MLO).</li>
-          </ul>
-          <p><strong>Channels &amp; Security:</strong> In 2.4 GHz, only <strong>Channels 1, 6, and 11</strong> do not overlap. Use <strong>WPA3-Personal (SAE)</strong> to stop offline dictionary attacks, or <strong>WPA2/WPA3-Enterprise (802.1X + RADIUS)</strong> for individual user credentials.</p>
+<h2>11. Wireless Networking Standards &amp; Security</h2>
+<div class="callout-box why"><strong>Why this matters:</strong> Most users now connect over Wi-Fi first. Wireless is shared, invisible, and easy to eavesdrop on, so the exam covers standards, frequency bands, channel planning, interference, and — heavily — wireless security.</div>
+<h3>How Wi-Fi Shares the Air</h3>
+<p>Wi-Fi operates over half-duplex RF channels using <strong>CSMA/CA</strong> (Carrier-Sense Multiple Access with Collision Avoidance). <em>Half-duplex</em> means a device can either send or receive at one moment, never both. Because radios can't detect collisions while transmitting, every device <strong>listens first</strong>, waits a random back-off if the channel is busy, and expects an acknowledgment for each frame. More clients on one channel = more waiting, so Wi-Fi performance is all about <strong>airtime</strong>.</p>
+<h3>802.11 Standards</h3>
+<ul>
+<li><strong>802.11a</strong> (5 GHz, 54 Mbps), <strong>802.11b</strong> (2.4 GHz, 11 Mbps), <strong>802.11g</strong> (2.4 GHz, 54 Mbps) — legacy.</li>
+<li><strong>802.11n (Wi-Fi 4):</strong> 2.4 &amp; 5 GHz, up to 600 Mbps, introduced MIMO (multiple antennas sending multiple streams).</li>
+<li><strong>802.11ac (Wi-Fi 5):</strong> 5 GHz only, up to 6.9 Gbps, downlink MU-MIMO (talk to several clients at once).</li>
+<li><strong>802.11ax (Wi-Fi 6 / 6E):</strong> 2.4, 5 &amp; <strong>6 GHz (6E)</strong>, 9.6 Gbps, OFDMA (splits a channel into small slices for many clients), bidirectional MU-MIMO.</li>
+<li><strong>802.11be (Wi-Fi 7):</strong> 2.4, 5 &amp; 6 GHz, 46 Gbps, 320 MHz channels, Multi-Link Operation (MLO — use several bands simultaneously).</li>
+</ul>
+<h3>Frequency Bands &amp; Channels</h3>
+<div class="table-wrap"><table class="clean-table">
+<thead><tr><th>Band</th><th>Range</th><th>Speed</th><th>Interference</th></tr></thead>
+<tbody>
+<tr><td class="mono text-blue">2.4 GHz</td><td>Longest, best through walls</td><td>Lowest</td><td>Crowded: microwaves, Bluetooth, neighbors</td></tr>
+<tr><td class="mono text-blue">5 GHz</td><td>Medium</td><td>High</td><td>Many non-overlapping channels; some need DFS (radar check)</td></tr>
+<tr><td class="mono text-blue">6 GHz</td><td>Shortest</td><td>Highest</td><td>Clean spectrum; Wi-Fi 6E/7 devices only</td></tr>
+</tbody></table></div>
+<p>In 2.4 GHz, each channel is about 20 MHz wide but channels are only 5 MHz apart, so neighbors overlap. Only <strong>Channels 1, 6, and 11</strong> do not overlap. Adjacent APs should alternate between them so they don't interfere with each other (<em>co-channel</em> and <em>adjacent-channel</em> interference).</p>
+<figure data-fig="channels"></figure>
+<p><strong>Channel bonding</strong> combines 20 MHz channels into 40/80/160/320 MHz for more speed, but leaves fewer non-overlapping channels — great in a house, often bad in a crowded office.</p>
+<h3>Wireless Building Blocks</h3>
+<ul>
+<li><strong>SSID:</strong> The network name. <strong>BSSID:</strong> The MAC address of one AP radio. <strong>ESS:</strong> Several APs sharing one SSID so clients can <strong>roam</strong>.</li>
+<li><strong>Autonomous vs. lightweight APs:</strong> Autonomous APs are configured individually; lightweight APs are managed centrally by a <strong>Wireless LAN Controller (WLC)</strong> or cloud dashboard.</li>
+<li><strong>Antennas:</strong> <em>Omnidirectional</em> radiate in all directions (ceiling APs); <em>directional</em> (Yagi, parabolic, patch) focus energy for point-to-point links.</li>
+<li><strong>Site survey:</strong> Measuring signal (RSSI, in dBm — closer to 0 is stronger, e.g., −55 dBm is good, −85 dBm is weak) to place APs and produce a <strong>heat map</strong>.</li>
+</ul>
+<h3>Wireless Security</h3>
+<figure data-fig="wsec"></figure>
+<ul>
+<li><strong>WEP</strong> and <strong>WPA (TKIP)</strong> are broken — never use them.</li>
+<li><strong>WPA2-Personal (PSK, AES-CCMP):</strong> one shared passphrase; vulnerable to offline dictionary attacks if the handshake is captured.</li>
+<li><strong>WPA3-Personal (SAE)</strong> replaces the PSK exchange with Simultaneous Authentication of Equals, which stops offline dictionary attacks and provides forward secrecy.</li>
+<li><strong>WPA2/WPA3-Enterprise (802.1X + RADIUS)</strong> gives each user individual credentials (or certificates via EAP-TLS). Revoking one user doesn't require changing everyone's password.</li>
+<li><strong>Captive portal:</strong> The guest login/terms page you see at hotels. <strong>MAC filtering</strong> and <strong>hiding the SSID</strong> are weak controls — easily bypassed.</li>
+</ul>
+<div class="callout-box warn"><strong>Common pitfalls:</strong> Turning every AP to maximum power (clients "stick" to distant APs and cause co-channel interference); using channels 1, 3, 6, 9 in 2.4 GHz (overlap!); and blaming the AP for slowness that is really a microwave oven or a crowded band.</div>
+<div class="callout-box tip"><strong>Exam Tip:</strong> "Intermittent 2.4 GHz drops near the break room" → <strong>microwave interference</strong>. "Coverage good but speed poor in a dense office" → <strong>channel overlap / too many clients</strong>, move to 5/6 GHz. "Individual credentials for each employee" → <strong>WPA3-Enterprise with 802.1X/RADIUS</strong>.</div>
         `,
         quickCheck: [
           {
@@ -4235,13 +4579,44 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         ytQuery: 'SDN SD-WAN VxLAN spine and leaf architecture',
         ytTopics: ['SDN Control vs Data Plane', 'SD-WAN Explained', 'VxLAN & Spine-Leaf Topology'],
         body: `
-          <h2>12. Cloud, Virtualization &amp; Modern Architectures</h2>
-          <ul>
-            <li><strong>SDN (Software-Defined Networking):</strong> Separates the centralized <strong>Control Plane</strong> (SDN Controller) from the hardware <strong>Data Plane</strong>. Uses <em>Southbound APIs</em> (OpenFlow) to program switches and <em>Northbound APIs</em> (REST) for automation.</li>
-            <li><strong>SD-WAN:</strong> Dynamically routes branch traffic across MPLS, broadband, and 5G circuits based on application latency and jitter SLAs.</li>
-            <li><strong>VxLAN:</strong> Encapsulates Layer 2 frames inside Layer 4 UDP (<span class="mono">port 4789</span>) with a 24-bit VNI (16 million segments) across a Layer 3 Spine-Leaf IP underlay.</li>
-            <li><strong>Spine-and-Leaf:</strong> Every Leaf switch connects to every Spine switch in a full mesh, optimizing lateral <strong>East-West</strong> server traffic with predictable low latency.</li>
-          </ul>
+<h2>12. Cloud, Virtualization &amp; Modern Architectures</h2>
+<div class="callout-box why"><strong>Why this matters:</strong> Modern networks are increasingly software: virtual machines, cloud networks, and controllers that program switches. The exam expects you to match cloud models to scenarios and recognize modern designs like SDN, SD-WAN, VxLAN, and spine-and-leaf.</div>
+<h3>Virtualization Basics</h3>
+<p><strong>Virtualization</strong> lets one physical server run many independent <strong>virtual machines (VMs)</strong>. A <strong>hypervisor</strong> shares out the CPU, memory, and storage. <em>Type 1</em> (bare-metal: ESXi, Hyper-V, KVM) runs directly on hardware; <em>Type 2</em> (VirtualBox, VMware Workstation) runs on top of a desktop OS. VMs connect to a <strong>virtual switch (vSwitch)</strong> inside the hypervisor, which behaves like a physical switch, including VLANs. <strong>Containers</strong> are lighter still: they share the host's OS kernel and package just the app and its libraries.</p>
+<h3>Cloud Service Models</h3>
+<p>Cloud computing means renting computing resources on demand over a network, paying for what you use. The models differ in <strong>who manages what</strong>:</p>
+<figure data-fig="cloudstack"></figure>
+<ul>
+<li><strong>IaaS</strong> (Infrastructure as a Service): You rent virtual servers, storage, and networks; you manage the OS and everything above. Example: AWS EC2, Azure VMs.</li>
+<li><strong>PaaS</strong> (Platform as a Service): The provider runs the OS and runtime; you deploy code. Example: a managed app service or database.</li>
+<li><strong>SaaS</strong> (Software as a Service): A finished application you just use. Example: Microsoft 365, Salesforce.</li>
+</ul>
+<p><strong>Deployment models:</strong> <em>Public</em> (shared provider infrastructure), <em>Private</em> (dedicated to one organization), <em>Hybrid</em> (on-premises connected to public cloud), and <em>Community</em> (shared by organizations with common needs). Responsibility for security is split under the <strong>shared responsibility model</strong> — the provider secures the cloud itself; you secure what you put in it.</p>
+<h3>Cloud Networking Terms</h3>
+<ul>
+<li><strong>VPC</strong> (Virtual Private Cloud): Your own isolated network inside a public cloud, with your own subnets and route tables.</li>
+<li><strong>Security groups / NSGs:</strong> Stateful virtual firewalls attached to instances.</li>
+<li><strong>Internet gateway / NAT gateway:</strong> Let public subnets reach the internet, or let private subnets reach out without being reachable.</li>
+<li><strong>Connecting on-premises:</strong> site-to-site <strong>VPN</strong> over the internet, or a <strong>direct connect</strong> private circuit for consistent performance.</li>
+<li><strong>Elasticity / scalability:</strong> Automatically adding or removing resources as load changes; <strong>multitenancy</strong> = many customers sharing the same physical infrastructure.</li>
+</ul>
+<h3>Software-Defined Networking</h3>
+<p>Every network device has a <strong>control plane</strong> (the "brain" that decides where traffic should go — routing protocols, STP) and a <strong>data plane</strong> (the "muscle" that actually forwards frames and packets). A third, the <strong>management plane</strong>, is how admins configure it (SSH, SNMP, APIs).</p>
+<figure data-fig="sdn"></figure>
+<ul>
+<li><strong>SDN (Software-Defined Networking):</strong> Separates the centralized <strong>Control Plane</strong> (SDN Controller) from the hardware <strong>Data Plane</strong>. Uses <em>Southbound APIs</em> (OpenFlow) to program switches and <em>Northbound APIs</em> (REST) for automation. One change in the controller updates hundreds of devices consistently.</li>
+<li><strong>SD-WAN:</strong> Dynamically routes branch traffic across MPLS, broadband, and 5G circuits based on application latency and jitter SLAs — e.g., voice takes the clean MPLS link while backups use cheap broadband.</li>
+<li><strong>Infrastructure as Code (IaC):</strong> Network and cloud configuration written as files (templates, playbooks) and deployed automatically, so builds are repeatable and version-controlled.</li>
+</ul>
+<h3>Data Center Designs</h3>
+<ul>
+<li><strong>Three-tier (legacy):</strong> Core → Distribution (aggregation) → Access. Built for North-South traffic (users to servers).</li>
+<li><strong>Spine-and-Leaf:</strong> Every Leaf switch connects to every Spine switch in a full mesh, optimizing lateral <strong>East-West</strong> server traffic with predictable low latency — any server is always exactly two hops from any other.</li>
+<li><strong>VxLAN:</strong> Encapsulates Layer 2 frames inside Layer 4 UDP (<span class="mono text-blue">port 4789</span>) with a 24-bit VNI (16 million segments) across a Layer 3 Spine-Leaf IP underlay. This solves the 4,094-VLAN limit and stretches Layer 2 segments across a routed fabric.</li>
+</ul>
+<figure data-fig="spine"></figure>
+<div class="callout-box warn"><strong>Common pitfalls:</strong> Confusing PaaS with SaaS (PaaS: you bring code; SaaS: you just log in), assuming the cloud provider is responsible for your data's security, and mixing up North-South (in/out of the data center) with East-West (server-to-server) traffic.</div>
+<div class="callout-box tip"><strong>Exam Tip:</strong> "Developers deploy code without managing servers" → <strong>PaaS</strong>. "Centrally program all switches from a controller" → <strong>SDN</strong>. "Choose the best of several WAN links per application" → <strong>SD-WAN</strong>. "More than 4,094 segments / Layer 2 over Layer 3" → <strong>VxLAN</strong>.</div>
         `,
         quickCheck: [
           {
@@ -4265,14 +4640,46 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         ytQuery: 'SNMPv3 Syslog NetFlow SPAN vs TAP RPO RTO',
         ytTopics: ['SNMPv3 authPriv & Syslog', 'NetFlow vs Network TAP', 'RPO RTO MTBF & MTTR'],
         body: `
-          <h2>13. Network Operations, Monitoring &amp; Availability</h2>
-          <ul>
-            <li><strong>SNMPv3:</strong> Always choose <strong>SNMPv3 (authPriv)</strong> over v1/v2c because it authenticates users and encrypts payloads rather than sending cleartext community strings.</li>
-            <li><strong>Syslog (UDP 514):</strong> Severity levels run from <strong>0 (Emergency)</strong> down to <strong>7 (Debug)</strong>.</li>
-            <li><strong>NetFlow / IPFIX:</strong> Exports IP traffic flow metadata (source/dest IP, ports, bytes) for bandwidth capacity planning.</li>
-            <li><strong>SPAN vs. Network TAP:</strong> A passive hardware <strong>TAP</strong> captures 100% of full-duplex packets without drops; switch SPAN ports can drop frames under heavy CPU load.</li>
-            <li><strong>DR Metrics:</strong> <strong>RPO</strong> = max acceptable data loss (time since last backup); <strong>RTO</strong> = max acceptable downtime; <strong>MTBF</strong> = uptime between failures; <strong>MTTR</strong> = repair time.</li>
-          </ul>
+<h2>13. Network Operations, Monitoring &amp; Availability</h2>
+<div class="callout-box why"><strong>Why this matters:</strong> Building a network is a one-time job; running it is every day. Monitoring tells you something is wrong before users call, logs tell you what happened, and availability planning decides how fast you recover. Domain 3 (Network Operations) is a big slice of the exam.</div>
+<h3>Monitoring: Knowing What "Normal" Looks Like</h3>
+<p>You can't spot a problem without a <strong>baseline</strong> — a record of normal performance (bandwidth, CPU, latency, error counts) over time. Monitoring compares live data against that baseline and raises an alert when a <strong>threshold</strong> is crossed (e.g., interface utilization above 85% for 5 minutes).</p>
+<p>Key metrics to know: <strong>bandwidth/throughput</strong> (how much data actually flows), <strong>latency</strong> (delay, in ms), <strong>jitter</strong> (variation in latency — the enemy of voice and video), <strong>packet loss</strong>, and interface <strong>errors</strong> (CRC errors, runts, giants, discards).</p>
+<h3>The Monitoring Toolbox</h3>
+<ul>
+<li><strong>SNMP</strong> (Simple Network Management Protocol): A central manager (NMS) <em>polls</em> devices on UDP 161 for values defined in the device's <strong>MIB</strong>, each identified by an <strong>OID</strong>. Devices can also send unsolicited <strong>traps</strong> to the manager on UDP 162 when something happens. Always choose <strong>SNMPv3 (authPriv)</strong> over v1/v2c because it authenticates users and encrypts payloads rather than sending cleartext community strings.</li>
+<li><strong>Syslog (UDP 514):</strong> Devices send text log messages to a central syslog server so you can search them in one place. Severity levels run from <strong>0 (Emergency)</strong> down to <strong>7 (Debug)</strong> — a lower number is more severe.</li>
+<li><strong>SIEM:</strong> Collects and correlates logs from many sources to detect security incidents.</li>
+<li><strong>NetFlow / IPFIX:</strong> Exports IP traffic flow metadata (source/dest IP, ports, bytes) for bandwidth capacity planning — it tells you <em>who</em> is talking to <em>whom</em> and how much, without capturing contents.</li>
+<li><strong>Packet capture</strong> (Wireshark/tcpdump): Records full packets for deep analysis.</li>
+</ul>
+<figure data-fig="snmp"></figure>
+<div class="table-wrap"><table class="clean-table">
+<thead><tr><th>Level</th><th>Name</th><th>Level</th><th>Name</th></tr></thead>
+<tbody>
+<tr><td class="mono text-blue">0</td><td>Emergency</td><td class="mono text-blue">4</td><td>Warning</td></tr>
+<tr><td class="mono text-blue">1</td><td>Alert</td><td class="mono text-blue">5</td><td>Notice</td></tr>
+<tr><td class="mono text-blue">2</td><td>Critical</td><td class="mono text-blue">6</td><td>Informational</td></tr>
+<tr><td class="mono text-blue">3</td><td>Error</td><td class="mono text-blue">7</td><td>Debug</td></tr>
+</tbody></table></div>
+<div class="callout-box"><strong>Memory trick:</strong> "<strong>E</strong>very <strong>A</strong>wesome <strong>C</strong>isco <strong>E</strong>ngineer <strong>W</strong>ill <strong>N</strong>eed <strong>I</strong>ce-cream <strong>D</strong>aily" = Emergency, Alert, Critical, Error, Warning, Notice, Informational, Debug (0 → 7).</div>
+<h3>Getting a Copy of the Traffic</h3>
+<p>To analyze packets you need a copy of them. <strong>SPAN vs. Network TAP:</strong> A <strong>SPAN</strong> (port mirroring) tells the switch to copy traffic from one port or VLAN to the analyzer's port — free and flexible, but it can drop frames under heavy CPU load and may skip errored frames. A passive hardware <strong>TAP</strong> sits inline on the cable and captures 100% of full-duplex packets without drops — preferred for forensics and IDS.</p>
+<h3>Availability &amp; Disaster Recovery</h3>
+<p><strong>High availability</strong> means designing out single points of failure: redundant power supplies, dual links, clustered firewalls, FHRP gateways. Availability is often quoted in "nines" — <strong>99.999%</strong> ("five nines") allows only about 5 minutes of downtime per year.</p>
+<p><strong>DR Metrics:</strong></p>
+<ul>
+<li><strong>RPO</strong> (Recovery Point Objective) = max acceptable <em>data loss</em>, measured backward in time from the disaster (time since last backup). RPO of 1 hour → back up at least hourly.</li>
+<li><strong>RTO</strong> (Recovery Time Objective) = max acceptable <em>downtime</em> — how long until service must be restored.</li>
+<li><strong>MTBF</strong> (Mean Time Between Failures) = average uptime between failures — higher is better (reliability).</li>
+<li><strong>MTTR</strong> (Mean Time To Repair) = average time to fix — lower is better.</li>
+</ul>
+<figure data-fig="rporto"></figure>
+<p><strong>Recovery sites:</strong> a <em>hot site</em> is fully equipped and running with current data (minutes to switch over, most expensive); a <em>warm site</em> has hardware but needs data restored (hours to days); a <em>cold site</em> is just space and power (weeks, cheapest). <strong>Active-active</strong> clusters share load and survive a node failure instantly; <strong>active-passive</strong> keeps a standby ready to take over.</p>
+<h3>Documentation &amp; Lifecycle</h3>
+<p>Good operations depend on documentation: <strong>physical and logical network diagrams</strong>, <strong>rack diagrams</strong>, an <strong>IP address management (IPAM)</strong> record, <strong>asset inventory</strong>, and <strong>change management</strong> — every change is requested, approved, scheduled in a maintenance window, and has a rollback plan. Track hardware <strong>end-of-life (EOL)</strong> and <strong>end-of-support (EOS)</strong> dates so devices are replaced before they stop getting security patches.</p>
+<div class="callout-box warn"><strong>Common pitfalls:</strong> Swapping RPO and RTO (RP = <em>Point</em> in time of data; RT = <em>Time</em> to restore), reading syslog severity backward (0 is the worst), and using SNMPv2c community strings like "public" in production.</div>
+<div class="callout-box tip"><strong>Exam Tip:</strong> "Which protocol sends alerts when an interface goes down?" → <strong>SNMP trap</strong>. "Which top-talkers use the most bandwidth?" → <strong>NetFlow</strong>. "Capture every packet without loss for forensics" → <strong>TAP</strong>. "Lose no more than 15 minutes of data" → that's an <strong>RPO</strong> requirement.</div>
         `,
         quickCheck: [
           {
@@ -4296,14 +4703,44 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         ytQuery: 'Zero Trust SASE 802.1X NAC RADIUS vs TACACS+',
         ytTopics: ['Zero Trust & SASE', '802.1X NAC Port Security', 'RADIUS vs TACACS+'],
         body: `
-          <h2>14. Network Security Architecture &amp; Zero Trust</h2>
-          <ul>
-            <li><strong>Zero Trust Architecture (ZTA):</strong> "Never trust, always verify." Removes implicit trust based on physical LAN location and enforces continuous identity verification and microsegmentation.</li>
-            <li><strong>SASE / SSE:</strong> Converges SD-WAN connectivity with cloud-delivered security services (SWG, CASB, FWaaS, ZTNA).</li>
-            <li><strong>802.1X NAC:</strong> Port-based access control using a Supplicant (client), Authenticator (switch/AP), and Authentication Server (RADIUS) to quarantine unauthenticated endpoints.</li>
-            <li><strong>RADIUS vs. TACACS+:</strong> <strong>RADIUS</strong> (UDP 1812/1813) encrypts only the password and is used for Wi-Fi/VPN. <strong>TACACS+</strong> (TCP 49) encrypts the <em>entire</em> packet and separates AAA for granular switch/router CLI admin control.</li>
-            <li><strong>IPsec Tunnel vs. Transport Mode:</strong> Tunnel mode encrypts the entire original IP packet (used for site-to-site VPNs); Transport mode encrypts only the payload.</li>
-          </ul>
+<h2>14. Network Security Architecture &amp; Zero Trust</h2>
+<div class="callout-box why"><strong>Why this matters:</strong> Security is woven through every Network+ domain. You need to know how networks are divided into trust zones, how users and devices prove who they are, and how remote users and sites connect safely.</div>
+<h3>Foundations: CIA &amp; AAA</h3>
+<p>Security goals are summarized as the <strong>CIA triad</strong>: <strong>Confidentiality</strong> (only authorized people can read data — encryption), <strong>Integrity</strong> (data isn't altered — hashing, signatures), and <strong>Availability</strong> (systems stay up — redundancy, DDoS protection).</p>
+<p>Access control follows <strong>AAA</strong>: <strong>Authentication</strong> (who are you? — password, certificate, MFA), <strong>Authorization</strong> (what are you allowed to do?), and <strong>Accounting</strong> (what did you do? — logs). <strong>MFA</strong> combines factors from different categories: something you <em>know</em>, <em>have</em>, or <em>are</em>. The <strong>principle of least privilege</strong> says to grant only the access a job requires.</p>
+<h3>Segmentation &amp; Firewalls</h3>
+<p>A flat network lets an attacker who compromises one PC reach everything. <strong>Segmentation</strong> splits the network into zones with different trust levels and controls traffic between them:</p>
+<figure data-fig="zones"></figure>
+<ul>
+<li><strong>Screened subnet (DMZ):</strong> Holds public-facing servers (web, mail) between the internet and the internal LAN, so a compromised web server doesn't land an attacker inside.</li>
+<li><strong>Firewalls:</strong> Filter traffic by rules. <em>Stateless</em> ACLs check each packet alone; <em>stateful</em> firewalls track connections and automatically allow return traffic; a <strong>NGFW</strong> (next-generation firewall) also inspects applications, users, and content at Layer 7. Rules are processed top-down, first match wins, with an <strong>implicit deny</strong> at the end.</li>
+<li><strong>IDS vs. IPS:</strong> An IDS <em>detects and alerts</em> (often from a SPAN copy); an IPS sits <em>inline</em> and can <em>block</em>.</li>
+</ul>
+<h3>Zero Trust</h3>
+<p><strong>Zero Trust Architecture (ZTA):</strong> "Never trust, always verify." Removes implicit trust based on physical LAN location and enforces continuous identity verification and microsegmentation. The old "castle and moat" model trusted anything inside the firewall; Zero Trust checks <strong>identity, device health, and context</strong> on every request, and grants the minimum access needed. A <strong>policy engine</strong> decides and a <strong>policy enforcement point</strong> allows or blocks.</p>
+<p><strong>SASE / SSE:</strong> Converges SD-WAN connectivity with cloud-delivered security services (SWG, CASB, FWaaS, ZTNA), so users get the same protection whether they're in the office, at home, or traveling.</p>
+<h3>Network Access Control with 802.1X</h3>
+<p><strong>802.1X NAC:</strong> Port-based access control using three roles. Until the user or device authenticates, the switch port or Wi-Fi association allows nothing but authentication traffic (EAP). Unauthenticated or non-compliant devices can be placed in a quarantine or guest VLAN.</p>
+<figure data-fig="dot1x"></figure>
+<ol>
+<li>The <strong>Supplicant</strong> (client software on the laptop) presents credentials or a certificate.</li>
+<li>The <strong>Authenticator</strong> (switch or AP) relays them — it doesn't decide anything itself.</li>
+<li>The <strong>Authentication Server</strong> (RADIUS) checks them against the directory and tells the authenticator to allow (and which VLAN) or deny.</li>
+</ol>
+<h3>RADIUS vs. TACACS+</h3>
+<div class="table-wrap"><table class="clean-table">
+<thead><tr><th></th><th>RADIUS</th><th>TACACS+</th></tr></thead>
+<tbody>
+<tr><td>Transport</td><td class="mono">UDP 1812/1813</td><td class="mono">TCP 49</td></tr>
+<tr><td>Encryption</td><td>Password only</td><td>Entire packet</td></tr>
+<tr><td>AAA</td><td>Combines authentication + authorization</td><td>Separates all three</td></tr>
+<tr><td>Typical use</td><td>Network access: Wi-Fi, VPN, 802.1X</td><td>Device admin: per-command CLI control</td></tr>
+</tbody></table></div>
+<h3>VPNs</h3>
+<p>A <strong>VPN</strong> builds an encrypted tunnel across an untrusted network. <strong>Site-to-site</strong> VPNs join whole networks (branch to HQ), usually with IPsec. <strong>Remote-access / client-to-site</strong> VPNs connect a single user, often with TLS/SSL (works through almost any firewall on 443). A <em>full tunnel</em> sends all the client's traffic through the VPN; a <em>split tunnel</em> sends only corporate traffic. <strong>Clientless</strong> VPNs run in a web browser.</p>
+<p><strong>IPsec Tunnel vs. Transport Mode:</strong> Tunnel mode encrypts the entire original IP packet and adds a new IP header (used for site-to-site VPNs); Transport mode encrypts only the payload and keeps the original header (host-to-host). IPsec uses <strong>IKE</strong> to negotiate keys, <strong>ESP</strong> for encryption, and <strong>AH</strong> for integrity only.</p>
+<div class="callout-box warn"><strong>Common pitfalls:</strong> Thinking a DMZ server should be able to start connections into the internal LAN (it shouldn't); mixing up the 802.1X roles (the switch is the <em>authenticator</em>, not the server); and choosing RADIUS when the question asks for per-command administrator authorization (that's TACACS+).</div>
+<div class="callout-box tip"><strong>Exam Tip:</strong> "Unknown devices plugged into wall jacks must not get network access" → <strong>802.1X / NAC</strong>. "Public web server must be reachable but isolated" → <strong>screened subnet (DMZ)</strong>. "Encrypt the whole AAA exchange for router admins" → <strong>TACACS+</strong>. "Access based on identity, not location" → <strong>Zero Trust</strong>.</div>
         `,
         quickCheck: [
           {
@@ -4327,14 +4764,42 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         ytQuery: 'DHCP snooping dynamic ARP inspection VLAN hopping',
         ytTopics: ['DHCP Snooping & DAI', 'VLAN Hopping Mitigation', 'Switch Port Security'],
         body: `
-          <h2>15. Common Network Attacks &amp; Hardening</h2>
-          <p>Layer 2 Ethernet networks are vulnerable to local spoofing unless explicit switch hardening features are enabled:</p>
-          <ul>
-            <li><strong>Rogue DHCP Server / Starvation &rarr; DHCP Snooping:</strong> Drops DHCP Offer/ACK packets arriving on untrusted user ports and builds a trusted IP-to-MAC binding table.</li>
-            <li><strong>ARP Spoofing / Poisoning &rarr; Dynamic ARP Inspection (DAI):</strong> Validates ARP packets against the DHCP Snooping binding table to prevent on-path interception.</li>
-            <li><strong>MAC Flooding &rarr; Port Security:</strong> Limits the maximum number of MAC addresses permitted on a switch port to prevent CAM table overflow.</li>
-            <li><strong>Double-Tagging VLAN Hopping:</strong> Mitigated by changing the trunk Native VLAN away from default VLAN 1 and disabling DTP auto-trunking.</li>
-          </ul>
+<h2>15. Common Network Attacks &amp; Hardening</h2>
+<div class="callout-box why"><strong>Why this matters:</strong> The exam gives you a symptom ("users are being redirected", "the switch is acting like a hub") and asks you to name the attack and the defense. Learning attacks in <em>attack → mitigation</em> pairs is the fastest way to score these points.</div>
+<h3>Why Layer 2 Is a Soft Target</h3>
+<p>Ethernet and ARP were designed for trusted networks: any device can claim any MAC address, answer any ARP request, or offer DHCP leases. An attacker who simply plugs into a wall jack (or joins the Wi-Fi) is "inside" and can exploit that trust. Layer 2 Ethernet networks are vulnerable to local spoofing unless explicit switch hardening features are enabled:</p>
+<ul>
+<li><strong>Rogue DHCP Server / Starvation &rarr; DHCP Snooping:</strong> In <em>starvation</em>, an attacker requests every lease using fake MACs until the pool is empty; then a <em>rogue DHCP server</em> hands out leases naming the attacker as the default gateway or DNS server. DHCP Snooping drops DHCP Offer/ACK packets arriving on untrusted user ports (only the uplink to the real server is "trusted") and builds a trusted IP-to-MAC binding table.</li>
+<li><strong>ARP Spoofing / Poisoning &rarr; Dynamic ARP Inspection (DAI):</strong> The attacker sends fake ARP replies saying "the gateway's IP is at <em>my</em> MAC," so victims send their traffic through the attacker — an <strong>on-path</strong> (man-in-the-middle) attack. DAI validates ARP packets against the DHCP Snooping binding table to prevent on-path interception.</li>
+<li><strong>MAC Flooding &rarr; Port Security:</strong> Thousands of fake source MACs overflow the switch's CAM table; the switch then floods all frames like a hub, letting the attacker sniff traffic. Port security limits the maximum number of MAC addresses permitted on a switch port (and can shut the port down on violation) to prevent CAM table overflow.</li>
+<li><strong>Double-Tagging VLAN Hopping:</strong> The attacker sends a frame with two 802.1Q tags; the first switch strips the outer (native VLAN) tag, and the next switch forwards it into the victim VLAN. Mitigated by changing the trunk Native VLAN away from default VLAN 1 and disabling DTP auto-trunking. <em>Switch spoofing</em> (pretending to be a switch to negotiate a trunk) is stopped by hard-setting user ports to access mode.</li>
+</ul>
+<figure data-fig="arpspoof"></figure>
+<h3>Attacks Beyond Layer 2</h3>
+<div class="table-wrap"><table class="clean-table">
+<thead><tr><th>Attack</th><th>What happens</th><th>Mitigation</th></tr></thead>
+<tbody>
+<tr><td>DoS / DDoS</td><td>Flood a target (often from a botnet) until it can't serve real users</td><td>Upstream scrubbing, rate limiting, CDN, redundancy</td></tr>
+<tr><td>DNS poisoning</td><td>Fake DNS answers send users to malicious sites</td><td>DNSSEC, secure resolvers</td></tr>
+<tr><td>Evil twin / rogue AP</td><td>Attacker's AP impersonates the real SSID</td><td>WPA3-Enterprise, WIPS, 802.1X certificate validation</td></tr>
+<tr><td>Deauthentication</td><td>Forged frames kick clients off Wi-Fi</td><td>802.11w Protected Management Frames (required in WPA3)</td></tr>
+<tr><td>Brute force / password spraying</td><td>Guessing credentials</td><td>MFA, lockout policies, strong passwords</td></tr>
+<tr><td>Social engineering</td><td>Phishing, tailgating, shoulder surfing</td><td>User training, access-control vestibules, badge readers</td></tr>
+</tbody></table></div>
+<h3>Hardening Checklist</h3>
+<p><strong>Device hardening</strong> means removing every unnecessary way in. Defense in depth layers several controls so one failure isn't fatal:</p>
+<figure data-fig="harden"></figure>
+<ul>
+<li><strong>Change default credentials</strong> and disable unused default accounts.</li>
+<li><strong>Disable unused ports and services</strong>; place unused switch ports in an unused, shut-down VLAN.</li>
+<li><strong>Use secure management protocols:</strong> SSH instead of Telnet, HTTPS instead of HTTP, SNMPv3 instead of v1/v2c.</li>
+<li><strong>Patch firmware</strong> and track end-of-support dates.</li>
+<li><strong>Use ACLs</strong> to restrict who can reach management interfaces, ideally on a separate out-of-band management network.</li>
+<li><strong>Turn on switch protections:</strong> DHCP snooping, DAI, port security, BPDU Guard, and 802.1X.</li>
+<li><strong>Keep the physical layer secure:</strong> locked wiring closets, cameras, and badge access.</li>
+</ul>
+<div class="callout-box warn"><strong>Common pitfalls:</strong> DAI depends on DHCP Snooping's binding table — enable snooping first. Statically-addressed hosts (servers, printers) need static bindings or they'll be blocked. Hiding an SSID or filtering MACs is not real security.</div>
+<div class="callout-box tip"><strong>Exam Tip:</strong> Symptom → answer: "clients received the wrong gateway" → <strong>rogue DHCP</strong> → DHCP snooping. "Duplicate MAC for the gateway IP in <span class="mono text-blue">arp -a</span>" → <strong>ARP poisoning</strong> → DAI. "Switch floods everything like a hub" → <strong>MAC flooding</strong> → port security. "Same SSID, different BSSID nearby" → <strong>evil twin</strong>.</div>
         `,
         quickCheck: [
           {
@@ -4358,26 +4823,73 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         ytQuery: 'troubleshooting methodology CLI tools ping tracert nslookup',
         ytTopics: ['7-Step Troubleshooting Process', 'CLI Network Tools', 'Optical Attenuation & Duplex Mismatch'],
         body: `
-          <h2>16. CompTIA 7-Step Troubleshooting &amp; CLI Tools</h2>
-          <p>Domain 5.0 is <strong>24% of the N10-009 exam</strong>. Know the exact sequence of CompTIA's 7 steps:</p>
-          <div class="code-snippet">1. Identify the problem (Gather info, question users, identify changes)
+<h2>16. CompTIA 7-Step Troubleshooting &amp; CLI Tools</h2>
+<div class="callout-box why"><strong>Why this matters:</strong> Domain 5.0 is <strong>24% of the N10-009 exam</strong> — the single largest domain. Troubleshooting questions reward a disciplined process and knowing which tool answers which question.</div>
+<p>A methodology keeps you from guessing randomly, changing three things at once, or "fixing" the wrong problem. CompTIA's process is a loop: if a theory turns out wrong, you go back and form a new one. Know the exact sequence of CompTIA's 7 steps:</p>
+<div class="code-snippet">1. Identify the problem (Gather info, question users, identify changes)
 2. Establish a theory of probable cause (Question the obvious)
 3. Test the theory to determine cause (If false -> re-establish new theory)
 4. Establish a plan of action to resolve the problem & identify potential effects
 5. Implement the solution or escalate as necessary
 6. Verify full system functionality & implement preventive measures
 7. Document findings, actions, and outcomes</div>
-          <h3>CLI Diagnostic Toolkit</h3>
-          <ul>
-            <li><span class="mono text-blue">ping</span>: Tests Layer 3 ICMP reachability and latency.</li>
-            <li><span class="mono text-blue">tracert / traceroute</span>: Uses incrementing IP TTL values to pinpoint which router hop drops packets.</li>
-            <li><span class="mono text-blue">nslookup / dig</span>: Tests DNS resolution directly (if IP ping works but hostnames fail, check DNS).</li>
-            <li><span class="mono text-blue">netstat -ano / ss -tulnp</span>: Lists active connections, listening ports, and owning PIDs.</li>
-            <li><span class="mono text-blue">arp -a</span>: Inspects local IP-to-MAC cache.</li>
-          </ul>
-          <div class="callout-box tip">
-            <strong>Physical Fault Clues:</strong> Low optical Rx power (e.g., <span class="mono">-28 dBm</span>) + high CRC errors = dirty/bent fiber (use an <strong>OTDR</strong> to locate breaks). Speed locked at 100 Mbps on Cat6 = broken wire pair on pins 4,5,7,8 (verify with a <strong>Cable Certifier</strong>).
-          </div>
+<figure data-fig="method"></figure>
+<h3>What Each Step Really Means</h3>
+<ul>
+<li><strong>1. Identify:</strong> Gather information, question users, identify symptoms, determine whether anything changed, duplicate the problem if possible, and approach multiple problems one at a time. "What changed?" solves a surprising number of issues.</li>
+<li><strong>2. Theory:</strong> Question the obvious (is it plugged in?). Consider approaches: <em>top-down</em> or <em>bottom-up</em> through the OSI model, or <em>divide and conquer</em> (start in the middle, e.g. with a ping).</li>
+<li><strong>3. Test:</strong> Confirm or disprove the theory <em>without</em> making permanent changes. If it's disproved, go back to step 2 or escalate.</li>
+<li><strong>4. Plan:</strong> Decide how to fix it and what else it might affect — maybe the fix needs a maintenance window or change approval.</li>
+<li><strong>5. Implement or escalate:</strong> Apply the fix, or hand it to the right team if it's outside your authority.</li>
+<li><strong>6. Verify:</strong> Confirm the <em>user</em> is working again (not just that a light turned green) and add preventive measures so it doesn't recur.</li>
+<li><strong>7. Document:</strong> Record findings, actions, and outcomes in the ticket/knowledge base. It's always the last step.</li>
+</ul>
+<h3>CLI Diagnostic Toolkit</h3>
+<ul>
+<li><span class="mono text-blue">ipconfig /all</span> (Windows) / <span class="mono text-blue">ip addr</span> (Linux): Shows your IP, mask, gateway, DNS, and MAC. Always the first look — a <span class="mono text-blue">169.254</span> address means DHCP failed.</li>
+<li><span class="mono text-blue">ping</span>: Tests Layer 3 ICMP reachability and latency.</li>
+<li><span class="mono text-blue">tracert / traceroute</span>: Uses incrementing IP TTL values to pinpoint which router hop drops packets. Each router that decrements TTL to 0 replies with "time exceeded," revealing itself.</li>
+<li><span class="mono text-blue">nslookup / dig</span>: Tests DNS resolution directly (if IP ping works but hostnames fail, check DNS).</li>
+<li><span class="mono text-blue">netstat -ano / ss -tulnp</span>: Lists active connections, listening ports, and owning PIDs.</li>
+<li><span class="mono text-blue">arp -a</span>: Inspects local IP-to-MAC cache.</li>
+<li><span class="mono text-blue">pathping / mtr</span>: Traceroute plus per-hop packet-loss statistics.</li>
+<li><span class="mono text-blue">nmap</span>: Scans hosts for open ports and services. <span class="mono text-blue">tcpdump</span>: command-line packet capture.</li>
+<li>Switch/router commands: <span class="mono text-blue">show interface</span> (errors, speed/duplex), <span class="mono text-blue">show mac address-table</span>, <span class="mono text-blue">show ip route</span>, <span class="mono text-blue">show vlan</span>.</li>
+</ul>
+<h3>Worked Example: "I Can't Get to the Internet"</h3>
+<p>Work outward from the user, one layer at a time. The first test that fails tells you where to look:</p>
+<figure data-fig="pingladder"></figure>
+<ol>
+<li><span class="mono text-blue">ipconfig</span> → valid address? (169.254 = DHCP problem)</li>
+<li><span class="mono text-blue">ping 127.0.0.1</span> → local TCP/IP stack OK?</li>
+<li><span class="mono text-blue">ping</span> own IP, then the <strong>default gateway</strong> → local LAN OK?</li>
+<li><span class="mono text-blue">ping 8.8.8.8</span> (a remote IP) → routing / internet OK?</li>
+<li><span class="mono text-blue">ping google.com</span> or <span class="mono text-blue">nslookup</span> → DNS OK?</li>
+</ol>
+<h3>Hardware Tools</h3>
+<div class="table-wrap"><table class="clean-table">
+<thead><tr><th>Tool</th><th>Use it to…</th></tr></thead>
+<tbody>
+<tr><td>Cable tester / certifier</td><td>Verify wiring / prove a run meets its Cat rating</td></tr>
+<tr><td>Toner &amp; probe</td><td>Trace which wall jack connects to which patch-panel port</td></tr>
+<tr><td>TDR / OTDR</td><td>Find the distance to a break in copper / fiber</td></tr>
+<tr><td>Light meter</td><td>Measure optical power (dBm) on fiber</td></tr>
+<tr><td>Wi-Fi analyzer</td><td>See channels, signal strength, and interference</td></tr>
+<tr><td>Loopback plug</td><td>Test a port by looping its transmit back to receive</td></tr>
+</tbody></table></div>
+<h3>Common Symptoms to Recognize</h3>
+<ul>
+<li><strong>Duplex mismatch:</strong> Link up but slow, with late collisions/CRC errors — one side full-duplex, the other half.</li>
+<li><strong>Wrong gateway or mask:</strong> Can reach local hosts but not remote ones (or only some).</li>
+<li><strong>Duplicate IP:</strong> Intermittent connectivity and OS warnings.</li>
+<li><strong>Incorrect VLAN:</strong> Link light is fine but the device gets an address from the wrong subnet, or none.</li>
+<li><strong>Interface counters:</strong> <em>Runts</em> (&lt;64 bytes) and <em>CRC errors</em> point to physical/duplex faults; <em>giants</em> (&gt;1518 bytes) to MTU mismatches.</li>
+</ul>
+<div class="callout-box tip">
+<strong>Physical Fault Clues:</strong> Low optical Rx power (e.g., <span class="mono text-blue">-28 dBm</span>) + high CRC errors = dirty/bent fiber (use an <strong>OTDR</strong> to locate breaks). Speed locked at 100 Mbps on Cat6 = broken wire pair on pins 4,5,7,8 (verify with a <strong>Cable Certifier</strong>).
+</div>
+<div class="callout-box warn"><strong>Common pitfalls:</strong> Skipping straight to a fix before testing the theory; changing several things at once (you won't know which one worked); forgetting step 6's <em>preventive measures</em>; and putting "document" anywhere but last.</div>
+<div class="callout-box tip"><strong>Exam Tip:</strong> When asked "what should the technician do <strong>next</strong>?", find which step the scenario is on and pick the action for the following step. If the scenario says the fix worked, the answer is usually <strong>verify full functionality</strong>, then <strong>document</strong>.</div>
         `,
         quickCheck: [
           {
@@ -4396,7 +4908,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       }
     ];
 
-    // Extra Quick Check questions: each lesson shows 2 at a time from its pool of 8.
+    // Extra Knowledge Check questions (each lesson's check uses all 10 of its questions).
     const QUICK_CHECK_EXTRA = {
       L01: [
         { q: 'Which device forwards frames using a table of learned MAC addresses?', opts: ['Router', 'Hub', 'Layer 2 switch', 'Modem'], ans: 2, why: 'A switch learns each source MAC per port and forwards frames only toward the port where the destination lives.' },
@@ -4528,6 +5040,75 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       ]
     };
     LESSONS_DATA.forEach(l => { (QUICK_CHECK_EXTRA[l.id] || []).forEach(item => l.quickCheck.push(item)); });
+    // Two more per lesson: every Knowledge Check has exactly 10 questions.
+    const QUICK_CHECK_MORE = {
+      L01: [
+        { q: 'Which address does a router read to decide where to send a packet next?', opts: ['Destination MAC address', 'Source IP address', 'Destination IP address', 'Source port number'], ans: 2, why: 'Routers forward on the destination IP. MAC addresses only matter for the current hop and are rewritten at every router.' },
+        { q: 'Which network type covers a single building or campus?', opts: ['WAN', 'MAN', 'PAN', 'LAN'], ans: 3, why: 'A local area network (LAN) spans one site. A WAN links sites across cities or countries; a MAN covers a metro area; a PAN surrounds one person.' }
+      ],
+      L02: [
+        { q: 'Which OSI layer translates data into a common format and handles compression and encryption?', opts: ['Session', 'Presentation', 'Application', 'Transport'], ans: 1, why: 'Layer 6 (Presentation) formats, compresses and encrypts data so both ends understand it, e.g. JPEG, ASCII, TLS.' },
+        { q: 'Which OSI layer opens, manages and closes the conversation between two applications?', opts: ['Session', 'Network', 'Data Link', 'Presentation'], ans: 0, why: 'Layer 5 (Session) sets up, keeps in sync and tears down dialogs between applications, such as RPC sessions.' }
+      ],
+      L03: [
+        { q: 'Which multimode fiber grade is laser-optimized and carries 10 Gbps up to about 400 m?', opts: ['OM1', 'OM2', 'OS2', 'OM4'], ans: 3, why: 'OM4 is laser-optimized multimode: about 400 m at 10G (OM3 is about 300 m). OS2 is single-mode for kilometres.' },
+        { q: 'Which connector is used on coaxial cable, such as a cable-modem feed?', opts: ['F-type', 'RJ11', 'LC', 'ST'], ans: 0, why: 'F-type screw-on connectors terminate RG-6 coax for cable TV and cable modems. RJ11 is for phone lines; LC and ST are fiber.' }
+      ],
+      L04: [
+        { q: 'Which port does Remote Desktop Protocol (RDP) use?', opts: ['TCP 22', 'TCP 3389', 'TCP 445', 'UDP 161'], ans: 1, why: 'RDP listens on TCP 3389. 22 is SSH, 445 is SMB and UDP 161 is SNMP.' },
+        { q: 'Which protocol and port keep device clocks in sync across the network?', opts: ['SNMP, UDP 161', 'Syslog, UDP 514', 'NTP, UDP 123', 'TFTP, UDP 69'], ans: 2, why: 'NTP uses UDP 123. Accurate time matters for log correlation, certificates and Kerberos authentication.' }
+      ],
+      L05: [
+        { q: 'How is the private range 172.16.0.0 – 172.31.255.255 written as one CIDR block?', opts: ['172.16.0.0/16', '172.16.0.0/12', '172.0.0.0/8', '172.16.0.0/20'], ans: 1, why: 'The RFC 1918 Class B private block is 172.16.0.0/12: sixteen /16 networks, from 172.16 to 172.31.' },
+        { q: 'What is the binary octet 11111110 in decimal?', opts: ['255', '252', '254', '248'], ans: 2, why: '128+64+32+16+8+4+2 = 254. Only the 1s bit is off, so it is one less than 255.' }
+      ],
+      L06: [
+        { q: 'How many usable host addresses does a /30 subnet provide?', opts: ['2', '4', '1', '6'], ans: 0, why: 'A /30 has 4 addresses: network, 2 usable hosts, broadcast. That is why /30s are classic point-to-point links.' },
+        { q: 'What is the first usable host in 192.168.10.32/27?', opts: ['192.168.10.32', '192.168.10.33', '192.168.10.31', '192.168.10.63'], ans: 1, why: '.32 is the network ID, so the first host is .33. The block runs .32–.63, with .63 as the broadcast.' }
+      ],
+      L07: [
+        { q: 'Which is the IPv6 loopback address?', opts: ['fe80::1', '::', 'ff02::1', '::1'], ans: 3, why: '::1 is loopback (like 127.0.0.1). :: is the unspecified address, fe80:: is link-local and ff02::1 is all-nodes multicast.' },
+        { q: 'Which transition method runs IPv4 and IPv6 side by side on the same interfaces?', opts: ['Tunneling', 'NAT64', 'Dual stack', '6to4 relay'], ans: 2, why: 'Dual stack gives each interface both an IPv4 and an IPv6 address, so hosts use whichever the destination supports.' }
+      ],
+      L08: [
+        { q: 'A port connects an IP phone with a PC plugged into the phone. How is it usually configured?', opts: ['A trunk carrying all VLANs', 'An access port with a data VLAN plus a voice VLAN', 'Shut down', 'An access port in VLAN 1'], ans: 1, why: 'The PC\'s untagged traffic uses the access (data) VLAN, while the phone tags its traffic with the voice VLAN.' },
+        { q: 'Which design routes between VLANs over a single physical router interface?', opts: ['Port mirroring', 'LACP', 'PortFast', 'Router-on-a-stick with 802.1Q subinterfaces'], ans: 3, why: 'Router-on-a-stick uses one trunk link and a subinterface per VLAN (Gi0/0.10, Gi0/0.20) as each VLAN\'s gateway.' }
+      ],
+      L09: [
+        { q: 'Which STP port state learns MAC addresses but does not yet forward frames?', opts: ['Blocking', 'Listening', 'Learning', 'Disabled'], ans: 2, why: 'Learning fills the MAC table so the port forwards efficiently as soon as it moves to Forwarding.' },
+        { q: 'What causes a broadcast storm on a switched network?', opts: ['A Layer 2 loop with no spanning tree', 'A duplex mismatch', 'A wrong default gateway', 'A DNS outage'], ans: 0, why: 'Without STP a loop lets broadcasts circle forever, multiplying until links and CPUs are saturated.' }
+      ],
+      L10: [
+        { q: 'Which routing protocol exchanges routes between autonomous systems on the internet?', opts: ['OSPF', 'EIGRP', 'RIP', 'BGP'], ans: 3, why: 'BGP is the path-vector EGP of the internet (TCP 179). OSPF, EIGRP and RIP are interior gateway protocols.' },
+        { q: 'A router has routes to 10.1.0.0/16 and 10.1.5.0/24. Which does it use for a packet to 10.1.5.9?', opts: ['10.1.0.0/16, because it was learned first', '10.1.5.0/24, the longest prefix match', 'Both, load-balanced', 'Neither; it uses the default route'], ans: 1, why: 'The most specific (longest) matching prefix always wins, before administrative distance or metric are considered.' }
+      ],
+      L11: [
+        { q: 'Which band does Wi-Fi 6E add?', opts: ['900 MHz', '6 GHz', '60 GHz', '3.6 GHz'], ans: 1, why: 'Wi-Fi 6E extends 802.11ax into the 6 GHz band, adding many clean channels. Wi-Fi 7 (802.11be) uses it too.' },
+        { q: 'What is the trade-off of 80 MHz channels in a dense office?', opts: ['Longer range but lower speed', 'Better 2.4 GHz coverage', 'More speed per client, but fewer non-overlapping channels', 'There is no trade-off'], ans: 2, why: 'Wider channels raise throughput but eat the 5 GHz band, so neighboring APs are more likely to overlap and interfere.' }
+      ],
+      L12: [
+        { q: 'In IaaS, which layer does the customer manage?', opts: ['The physical data center', 'The hypervisor', 'The operating systems and applications', 'Power and cooling'], ans: 2, why: 'With IaaS the provider runs the hardware and virtualization; the customer manages the OS, middleware, apps and data.' },
+        { q: 'Which option gives a private, dedicated link to a cloud provider instead of the internet?', opts: ['A dedicated private interconnect (Direct Connect / ExpressRoute style)', 'A site-to-site VPN over the internet', 'Public IPs with NAT', 'VXLAN'], ans: 0, why: 'Private interconnects give consistent bandwidth and latency without crossing the public internet. A VPN is encrypted but still rides the internet.' }
+      ],
+      L13: [
+        { q: 'Which SNMP operation lets the manager read a value from a device?', opts: ['Trap', 'Get', 'Inform', 'Set'], ans: 1, why: 'Get (and GetNext/GetBulk) read OIDs. Set writes values; Traps and Informs are alerts the agent sends on its own.' },
+        { q: 'What is a performance baseline for?', opts: ['Encrypting management traffic', 'Assigning IP addresses', 'Backing up configurations', 'Spotting abnormal behavior by comparing with normal'], ans: 3, why: 'A baseline records normal utilization, latency and errors, so you can tell when something has drifted from normal.' }
+      ],
+      L14: [
+        { q: 'Which UDP port does RADIUS use for accounting?', opts: ['UDP 1812', 'UDP 1813', 'TCP 49', 'UDP 1645'], ans: 1, why: 'RADIUS uses 1812 for authentication and 1813 for accounting. TCP 49 is TACACS+.' },
+        { q: 'Which control requires users to prove identity with two or more different factor types?', opts: ['Single sign-on', 'Role-based access control', 'Multifactor authentication', 'Least privilege'], ans: 2, why: 'MFA combines factors from different categories, such as something you know (password) plus something you have (token).' }
+      ],
+      L15: [
+        { q: 'Someone follows an employee through a badge door without scanning in. What is this?', opts: ['Tailgating', 'Phishing', 'Vishing', 'Shoulder surfing'], ans: 0, why: 'Tailgating (piggybacking) is a physical social-engineering attack. Access control vestibules and badge policies stop it.' },
+        { q: 'Thousands of hosts send TCP SYNs to a web server to exhaust it. What is this?', opts: ['ARP poisoning', 'DNS poisoning', 'Evil twin', 'A distributed SYN flood (DDoS)'], ans: 3, why: 'A SYN flood leaves half-open connections until the server runs out of resources; many sources make it a DDoS.' }
+      ],
+      L16: [
+        { q: 'Which Windows command lists active TCP connections and listening ports?', opts: ['netstat -an', 'ipconfig /all', 'arp -a', 'nslookup'], ans: 0, why: 'netstat -an shows every connection and listening port with numeric addresses. ss is the modern Linux equivalent.' },
+        { q: 'Which tool measures loss along a fiber run and pinpoints the distance to a break?', opts: ['Toner and probe', 'Cable tester', 'OTDR', 'Loopback plug'], ans: 2, why: 'An optical time-domain reflectometer sends light pulses and times the reflections to locate breaks, splices and bends.' }
+      ]
+    };
+    LESSONS_DATA.forEach(l => { (QUICK_CHECK_MORE[l.id] || []).forEach(item => l.quickCheck.push(item)); });
+
 
     /* ==========================================================================
        4. 345-QUESTION PRACTICE EXAM BANK (N10-009), weighted like the exam
@@ -6550,6 +7131,424 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       clock: '<circle cx="12" cy="12" r="9" class="s" style="stroke:var(--art-a);stroke-width:2"/><path d="M12 7v5l3.5 2" class="ln la" style="stroke-width:2"/>'
     };
     // tone = tinted tile behind the picture
+    /* ==========================================================================
+       LESSON FIGURES — inline diagrams placed in lesson bodies via
+       <figure data-fig="key"></figure> placeholders
+       ========================================================================== */
+    const LESSON_FIG = (() => {
+      const P = (n, x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">${PIC[n] || ''}</g>`;
+      const T = (x, y, s, c = 'lbl', a = 'middle', st = '') => `<text x="${x}" y="${y}" class="${c}" text-anchor="${a}"${st ? ` style="${st}"` : ''}>${s}</text>`;
+      const R = (x, y, w, h, c = 'e ol', rx = 6, st = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" class="${c}"${st ? ` style="${st}"` : ''}/>`;
+      const L = (x1, y1, x2, y2, c = 'ln', st = '') => `<path d="M${x1} ${y1}L${x2} ${y2}" class="${c}"${st ? ` style="${st}"` : ''}/>`;
+      const C = (x, y, r, c = 'b', st = '') => `<circle cx="${x}" cy="${y}" r="${r}" class="${c}"${st ? ` style="${st}"` : ''}/>`;
+      const A = (x1, y1, x2, y2, c = 'ln lb', st = '') => {
+        const a = Math.atan2(y2 - y1, x2 - x1), h = 5.5, f = v => v.toFixed(1);
+        return `<path d="M${x1} ${y1}L${x2} ${y2}" class="${c}"${st ? ` style="${st}"` : ''}/><path d="M${f(x2 - h * Math.cos(a - .5))} ${f(y2 - h * Math.sin(a - .5))}L${x2} ${y2}L${f(x2 - h * Math.cos(a + .5))} ${f(y2 - h * Math.sin(a + .5))}" class="${c.replace(/\b(flow|dash)\b/g, '')}"/>`;
+      };
+      const F = (h, body, cap) => `<figure class="lesson-fig"><svg class="art" viewBox="0 0 320 ${h}" role="img" aria-label="${cap.replace(/<[^>]+>/g, '')}">${body}</svg><figcaption>${cap}</figcaption></figure>`;
+      const X = (x, y, c = 'lr', st = 'stroke-width:2.4') => `<path d="M${x - 4} ${y - 4}L${x + 4} ${y + 4}M${x + 4} ${y - 4}L${x - 4} ${y + 4}" class="ln ${c}" style="${st}"/>`;
+      const legend = (y, items) => items.map(([x, cls, txt]) => L(x, y - 3, x + 16, y - 3, cls) + T(x + 21, y, txt, 'lbl', 'start')).join('');
+      /* message ladder between two endpoints */
+      const ladder = (lp, ln, rp, rn, msgs, top = 58) => {
+        let s = P(lp, 26, 6, 1.5) + P(rp, 258, 6, 1.5) + T(44, 50, ln, 'lbl-k') + T(276, 50, rn, 'lbl-k');
+        const bottom = top + msgs.length * 30;
+        s += L(44, top - 2, 44, bottom, 'ln dash') + L(276, top - 2, 276, bottom, 'ln dash');
+        msgs.forEach(([dir, label, cls], i) => {
+          const y = top + 8 + i * 30;
+          s += dir === 'r' ? A(48, y, 272, y + 8, cls) : A(272, y, 48, y + 8, cls);
+          s += T(160, y - 3, label, 'lbl-k');
+        });
+        return s;
+      };
+      const PORT = (x1, y1, x2, y2, d = 22) => { const l = Math.hypot(x2 - x1, y2 - y1); return [x1 + (x2 - x1) * d / l, y1 + (y2 - y1) * d / l]; };
+      const portTag = (x, y, txt, cls) => C(x, y, 8, cls) + T(x, y + 3, txt, 'lbl-w', 'middle', 'font-size:7px');
+
+      return {
+        /* ---------- L01 ---------- */
+        addr3: () => F(152,
+          P('laptop', 12, 10, 1.6) + P('server', 270, 10, 1.6) + A(60, 30, 262, 30, 'ln lb flow') + T(161, 24, 'one request, three addresses', 'lbl') +
+          [['g', 'gd', 'MAC  00:1A:2B:3C:4D:5E', 'which device on this link?'],
+           ['b', 'bd', 'IP  192.168.1.50', 'which network + host?'],
+           ['a', 'ad', 'Port  TCP 443', 'which application?']].map(([c, d, k, q], i) => {
+            const y = 62 + i * 28;
+            return R(10, y, 300, 22, d, 7) + R(18, y + 6, 10, 10, c, 2) + T(34, y + 15, k, 'lbl-k', 'start') + T(302, y + 15, q, 'lbl', 'end');
+          }).join(''),
+          'Three identifiers ride on every transmission: the <strong>MAC</strong> finds the device on the local link, the <strong>IP</strong> finds the network and host, and the <strong>port</strong> finds the application.'),
+        domains: () => {
+          const pcs = (x0, xs) => xs.map(px => L(x0 + 50, 44, x0 + px + 9, 88, 'ln') + P('pc', x0 + px, 86, .78)).join('');
+          let s = '';
+          // hub
+          s += R(4, 8, 102, 112, 'ln lb dash', 10) + R(9, 13, 92, 102, 'ln la dash', 8) + pcs(4, [6, 28, 52, 74]) + P('hub', 42, 22, 1.4);
+          // switch
+          s += R(110, 8, 102, 112, 'ln lb dash', 10) + pcs(110, [6, 28, 52, 74]) + [6, 28, 52, 74].map(px => `<ellipse cx="${110 + px + 9.4}" cy="${98}" rx="11" ry="14" class="ln la dash"/>`).join('') + P('switch', 148, 22, 1.4);
+          // router
+          s += R(216, 8, 48, 112, 'ln lb dash', 10) + R(268, 8, 48, 112, 'ln lb dash', 10) + pcs(216, [4, 24]) + pcs(216, [64, 84]) + P('router', 254, 22, 1.4);
+          s += T(55, 134, 'Hub', 'lbl-k') + T(161, 134, 'Switch', 'lbl-k') + T(266, 134, 'Router', 'lbl-k');
+          s += T(55, 146, '1 big shared domain', 'lbl') + T(161, 146, 'collision per port', 'lbl') + T(266, 146, 'splits broadcasts', 'lbl');
+          s += legend(166, [[40, 'ln la dash', 'collision domain'], [180, 'ln lb dash', 'broadcast domain']]);
+          return F(172, s, 'A hub shares one collision domain; a switch gives every port its own; only a router (or separate VLANs) splits the <strong>broadcast</strong> domain.');
+        },
+        /* ---------- L02 ---------- */
+        encap: () => {
+          const rows = [['L7', 'Data', []], ['L4', 'Segment', ['tcp']], ['L3', 'Packet', ['ip', 'tcp']], ['L2', 'Frame', ['eth', 'ip', 'tcp', 'fcs']], ['L1', 'Bits', null]];
+          const seg = { eth: [82, 120, 'g', 'ETH'], ip: [120, 158, 'b', 'IP'], tcp: [158, 198, 'a', 'TCP'], fcs: [270, 300, 'g', 'FCS'] };
+          let s = '';
+          rows.forEach(([l, n, parts], i) => {
+            const y = 8 + i * 26;
+            s += T(8, y + 14, l, 'lbl-k', 'start', 'fill:var(--accent-blue)') + T(28, y + 14, n, 'lbl', 'start');
+            if (!parts) { s += R(82, y, 218, 20, 'e ol', 5) + T(191, y + 14, '0100 1101 0110 1001 0011 1010 0101', 'lbl'); return; }
+            parts.forEach(p => { const [a, b, c, t] = seg[p]; s += R(a, y, b - a - 1, 20, c, 4) + T((a + b) / 2, y + 14, t, 'lbl-w'); });
+            s += R(198, y, 71, 20, 'e ol', 4) + T(233, y + 14, 'DATA', 'lbl-k');
+          });
+          s += A(312, 10, 312, 126, 'ln lb');
+          return F(140, s, 'Encapsulation: going <em>down</em> the stack each layer adds its own header (Layer 2 also adds a trailer). The receiver peels them off going <em>up</em>.');
+        },
+        osimap: () => {
+          const names = ['Application', 'Presentation', 'Session', 'Transport', 'Network', 'Data Link', 'Physical'];
+          const y = i => 24 + i * 19;
+          let s = T(80, 14, 'OSI — 7 layers', 'lbl-k') + T(246, 14, 'TCP/IP — 4 layers', 'lbl-k');
+          const groups = [[0, 2, 'b', 'Application'], [3, 3, 'a', 'Transport'], [4, 4, 'g', 'Internet'], [5, 6, 'r', 'Network Access']];
+          groups.forEach(([a, b, c, n]) => {
+            s += `<path d="M142 ${y(a)}L190 ${y(a)}L190 ${y(b) + 16}L142 ${y(b) + 16}Z" class="${c}" style="opacity:.16"/>`;
+            s += R(190, y(a), 112, y(b) + 16 - y(a), c, 6) + T(246, (y(a) + y(b) + 16) / 2 + 3.5, n, 'lbl-w');
+          });
+          names.forEach((n, i) => { s += R(20, y(i), 122, 16, 'e ol', 4) + T(28, y(i) + 11.5, `L${7 - i}`, 'lbl', 'start', 'fill:var(--accent-blue)') + T(48, y(i) + 11.5, n, 'lbl-k', 'start'); });
+          return F(162, s, 'Mapping OSI to TCP/IP: the top three OSI layers merge into Application, and Data Link + Physical merge into Network Access (Link).');
+        },
+        /* ---------- L03 ---------- */
+        pinout: () => {
+          const O = '#F39C12', G = '#2ECC71', B = '#3B82F6', N = '#8B5A2B';
+          const std = { 'T568A': [[G, 1], [G, 0], [O, 1], [B, 0], [B, 1], [O, 0], [N, 1], [N, 0]], 'T568B': [[O, 1], [O, 0], [G, 1], [B, 0], [B, 1], [G, 0], [N, 1], [N, 0]] };
+          let s = '';
+          Object.entries(std).forEach(([k, w], j) => {
+            const x0 = 24 + j * 160;
+            s += T(x0 + 56, 12, k, 'lbl-k') + R(x0, 18, 112, 84, 's ol', 9);
+            w.forEach(([col, striped], i) => {
+              const x = x0 + 8 + i * 12.5;
+              s += R(x, 22, 8, 6, '', 1, 'fill:#d8b54a');
+              s += striped ? R(x, 32, 8, 62, 'ol', 2, 'fill:#fff') + [0, 1, 2, 3, 4].map(k2 => R(x, 36 + k2 * 12, 8, 5, '', 0, `fill:${col}`)).join('') : R(x, 32, 8, 62, 'ol', 2, `fill:${col}`);
+              s += T(x + 4, 112, i + 1, 'lbl');
+            });
+          });
+          s += T(160, 130, 'same standard both ends = straight-through', 'lbl-k') + T(160, 143, 'A on one end + B on the other = crossover (Auto-MDIX fixes it)', 'lbl');
+          return F(150, s, 'RJ45 pin order, clip facing away. T568B (most common) swaps the <strong>orange</strong> and <strong>green</strong> pairs compared with T568A.');
+        },
+        fiber: () => {
+          let s = '';
+          s += T(8, 36, 'Multimode', 'lbl-k', 'start') + T(8, 48, '50 µm core', 'lbl', 'start');
+          s += R(72, 20, 238, 40, 'e ol', 20) + R(72, 28, 238, 24, 'ad', 12);
+          s += '<path d="M74 40L104 30L144 50L184 30L224 50L264 30L306 40" class="ln la flow"/><path d="M74 40L94 50L124 30L154 50L184 30L214 50L244 30L274 50L306 40" class="ln la" style="opacity:.55"/>';
+          s += T(191, 74, 'light bounces along many paths → ~300–400 m', 'lbl');
+          s += T(8, 104, 'Single-mode', 'lbl-k', 'start') + T(8, 116, '9 µm core', 'lbl', 'start');
+          s += R(72, 90, 238, 40, 'e ol', 20) + R(72, 107, 238, 6, 'gd', 3) + L(74, 110, 306, 110, 'ln lg flow', 'stroke-width:2.2');
+          s += T(191, 145, 'one straight laser path → 10 km and beyond', 'lbl');
+          return F(152, s, 'Multimode fiber lets light take many paths (cheap optics, short runs). Single-mode forces one path through a tiny core (laser optics, long runs).');
+        },
+        /* ---------- L04 ---------- */
+        handshake: () => F(170,
+          ladder('laptop', 'Client', 'server', 'Server', [
+            ['r', 'SYN  (seq = 100)', 'ln lb'],
+            ['l', 'SYN-ACK  (seq = 300, ack = 101)', 'ln lb'],
+            ['r', 'ACK  (ack = 301)', 'ln lb'],
+            ['r', 'Data → each segment acknowledged', 'ln lg flow']]),
+          'TCP\'s 3-way handshake agrees on starting sequence numbers <em>before</em> any data moves. UDP skips this entirely.'),
+        dora: () => F(170,
+          ladder('laptop', 'New client', 'server', 'DHCP server', [
+            ['r', '1 Discover — broadcast', 'ln la dash'],
+            ['l', '2 Offer — "use 192.168.1.57"', 'ln lb'],
+            ['r', '3 Request — broadcast', 'ln la dash'],
+            ['l', '4 Acknowledge — lease 8 h', 'ln lg']]),
+          'DHCP <strong>DORA</strong>. The client has no address yet, so Discover and Request are broadcasts (dashed) — which is why a router needs a DHCP relay / helper-address.'),
+        /* ---------- L05 ---------- */
+        binary: () => {
+          const v = [128, 64, 32, 16, 8, 4, 2, 1], bits = [1, 0, 1, 0, 1, 0, 0, 0];
+          let s = T(160, 12, 'place values of one octet', 'lbl');
+          v.forEach((n, i) => {
+            const x = 10 + i * 38;
+            s += T(x + 17, 28, n, 'lbl-k');
+            s += bits[i] ? R(x, 34, 34, 28, 'b', 6) + T(x + 17, 52, '1', 'lbl-w', 'middle', 'font-size:12px') : R(x, 34, 34, 28, 'e ol', 6) + T(x + 17, 52, '0', 'lbl', 'middle', 'font-size:12px');
+          });
+          s += T(160, 84, '128 + 32 + 8 = 168', 'lbl-k', 'middle', 'font-size:13px') + T(160, 98, 'so 10101000 = 168 (the "168" in 192.168.x.x)', 'lbl');
+          return F(106, s, 'Binary to decimal: add the place values wherever a bit is 1. Each octet holds 0 (all off) to 255 (all on).');
+        },
+        netHost: () => {
+          const oct = ['192', '168', '1', '50'], mask = ['11111111', '11111111', '11111111', '00000000'], md = ['255', '255', '255', '0'];
+          let s = T(11, 14, 'IP 192.168.1.50/24', 'lbl-k', 'start') + T(309, 14, 'mask 255.255.255.0', 'lbl', 'end');
+          oct.forEach((o, i) => {
+            const x = 11 + i * 76;
+            s += R(x, 22, 70, 24, i < 3 ? 'b' : 'a', 6) + T(x + 35, 38, o, 'lbl-w', 'middle', 'font-size:11px');
+            s += R(x, 52, 70, 18, 'e ol', 4) + T(x + 35, 64, mask[i], 'lbl') + T(x + 35, 82, md[i], 'lbl');
+          });
+          s += L(11, 92, 233, 92, 'ln lb', 'stroke-width:2.4') + L(239, 92, 309, 92, 'ln la', 'stroke-width:2.4');
+          s += T(122, 106, 'network portion — 24 bits (1s in the mask)', 'lbl-k') + T(274, 106, 'host — 8 bits', 'lbl-k');
+          return F(114, s, 'The mask\'s 1-bits mark the <strong>network</strong> part; its 0-bits mark the <strong>host</strong> part. /24 = 24 ones.');
+        },
+        /* ---------- L06 ---------- */
+        blocks: () => {
+          let s = T(312, 12, '/27 → block size 32', 'lbl-k', 'end');
+          for (let i = 0; i < 8; i++) {
+            const x = 16 + i * 36;
+            s += R(x, 30, 35, 22, i === 2 ? 'b' : 'e ol', 3) + T(x, 66, i * 32, 'lbl');
+          }
+          s += T(304, 66, '256', 'lbl');
+          const mx = 16 + 77 / 256 * 288;
+          s += `<path d="M${mx - 5} 20L${mx + 5} 20L${mx} 28Z" class="r"/>` + T(mx, 16, '.77', 'lbl-k', 'middle', 'fill:var(--art-r)');
+          s += L(88, 70, 16, 84, 'ln dash') + L(124, 70, 304, 84, 'ln dash');
+          s += R(16, 84, 76, 22, 'gd', 6) + T(54, 98, 'Net .64', 'lbl-k') + R(96, 84, 128, 22, 'bd', 6) + T(160, 98, 'Usable .65 – .94', 'lbl-k') + R(228, 84, 76, 22, 'ad', 6) + T(266, 98, 'Bcast .95', 'lbl-k');
+          return F(114, s, 'Magic number in action for <span class="mono">192.168.10.77/27</span>: count by 32, find the block that holds .77, and read off the network, usable range and broadcast.');
+        },
+        vlsm: () => {
+          const x = v => 16 + v / 256 * 288;
+          let s = R(x(0), 30, x(128) - x(0) - 1, 30, 'b', 5) + T((x(0) + x(128)) / 2, 49, 'Sales /25 · 126 hosts', 'lbl-w');
+          s += R(x(128), 30, x(160) - x(128) - 1, 30, 'g', 5) + T((x(128) + x(160)) / 2, 49, 'IT /27', 'lbl-w', 'middle', 'font-size:7.5px');
+          s += R(x(160), 30, x(164) - x(160), 30, 'a', 1) + L(x(162), 28, x(162) + 8, 16, 'ln la') + T(x(162) + 10, 16, 'WAN /30 (2 hosts)', 'lbl-k', 'start');
+          s += R(x(164) + 1, 30, x(256) - x(164) - 1, 30, 'ln dash', 5) + T((x(164) + x(256)) / 2, 49, 'free .164–.255', 'lbl');
+          s += [[0, '.0'], [128, '.128'], [160, '.160'], [256, '.255']].map(([v, t]) => L(x(v), 62, x(v), 66, 'ln') + T(x(v), 76, t, 'lbl')).join('');
+          s += T(160, 94, 'allocate the largest subnet first so every block stays aligned', 'lbl');
+          return F(100, s, 'VLSM carving <span class="mono">192.168.50.0/24</span> into right-sized subnets instead of three identical /26s.');
+        },
+        /* ---------- L07 ---------- */
+        v6anat: () => {
+          const h = ['2001', '0db8', '85a3', '0001', '0000', '8a2e', '0370', '7334'];
+          let s = '';
+          h.forEach((t, i) => { const x = 13 + i * 37; s += R(x, 12, 34, 24, i < 3 ? 'b' : i === 3 ? 'g' : 'a', 5) + T(x + 17, 28, t, 'lbl-w'); });
+          s += L(13, 44, 159, 44, 'ln lb', 'stroke-width:2.4') + L(161, 44, 307, 44, 'ln la', 'stroke-width:2.4');
+          s += T(86, 58, 'network prefix — 64 bits', 'lbl-k') + T(234, 58, 'interface ID — 64 bits', 'lbl-k');
+          s += T(76, 74, 'global routing prefix (48)', 'lbl') + T(141, 86, 'subnet ID (16)', 'lbl') + L(141, 77, 141, 38, 'ln lg dash');
+          return F(94, s, 'A typical IPv6 address: a 64-bit network prefix (ISP prefix + your subnet ID) followed by a 64-bit interface ID chosen by the host.');
+        },
+        v6comp: () => {
+          const R1 = [['2001:', ''], ['0', 'r'], ['db8:', ''], ['000', 'r'], ['0:', ''], ['000', 'r'], ['0:', ''], ['000', 'r'], ['0:ff00:', ''], ['00', 'r'], ['42:8329', '']];
+          const R2 = [['2001:db8', ''], [':0:0:0:', 'a'], ['ff00:42:8329', '']];
+          const R3 = [['2001:db8', ''], ['::', 'g'], ['ff00:42:8329', '']];
+          const col = { r: 'fill:var(--art-r);font-weight:800', a: 'fill:var(--art-a);font-weight:800', g: 'fill:var(--art-g);font-weight:800', '': '' };
+          const row = (y, lab, parts) => T(12, y, lab, 'lbl-k', 'start') + R(10, y + 5, 300, 20, 'e ol', 5) +
+            `<text x="18" y="${y + 19}" class="lbl" style="font-size:10.5px">${parts.map(([t, c]) => `<tspan style="${col[c]}">${t}</tspan>`).join('')}</text>`;
+          let s = row(12, 'Full form', R1) + row(52, '① drop leading zeros in each group', R2) + row(92, '② replace ONE run of zero groups with ::', R3);
+          return F(124, s, 'Shortening an IPv6 address in two legal steps. Only <em>leading</em> zeros may be dropped, and <span class="mono">::</span> may appear only once.');
+        },
+        /* ---------- L08 ---------- */
+        vlans: () => {
+          let s = R(10, 6, 146, 58, 'ln lb dash', 10) + T(83, 18, 'VLAN 10 · Data', 'lbl-k', 'middle', 'fill:var(--accent-blue)');
+          s += R(164, 6, 146, 58, 'ln lg dash', 10) + T(237, 18, 'VLAN 20 · Voice + print', 'lbl-k', 'middle', 'fill:var(--art-g)');
+          const dev = [['pc', 34, 'b'], ['pc', 82, 'b'], ['laptop', 130, 'b'], ['phone', 190, 'g'], ['phone', 238, 'g'], ['printer', 286, 'g']];
+          s += R(24, 82, 272, 26, 's ol', 7) + T(30, 120, 'one physical switch', 'lbl', 'start');
+          dev.forEach(([p, cx, c]) => { s += L(cx, 54, cx, 90, `ln l${c}`) + P(p, cx - 13, 26, 1.1) + R(cx - 6, 90, 12, 10, c, 2); });
+          s += L(158, 108, 158, 128, 'ln lb', 'stroke-width:2') + L(163, 108, 163, 128, 'ln lg', 'stroke-width:2');
+          s += P('router', 146, 128, 1.1) + T(178, 124, '802.1Q trunk — tags 10 + 20', 'lbl', 'start') + T(178, 146, 'L3 switch / router routes between VLANs', 'lbl', 'start');
+          return F(160, s, 'Two VLANs on one switch act like two separate switches: separate broadcast domains and subnets. A Layer 3 device routes between them.');
+        },
+        tag: () => {
+          const segs = [[10, 70, 'b', 'Dest MAC'], [70, 130, 'b', 'Src MAC'], [130, 172, 'a', '802.1Q'], [172, 202, 'e ol', 'Type'], [202, 276, 'e ol', 'Payload'], [276, 310, 'g', 'FCS']];
+          let s = T(10, 14, 'Tagged Ethernet frame on a trunk', 'lbl-k', 'start');
+          segs.forEach(([a, b, c, t]) => { s += R(a, 22, b - a - 1.5, 24, c, 4) + T((a + b) / 2, 37.5, t, c.startsWith('e') ? 'lbl-k' : 'lbl-w'); });
+          s += L(130, 46, 40, 74, 'ln la dash') + L(171, 46, 280, 74, 'ln la dash');
+          const d = [[40, 120, 'TPID 0x8100'], [120, 160, 'PCP'], [160, 190, 'DEI'], [190, 280, 'VLAN ID (12 bits)']];
+          d.forEach(([a, b, t]) => { s += R(a, 74, b - a - 1.5, 24, 'ad', 4) + T((a + b) / 2, 89.5, t, 'lbl-k'); });
+          s += T(160, 116, 'PCP = 3-bit priority (QoS for voice) · VLAN ID 1–4094', 'lbl');
+          return F(124, s, 'An 802.1Q trunk inserts a 4-byte tag between the source MAC and the Type field so the next switch knows which VLAN each frame belongs to.');
+        },
+        /* ---------- L09 ---------- */
+        loop: () => {
+          const a = [160, 26], b = [50, 102], c = [270, 102];
+          let s = L(...a, ...b, 'ln', 'stroke-width:3') + L(...a, ...c, 'ln', 'stroke-width:3') + L(...b, ...c, 'ln', 'stroke-width:3');
+          s += `<path d="M150 44Q100 66 68 96" class="ln lr flow" style="stroke-width:2"/><path d="M84 110Q160 126 236 110" class="ln lr flow" style="stroke-width:2"/><path d="M254 96Q220 66 170 44" class="ln lr flow" style="stroke-width:2"/>`;
+          s += P('switch', a[0] - 17, a[1] - 17, 1.4) + P('switch', b[0] - 17, b[1] - 17, 1.4) + P('switch', c[0] - 17, c[1] - 17, 1.4);
+          s += C(160, 76, 16, 'rd pulse') + T(160, 80, '∞', 'lbl-k', 'middle', 'font-size:14px;fill:var(--art-r)');
+          s += T(160, 140, 'one broadcast circles forever — Ethernet frames have no TTL', 'lbl-k');
+          return F(148, s, 'Without Spanning Tree, a triangle of switches turns a single broadcast into a <strong>broadcast storm</strong> and constant MAC-table flapping.');
+        },
+        stp: () => {
+          const r = [160, 34], l = [48, 118], q = [272, 118];
+          let s = L(...r, ...l, 'ln lg', 'stroke-width:3') + L(...r, ...q, 'ln lg', 'stroke-width:3') + L(...l, 160, 118, 'ln lg', 'stroke-width:3') + L(160, 118, ...q, 'ln lr dash', 'stroke-width:2.4');
+          s += P('switch', r[0] - 17, r[1] - 17, 1.4) + P('switch', l[0] - 17, l[1] - 17, 1.4) + P('switch', q[0] - 17, q[1] - 17, 1.4);
+          s += T(160, 10, '★ ROOT BRIDGE · priority 4096', 'lbl-k', 'middle', 'fill:var(--art-a)');
+          const pt = (from, to, t, c) => { const [x, y] = PORT(...from, ...to, 30); return portTag(x, y, t, c); };
+          s += pt(r, l, 'DP', 'g') + pt(r, q, 'DP', 'g') + pt(l, r, 'RP', 'b') + pt(q, r, 'RP', 'b') + pt(l, q, 'DP', 'g');
+          const [bx, by] = PORT(...q, ...l, 30); s += C(bx, by, 8, 'r') + X(bx, by, '', 'stroke:#fff;stroke-width:2');
+          s += T(48, 146, 'priority 32768', 'lbl') + T(272, 146, 'priority 32768', 'lbl') + T(204, 108, 'blocked', 'lbl-k', 'middle', 'fill:var(--art-r)');
+          s += legend(166, [[40, 'ln lg', 'forwarding'], [180, 'ln lr dash', 'blocking']]) + T(160, 182, 'RP = root port · DP = designated port', 'lbl');
+          return F(188, s, 'STP elects the lowest Bridge ID as root, gives every other switch one <strong>root port</strong>, one <strong>designated port</strong> per link, and blocks the rest — a loop-free tree.');
+        },
+        lacp: () => {
+          let s = P('switch', 14, 38, 1.7) + P('switch', 266, 38, 1.7);
+          [48, 54, 60, 66].forEach((y, i) => { s += L(56, y, 266, y, i === 2 ? 'ln lr dash' : 'ln lg', 'stroke-width:2'); });
+          s += X(220, 60) + `<ellipse cx="160" cy="57" rx="62" ry="20" class="ln lb" style="stroke-width:2"/>`;
+          s += T(160, 26, 'Port-Channel 1 · 4 × 1 Gbps', 'lbl-k') + T(160, 98, 'STP sees ONE logical link → nothing is blocked', 'lbl') + T(160, 112, 'a failed member only reduces capacity', 'lbl');
+          return F(120, s, 'LACP bundles several physical links into one logical channel for more bandwidth and automatic failover.');
+        },
+        /* ---------- L10 ---------- */
+        lpm: () => {
+          let s = R(8, 50, 86, 30, 'b', 8) + T(51, 64, 'packet to', 'lbl-w', 'middle', 'font-size:7.5px') + T(51, 75, '10.1.5.9', 'lbl-w');
+          s += T(128, 14, 'route', 'lbl', 'start') + T(208, 14, 'learned by', 'lbl', 'start');
+          const rows = [['0.0.0.0/0', 'static default', 0], ['10.1.0.0/16', 'OSPF (AD 110)', 0], ['10.1.5.0/24', 'RIP (AD 120)', 1]];
+          rows.forEach(([r, src, win], i) => {
+            const y = 22 + i * 30;
+            s += A(96, 65, 118, y + 12, win ? 'ln lg' : 'ln');
+            s += R(120, y, 192, 24, win ? 'gd' : 'e ol', 6, win ? 'stroke:var(--art-g);stroke-width:1.6' : '') + T(128, y + 16, r, 'lbl-k', 'start') + T(208, y + 16, src, 'lbl', 'start');
+            s += T(304, y + 16, '✔', 'lbl-k', 'end', win ? 'fill:var(--art-g)' : 'opacity:.4');
+          });
+          s += T(160, 128, 'all three match — the most specific (/24) wins,', 'lbl') + T(160, 140, 'even though RIP has the worse AD', 'lbl');
+          return F(146, s, 'Route selection order: <strong>longest prefix match</strong> first, then administrative distance, then metric.');
+        },
+        pat: () => {
+          let s = '';
+          [['.10', 10], ['.11', 40], ['.12', 70]].forEach(([t, y]) => { s += P('pc', 8, y, 1) + T(36, y + 11, t, 'lbl-k', 'start') + L(56, y + 12, 140, 52, 'ln lb'); });
+          s += P('router', 140, 38, 1.4) + P('globe', 262, 33, 1.6) + L(176, 52, 262, 52, 'ln lg flow', 'stroke-width:2') + T(220, 44, '203.0.113.5', 'lbl-k');
+          s += T(158, 82, 'NAT router', 'lbl');
+          s += R(8, 92, 304, 60, 'e ol', 8) + T(16, 105, 'PAT table: inside private → one public IP, unique ports', 'lbl-k', 'start');
+          [['192.168.1.10:51000', '40001'], ['192.168.1.11:51000', '40002'], ['192.168.1.12:62110', '40003']].forEach(([a, p], i) => {
+            s += T(16, 119 + i * 12, a, 'lbl', 'start') + T(140, 119 + i * 12, '⇄', 'lbl') + T(152, 119 + i * 12, '203.0.113.5:' + p, 'lbl', 'start', 'fill:var(--art-g)');
+          });
+          return F(158, s, 'PAT (NAT overload): many private hosts share one public address; the router tells conversations apart by translated source port.');
+        },
+        /* ---------- L11 ---------- */
+        channels: () => {
+          const x = n => 60 + (n - 1) * 20;
+          let s = T(160, 12, '2.4 GHz band — each channel ≈ 22 MHz wide, 5 MHz apart', 'lbl');
+          for (let n = 1; n <= 11; n++) {
+            const k = [1, 6, 11].includes(n), cx = x(n);
+            s += `<path d="M${cx - 44} 96C${cx - 28} 26 ${cx + 28} 26 ${cx + 44} 96" class="${k ? 'gd ln lg' : 'ln'}" style="${k ? 'stroke-width:2;fill-opacity:.6' : 'opacity:.35'}"/>`;
+            s += T(cx, 110, n, k ? 'lbl-k' : 'lbl', 'middle', k ? 'fill:var(--art-g)' : '');
+          }
+          s += L(10, 96, 310, 96, 'ln');
+          [[1, 40], [6, 150], [11, 260]].forEach(([n, ax]) => { s += P('ap', ax - 12, 122, 1) + T(ax + 16, 138, 'ch ' + n, 'lbl-k', 'start'); });
+          return F(152, s, 'Only channels <strong>1, 6 and 11</strong> avoid overlapping in 2.4 GHz, so neighbouring APs should alternate between them.');
+        },
+        wsec: () => {
+          const rows = [['WEP', 'r', 'broken — never use'], ['WPA (TKIP)', 'r', 'broken — never use'], ['WPA2-Personal', 'a', 'AES; shared passphrase'], ['WPA3-Personal', 'g', 'SAE: no offline cracking'], ['WPA3-Enterprise', 'g', '802.1X + RADIUS, per-user']];
+          let s = '';
+          rows.forEach(([n, c, t], i) => {
+            const y = 8 + i * 24, w = 56 + i * 32, fits = 110 + w + t.length * 5.4 < 312;
+            s += T(10, y + 13, n, 'lbl-k', 'start') + R(104, y, 206, 18, 'e', 5) + R(104, y, w, 18, c, 5);
+            s += fits ? T(110 + w, y + 13, t, 'lbl', 'start') : T(98 + w, y + 13, t, 'lbl-w', 'end');
+          });
+          return F(130, s, 'Wireless security from weakest to strongest. Choose WPA3 — Enterprise (802.1X) when each user needs their own credentials.');
+        },
+        /* ---------- L12 ---------- */
+        cloudstack: () => {
+          const rows = ['Applications', 'Data', 'Runtime', 'Operating system', 'Virtualization', 'Servers', 'Storage', 'Networking'];
+          const cols = [['On-prem', 8], ['IaaS', 4], ['PaaS', 2], ['SaaS', 0]];
+          let s = '';
+          cols.forEach(([n], c) => { s += T(124 + c * 56, 14, n, 'lbl-k'); });
+          rows.forEach((r, i) => {
+            const y = 22 + i * 15;
+            s += T(8, y + 10, r, 'lbl', 'start');
+            cols.forEach(([, you], c) => { s += R(98 + c * 56, y, 52, 13, i < you ? 'b' : 'e ol', 3); });
+          });
+          s += R(98, 148, 10, 10, 'b', 2) + T(112, 157, 'you manage', 'lbl', 'start') + R(196, 148, 10, 10, 'e ol', 2) + T(210, 157, 'provider manages', 'lbl', 'start');
+          return F(164, s, 'The cloud models differ in how much of the stack <em>you</em> are responsible for — from everything (on-premises) to nothing but your data and users (SaaS).');
+        },
+        sdn: () => {
+          let s = R(10, 8, 300, 30, 'bd', 8) + T(160, 27, 'Apps & automation: orchestration · security · monitoring', 'lbl-k');
+          s += A(160, 40, 160, 58, 'ln lb') + T(170, 52, 'Northbound API (REST)', 'lbl', 'start');
+          s += R(96, 60, 128, 28, 'b', 8) + T(160, 78, 'SDN controller', 'lbl-w', 'middle', 'font-size:10px') + T(232, 78, '← control plane', 'lbl', 'start');
+          [40, 113, 186, 259].forEach(x => { s += L(160, 88, x + 17, 120, 'ln lb flow'); s += P('switch', x, 112, 1.4); });
+          s += T(12, 104, 'Southbound', 'lbl', 'start') + T(12, 114, '(OpenFlow)', 'lbl', 'start');
+          s += T(160, 158, 'data plane: switches just forward as programmed', 'lbl');
+          return F(166, s, 'SDN pulls the control plane ("brain") out of each switch into a central controller that programs the data plane ("muscle").');
+        },
+        spine: () => {
+          const sp = [100, 186], lf = [30, 102, 174, 246];
+          let s = '';
+          sp.forEach(a => lf.forEach(b => { s += L(a + 17, 26, b + 17, 86, 'ln'); }));
+          s += L(lf[0] + 17, 86, sp[0] + 17, 26, 'ln lg', 'stroke-width:2.8') + L(sp[0] + 17, 26, lf[3] + 17, 86, 'ln lg', 'stroke-width:2.8');
+          sp.forEach(a => { s += P('switch', a, 10, 1.4); });
+          lf.forEach(b => { s += L(b + 17, 92, b + 17, 112, 'ln') + P('switch', b, 70, 1.4) + P('server', b + 5, 110, 1); });
+          s += T(8, 30, 'Spine', 'lbl-k', 'start') + T(8, 90, 'Leaf', 'lbl-k', 'start');
+          s += T(160, 148, 'full mesh: any server is just 2 hops from any other', 'lbl');
+          return F(154, s, 'Spine-and-leaf fabric built for east-west (server-to-server) traffic. VxLAN overlays carry Layer 2 segments across this routed underlay.');
+        },
+        /* ---------- L13 ---------- */
+        snmp: () => {
+          let s = P('monitor', 12, 36, 1.9) + T(35, 92, 'NMS / SIEM', 'lbl-k');
+          s += P('router', 252, 8, 1.4) + P('switch', 252, 54, 1.4) + P('server', 256, 96, 1.4);
+          s += A(64, 52, 246, 24, 'ln lb') + T(150, 30, 'GET poll · UDP 161', 'lbl-k', 'middle', 'fill:var(--accent-blue)');
+          s += A(246, 70, 64, 64, 'ln la flow') + T(150, 62, 'TRAP · UDP 162', 'lbl-k', 'middle', 'fill:var(--art-a)');
+          s += A(250, 112, 64, 80, 'ln lg') + T(152, 110, 'Syslog · UDP 514', 'lbl-k', 'middle', 'fill:var(--art-g)');
+          s += T(160, 140, 'poll = manager asks · trap/syslog = device tells', 'lbl');
+          return F(146, s, 'Monitoring flows: the manager <strong>polls</strong> devices with SNMP; devices push <strong>traps</strong> and <strong>syslog</strong> messages when events happen.');
+        },
+        rporto: () => {
+          let s = L(10, 62, 310, 62, 'ln', 'stroke-width:2.4');
+          s += C(50, 62, 8, 'g') + C(170, 62, 9, 'r pulse') + C(282, 62, 8, 'b');
+          s += T(50, 86, 'last good backup', 'lbl-k') + T(170, 86, 'disaster', 'lbl-k', 'middle', 'fill:var(--art-r)') + T(282, 86, 'service restored', 'lbl-k');
+          s += `<path d="M50 44V36H170V44" class="ln la" style="stroke-width:2"/>` + T(110, 28, 'RPO — data you can afford to lose', 'lbl-k', 'middle', 'fill:var(--art-a)');
+          s += `<path d="M170 96V104H282V96" class="ln lb" style="stroke-width:2"/>` + T(226, 118, 'RTO — downtime allowed', 'lbl-k', 'middle', 'fill:var(--accent-blue)');
+          s += T(160, 140, 'MTBF = time between failures (higher is better)', 'lbl') + T(160, 152, 'MTTR = time to repair (lower is better)', 'lbl');
+          return F(158, s, 'RPO looks <em>backward</em> from the disaster (how much data is lost); RTO looks <em>forward</em> (how long until service is back).');
+        },
+        /* ---------- L14 ---------- */
+        zones: () => {
+          let s = R(4, 22, 78, 96, 'ln lr dash', 10) + R(110, 22, 96, 96, 'ln la dash', 10) + R(234, 22, 82, 96, 'ln lg dash', 10);
+          s += T(43, 14, 'Untrusted', 'lbl-k', 'middle', 'fill:var(--art-r)') + T(158, 14, 'Screened subnet', 'lbl-k', 'middle', 'fill:var(--art-a)') + T(275, 14, 'Trusted LAN', 'lbl-k', 'middle', 'fill:var(--art-g)');
+          s += L(64, 70, 86, 70, 'ln') + L(104, 70, 124, 70, 'ln') + L(192, 70, 212, 70, 'ln') + L(230, 70, 248, 70, 'ln');
+          s += P('globe', 24, 52, 1.6) + T(43, 108, 'Internet', 'lbl');
+          s += P('firewall', 84, 58, 1) + P('firewall', 210, 58, 1);
+          s += P('webserver', 124, 34, 1.3) + T(140, 74, 'Web', 'lbl') + P('mail', 160, 34, 1.3) + T(176, 74, 'Mail', 'lbl') + T(158, 104, 'public servers', 'lbl');
+          s += P('pc', 244, 32, 1.2) + P('db', 282, 32, 1.2) + P('laptop', 262, 72, 1.2);
+          s += T(160, 134, 'Internet → DMZ: only the needed ports (e.g. 443)', 'lbl') + T(160, 146, 'Internet → LAN and DMZ → LAN: denied by default', 'lbl');
+          return F(152, s, 'Segmentation into trust zones. A compromised web server in the screened subnet (DMZ) still sits behind a second firewall.');
+        },
+        dot1x: () => {
+          let s = P('laptop', 18, 20, 1.7) + P('switch', 146, 20, 1.7) + P('server', 260, 20, 1.7);
+          s += T(38, 74, 'Supplicant', 'lbl-k') + T(166, 74, 'Authenticator', 'lbl-k') + T(280, 74, 'Auth server', 'lbl-k');
+          s += T(38, 86, 'laptop / phone', 'lbl') + T(166, 86, 'switch / AP', 'lbl') + T(280, 86, 'RADIUS', 'lbl');
+          s += A(64, 34, 142, 34, 'ln lb') + T(103, 28, '① creds (EAP)', 'lbl-k') + A(192, 34, 256, 34, 'ln lb') + T(224, 28, '② relay', 'lbl-k');
+          s += A(256, 52, 192, 52, 'ln lg') + T(224, 64, '③ accept', 'lbl-k', 'middle', 'fill:var(--art-g)') + A(142, 52, 64, 52, 'ln lg') + T(103, 64, '④ port opens', 'lbl-k', 'middle', 'fill:var(--art-g)');
+          s += P('lock', 70, 98, .9) + T(94, 114, 'port passes only auth traffic until ④', 'lbl', 'start');
+          return F(124, s, '802.1X roles: the switch or AP only <em>relays</em>; the RADIUS server decides — and can assign a VLAN or quarantine the device.');
+        },
+        /* ---------- L15 ---------- */
+        arpspoof: () => {
+          let s = P('pc', 12, 18, 1.6) + P('router', 268, 18, 1.6) + P('skull', 148, 80, 1.5);
+          s += L(54, 38, 264, 38, 'ln dash') + X(160, 38) + T(160, 28, 'intended path', 'lbl');
+          s += A(48, 58, 146, 94, 'ln lr flow', 'stroke-width:2') + A(186, 94, 282, 60, 'ln lr flow', 'stroke-width:2');
+          s += T(32, 70, 'Victim', 'lbl-k') + T(288, 70, 'Gateway .1', 'lbl-k') + T(166, 128, 'Attacker', 'lbl-k', 'middle', 'fill:var(--art-r)');
+          s += R(200, 92, 112, 30, 'rd', 7) + T(256, 104, 'fake ARP reply:', 'lbl-k') + T(256, 116, '".1 is at MY MAC"', 'lbl');
+          s += P('shield', 52, 136, .8) + T(74, 150, 'Fix: DHCP snooping + Dynamic ARP Inspection', 'lbl-k', 'start');
+          return F(158, s, 'ARP poisoning turns the attacker into an invisible middle hop (on-path attack). DAI checks every ARP reply against the DHCP snooping table.');
+        },
+        harden: () => {
+          const bands = [[6, 6, 308, 148, 'rd', 'Physical — locked closets, badges, cameras'], [20, 26, 280, 120, 'ad', 'Perimeter — firewall, IPS, screened subnet'], [34, 46, 252, 92, 'bd', 'Network — VLANs, 802.1X, snooping, DAI'], [48, 66, 224, 64, 'gd', '']];
+          let s = '';
+          bands.forEach(([x, y, w, h, c, t]) => { s += R(x, y, w, h, `${c} ol`, 14) + (t ? T(x + 10, y + 13, t, 'lbl-k', 'start') : ''); });
+          s += P('shield', 60, 78, 1.3) + T(96, 92, 'Device: patch · SSH · no defaults', 'lbl-k', 'start') + T(96, 106, 'data lives at the centre', 'lbl', 'start');
+          return F(160, s, 'Defense in depth: several independent layers, so a single failed control doesn\'t expose the data at the centre.');
+        },
+        /* ---------- L16 ---------- */
+        method: () => {
+          const st = [['magnify', 'Identify'], ['bulb', 'Theory'], ['flask', 'Test'], ['plan', 'Plan'], ['wrench', 'Implement'], ['verify', 'Verify'], ['notebook', 'Document']];
+          const pos = [[40, 54], [120, 54], [200, 54], [280, 54], [280, 130], [200, 130], [120, 130]];
+          let s = '';
+          for (let i = 0; i < 6; i++) {
+            const [x1, y1] = pos[i], [x2, y2] = pos[i + 1];
+            s += i === 3 ? A(x1, y1 + 20, x2, y2 - 20, 'ln lb') : A(x1 + (x2 > x1 ? 20 : -20), y1, x2 + (x2 > x1 ? -21 : 21), y2, 'ln lb');
+          }
+          s += `<path d="M200 33Q160 8 124 31" class="ln lr dash" style="stroke-width:1.6"/><path d="M128 25L124 31L131 33" class="ln lr"/>` + T(160, 12, 'theory wrong? try again', 'lbl', 'middle', 'fill:var(--art-r)');
+          st.forEach(([ic, n], i) => {
+            const [x, y] = pos[i];
+            s += C(x, y, 17, 'e ol') + P(ic, x - 10.8, y - 10.8, .9) + C(x - 13, y - 13, 6.5, i === 6 ? 'g' : 'b') + T(x - 13, y - 10.5, i + 1, 'pic-num') + T(x, y + 30, n, 'lbl-k');
+          });
+          return F(172, s, 'CompTIA\'s 7 steps in order. Testing can send you back to a new theory; documenting is always last.');
+        },
+        pingladder: () => {
+          const n = [['laptop', 'ping 127.0.0.1', 'TCP/IP stack'], ['router', 'ping gateway', 'LAN / cable'], ['globe', 'ping 8.8.8.8', 'routing / ISP'], ['dns', 'nslookup', 'DNS']];
+          let s = '';
+          n.forEach(([ic, cmd, lay], i) => {
+            const cx = 40 + i * 80;
+            if (i) s += A(cx - 56, 36, cx - 24, 36, 'ln lb flow');
+            s += P(ic, cx - 18, 18, 1.5) + T(cx, 74, cmd, 'lbl', 'middle', 'fill:var(--accent-blue)') + T(cx, 90, 'fails →', 'lbl') + T(cx, 102, lay, 'lbl-k');
+          });
+          s += A(20, 118, 300, 118, 'ln lg') + T(160, 132, 'test outward — first failure = broken layer', 'lbl');
+          return F(138, s, 'Divide-and-conquer for "no internet": each successful test clears everything closer to the user.');
+        },
+      };
+    })();
+    const lessonBodyHtml = (lesson) => lesson.body.replace(/<figure data-fig="(\w+)"><\/figure>/g, (m, k) => {
+      try { return LESSON_FIG[k] ? LESSON_FIG[k]() : ''; } catch (e) { return ''; }
+    });
+
     const pic = (name, tone = 'b', cls = '') => PIC[name]
       ? `<span class="pic pic-${tone} ${cls}" aria-hidden="true"><svg class="art" viewBox="0 0 24 24">${PIC[name]}</svg></span>` : '';
 
@@ -7025,6 +8024,9 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         tbl.replaceWith(p);
       });
 
+      temp.querySelectorAll('sup').forEach(el => { el.textContent = ' to the power of ' + el.textContent + ' '; });
+      temp.querySelectorAll('figure').forEach(el => el.remove());
+
       // Add terminal periods to headings and list items for natural pauses
       temp.querySelectorAll('h2, h3, li, p, .callout-box, .code-snippet').forEach(el => {
         const txt = el.textContent.trim();
@@ -7379,14 +8381,14 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         </div>
 
         <div class="card lesson-article">
-          ${lesson.body}
+          ${lessonBodyHtml(lesson)}
         </div>
 
         ${lessonObjectivesCard(lesson.id)}
 
         <div class="card">
           <div id="qc-area"></div>
-          <button class="btn btn-full ${isDone ? 'btn-green' : 'btn-blue'}" onclick="toggleLessonDone('${lesson.id}')">
+          <button class="btn btn-full ${isDone ? 'btn-green' : 'btn-blue'}" id="lesson-done-btn" onclick="toggleLessonDone('${lesson.id}')">
             ${isDone ? '✓ Completed (Tap to Undo)' : 'Mark Lesson Complete'}
           </button>
         </div>
@@ -7504,6 +8506,11 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
     }
 
     function toggleLessonDone(lessonId) {
+      if (!state.completedLessons[lessonId] && !qcPassed(lessonId)) {
+        openKc(lessonId);
+        showToast('Score 10/10 on the Knowledge Check to complete this lesson.');
+        return;
+      }
       state.completedLessons[lessonId] = !state.completedLessons[lessonId];
       if (!state.completedLessons[lessonId]) delete state.completedLessons[lessonId];
       const changes = syncLessonTasks(lessonId, { allowUncheck: true });
@@ -11834,15 +12841,19 @@ C  203.0.113.0/30 connected, Gi0/2`;
       closeExamReview(true);
     }
 
-    /* ---------- Quick Check: 2 questions at a time from each lesson's pool ---------- */
-    function qcShownFor(lesson) {
-      state.qcShown = state.qcShown || {};
-      let shown = state.qcShown[lesson.id];
+    /* ---------- Knowledge Check: all 10 questions, 10/10 required to complete the lesson ---------- */
+    const kcOpen = {};   // lessonId -> true/false when the user has toggled it this session
+
+    function qcOrderFor(lesson) {
+      state.qcOrder = state.qcOrder || {};
       const n = lesson.quickCheck.length;
-      if (!Array.isArray(shown) || shown.length !== 2 || shown.some(i => !(i >= 0 && i < n))) {
-        shown = state.qcShown[lesson.id] = [0, 1];
+      let order = state.qcOrder[lesson.id];
+      if (!Array.isArray(order) || order.length !== n || new Set(order).size !== n || order.some(i => !(i >= 0 && i < n))) {
+        order = state.qcOrder[lesson.id] = shuffle(lesson.quickCheck.map((_, i) => i));
+        state.qcAnswers = state.qcAnswers || {};
+        state.qcAnswers[lesson.id] = {};   // a new attempt starts clean
       }
-      return shown;
+      return order;
     }
     function qcAnswersFor(lessonId) {
       state.qcAnswers = state.qcAnswers || {};
@@ -11855,48 +12866,116 @@ C  203.0.113.0/30 connected, Gi0/2`;
     function qcAnsweredCount(lessonId) {
       return Object.keys((state.qcSeen || {})[lessonId] || {}).length;
     }
+    function qcPassed(lessonId) { return !!(state.qcPassed || {})[lessonId]; }
+    function qcTally(lesson) {
+      const answers = qcAnswersFor(lesson.id);
+      let answered = 0, correct = 0;
+      lesson.quickCheck.forEach((item, i) => { if (answers[i] !== undefined) { answered++; if (answers[i] === item.ans) correct++; } });
+      return { answered, correct, total: lesson.quickCheck.length };
+    }
 
     function renderQuickCheck(lessonId) {
       const el = document.getElementById('qc-area');
       const lesson = LESSONS_DATA.find(l => l.id === lessonId);
       if (!el || !lesson) return;
-      const shown = qcShownFor(lesson);
+      const order = qcOrderFor(lesson);
       const answers = qcAnswersFor(lessonId);
-      const total = lesson.quickCheck.length;
-      const seen = qcAnsweredCount(lessonId);
+      const { answered, correct, total } = qcTally(lesson);
+      const wrong = answered - correct;
+      const passed = qcPassed(lessonId);
+      const finished = answered === total;
+      const isDone = !!state.completedLessons[lessonId];
+      const open = kcOpen[lessonId] !== undefined ? kcOpen[lessonId] : !passed;
       const letters = ['A', 'B', 'C', 'D'];
+      const passedOn = passed ? new Date(state.qcPassed[lessonId] + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '';
+      const r = 15, C = +(2 * Math.PI * r).toFixed(2);
+      const ringPct = passed && !answered ? 1 : correct / total;
+      const status = passed && (!answered || (finished && !wrong))
+        ? `Passed 10/10 · ${passedOn}`
+        : !answered ? `${total} questions · 100% needed to complete this lesson`
+          : finished ? `Scored ${correct}/${total} · ${total}/${total} needed`
+            : `${answered} of ${total} answered · ${correct} correct${wrong ? ` · ${wrong} missed` : ''}`;
+      const chip = passed ? '<span class="kc-chip pass">✓ Passed</span>'
+        : finished ? '<span class="kc-chip fail">Retry</span>'
+          : answered ? `<span class="kc-chip">${answered}/${total}</span>` : '<span class="kc-chip req">Required</span>';
+
       el.innerHTML = `
-        <div class="card-header" style="margin-bottom:12px;">
-          <div>
-            <div class="card-title">Quick Check</div>
-            <div class="text-secondary" style="font-size:12px;margin-top:2px;">${seen} of ${total} answered in this lesson</div>
-          </div>
-          <button class="btn btn-sm" onclick="refreshQuickCheck('${lessonId}')" title="Show 2 different questions">↻ New questions</button>
-        </div>
-        ${shown.map((qIdx, n) => {
-          const item = lesson.quickCheck[qIdx];
-          const chosen = answers[qIdx];
-          const done = chosen !== undefined;
-          const right = chosen === item.ans;
-          return `
-            <div style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border-subtle);" id="qc-block-${qIdx}">
-              <div style="font-weight:600;font-size:14px;margin-bottom:8px;">${n + 1}. ${item.q}</div>
-              ${item.opts.map((opt, oIdx) => {
-                let cls = 'opt-card';
-                if (done && oIdx === item.ans) cls += ' correct';
-                else if (done && oIdx === chosen) cls += ' wrong';
-                return `
-                  <button class="${cls}" style="padding:10px 12px;margin-bottom:6px;" ${done ? 'disabled' : ''} onclick="answerQuickCheck('${lessonId}', ${qIdx}, ${oIdx})">
-                    <span class="opt-key">${letters[oIdx]}</span>
-                    <span>${opt}</span>
-                  </button>`;
-              }).join('')}
-              <div id="qc-feedback-${qIdx}" class="${done ? '' : 'hidden'}" style="font-size:12.5px;margin-top:6px;">
-                ${done ? `<strong style="color:${right ? 'var(--accent-green)' : 'var(--accent-red)'};">${right ? 'Correct:' : 'Incorrect:'}</strong> <span class="text-secondary">${item.why}</span>` : ''}
-              </div>
-            </div>`;
-        }).join('')}
-      `;
+        <div class="kc ${open ? 'open' : ''} ${passed ? 'passed' : ''}" id="kc-${lessonId}">
+          <button class="kc-head" onclick="toggleKc('${lessonId}')" aria-expanded="${open}" aria-controls="kc-body-${lessonId}">
+            <svg class="kc-ring" viewBox="0 0 36 36" aria-hidden="true">
+              <circle cx="18" cy="18" r="${r}" class="kc-ring-track"/>
+              <circle cx="18" cy="18" r="${r}" class="kc-ring-arc" style="stroke-dasharray:${C};stroke-dashoffset:${(C * (1 - ringPct)).toFixed(2)}"/>
+              ${passed ? '<path d="M12.5 18.5l4 4 7-8" class="kc-ring-check"/>' : `<text x="18" y="21.5" text-anchor="middle" class="kc-ring-txt">${correct}</text>`}
+            </svg>
+            <span class="kc-title"><b>Knowledge Check</b><small>${status}</small></span>
+            ${chip}
+            <svg class="kc-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="kc-body" id="kc-body-${lessonId}"><div class="kc-inner">
+            <div class="kc-dots" aria-hidden="true">${order.map(qIdx => {
+              const a = answers[qIdx];
+              return `<i class="${a === undefined ? '' : a === lesson.quickCheck[qIdx].ans ? 'ok' : 'bad'}"></i>`;
+            }).join('')}</div>
+            ${wrong && !finished ? `<div class="kc-note">One miss means this attempt can't reach 10/10. Finish it to read every explanation, or <button class="kc-link" onclick="retryKc('${lessonId}')">start over now</button>.</div>` : ''}
+            ${order.map((qIdx, n) => {
+              const item = lesson.quickCheck[qIdx];
+              const chosen = answers[qIdx];
+              const done = chosen !== undefined;
+              const right = chosen === item.ans;
+              return `
+                <div class="kc-q ${done ? (right ? 'is-ok' : 'is-bad') : ''}" id="qc-block-${qIdx}">
+                  <div class="kc-q-t"><span class="kc-n">${n + 1}</span><span>${item.q}</span></div>
+                  ${item.opts.map((opt, oIdx) => {
+                    let cls = 'opt-card';
+                    if (done && oIdx === item.ans) cls += ' correct';
+                    else if (done && oIdx === chosen) cls += ' wrong';
+                    return `
+                      <button class="${cls}" style="padding:10px 12px;margin-bottom:6px;" ${done ? 'disabled' : ''} onclick="answerQuickCheck('${lessonId}', ${qIdx}, ${oIdx})">
+                        <span class="opt-key">${letters[oIdx]}</span>
+                        <span>${opt}</span>
+                      </button>`;
+                  }).join('')}
+                  ${done ? `<div class="kc-why"><strong style="color:${right ? 'var(--accent-green)' : 'var(--accent-red)'};">${right ? 'Correct:' : 'Incorrect:'}</strong> <span class="text-secondary">${item.why}</span></div>` : ''}
+                </div>`;
+            }).join('')}
+            ${finished ? (wrong
+              ? `<div class="kc-result fail">
+                   <div class="kc-result-big">${correct}<span>/${total}</span></div>
+                   <div><b>Not quite — 10/10 is required.</b><span>Review the ${wrong} explanation${wrong === 1 ? '' : 's'} marked in red, then retry. The questions are reshuffled each time.</span></div>
+                 </div>
+                 <button class="btn btn-blue btn-full" onclick="retryKc('${lessonId}')">↻ Retry all ${total} questions</button>`
+              : `<div class="kc-result pass">
+                   <div class="kc-result-big">10<span>/10</span></div>
+                   <div><b>Perfect score — lesson complete!</b><span>This check will fold away. You can reopen it any time to review.</span></div>
+                 </div>`) : ''}
+            ${passed && !answered ? `<div class="kc-note ok">You passed this check on ${passedOn}. <button class="kc-link" onclick="retryKc('${lessonId}')">Practice again</button> (your pass is kept).</div>` : ''}
+          </div></div>
+        </div>`;
+
+      const btn = document.getElementById('lesson-done-btn');
+      if (btn) {
+        btn.className = 'btn btn-full ' + (isDone ? 'btn-green' : passed ? 'btn-blue' : 'btn-locked');
+        btn.innerHTML = isDone ? '✓ Completed (Tap to Undo)'
+          : passed ? 'Mark Lesson Complete'
+            : '<svg viewBox="0 0 24 24" class="lock-ico" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Score 10/10 on the Knowledge Check to complete';
+      }
+    }
+
+    function toggleKc(lessonId) {
+      const el = document.getElementById('kc-' + lessonId);
+      const now = !(el && el.classList.contains('open'));
+      kcOpen[lessonId] = now;
+      if (el) {
+        el.classList.toggle('open', now);
+        el.querySelector('.kc-head').setAttribute('aria-expanded', String(now));
+      }
+    }
+
+    function openKc(lessonId) {
+      kcOpen[lessonId] = true;
+      const el = document.getElementById('kc-' + lessonId);
+      if (el) { el.classList.add('open'); el.querySelector('.kc-head').setAttribute('aria-expanded', 'true'); }
+      if (el) el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
     }
 
     function answerQuickCheck(lessonId, qIdx, chosenIdx) {
@@ -11909,32 +12988,64 @@ C  203.0.113.0/30 connected, Gi0/2`;
       qcSeenFor(lessonId)[qIdx] = true;
       fx(chosenIdx === item.ans);
       logActivity(1);
-      const changes = syncLessonTasks(lessonId);
+
+      const { answered, correct, total } = qcTally(lesson);
+      let changes = { checked: [], unchecked: [], pending: [] }, justPassed = false;
+      if (answered === total && correct === total) {
+        justPassed = !qcPassed(lessonId);
+        state.qcPassed = state.qcPassed || {};
+        state.qcPassed[lessonId] = state.qcPassed[lessonId] || dayKey();
+        if (!state.completedLessons[lessonId]) state.completedLessons[lessonId] = true;
+        changes = syncLessonTasks(lessonId);
+      }
       saveState();
       renderQuickCheck(lessonId);
-      if (changes.checked.length) announceTaskChanges(changes);
+
+      if (answered === total) {
+        const res = document.querySelector(`#kc-${lessonId} .kc-result`);
+        if (res) res.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
+      }
+      if (answered === total && correct === total) {
+        if (changes.checked.length) announceTaskChanges(changes);
+        else showToast(justPassed ? '10/10 — lesson complete!' : '10/10 again — nicely done.');
+        renderLessonCompleteUi(lessonId);
+        // fold the check away once the learner has seen the result
+        delete kcOpen[lessonId];
+        setTimeout(() => {
+          const el = document.getElementById('kc-' + lessonId);
+          if (el && kcOpen[lessonId] === undefined) {
+            el.classList.remove('open');
+            el.querySelector('.kc-head').setAttribute('aria-expanded', 'false');
+            el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
+          }
+        }, 2200);
+      }
     }
 
-    function refreshQuickCheck(lessonId) {
+    function retryKc(lessonId) {
       const lesson = LESSONS_DATA.find(l => l.id === lessonId);
       if (!lesson) return;
-      const cur = qcShownFor(lesson);
-      const answers = qcAnswersFor(lessonId);
-      const seen = qcSeenFor(lessonId);
-      const others = lesson.quickCheck.map((_, i) => i).filter(i => !cur.includes(i));
-      // Prefer questions never answered; once you've seen them all, recycle
-      let pick = shuffle(others.filter(i => !seen[i])).slice(0, 2);
-      if (pick.length < 2) pick = pick.concat(shuffle(others.filter(i => !pick.includes(i))).slice(0, 2 - pick.length));
-      pick.forEach(i => { delete answers[i]; });
-      state.qcShown[lessonId] = pick;
+      state.qcOrder = state.qcOrder || {};
+      state.qcOrder[lessonId] = shuffle(lesson.quickCheck.map((_, i) => i));
+      state.qcAnswers = state.qcAnswers || {};
+      state.qcAnswers[lessonId] = {};
+      kcOpen[lessonId] = true;
       saveState();
       renderQuickCheck(lessonId);
-      replayAnimation(document.getElementById('qc-area'), 'view-enter');
-      if (others.every(i => seen[i])) showToast('You\'ve seen every question here. Recycling for another try.');
+      const el = document.getElementById('kc-' + lessonId);
+      if (el) {
+        replayAnimation(el, 'view-enter');
+        el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+      }
+    }
+
+    // Header / list bits that depend on completion, without re-opening the lesson
+    function renderLessonCompleteUi(lessonId) {
+      try { renderLessonList(); } catch (e) {}
     }
 
     /* ---------- Lesson ↔ roadmap task sync ---------- */
-    // Roadmap tasks that are satisfied by completing lessons (and, for w1-t1, its Quick Check)
+    // Roadmap tasks that are satisfied by completing lessons (and, for w1-t1, a passed Knowledge Check)
     const TASK_LESSON_REQS = {
       'w1-t1': { lessons: ['L01'], quickCheck: true },
       'w1-t2': { lessons: ['L02'] },
@@ -11952,7 +13063,7 @@ C  203.0.113.0/30 connected, Gi0/2`;
 
     function taskReqsMet(req) {
       return req.lessons.every(id => state.completedLessons[id]) &&
-        (!req.quickCheck || req.lessons.every(id => qcAnsweredCount(id) >= 2));
+        (!req.quickCheck || req.lessons.every(id => qcPassed(id)));
     }
 
     // Checks off (or un-checks) the roadmap tasks tied to a lesson. Returns what changed.
@@ -11989,11 +13100,11 @@ C  203.0.113.0/30 connected, Gi0/2`;
         const tid = changes.pending[0];
         const req = TASK_LESSON_REQS[tid];
         const missing = req.lessons.filter(id => !state.completedLessons[id]);
-        const needQc = req.quickCheck && req.lessons.some(id => qcAnsweredCount(id) < 2);
+        const needQc = req.quickCheck && req.lessons.some(id => !qcPassed(id));
         const t = taskLabel(tid);
         showToast(missing.length
           ? `Lesson complete. Finish ${missing.map(id => 'Lesson ' + id.slice(1)).join(' & ')} to check off the Week ${t.week} task.`
-          : needQc ? `Lesson complete. Answer 2 Quick Check questions to check off the Week ${t.week} task.` : (fallback || 'Lesson marked complete.'));
+          : needQc ? `Lesson complete. Score 10/10 on its Knowledge Check to check off the Week ${t.week} task.` : (fallback || 'Lesson marked complete.'));
       } else if (fallback) {
         showToast(fallback);
       }
