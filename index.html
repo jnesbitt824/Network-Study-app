@@ -13,6 +13,7 @@
         var s = JSON.parse(localStorage.getItem('netplus_n10_009_ios_v1') || '{}');
         if (s.theme) pref = s.theme;
         if (s.showSplash === false) splash = false;
+        if (s.glass === false) document.documentElement.classList.add('no-glass');
       } catch (e) {}
       try { seen = sessionStorage.getItem('np_splash_seen') === '1'; } catch (e) {}
       var light = pref === 'light' || (pref === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches);
@@ -625,6 +626,115 @@
       .tab-badge { top: 12px; }
       .app-shell { padding-bottom: 40px; }
       .toast { bottom: 28px !important; }
+    }
+
+
+    /* ==========================================================================
+       LIQUID GLASS — translucent, light-bending chrome (dock, rail, header,
+       toasts, sheets). Turn off in Settings → Appearance → Liquid Glass.
+       ========================================================================== */
+    :root {
+      --glass-tint: rgba(30, 30, 36, 0.56);
+      --glass-tint-strong: rgba(22, 22, 27, 0.8);
+      --glass-rim: rgba(255, 255, 255, 0.24);
+      --glass-rim-low: rgba(255, 255, 255, 0.06);
+      --glass-edge: rgba(255, 255, 255, 0.1);
+      --glass-sheen: rgba(255, 255, 255, 0.10);
+      --glass-shadow: 0 14px 38px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
+      --lens-bg: rgba(255, 255, 255, 0.12);
+      --lens-rim: rgba(255, 255, 255, 0.34);
+    }
+    [data-theme="light"] {
+      --glass-tint: rgba(255, 255, 255, 0.5);
+      --glass-tint-strong: rgba(255, 255, 255, 0.82);
+      --glass-rim: rgba(255, 255, 255, 0.95);
+      --glass-rim-low: rgba(255, 255, 255, 0.5);
+      --glass-edge: rgba(0, 0, 0, 0.07);
+      --glass-sheen: rgba(255, 255, 255, 0.55);
+      --glass-shadow: 0 12px 32px rgba(30, 45, 90, 0.16), 0 2px 6px rgba(30, 45, 90, 0.08);
+      --lens-bg: rgba(0, 122, 255, 0.12);
+      --lens-rim: rgba(255, 255, 255, 0.95);
+    }
+    .tab-lens { display: none; }
+
+    html:not(.no-glass) .bottom-tabbar,
+    html:not(.no-glass) .toast,
+    html:not(.no-glass) .modal-sheet,
+    html:not(.no-glass) .drawer {
+      background: var(--glass-tint);
+      -webkit-backdrop-filter: blur(18px) saturate(190%) brightness(1.04);
+      backdrop-filter: blur(18px) saturate(190%) brightness(1.04);
+      border: 1px solid var(--glass-edge);
+      box-shadow: inset 0 1px 0 var(--glass-rim), inset 0 -1px 0 var(--glass-rim-low), inset 0 0 0 0.5px var(--glass-rim-low), var(--glass-shadow);
+    }
+    html:not(.no-glass) .modal-sheet, html:not(.no-glass) .drawer { background: var(--glass-tint-strong); -webkit-backdrop-filter: blur(30px) saturate(180%); backdrop-filter: blur(30px) saturate(180%); }
+    html:not(.no-glass) .toast { border-radius: 99px; }
+
+    /* specular sheen layered over every glass surface */
+    html:not(.no-glass) .bottom-tabbar::before, html:not(.no-glass) .toast::before {
+      content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(120% 90% at 12% -10%, var(--glass-sheen), transparent 55%),
+        radial-gradient(80% 60% at 100% 120%, var(--glass-rim-low), transparent 60%),
+        linear-gradient(180deg, var(--glass-sheen), transparent 42%);
+      opacity: .9;
+    }
+
+    /* ---- the dock: floating capsule on phones ---- */
+    @media (max-width: 999px) {
+      html:not(.no-glass) .bottom-tabbar {
+        left: 12px; right: 12px; bottom: calc(env(safe-area-inset-bottom, 0px) + 10px);
+        max-width: 480px; margin: 0 auto; padding: 0 6px;
+        border-radius: 34px;
+      }
+      html:not(.no-glass) .tabbar-inner { height: 62px; position: relative; z-index: 1; }
+      html:not(.no-glass) .app-shell { padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 16px) + 44px); }
+      html:not(.no-glass) .toast { bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px) + 26px); }
+    }
+    /* ---- the rail: floating glass column on desktop ---- */
+    @media (min-width: 1000px) {
+      html:not(.no-glass) .bottom-tabbar { top: 16px; bottom: 16px; left: 14px; width: 84px; border-radius: 30px; }
+      html:not(.no-glass) .tabbar-inner { position: relative; z-index: 1; }
+      html:not(.no-glass) .rail-brand { z-index: 1; }
+    }
+
+    /* ---- the lens: a glass droplet that slides to the active tab ---- */
+    html:not(.no-glass) .tab-lens {
+      display: block; position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 0; pointer-events: none;
+      border-radius: 26px; background: var(--lens-bg);
+      box-shadow: inset 0 1px 0 var(--lens-rim), inset 0 -1px 1px rgba(0, 0, 0, 0.12), inset 0 0 12px rgba(255, 255, 255, 0.06), 0 4px 14px rgba(0, 0, 0, 0.18);
+      transition: transform .55s cubic-bezier(.3, 1.5, .5, 1), width .45s cubic-bezier(.3, 1.4, .5, 1), height .45s cubic-bezier(.3, 1.4, .5, 1), opacity .2s;
+    }
+    html:not(.no-glass) .tab-lens::after {
+      content: ''; position: absolute; inset: 0; border-radius: inherit;
+      background: radial-gradient(90% 70% at 30% 0%, rgba(255, 255, 255, 0.28), transparent 60%);
+    }
+    html:not(.no-glass) .tab-lens.squish { animation: lensSquish .5s ease-out; }
+    @keyframes lensSquish { 0% { scale: 1 1; } 35% { scale: 1.12 .86; } 70% { scale: .97 1.04; } 100% { scale: 1 1; } }
+    html:not(.no-glass) .tab-btn { z-index: 1; }
+    html:not(.no-glass) .tab-btn.active .tab-ico { background: transparent; transform: scale(1.08); }
+    html:not(.no-glass) .tab-btn:active .tab-ico { transform: scale(.92); }
+    html:not(.no-glass) .tab-btn .tab-ico { transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+
+    /* ---- header: clear glass once content scrolls under it ---- */
+    html:not(.no-glass) .top-header {
+      background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none;
+      transition: background .25s, box-shadow .25s, -webkit-backdrop-filter .25s, backdrop-filter .25s;
+    }
+    html:not(.no-glass) .top-header.scrolled {
+      background: var(--glass-tint);
+      -webkit-backdrop-filter: blur(18px) saturate(190%); backdrop-filter: blur(18px) saturate(190%);
+      border-bottom-color: transparent;
+      box-shadow: inset 0 -1px 0 var(--glass-edge), 0 6px 20px -12px rgba(0, 0, 0, .4);
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      html:not(.no-glass) .bottom-tabbar, html:not(.no-glass) .toast, html:not(.no-glass) .top-header.scrolled { background: var(--tabbar-bg); }
+      html:not(.no-glass) .modal-sheet, html:not(.no-glass) .drawer { background: var(--bg-card); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html:not(.no-glass) .tab-lens { transition: opacity .2s; }
+      html:not(.no-glass) .tab-lens.squish { animation: none; }
     }
 
     /* ==========================================================================
@@ -3258,6 +3368,7 @@
       </span>
     </div>
     <div class="tabbar-inner">
+      <span class="tab-lens" id="tab-lens" aria-hidden="true"></span>
       <button class="tab-btn active" data-tab="plan" onclick="onTabPress('plan')" title="Plan (1)">
         <span class="tab-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
         <span>Plan</span>
@@ -3334,6 +3445,13 @@
         </button>
       </div>
       <div class="settings-group">
+        <div class="settings-row">
+          <div>
+            <div class="settings-row-title">Liquid Glass</div>
+            <div class="settings-row-sub">Translucent floating dock, header and sheets</div>
+          </div>
+          <button class="switch" id="glass-switch" role="switch" aria-checked="true" aria-label="Liquid Glass effect" onclick="toggleGlass()"><span></span></button>
+        </div>
         <div class="settings-row">
           <div>
             <div class="settings-row-title">Splash screen</div>
@@ -3437,8 +3555,13 @@
        VERSION & CHANGELOG — bump APP_VERSION and add an entry on EVERY update.
        Returning users see the newest entry once, in a "What's New" sheet.
        ========================================================================== */
-    const APP_VERSION = '2.7';
+    const APP_VERSION = '2.8';
     const CHANGELOG = [
+      { v: '2.8', date: '2026-12-09', title: 'Liquid Glass', items: [
+        { ic: 'phone', t: 'Floating glass dock', d: 'The tab bar is now a translucent capsule that floats above your content, with a glass lens that springs to the active tab.', tag: 'New' },
+        { ic: 'monitor', t: 'Glass header, sheets and toasts', d: 'The header turns to frosted glass as you scroll; popups and notifications pick up the same look.', tag: 'Improved' },
+        { ic: 'gear', t: 'Your choice', d: 'Prefer solid surfaces? Turn it off in Settings → Appearance → Liquid Glass.', tag: 'New' }
+      ] },
       { v: '2.7', date: '2026-12-09', title: 'Tap to enter', items: [
         { ic: 'verify', t: 'Splash screen waits for you', d: 'The welcome screen no longer closes by itself. Tap anywhere, or press Enter, when you\'re ready to study.', tag: 'Improved' }
       ] },
@@ -3544,6 +3667,7 @@
       mistakeFilter: 'open',
       backupReminders: true,
       backupSnoozeUntil: '',   // dayKey
+      glass: true,             // Liquid Glass chrome
       seenVersion: ''          // last APP_VERSION whose What's New sheet was shown
       // progressTick (work units, never decreases) is initialized after load
     };
@@ -3681,6 +3805,39 @@
       setTimeout(() => el.remove(), 480);
     }
 
+    function toggleGlass() {
+      state.glass = state.glass === false;
+      document.documentElement.classList.toggle('no-glass', state.glass === false);
+      saveState();
+      syncSettingsUI();
+      requestAnimationFrame(() => placeTabLens(false));
+      showToast(state.glass === false ? 'Liquid Glass off' : 'Liquid Glass on');
+    }
+
+    /* Slide the glass lens under the active dock button */
+    function placeTabLens(animate = true) {
+      const lens = document.getElementById('tab-lens');
+      const btn = document.querySelector('.tabbar-inner .tab-btn.active') || document.querySelector('.tabbar-inner .tab-btn');
+      if (!lens || !btn) return;
+      const rail = window.matchMedia('(min-width: 1000px)').matches;
+      const w = rail ? btn.offsetWidth - 14 : Math.min(btn.offsetWidth - 4, 82);
+      const h = rail ? btn.offsetHeight - 8 : btn.offsetHeight - 10;
+      const x = btn.offsetLeft + (btn.offsetWidth - w) / 2;
+      const y = btn.offsetTop + (btn.offsetHeight - h) / 2;
+      if (!animate) lens.style.transition = 'none';
+      lens.style.width = w + 'px'; lens.style.height = h + 'px';
+      lens.style.transform = `translate(${x}px, ${y}px)`;
+      if (!animate) { void lens.offsetWidth; lens.style.transition = ''; }
+      else { lens.classList.remove('squish'); void lens.offsetWidth; lens.classList.add('squish'); }
+    }
+    function initTabLens() {
+      placeTabLens(false);
+      const mo = new MutationObserver(() => placeTabLens(true));
+      document.querySelectorAll('.tabbar-inner .tab-btn').forEach(b => mo.observe(b, { attributes: true, attributeFilter: ['class'] }));
+      window.addEventListener('resize', () => placeTabLens(false));
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => placeTabLens(false));
+    }
+
     function toggleSplashPref() {
       state.showSplash = state.showSplash === false;
       saveState();
@@ -3692,6 +3849,8 @@
        1d. SETTINGS SHEET, BACKUP & RESET
        ========================================================================== */
     function syncSettingsUI() {
+      const gSw = document.getElementById('glass-switch');
+      if (gSw) gSw.setAttribute('aria-checked', state.glass === false ? 'false' : 'true');
       const sw = document.getElementById('splash-switch');
       if (sw) sw.setAttribute('aria-checked', state.showSplash === false ? 'false' : 'true');
       const fxSw = document.getElementById('fx-switch');
@@ -13357,6 +13516,7 @@ C  203.0.113.0/30 connected, Gi0/2`;
       if (yr) yr.textContent = new Date().getFullYear();
       const av = document.getElementById('about-version');
       if (av) av.textContent = APP_VERSION;
+      initTabLens();
       initSplash();
       maybeShowWhatsNew(HAD_SAVED_STATE);
     });
