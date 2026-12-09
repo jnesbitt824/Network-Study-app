@@ -1941,6 +1941,117 @@
     .media-sec .yt-pill-row { flex-wrap: wrap; border-top: 0; padding-top: 0; overflow: visible; }
     .media-yt-main { align-self: flex-start; }
 
+    /* compact Listen / Videos chips */
+    .media-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .mchip {
+      display: flex; align-items: center; gap: 10px; min-width: 0; height: 48px; padding: 0 12px 0 7px;
+      border-radius: 16px; border: 1px solid var(--border-subtle); background: var(--bg-card); color: var(--text-primary);
+      font-family: var(--font-sans); cursor: pointer; text-align: left; box-shadow: var(--card-shadow);
+      transition: transform .15s, border-color .2s, background .2s;
+    }
+    .mchip:active { transform: scale(.97); }
+    .mchip-ic { width: 34px; height: 34px; flex: none; border-radius: 11px; display: grid; place-items: center; }
+    .mchip-ic svg { width: 18px; height: 18px; fill: currentColor; }
+    .mchip.yt .mchip-ic svg { fill: none; stroke: currentColor; stroke-width: 2; }
+    .mchip.listen .mchip-ic { background: var(--accent-blue); color: #fff; }
+    .mchip.yt .mchip-ic { background: var(--accent-red-dim); color: var(--accent-red); }
+    .mchip-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.2; }
+    .mchip-txt b { font-size: 14px; font-weight: 650; }
+    .mchip-txt small { font-size: 11.5px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mchip .wave-bars { display: none; margin: 0; }
+    .mchip.live .mchip-play, .mchip.paused .mchip-play { display: none; }
+    .mchip.live .wave-bars, .mchip.paused .wave-bars { display: inline-flex; }
+    .mchip.live .wave-bars span, .mchip.paused .wave-bars span { background: #fff; }
+    .mchip.live { border-color: var(--accent-blue-border); }
+    .mchip.live small { color: var(--accent-blue); }
+    .mchip.paused .mchip-ic { background: var(--accent-amber); }
+    .mchip-chev { width: 7px; height: 7px; flex: none; margin-right: 3px; border-right: 2px solid var(--text-muted); border-bottom: 2px solid var(--text-muted); transform: rotate(45deg) translateY(-2px); transition: transform .2s var(--ease-out); }
+    .mchip.open .mchip-chev { transform: rotate(-135deg) translateY(-2px); }
+    .mchip.open { border-color: var(--accent-red-border); }
+    .yt-panel { display: flex; flex-direction: column; gap: 10px; padding: 12px; margin: -4px 0 12px; border-radius: 16px; background: var(--bg-card); border: 1px solid var(--border-subtle); }
+    .yt-panel .yt-pill-row { flex-wrap: wrap; border-top: 0; padding-top: 0; overflow: visible; }
+    html:not(.no-glass) .mchip, html:not(.no-glass) .yt-panel {
+      background: var(--glass-tint); -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%);
+      border-color: var(--glass-edge); box-shadow: inset 0 1px 0 var(--glass-rim), inset 0 -1px 0 var(--glass-rim-low), var(--glass-shadow);
+    }
+
+    /* floating narration bar */
+    .narr-bar {
+      position: fixed; z-index: 60; left: 12px; right: 12px; margin: 0 auto; max-width: 480px;
+      bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px) + 18px);
+      background: var(--bg-elevated); border: 1px solid var(--border-strong); border-radius: 24px;
+      box-shadow: var(--float-shadow); overflow: hidden;
+      animation: nbIn .42s cubic-bezier(.3, 1.35, .5, 1) both;
+    }
+    .narr-bar.out { animation: nbOut .26s ease-in both; }
+    @keyframes nbIn { from { opacity: 0; transform: translateY(24px) scale(.94); } to { opacity: 1; transform: none; } }
+    @keyframes nbOut { to { opacity: 0; transform: translateY(18px) scale(.96); } }
+    /* Liquid Glass narration bar — same material as the dock */
+    html:not(.no-glass) .narr-bar {
+      background: var(--glass-tint);
+      -webkit-backdrop-filter: blur(18px) saturate(190%) brightness(1.04); backdrop-filter: blur(18px) saturate(190%) brightness(1.04);
+      border: 1px solid var(--glass-edge); border-radius: 30px;
+      box-shadow: inset 0 1px 0 var(--glass-rim), inset 0 -1px 0 var(--glass-rim-low), inset 0 0 0 .5px var(--glass-rim-low), var(--glass-shadow);
+    }
+    html:not(.no-glass) .narr-bar::before {
+      content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(120% 90% at 12% -10%, var(--glass-sheen), transparent 55%),
+        radial-gradient(80% 60% at 100% 120%, var(--glass-rim-low), transparent 60%),
+        linear-gradient(180deg, var(--glass-sheen), transparent 42%);
+      opacity: .9;
+    }
+    html:not(.no-glass) .narr-bar > * { position: relative; z-index: 1; }
+    html:not(.no-glass) .narr-bar .nb-prog { position: absolute; background: var(--glass-edge); }
+    html:not(.no-glass) .narr-bar .nb-prog span { box-shadow: 0 0 8px var(--accent-blue); }
+    html:not(.no-glass) .nb-play {
+      background: radial-gradient(120% 120% at 30% 15%, rgba(255,255,255,.45), transparent 45%), var(--accent-blue);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -2px 4px rgba(0,0,0,.18), 0 6px 16px -6px var(--accent-blue);
+    }
+    html:not(.no-glass) .narr-bar.paused .nb-play {
+      background: radial-gradient(120% 120% at 30% 15%, rgba(255,255,255,.45), transparent 45%), var(--accent-amber);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -2px 4px rgba(0,0,0,.18), 0 6px 16px -6px var(--accent-amber);
+    }
+    html:not(.no-glass) .nb-btn:hover { background: var(--lens-bg); }
+    html:not(.no-glass) .nb-speed, html:not(.no-glass) .nb-sp {
+      background: var(--lens-bg); border: 1px solid var(--glass-edge);
+      box-shadow: inset 0 1px 0 var(--lens-rim), inset 0 -1px 1px rgba(0,0,0,.08);
+    }
+    html:not(.no-glass) .nb-sp.on { background: radial-gradient(120% 120% at 30% 15%, rgba(255,255,255,.35), transparent 50%), var(--accent-blue); border-color: transparent; }
+    html:not(.no-glass) .nb-opts { border-bottom-color: var(--glass-edge); }
+    html:not(.no-glass) .nb-opts select {
+      background: var(--lens-bg); border: 1px solid var(--glass-edge); border-radius: 12px;
+      box-shadow: inset 0 1px 0 var(--lens-rim);
+    }
+    .nb-main { display: flex; align-items: center; gap: 4px; padding: 8px 8px 9px 8px; }
+    .nb-play { width: 42px; height: 42px; flex: none; border-radius: 50%; border: none; cursor: pointer; display: grid; place-items: center; color: #fff; background: var(--accent-blue); box-shadow: 0 4px 12px -4px var(--accent-blue), inset 0 1px 0 rgba(255,255,255,.3); transition: transform .15s; }
+    .narr-bar.paused .nb-play { background: var(--accent-amber); box-shadow: 0 4px 12px -4px var(--accent-amber), inset 0 1px 0 rgba(255,255,255,.3); }
+    .nb-play:active, .nb-btn:active { transform: scale(.9); }
+    .nb-play svg { width: 20px; height: 20px; }
+    .nb-info { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 0 6px; line-height: 1.25; }
+    .nb-info b { font-size: 13px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-primary); }
+    .nb-info > span { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; }
+    .nb-info #audio-status-label { overflow: hidden; text-overflow: ellipsis; }
+    .nb-btn { width: 34px; height: 34px; flex: none; border-radius: 50%; border: none; background: transparent; color: var(--text-primary); cursor: pointer; display: grid; place-items: center; transition: transform .15s, background .15s; }
+    .nb-btn:hover { background: var(--bg-input); }
+    .nb-btn svg { width: 18px; height: 18px; }
+    .nb-close svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; width: 15px; height: 15px; }
+    .nb-close { color: var(--text-secondary); }
+    .nb-speed { width: auto; min-width: 38px; padding: 0 8px; border-radius: 12px; font: 700 12.5px var(--font-mono); background: var(--bg-input); }
+    .nb-prog { position: absolute; left: 18px; right: 18px; bottom: 3px; height: 3px; border-radius: 3px; background: var(--border-subtle); overflow: hidden; }
+    .nb-prog span { display: block; height: 100%; width: 0; background: var(--accent-blue); border-radius: inherit; transition: width .5s var(--ease-out); }
+    .nb-opts { padding: 12px 14px 4px; display: grid; gap: 7px; border-bottom: 1px solid var(--border-subtle); animation: mediaIn .2s var(--ease-out); }
+    .nb-opts-k { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--text-secondary); }
+    .nb-speeds { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+    .nb-sp { flex: 1; min-width: 46px; padding: 7px 0; border-radius: 10px; border: 1px solid var(--border-subtle); background: var(--bg-input); color: var(--text-primary); font: 700 12.5px var(--font-mono); cursor: pointer; }
+    .nb-sp.on { background: var(--accent-blue); border-color: var(--accent-blue); color: #fff; }
+    .nb-opts select { font-size: 13px; padding: 7px 10px; min-height: 36px; margin-bottom: 8px; }
+    html.narrating .toast { bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px) + 92px) !important; }
+    html.narrating .app-shell { padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 16px) + 110px); }
+    @media (min-width: 1000px) { .narr-bar { bottom: 24px; left: 104px; } }
+    @media (max-width: 340px) { .nb-main > .nb-btn:nth-child(3) { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .narr-bar, .narr-bar.out { animation: none; } }
+
     .media-row {
       display: flex;
       align-items: center;
@@ -3595,6 +3706,28 @@
   <button class="focus-exit hidden" id="focus-exit" onclick="peekChrome()">Show menus</button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <!-- FLOATING NARRATION CONTROLS -->
+  <div class="narr-bar hidden" id="narr-bar" role="region" aria-label="Narration controls">
+    <div class="nb-opts hidden" id="nb-opts">
+      <div class="nb-opts-k">Speed</div>
+      <div class="nb-speeds" id="nb-speeds"></div>
+      <label class="nb-opts-k" for="audio-voice-select">Voice</label>
+      <select id="audio-voice-select" class="input-field" onchange="setAudioVoice(this.value)"><option value="">Auto Voice (Device Default)</option></select>
+    </div>
+    <div class="nb-main">
+      <button class="nb-play" id="nb-play" onclick="narrToggle()" aria-label="Pause"><svg viewBox="0 0 24 24" id="nb-play-ic"></svg></button>
+      <div class="nb-info" onclick="narrJumpToLesson()">
+        <b id="nb-title">Lesson</b>
+        <span id="nb-sub"><span class="wave-bars" id="audio-wave-bars"><span></span><span></span><span></span></span><span id="audio-status-label">Part 1</span></span>
+      </div>
+      <button class="nb-btn" onclick="narrSkip(-1)" aria-label="Previous paragraph"><svg viewBox="0 0 24 24"><path d="M11 6.5L4.5 12 11 17.5z" fill="currentColor"/><path d="M19.5 6.5L13 12l6.5 5.5z" fill="currentColor"/></svg></button>
+      <button class="nb-btn" onclick="narrSkip(1)" aria-label="Next paragraph"><svg viewBox="0 0 24 24"><path d="M13 6.5L19.5 12 13 17.5z" fill="currentColor"/><path d="M4.5 6.5L11 12l-6.5 5.5z" fill="currentColor"/></svg></button>
+      <button class="nb-btn nb-speed" id="nb-speed" onclick="toggleNarrOptions()" aria-label="Speed and voice" aria-expanded="false">1×</button>
+      <button class="nb-btn nb-close" onclick="stopLessonAudio()" aria-label="Stop narration"><svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+    </div>
+    <div class="nb-prog"><span id="nb-fill"></span></div>
+  </div>
+
   <script>
     /* ==========================================================================
        TABLE OF CONTENTS
@@ -3619,8 +3752,15 @@
        VERSION & CHANGELOG — bump APP_VERSION and add an entry on EVERY update.
        Returning users see the newest entry once, in a "What's New" sheet.
        ========================================================================== */
-    const APP_VERSION = '2.10';
+    const APP_VERSION = '2.12';
     const CHANGELOG = [
+      { v: '2.12', date: '2026-12-09', title: 'Glass narration bar', items: [
+        { ic: 'headset', t: 'Narration bar matches the dock', d: 'The floating narration controls now use the same Liquid Glass material: a frosted capsule with a sheen, glossy play button and glass speed and voice controls.', tag: 'Improved' }
+      ] },
+      { v: '2.11', date: '2026-12-09', title: 'Cleaner listening', items: [
+        { ic: 'headset', t: 'Floating narration controls', d: 'Once narration starts, a glass control bar floats above the dock: play/pause, skip paragraphs, speed, voice and time left.', tag: 'New' },
+        { ic: 'wave', t: 'Compact Listen & Videos', d: 'The two big panels at the top of each lesson are now a slim pair of buttons. Listen starts with one tap.', tag: 'Improved' }
+      ] },
       { v: '2.10', date: '2026-12-09', title: 'Tidier More page', items: [
         { ic: 'gear', t: 'Tidier More page', d: 'What\'s New now lives only in Settings, the App section is renamed System, and the Settings row no longer shows the theme.', tag: 'Improved' }
       ] },
@@ -8454,46 +8594,80 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       return chunks;
     }
 
+    const NB_ICON = { play: '<path d="M8 5.5v13l11-6.5z" fill="currentColor"/>', pause: '<rect x="6.5" y="5.5" width="4" height="13" rx="1.2" fill="currentColor"/><rect x="13.5" y="5.5" width="4" height="13" rx="1.2" fill="currentColor"/>' };
+    const fmtRate = r => (Math.round(r * 100) / 100).toString().replace(/^0\./, '.') + '×';
+    function lessonListenMinutes(lesson) {
+      const words = String(lesson.body || '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+      return Math.max(1, Math.round(words / (155 * (speechState.rate || 1))));
+    }
+    function narrRemaining() {
+      const rest = speechState.chunks.slice(speechState.chunkIdx).join(' ').split(/\s+/).filter(Boolean).length;
+      return Math.max(1, Math.round(rest / (155 * (speechState.rate || 1))));
+    }
+
     function updateAudioPlayerUI() {
-      const playBtn = document.getElementById('audio-play-btn');
-      const stopBtn = document.getElementById('audio-stop-btn');
-      const speedSel = document.getElementById('audio-speed-select');
-      const statusEl = document.getElementById('audio-status-label');
-      const waveEl = document.getElementById('audio-wave-bars');
-      if (!playBtn) return;
-
-      if (!speechState.supported) {
-        playBtn.disabled = true;
-        playBtn.textContent = 'Audio Unavailable';
-        return;
+      const st = speechState.status, on = st !== 'stopped';
+      const n = speechState.chunks.length || 1, i = Math.min(speechState.chunkIdx + 1, n);
+      // lesson chip
+      const chip = document.getElementById('mchip-listen');
+      if (chip) {
+        const playingHere = on && speechState.lessonId === state.activeLessonId;
+        chip.classList.toggle('live', playingHere && st === 'playing');
+        chip.classList.toggle('paused', playingHere && st === 'paused');
+        document.getElementById('mchip-wave').classList.toggle('speaking', playingHere && st === 'playing');
+        document.getElementById('mchip-listen-t').textContent = !speechState.supported ? 'Listen' : playingHere ? (st === 'playing' ? 'Playing' : 'Paused') : 'Listen';
+        const lesson = LESSONS_DATA.find(l => l.id === state.activeLessonId);
+        document.getElementById('mchip-listen-s').textContent = !speechState.supported ? 'Not supported' : playingHere ? `${narrRemaining()} min left` : lesson ? `~${lessonListenMinutes(lesson)} min` : '';
       }
-
-      if (speedSel) {
-        speedSel.value = String(speechState.rate);
+      // floating bar
+      const bar = document.getElementById('narr-bar');
+      if (!bar) return;
+      document.documentElement.classList.toggle('narrating', on);
+      if (on && bar.classList.contains('hidden')) { bar.classList.remove('hidden', 'out'); }
+      else if (!on && !bar.classList.contains('hidden')) {
+        bar.classList.add('out'); document.getElementById('nb-opts').classList.add('hidden');
+        setTimeout(() => { if (speechState.status === 'stopped') bar.classList.add('hidden'); }, prefersReducedMotion() ? 0 : 260);
       }
+      if (!on) return;
+      const lesson = LESSONS_DATA.find(l => l.id === speechState.lessonId);
+      document.getElementById('nb-title').textContent = lesson ? `${lesson.num} · ${lesson.title}` : 'Narration';
+      document.getElementById('audio-status-label').textContent = (st === 'paused' ? `Paused · ${i}/${n}` : `${i}/${n} · ${narrRemaining()} min left`);
+      document.getElementById('audio-wave-bars').classList.toggle('speaking', st === 'playing');
+      document.getElementById('nb-play-ic').innerHTML = st === 'playing' ? NB_ICON.pause : NB_ICON.play;
+      document.getElementById('nb-play').setAttribute('aria-label', st === 'playing' ? 'Pause' : 'Play');
+      document.getElementById('nb-speed').textContent = fmtRate(speechState.rate);
+      document.getElementById('nb-fill').style.width = `${(speechState.chunkIdx / n) * 100}%`;
+      document.getElementById('nb-speeds').innerHTML = SPEECH_RATES.map(r => `<button class="nb-sp${r === speechState.rate ? ' on' : ''}" onclick="setAudioSpeed(${r})">${fmtRate(r)}</button>`).join('');
+      bar.classList.toggle('paused', st === 'paused');
+    }
 
-      if (speechState.status === 'playing') {
-        playBtn.innerHTML = `<span>❚❚ Pause</span>`;
-        playBtn.classList.remove('btn-blue');
-        stopBtn.classList.remove('hidden');
-        waveEl.classList.add('speaking');
-        statusEl.textContent = `Reading ${Math.min(speechState.chunkIdx + 1, speechState.chunks.length)}/${speechState.chunks.length}`;
-        setAudioSummary(`▶ Playing · part ${Math.min(speechState.chunkIdx + 1, speechState.chunks.length)} of ${speechState.chunks.length}`, 'live');
-      } else if (speechState.status === 'paused') {
-        playBtn.innerHTML = `<span>▶ Resume</span>`;
-        playBtn.classList.add('btn-blue');
-        stopBtn.classList.remove('hidden');
-        waveEl.classList.remove('speaking');
-        statusEl.textContent = `Paused (${speechState.chunkIdx + 1}/${speechState.chunks.length})`;
-        setAudioSummary(`❚❚ Paused · part ${speechState.chunkIdx + 1} of ${speechState.chunks.length}`, 'paused');
-      } else {
-        playBtn.innerHTML = `<span>▶ Listen</span>`;
-        playBtn.classList.add('btn-blue');
-        stopBtn.classList.add('hidden');
-        waveEl.classList.remove('speaking');
-        statusEl.textContent = 'Device Audio';
-        setAudioSummary('Text-to-speech narration', '');
+    function narrToggle() { if (speechState.lessonId) toggleLessonAudio(speechState.lessonId); }
+    function narrSkip(d) {
+      if (speechState.status === 'stopped') return;
+      const idx = Math.max(0, Math.min(speechState.chunks.length - 1, speechState.chunkIdx + d));
+      speechState.status = 'playing';
+      window.speechSynthesis.cancel();
+      speakChunkAt(idx);
+    }
+    function toggleNarrOptions() {
+      const o = document.getElementById('nb-opts');
+      o.classList.toggle('hidden');
+      document.getElementById('nb-speed').setAttribute('aria-expanded', String(!o.classList.contains('hidden')));
+      if (!o.classList.contains('hidden')) loadAvailableVoices();
+    }
+    function narrJumpToLesson() {
+      if (speechState.lessonId && !(state.activeTab === 'study' && isReaderOpen() && state.activeLessonId === speechState.lessonId)) {
+        showToast('Narration stops when you leave the lesson.');
       }
+    }
+    function toggleYtPanel() {
+      const p = document.getElementById('yt-panel'), c = document.getElementById('mchip-yt');
+      const open = p.classList.contains('hidden');
+      p.classList.toggle('hidden', !open);
+      c.classList.toggle('open', open);
+      c.setAttribute('aria-expanded', String(open));
+      if (open) replayAnimation(p, 'view-enter');
+      setMediaOpen('yt', open);
     }
 
     function setAudioSummary(text, cls) {
@@ -8515,6 +8689,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       }
 
       speechState.chunkIdx = index;
+      const token = speechState.token = (speechState.token || 0) + 1;
       updateAudioPlayerUI();
 
       const utter = new SpeechSynthesisUtterance(speechState.chunks[index]);
@@ -8533,12 +8708,14 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       if (chosenVoice) utter.voice = chosenVoice;
 
       utter.onend = () => {
+        if (token !== speechState.token) return;
         if (speechState.status === 'playing') {
           speakChunkAt(index + 1);
         }
       };
 
       utter.onerror = (e) => {
+        if (token !== speechState.token) return;
         if (e && (e.error === 'interrupted' || e.error === 'canceled')) return;
         stopLessonAudio();
       };
@@ -8707,61 +8884,24 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
           ${objs.map(o => `<button class="lo-chip" onclick="scrollToEl('lesson-objs')" title="${escapeHtml(OBJ_NAME[o])}">${o}</button>`).join('')}
         </div>` : ''; })()}
 
-        <!-- AUDIO READER & YOUTUBE EXPLANATIONS (collapsible) -->
-        <div class="media-action-bar media-collapsible">
-          <details class="media-sec" id="media-audio" ${mediaOpen.audio ? 'open' : ''} ontoggle="setMediaOpen('audio', this.open)">
-            <summary>
-              <span class="media-ico audio"><svg viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3z"/><path d="M3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg></span>
-              <span class="media-sum-main">
-                <span class="media-sum-t">Listen to this lesson</span>
-                <span class="media-sum-s" id="audio-summary-status">Text-to-speech narration</span>
-              </span>
-              <span class="media-chev" aria-hidden="true"></span>
-            </summary>
-            <div class="media-sec-body">
-              <div class="media-row">
-            <div class="audio-controls-group">
-              <button class="btn btn-sm btn-blue" id="audio-play-btn" onclick="toggleLessonAudio('${lesson.id}')">▶ Listen</button>
-              <button class="btn btn-sm hidden" id="audio-stop-btn" onclick="stopLessonAudio()">■ Stop</button>
-              <select id="audio-speed-select" class="input-field mono" style="width:auto;padding:4px 8px;font-size:12px;min-height:32px;border-radius:var(--radius-sm);" onchange="setAudioSpeed(this.value)" title="Playback Speed">
-                <option value="0.75">0.75x (Slow)</option>
-                <option value="0.85">0.85x (Relaxed)</option>
-                <option value="1">1.0x (Normal)</option>
-                <option value="1.25">1.25x (Fast)</option>
-                <option value="1.5">1.5x (Faster)</option>
-              </select>
-              <span style="display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:var(--text-secondary);margin-left:2px;">
-                <span class="wave-bars" id="audio-wave-bars"><span></span><span></span><span></span></span>
-                <span class="mono" id="audio-status-label">Device Audio</span>
-              </span>
-            </div>
-
-              </div>
-              <div class="media-row">
-            <label for="audio-voice-select" class="text-secondary" style="font-size:12px;font-weight:600;">Narrator Voice:</label>
-            <select id="audio-voice-select" class="input-field" style="flex:1;min-width:180px;padding:5px 10px;font-size:12.5px;min-height:32px;border-radius:var(--radius-sm);" onchange="setAudioVoice(this.value)">
-              <option value="">Auto Voice (Device Default)</option>
-            </select>
-              </div>
-            </div>
-          </details>
-          <details class="media-sec" id="media-yt" ${mediaOpen.yt ? 'open' : ''} ontoggle="setMediaOpen('yt', this.open)">
-            <summary>
-              <span class="media-ico yt"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor"/></svg></span>
-              <span class="media-sum-main">
-                <span class="media-sum-t">Video explanations</span>
-                <span class="media-sum-s">${1 + (lesson.ytTopics || []).length} YouTube searches for this lesson</span>
-              </span>
-              <span class="media-chev" aria-hidden="true"></span>
-            </summary>
-            <div class="media-sec-body">
-            <a class="btn btn-sm btn-yt media-yt-main" href="${mainYtUrl}" target="_blank" rel="noopener noreferrer">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.930.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.930 24 12 24 12s0-3.930-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-              <span>Watch: ${escapeHtml(lesson.title)}</span>
-            </a>
-              ${subTopicPills ? `<div class="yt-pill-row">${subTopicPills}</div>` : ''}
-            </div>
-          </details>
+        <!-- LISTEN + VIDEOS: compact chips (narration controls float above the dock) -->
+        <div class="media-chips">
+          <button class="mchip listen" id="mchip-listen" onclick="toggleLessonAudio('${lesson.id}')" aria-label="Listen to this lesson">
+            <span class="mchip-ic"><svg class="mchip-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg><span class="wave-bars" id="mchip-wave"><span></span><span></span><span></span></span></span>
+            <span class="mchip-txt"><b id="mchip-listen-t">Listen</b><small id="mchip-listen-s">~${lessonListenMinutes(lesson)} min</small></span>
+          </button>
+          <button class="mchip yt${mediaOpen.yt ? ' open' : ''}" id="mchip-yt" onclick="toggleYtPanel()" aria-expanded="${mediaOpen.yt ? 'true' : 'false'}" aria-controls="yt-panel">
+            <span class="mchip-ic"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/></svg></span>
+            <span class="mchip-txt"><b>Videos</b><small>${1 + (lesson.ytTopics || []).length} searches</small></span>
+            <span class="mchip-chev" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="yt-panel${mediaOpen.yt ? '' : ' hidden'}" id="yt-panel">
+          <a class="btn btn-sm btn-yt media-yt-main" href="${mainYtUrl}" target="_blank" rel="noopener noreferrer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.930.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.930 24 12 24 12s0-3.930-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            <span>Watch: ${escapeHtml(lesson.title)}</span>
+          </a>
+          ${subTopicPills ? `<div class="yt-pill-row">${subTopicPills}</div>` : ''}
         </div>
 
         <div class="card lesson-article">
