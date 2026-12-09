@@ -473,9 +473,6 @@
     @media (max-width: 520px) { .top-header.reading .readiness-pill { display: none; } }
     .header-back svg { width: 19px; height: 19px; stroke-width: 2.4; }
 
-    [data-theme="light"] .ico-sun { display: none; }
-    :root:not([data-theme="light"]) .ico-moon { display: none; }
-
     .read-progress {
       position: absolute;
       left: 0;
@@ -1654,11 +1651,7 @@
        MODAL (SETTINGS SHEET) & TOAST
        ========================================================================== */
     /* More drawer (slides in from the right) */
-    .drawer-backdrop {
-      position: fixed; inset: 0; z-index: 75;
-      background: rgba(0, 0, 0, 0); transition: background 0.25s var(--ease-out);
-    }
-    .drawer-backdrop.open { background: var(--backdrop); }
+
     .drawer {
       position: absolute; top: 0; right: 0; bottom: 0;
       width: min(340px, 86vw);
@@ -1671,18 +1664,10 @@
       transition: transform 0.26s var(--ease-out);
       overflow-y: auto; overscroll-behavior: contain;
     }
-    .drawer-backdrop.open .drawer { transform: none; }
     @media (prefers-reduced-motion: reduce) {
-      .drawer, .drawer-backdrop { transition: none; }
+      .drawer { transition: none; }
     }
-    .drawer-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
-    .drawer-body { flex: 1; }
-    .drawer-body .ex-row { padding: 11px 12px; }
-    .drawer-body .ex-row .pbq-ico { width: 34px; height: 34px; border-radius: 10px; }
-    .drawer-body .ex-row .pbq-ico svg { width: 18px; height: 18px; }
-    .drawer-body .ex-row-t { font-size: 14.5px; }
     .ex-row.current { background: var(--accent-blue-dim); }
-    .drawer-foot { display: flex; justify-content: center; padding-top: 16px; }
 
     .modal-backdrop {
       position: fixed;
@@ -1896,51 +1881,14 @@
     /* ==========================================================================
        AUDIO NARRATION BAR & YOUTUBE EXPLANATION ACTIONS
        ========================================================================== */
-    .media-action-bar {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 12px 14px;
-      margin-bottom: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      box-shadow: var(--card-shadow);
-    }
+
 
     /* Collapsible Listen / Video sections */
-    .media-action-bar.media-collapsible { padding: 0; gap: 0; overflow: hidden; }
-    .media-sec + .media-sec { border-top: 1px solid var(--border-subtle); }
-    .media-sec > summary {
-      list-style: none; display: flex; align-items: center; gap: 12px;
-      padding: 12px 14px; cursor: pointer; user-select: none; -webkit-user-select: none;
-    }
-    .media-sec > summary::-webkit-details-marker { display: none; }
-    .media-sec > summary:hover { background: var(--bg-elevated); }
-    .media-sec > summary:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: -2px; }
-    .media-ico {
-      width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .media-ico svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .media-ico.audio { background: var(--accent-blue-dim); color: var(--accent-blue); }
-    .media-ico.yt { background: var(--accent-red-dim); color: var(--accent-red); }
-    .media-sum-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
-    .media-sum-t { font-size: 14.5px; font-weight: 600; color: var(--text-primary); }
+
     .media-sum-s { font-size: 12px; color: var(--text-secondary); }
     .media-sum-s.live { color: var(--accent-blue); font-weight: 600; }
     .media-sum-s.paused { color: var(--accent-amber); font-weight: 600; }
-    .media-chev {
-      width: 9px; height: 9px; flex-shrink: 0; margin-right: 4px;
-      border-right: 2px solid var(--text-muted); border-bottom: 2px solid var(--text-muted);
-      transform: rotate(45deg) translateY(-2px); transition: transform 0.2s var(--ease-out);
-    }
-    .media-sec[open] > summary .media-chev { transform: rotate(-135deg) translateY(-2px); }
-    .media-sec-body { padding: 2px 14px 14px; display: flex; flex-direction: column; gap: 10px; }
-    .media-sec[open] .media-sec-body { animation: mediaIn 0.2s var(--ease-out); }
     @keyframes mediaIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
-    @media (prefers-reduced-motion: reduce) { .media-sec[open] .media-sec-body { animation: none; } .media-chev { transition: none; } }
-    .media-sec .yt-pill-row { flex-wrap: wrap; border-top: 0; padding-top: 0; overflow: visible; }
     .media-yt-main { align-self: flex-start; }
 
     /* compact Listen / Videos chips */
@@ -2112,6 +2060,14 @@
     html:not(.no-glass) .sw-item.on { background: var(--accent-blue-dim); border-color: var(--accent-blue); }
     @media (prefers-reduced-motion: reduce) { .sw-hl.on { animation: none; } .sw-more, .sw-fig { transition: none; } }
 
+    /* start-up recovery */
+    .boot-recovery { position: fixed; inset: auto 12px calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 1000; max-width: 520px; margin: 0 auto; background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-strong); border-radius: 18px; padding: 16px; box-shadow: var(--float-shadow); display: flex; flex-direction: column; gap: 10px; font-family: var(--font-sans); }
+    .boot-recovery b { font-size: 17px; }
+    .boot-recovery p { font-size: 14px; color: var(--text-secondary); margin: 0; }
+    .boot-recovery textarea { width: 100%; font-family: var(--font-mono); font-size: 11px; border-radius: 10px; border: 1px solid var(--border-subtle); background: var(--bg-base); color: var(--text-secondary); padding: 8px; }
+    .boot-recovery-row { display: flex; gap: 8px; }
+    .boot-recovery-row .btn { flex: 1; }
+
     /* floating narration bar */
     .narr-bar {
       position: fixed; z-index: 60; left: 12px; right: 12px; margin: 0 auto; max-width: 480px;
@@ -2189,21 +2145,6 @@
     @media (max-width: 340px) { .nb-main > .nb-btn:nth-child(3) { display: none; } }
     @media (prefers-reduced-motion: reduce) { .narr-bar, .narr-bar.out { animation: none; } }
 
-    .media-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .audio-controls-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
     .btn-yt {
       background: var(--accent-red-dim);
       border-color: var(--accent-red-border);
@@ -2277,22 +2218,7 @@
     /* ==========================================================================
        PBQ SIMULATOR (PRACTICE TAB)
        ========================================================================== */
-    .pbq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    @media (max-width: 560px) { .pbq-grid { grid-template-columns: 1fr; } }
 
-    .pbq-card {
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 0;
-      font-family: var(--font-sans);
-      color: var(--text-primary);
-      transition: border-color 0.15s, transform 0.12s;
-    }
-    .pbq-card:hover { border-color: var(--accent-blue-border); }
-    .pbq-card:active { transform: scale(0.99); }
     .pbq-ico {
       width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
       background: var(--accent-blue-dim); color: var(--accent-blue);
@@ -2300,8 +2226,6 @@
     }
     .pbq-ico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .pbq-dom { font-size: 12px; color: var(--text-secondary); }
-    .pbq-blurb { font-size: 13px; color: var(--text-body); line-height: 1.5; }
-    .pbq-meta { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-top: auto; }
     .pbq-kicker { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--accent-amber); letter-spacing: 0.04em; }
     .pbq-brief { font-size: 13.5px; color: var(--text-body); margin-top: 8px; line-height: 1.6; }
     .pbq-brief p { margin-bottom: 8px; }
@@ -2459,7 +2383,6 @@
        60-SECOND PORT DRILL (REVIEW TAB)
        ========================================================================== */
     .pd-hero { text-align: center; padding: 22px 16px; }
-    .pd-hero-num { font-family: var(--font-mono); font-size: 44px; font-weight: 800; letter-spacing: -0.04em; color: var(--accent-blue); line-height: 1; }
     .pd-statrow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 14px 0; }
     .pd-stats { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 13px; font-weight: 700; margin-bottom: 8px; }
     .pd-timer { height: 6px; border-radius: 99px; background: var(--seg-track); overflow: hidden; }
@@ -2508,13 +2431,6 @@
     .rd-conf.low { color: var(--accent-amber); border-color: var(--accent-amber-border); background: var(--accent-amber-dim); }
     .rd-conf.mid { color: var(--accent-blue); border-color: var(--accent-blue); background: var(--accent-blue-dim); }
     .rd-conf.high { color: var(--accent-green); border-color: var(--accent-green-border); background: var(--accent-green-dim); }
-    .rd-scale { position: relative; height: 10px; border-radius: 99px; background: var(--bg-elevated); border: 1px solid var(--border-subtle); margin: 16px 0 4px; }
-    .rd-band { position: absolute; top: 0; bottom: 0; border-radius: 99px; background: var(--accent-blue-dim); }
-    .rd-pass { position: absolute; top: -5px; bottom: -5px; width: 2px; margin-left: -1px; background: var(--text-secondary); }
-    .rd-dot { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; border: 2px solid var(--bg-card); }
-    .rd-dot.green { background: var(--accent-green); } .rd-dot.amber { background: var(--accent-amber); } .rd-dot.red { background: var(--accent-red); }
-    .rd-scale-labels { position: relative; display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 10.5px; color: var(--text-muted); height: 16px; margin-bottom: 10px; }
-    .rd-scale-labels span:nth-child(2) { position: absolute; transform: translateX(-50%); color: var(--text-secondary); }
     .rd-warn { font-size: 12.5px; color: var(--accent-amber); background: var(--accent-amber-dim); border: 1px solid var(--accent-amber-border); border-radius: var(--radius-md); padding: 8px 10px; margin-bottom: 10px; }
     .rd-focus-label, .rd-section { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin: 6px 0 8px; }
     .rd-section { margin-top: 18px; }
@@ -2652,8 +2568,6 @@
     html.dark:not(.no-glass) .tab-btn.has-dot .tab-ico::after { box-shadow: 0 0 0 2px rgba(20, 20, 24, .7), 0 1px 4px rgba(0, 0, 0, .4); }
     @keyframes dotIn { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
     @media (prefers-reduced-motion: reduce) { .tab-btn.has-dot .tab-ico::after { animation: none; } }
-
-    .readiness-note { font-size: 11.5px; color: var(--text-muted); margin: -6px 0 12px; }
 
     /* Shared results hero (exams, PBQs, port drill) */
     .res-hero { border-width: 1px; }
@@ -2971,8 +2885,6 @@
     .tile-txt { font: 800 11px var(--font-mono); fill: var(--accent-blue); }
     .tile-txt.sm { font-size: 7.5px; fill: var(--text-secondary); }
     .tile-txt.xs { font-size: 5px; fill: #5BE37D; }
-    .drawer-body .ex-row .pbq-ico.has-tile { width: 40px; height: 40px; }
-    .drawer-body .tile { width: 40px; height: 40px; border-radius: 11px; padding: 3px; }
     .ex-row:hover .tile .art .pulse, .ex-row:hover .tile .art .flow { animation-duration: .6s; }
 
     /* ---------- Journey map ---------- */
@@ -3934,8 +3846,12 @@
        VERSION & CHANGELOG — bump APP_VERSION and add an entry on EVERY update.
        Returning users see the newest entry once, in a "What's New" sheet.
        ========================================================================== */
-    const APP_VERSION = '2.15';
+    const APP_VERSION = '2.16';
     const CHANGELOG = [
+      { v: '2.16', date: '2026-12-09', title: 'Safer backups & stability', items: [
+        { ic: 'verify', t: 'Safer backup restore', d: 'Backups are checked before they load, so a damaged or tampered file can\'t break the app or run code.', tag: 'Improved' },
+        { ic: 'gear', t: 'Stability fixes', d: 'You now get a warning if progress can\'t be saved, a recovery screen if start-up fails, and the page header stays pinned on phones.', tag: 'Fixed' }
+      ] },
       { v: '2.15', date: '2026-12-09', title: 'Switch anatomy', items: [
         { ic: 'cable', t: 'Cisco switch diagram', d: 'More → Reference: front and rear panels of a modern 48-port access switch with 14 tappable callouts, from PoE+ ports and SFP+ uplinks to console, StackWise and redundant PSUs.', tag: 'New' }
       ] },
@@ -4252,7 +4168,7 @@
       swSel = swSel === n && !fromFig ? 0 : n;
       document.querySelectorAll('#sw-fig .sw-hl, #sw-fig .sw-pin').forEach(e => e.classList.toggle('on', +e.dataset.n === swSel));
       document.querySelectorAll('#sw-list .sw-item').forEach(e => { const on = e.id === 'sw-item-' + swSel; e.classList.toggle('on', on); e.setAttribute('aria-expanded', on); });
-      const smooth = prefersReducedMotion() ? 'auto' : 'smooth';
+      const smooth = scrollMode();
       if (!swSel) return;
       const fig = document.getElementById('sw-fig');
       if (fig.scrollWidth > fig.clientWidth + 4) {
@@ -4273,7 +4189,6 @@
       if (state.activeTab !== 'switch') { swFace = 'front'; swSel = 0; renderSwitchRef(); scrollMemory.switch = 0; }
       switchTab('switch', { dir: 'push' });
     }
-    function closeSwitchRef() { if (state.activeTab === 'switch') headerBack(); }
     function swSyncHeaderH() {
       const h = document.getElementById('top-header');
       if (h) document.documentElement.style.setProperty('--hdr-h', Math.round(h.getBoundingClientRect().height) + 'px');
@@ -4329,8 +4244,8 @@
         if (el && !el.closest('.bottom-tabbar') && !el.closest('.top-header')) {
           const er = el.getBoundingClientRect(), hdr = document.querySelector('.top-header');
           const hb = hdr ? hdr.getBoundingClientRect().bottom : 0;
-          if (er.height > window.innerHeight * 0.4) window.scrollBy({ top: er.top - hb - 18, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
-          else el.scrollIntoView({ block: 'center', behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+          if (er.height > window.innerHeight * 0.4) window.scrollBy({ top: er.top - hb - 18, behavior: scrollMode() });
+          else el.scrollIntoView({ block: 'center', behavior: scrollMode() });
         }
         document.getElementById('tour-step').textContent = `${tourIdx + 1} of ${TOUR_STEPS.length}`;
         document.getElementById('tour-title').textContent = step.t;
@@ -4441,30 +4356,128 @@
 
     let HAD_SAVED_STATE = false;
     try { HAD_SAVED_STATE = !!localStorage.getItem(STORAGE_KEY); } catch (e) {}
-    let state = loadState();
+
+    function scrollMode() { return prefersReducedMotion() ? 'auto' : 'smooth'; }
+    function cloneDefaults() { return JSON.parse(JSON.stringify(DEFAULT_STATE)); }
+
+    /* ---------- State validation ----------
+       Every saved or imported state goes through sanitizeState(): fields get the type the app expects,
+       nested records are rebuilt, and markup characters are removed from stored strings and keys.
+       A tampered or damaged backup can then neither crash the app nor inject HTML. */
+    const STATE_EXTRA_TYPES = {
+      badgesEarned: 'object', cramDetail: 'boolean', fcDeck: 'string', fcReverse: 'boolean', mediaOpen: 'object',
+      openObjDomains: 'object', qcAnswers: 'object', qcOrder: 'object', qcPassed: 'object', qcSeen: 'object',
+      subnetSolved: 'number', progressTick: 'number'
+    };
+    const STATE_NULLABLE = { activeLessonId: 'string', lastBackup: 'object', mistakes: 'object' };
+    const STATE_ENUMS = {
+      activeTab: ['plan', 'study', 'practice', 'lab', 'review', 'more', 'settings', 'switch'],
+      theme: ['system', 'light', 'dark'], activityMetric: ['q', 'm'], fcDeck: ['core', 'acro'],
+      labSubtab: null, reviewSubtab: ['fc', 'cram', 'mist'], portDrillMode: null, practiceSubtab: null
+    };
+    const UNSAFE_CHARS = /[<>"'`\\]/g;
+    const UNSAFE_KEY = /[<>"'`\\]/;
+    const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+    const typeOf = v => v === null ? 'null' : Array.isArray(v) ? 'array' : typeof v;
+    const num = (v, d = 0) => (typeof v === 'number' && Number.isFinite(v) ? v : d);
+    const plainObj = v => (typeOf(v) === 'object' ? v : {});
+
+    // Recursively copy JSON data, dropping unsafe keys and stripping markup characters from strings
+    function scrubData(v, depth = 0, keepText = false, path = '') {
+      if (depth > 8) return undefined;
+      const t = typeOf(v);
+      if (t === 'string') return keepText ? v.slice(0, 2000) : v.replace(UNSAFE_CHARS, '').slice(0, 300);
+      if (t === 'number') return Number.isFinite(v) ? v : 0;
+      if (t === 'boolean' || t === 'null') return v;
+      if (t === 'array') return v.slice(0, 2000).map(x => scrubData(x, depth + 1, false, path + '[]')).filter(x => x !== undefined);
+      if (t === 'object') {
+        const out = {};
+        for (const k of Object.keys(v).slice(0, 5000)) {
+          if (k === '__proto__' || k === 'constructor' || k === 'prototype' || UNSAFE_KEY.test(k) || k.length > 120) continue;
+          // only mistake-notebook notes keep free text (they are escaped where shown)
+          const p2 = depth === 1 && path === 'mistakes' ? 'mistakes.*' : depth === 0 ? k : path + '.' + k;
+          const x = scrubData(v[k], depth + 1, path === 'mistakes.*' && k === 'note', p2);
+          if (x !== undefined) out[k] = x;
+        }
+        return out;
+      }
+      return undefined;
+    }
+
+    function sanitizeState(input) {
+      const def = cloneDefaults();
+      const src = scrubData(typeOf(input) === 'object' ? input : {}) || {};
+      const out = { ...def };
+      const want = { ...Object.fromEntries(Object.keys(def).map(k => [k, typeOf(def[k])])), ...STATE_EXTRA_TYPES };
+      for (const k of Object.keys(want)) {
+        if (!(k in src)) continue;
+        const v = src[k], t = typeOf(v);
+        if (STATE_NULLABLE[k]) { out[k] = (t === STATE_NULLABLE[k] || t === 'null') ? v : def[k]; continue; }
+        if (want[k] === 'null' || t === want[k]) out[k] = v;
+      }
+      for (const [k, list] of Object.entries(STATE_ENUMS)) {
+        if (!list || !(k in out)) continue;
+        if (!list.includes(out[k])) { if (k in def) out[k] = def[k]; else delete out[k]; }
+      }
+      // nested records the views read directly
+      const ds = plainObj(src.domainScores);
+      out.domainScores = {};
+      for (const d of Object.keys(def.domainScores)) {
+        const r = plainObj(ds[d]);
+        out.domainScores[d] = { correct: Math.max(0, num(r.correct)), total: Math.max(0, num(r.total)) };
+      }
+      const pdIn = plainObj(src.portDrill), best = plainObj(pdIn.best);
+      out.portDrill = {
+        best: { name: num(best.name), port: num(best.port) }, rounds: num(pdIn.rounds),
+        misses: Object.fromEntries(Object.entries(plainObj(pdIn.misses)).map(([k, v]) => [k, num(v)]))
+      };
+      out.srs = Object.fromEntries(Object.entries(plainObj(out.srs))
+        .filter(([, v]) => typeOf(v) === 'object' && typeof v.due === 'string' && DAY_RE.test(v.due))
+        .map(([k, v]) => [k, { ...v, box: Math.min(6, Math.max(0, num(v.box, 1))) }]));
+      out.activity = Object.fromEntries(Object.entries(plainObj(out.activity))
+        .filter(([k, v]) => DAY_RE.test(k) && typeOf(v) === 'object')
+        .map(([k, v]) => [k, { ...v, q: num(v.q), m: num(v.m) }]));
+      out.answerLog = out.answerLog.filter(e => typeOf(e) === 'object').slice(-1500);
+      out.examHistory = out.examHistory.filter(e => typeOf(e) === 'object').slice(0, 15)
+        .map(e => ({ ...e, raw: typeof e.raw === 'string' ? e.raw : '', scaled: num(e.scaled), passed: !!e.passed }));
+      if (out.mistakes) out.mistakes = Object.fromEntries(Object.entries(out.mistakes).filter(([, v]) => typeOf(v) === 'object')
+        .map(([k, v]) => { const m = { ...v, n: num(v.n, 1) }; if ('note' in v) m.note = typeof v.note === 'string' ? v.note.slice(0, 500) : ''; return [k, m]; }));
+      if (out.lastBackup && !Number.isFinite(out.lastBackup.at)) out.lastBackup = null;
+      if (out.lastBackup) out.lastBackup = { ...out.lastBackup, tick: num(out.lastBackup.tick), done: num(out.lastBackup.done) };
+      if (typeof out.audioRate !== 'number' || out.audioRate < 0.5 || out.audioRate > 2) out.audioRate = def.audioRate;
+      if (typeof out.backupSnoozeUntil !== 'string' || (out.backupSnoozeUntil && !DAY_RE.test(out.backupSnoozeUntil))) out.backupSnoozeUntil = '';
+      for (const k of ['qcAnswers', 'qcOrder', 'qcSeen']) {
+        if (out[k]) out[k] = Object.fromEntries(Object.entries(out[k]).filter(([, v]) => typeOf(v) === 'object' || typeOf(v) === 'array'));
+      }
+      if (out.qcOrder) out.qcOrder = Object.fromEntries(Object.entries(out.qcOrder).filter(([, v]) => typeOf(v) === 'array' && v.every(n => Number.isInteger(n))));
+      return out;
+    }
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
-        const parsed = JSON.parse(raw);
-        return {
-          ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
-          ...parsed,
-          domainScores: {
-            ...DEFAULT_STATE.domainScores,
-            ...(parsed.domainScores || {})
-          }
-        };
+        if (!raw) return cloneDefaults();
+        return sanitizeState(JSON.parse(raw));
       } catch (e) {
-        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        // Unreadable save: keep a copy before defaults overwrite it, so it can still be recovered
+        try { console.warn('Saved progress could not be read:', e); localStorage.setItem(STORAGE_KEY + '_unreadable', localStorage.getItem(STORAGE_KEY) || ''); } catch (e2) {}
+        return cloneDefaults();
       }
     }
+    let state = loadState();   // declared after the validator so its constants are initialised
 
+    let saveFailWarned = false;
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {}
+        saveFailWarned = false;
+      } catch (e) {
+        // Storage full or blocked (e.g. some private-browsing modes): say so once instead of silently losing progress
+        if (!saveFailWarned) {
+          saveFailWarned = true;
+          setTimeout(() => { try { showToast('Progress can\'t be saved on this device right now. Back up from Settings to keep it.'); } catch (e2) {} }, 0);
+        }
+      }
       updateReadinessMetrics();
     }
 
@@ -4522,8 +4535,6 @@
       document.querySelectorAll('[data-theme-pref]').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.themePref === (state.theme || 'system'));
       });
-      const tBtn = document.getElementById('theme-toggle-btn');
-      if (tBtn) tBtn.title = resolved === 'light' ? 'Switch to dark theme' : 'Switch to light theme';
     }
 
     function setThemePref(pref) {
@@ -4532,11 +4543,6 @@
       applyTheme(true);
     }
 
-    function toggleTheme() {
-      const next = resolveTheme(state.theme || 'system') === 'light' ? 'dark' : 'light';
-      setThemePref(next);
-      showToast(next === 'light' ? 'Light theme' : 'Dark theme');
-    }
 
     if (systemLightQuery) {
       const onSystemChange = () => { if ((state.theme || 'system') === 'system') applyTheme(true); };
@@ -4610,8 +4616,10 @@
       lens.style.transform = `translate(${btn.offsetLeft}px, ${btn.offsetTop}px)`;
       if (!animate) { void lens.offsetWidth; lens.style.transition = ''; }
     }
+    let segLensRO = null;
     function initSegLenses() {
-      const ro = window.ResizeObserver ? new ResizeObserver(es => es.forEach(e => placeSegLens(e.target, false))) : null;
+      if (!segLensRO && window.ResizeObserver) segLensRO = new ResizeObserver(es => es.forEach(e => { if (e.target.isConnected) placeSegLens(e.target, false); else segLensRO.unobserve(e.target); }));
+      const ro = segLensRO;
       document.querySelectorAll('.segmented-control').forEach(ctrl => {
         if (ctrl.querySelector(':scope > .seg-lens')) return;
         const lens = document.createElement('span');
@@ -4709,9 +4717,6 @@
       `;
     }
 
-    function openMore() { switchTab('more'); }
-    function closeMore() {}
-    function isMoreOpen() { return false; }
 
     function moreGo(sub) {
       switchTab('review', { dir: 'push' });
@@ -4743,6 +4748,7 @@
     function importBackupJson(event) {
       const file = event.target.files[0];
       if (!file) return;
+      if (file.size > 5 * 1024 * 1024) { showToast('That file is too large to be a backup.'); event.target.value = ''; return; }
       const reader = new FileReader();
       reader.onload = function(e) {
         try {
@@ -4770,8 +4776,8 @@
       // Keep appearance preferences across a progress reset
       const keepTheme = state.theme;
       const keepSplash = state.showSplash;
-      localStorage.removeItem(STORAGE_KEY);
-      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      state = cloneDefaults();
       state.theme = keepTheme;
       state.showSplash = keepSplash;
       resetArmed = false;
@@ -7190,7 +7196,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         } else if (tabName === 'lab' && state.labSubtab !== 'home' && !sim) {
           if (activePbq) closePbq(); else switchLabSubtab('home');
         } else {
-          window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+          window.scrollTo({ top: 0, behavior: scrollMode() });
         }
         return;
       }
@@ -8083,7 +8089,6 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       if (!first && !silent && fresh.length) celebrateBadge(fresh[0], fresh.length - 1);
     }
     let _badgeTimer = null;
-    function scheduleBadgeCheck() { clearTimeout(_badgeTimer); _badgeTimer = setTimeout(() => { checkBadges(); renderBadges(); }, 700); }
 
     function celebrateBadge(b, more) {
       const el = document.getElementById('badge-pop');
@@ -9018,7 +9023,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       saveState();
       renderRoadmap();
       const el = document.getElementById(`week-${weekNum}`);
-      if (el) el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+      if (el) el.scrollIntoView({ behavior: scrollMode(), block: 'start' });
     }
 
     function quickMissedDrill() {
@@ -9234,12 +9239,6 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       setMediaOpen('yt', open);
     }
 
-    function setAudioSummary(text, cls) {
-      const el = document.getElementById('audio-summary-status');
-      if (!el) return;
-      el.textContent = text;
-      el.className = 'media-sum-s' + (cls ? ' ' + cls : '');
-    }
 
     function setMediaOpen(key, open) {
       state.mediaOpen = Object.assign({}, state.mediaOpen, { [key]: open });
@@ -10969,14 +10968,6 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
     const PBQ_IMPL = {};
     let activePbq = null;
 
-    function pbqBestLabel(id) {
-      if (id === 'cli') {
-        const n = CLI_SCENARIOS.filter(s => (state.cliSolved || {})[s.id]).length;
-        return `${n}/${CLI_SCENARIOS.length} tickets solved`;
-      }
-      const b = (state.pbqBest || {})[id];
-      return b === undefined ? 'Not attempted' : `Best: ${b}%`;
-    }
 
     function openPbq(id) {
       const meta = PBQ_LIST.find(p => p.id === id);
@@ -11056,7 +11047,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       }) + `<div class="card" id="pbq-res-detail">${r.html}</div>`;
       res.classList.remove('hidden');
       replayAnimation(res, 'view-enter');
-      res.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+      res.scrollIntoView({ behavior: scrollMode(), block: 'start' });
       if (taskChecked) announceTaskChanges({ checked: [taskChecked], unchecked: [], pending: [] });
     }
 
@@ -11980,7 +11971,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         const term = document.querySelector('#pbq-body .term');
         document.getElementById('term-input').addEventListener('focus', () => {
           // Keep the prompt visible above the on-screen keyboard
-          setTimeout(() => term.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'end' }), 320);
+          setTimeout(() => term.scrollIntoView({ behavior: scrollMode(), block: 'end' }), 320);
         });
         setCliDevice(0);
       },
@@ -11988,7 +11979,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         const sc = CLI_SCENARIOS[cliIdx];
         if (cliChoice === undefined) {
           const box = document.getElementById(`cli-opt-${cliOptOrder[0]}`).parentElement;
-          box.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
+          box.scrollIntoView({ behavior: scrollMode(), block: 'center' });
           replayAnimation(box, 'pd-flash-bad');
           showToast('Pick a root cause first.');
           return null;
@@ -12381,7 +12372,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
     }
     function scrollToEl(id) {
       const el = document.getElementById(id);
-      if (el) el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+      if (el) el.scrollIntoView({ behavior: scrollMode(), block: 'start' });
     }
 
     /* ---------- Activity log: questions answered + active minutes per day ---------- */
@@ -12717,12 +12708,11 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
     }
 
     /* ---------- Backup: copy / paste works even where downloads are blocked ---------- */
-    function cloneDefaults() { return JSON.parse(JSON.stringify(DEFAULT_STATE)); }
-
     function applyImportedState(parsed) {
       if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('bad backup');
-      const def = cloneDefaults();
-      state = { ...def, ...parsed, domainScores: { ...def.domainScores, ...(parsed.domainScores || {}) } };
+      const known = Object.keys(DEFAULT_STATE).filter(k => k in parsed).length;
+      if (known < 3) throw new Error('not a backup of this app');
+      state = sanitizeState(parsed);
       saveState();
       refreshAllViews();
       closeSettings();
@@ -12929,6 +12919,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
     function restoreFromText() {
       const raw = document.getElementById('backup-text').value.trim();
       if (!raw) { showToast('Paste your backup text first.'); return; }
+      if (raw.length > 5 * 1024 * 1024) { showToast('That text is too large to be a backup.'); return; }
       try { applyImportedState(JSON.parse(raw)); }
       catch (e) { showToast('That text isn\'t a valid backup.'); }
     }
@@ -13986,9 +13977,6 @@ C  203.0.113.0/30 connected, Gi0/2`;
       state.qcSeen = state.qcSeen || {};
       return state.qcSeen[lessonId] || (state.qcSeen[lessonId] = {});
     }
-    function qcAnsweredCount(lessonId) {
-      return Object.keys((state.qcSeen || {})[lessonId] || {}).length;
-    }
     function qcPassed(lessonId) { return !!(state.qcPassed || {})[lessonId]; }
     function qcTally(lesson) {
       const answers = qcAnswersFor(lesson.id);
@@ -14098,7 +14086,7 @@ C  203.0.113.0/30 connected, Gi0/2`;
       kcOpen[lessonId] = true;
       const el = document.getElementById('kc-' + lessonId);
       if (el) { el.classList.add('open'); el.querySelector('.kc-head').setAttribute('aria-expanded', 'true'); }
-      if (el) el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+      if (el) el.scrollIntoView({ behavior: scrollMode(), block: 'start' });
     }
 
     function answerQuickCheck(lessonId, qIdx, chosenIdx) {
@@ -14126,7 +14114,7 @@ C  203.0.113.0/30 connected, Gi0/2`;
 
       if (answered === total) {
         const res = document.querySelector(`#kc-${lessonId} .kc-result`);
-        if (res) res.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
+        if (res) res.scrollIntoView({ behavior: scrollMode(), block: 'center' });
       }
       if (answered === total && correct === total) {
         if (changes.checked.length) announceTaskChanges(changes);
@@ -14139,7 +14127,7 @@ C  203.0.113.0/30 connected, Gi0/2`;
           if (el && kcOpen[lessonId] === undefined) {
             el.classList.remove('open');
             el.querySelector('.kc-head').setAttribute('aria-expanded', 'false');
-            el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
+            el.scrollIntoView({ behavior: scrollMode(), block: 'center' });
           }
         }, 2200);
       }
@@ -14158,7 +14146,7 @@ C  203.0.113.0/30 connected, Gi0/2`;
       const el = document.getElementById('kc-' + lessonId);
       if (el) {
         replayAnimation(el, 'view-enter');
-        el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+        el.scrollIntoView({ behavior: scrollMode(), block: 'start' });
       }
     }
 
@@ -14303,6 +14291,31 @@ C  203.0.113.0/30 connected, Gi0/2`;
        18. INITIALIZATION
        ========================================================================== */
     window.addEventListener('DOMContentLoaded', () => {
+      try { bootApp(); } catch (err) { showBootRecovery(err); }
+    });
+
+    /* If start-up ever fails, offer a way out instead of a blank app */
+    function showBootRecovery(err) {
+      try { console.error('Start-up failed:', err); } catch (e) {}
+      let raw = '';
+      try { raw = localStorage.getItem(STORAGE_KEY) || ''; } catch (e) {}
+      const box = document.createElement('div');
+      box.className = 'boot-recovery';
+      box.setAttribute('role', 'alertdialog');
+      const h = document.createElement('b'); h.textContent = 'The app couldn\'t start';
+      const pEl = document.createElement('p'); pEl.textContent = 'Something in the saved progress on this device stopped it from loading. Copy your data first so nothing is lost, then reset.';
+      const ta = document.createElement('textarea'); ta.readOnly = true; ta.value = raw; ta.rows = 4;
+      const copy = document.createElement('button'); copy.className = 'btn'; copy.textContent = 'Copy my data';
+      copy.onclick = () => { ta.select(); try { navigator.clipboard.writeText(raw); copy.textContent = 'Copied'; } catch (e) { document.execCommand && document.execCommand('copy'); } };
+      const reset = document.createElement('button'); reset.className = 'btn btn-red'; reset.textContent = 'Reset and reload';
+      reset.onclick = () => { if (!confirm('Erase saved progress on this device and start fresh?')) return; try { localStorage.removeItem(STORAGE_KEY); } catch (e) {} location.reload(); };
+      const row = document.createElement('div'); row.className = 'boot-recovery-row'; row.append(copy, reset);
+      box.append(h, pEl, ta, row);
+      document.body.appendChild(box);
+      document.getElementById('splash')?.remove();
+    }
+
+    function bootApp() {
       applyTheme(false);
       syncSettingsUI();
       updateReadinessMetrics();
@@ -14355,7 +14368,7 @@ C  203.0.113.0/30 connected, Gi0/2`;
       initSplash();
       maybeShowWhatsNew(HAD_SAVED_STATE);
       maybeShowWelcome(HAD_SAVED_STATE);
-    });
+    }
   </script>
 </body>
 </html>
