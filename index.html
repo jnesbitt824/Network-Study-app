@@ -1975,6 +1975,70 @@
       border-color: var(--glass-edge); box-shadow: inset 0 1px 0 var(--glass-rim), inset 0 -1px 0 var(--glass-rim-low), var(--glass-shadow);
     }
 
+    /* first-run welcome */
+    .welcome-sheet { max-width: 520px; }
+    .wel-hero { text-align: center; padding: 6px 4px 14px; }
+    .wel-logo { width: 68px; height: 68px; margin: 0 auto 12px; border-radius: 18px; display: grid; place-items: center; color: #fff; background: linear-gradient(145deg, #4BA3FF 0%, #0A6AE8 55%, #0050C8 100%); box-shadow: 0 10px 26px -10px #0A6AE8, inset 0 1px 0 rgba(255,255,255,.35); animation: popIn .5s var(--ease-out) both; }
+    .wel-logo svg { width: 42px; height: 42px; }
+    .wel-k { font: 700 11px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent-blue); }
+    .wel-title { font-size: 25px; font-weight: 800; letter-spacing: -.025em; margin-top: 2px; }
+    .wel-sub { font-size: 13.5px; color: var(--text-secondary); line-height: 1.5; margin: 6px auto 0; max-width: 380px; }
+    .wel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .wel-f { display: flex; flex-direction: column; gap: 3px; padding: 11px 12px; border-radius: 16px; background: var(--bg-elevated); border: 1px solid var(--border-subtle); animation: wnIn .4s var(--ease-out) both; }
+    .wel-f b { font-size: 13.5px; color: var(--text-primary); }
+    .wel-f > span:last-child { font-size: 11.8px; color: var(--text-secondary); line-height: 1.42; }
+    .wel-ic { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: var(--bg-card); border: 1px solid var(--border-subtle); margin-bottom: 5px; }
+    .wel-ic svg { width: 22px; height: 22px; }
+    .wel-note { font-size: 12px; color: var(--text-muted); text-align: center; margin: 12px 0 2px; }
+    .wel-go { width: 100%; margin-top: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+    .wel-go svg, .set-ic svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .wel-skip { width: 100%; margin-top: 8px; }
+    .wel-foot { font-size: 11.5px; color: var(--text-muted); text-align: center; margin-top: 10px; }
+    @media (max-width: 360px) { .wel-grid { grid-template-columns: 1fr; } }
+    html:not(.no-glass) .wel-f { background: var(--glass-tint); border-color: var(--glass-edge); box-shadow: inset 0 1px 0 var(--glass-rim), inset 0 -1px 0 var(--glass-rim-low); }
+    /* settings link rows */
+    .set-link { width: 100%; background: transparent; border: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+    .set-link .set-txt { display: flex; flex-direction: column; }
+    .set-chev { font-size: 20px; color: var(--text-muted); line-height: 1; }
+    .ic-orange { background: linear-gradient(160deg, #FFB340, #FF9500); } .ic-teal { background: linear-gradient(160deg, #6AD4DD, #30B0C7); }
+
+    /* guided tour */
+    .tour { position: fixed; inset: 0; z-index: 200; animation: fadeIn .25s ease both; }
+    .tour.out { animation: fadeOut .25s ease both; }
+    @keyframes fadeOut { to { opacity: 0; } }
+    .tour-hole {
+      position: fixed; pointer-events: none; border-radius: 20px;
+      box-shadow: 0 0 0 9999px rgba(0, 0, 0, .62), 0 0 0 2px var(--accent-blue), 0 0 24px 4px rgba(10, 132, 255, .45);
+      transition: left .45s cubic-bezier(.3, 1.2, .5, 1), top .45s cubic-bezier(.3, 1.2, .5, 1), width .45s cubic-bezier(.3, 1.2, .5, 1), height .45s cubic-bezier(.3, 1.2, .5, 1), opacity .3s;
+    }
+    .tour-card {
+      position: fixed; width: min(340px, calc(100vw - 24px)); padding: 14px 16px 12px; border-radius: 22px;
+      background: var(--bg-card); border: 1px solid var(--border-strong); box-shadow: var(--float-shadow);
+      transition: left .4s cubic-bezier(.3, 1.2, .5, 1), top .4s cubic-bezier(.3, 1.2, .5, 1), opacity .2s, transform .2s;
+    }
+    .tour-card.moving { opacity: .0; transform: scale(.97); }
+    .tour-card::after { content: ''; position: absolute; left: calc(var(--arrow-x, 50%) - 8px); width: 14px; height: 14px; background: inherit; border: inherit; transform: rotate(45deg); display: none; }
+    .tour-card[data-side="below"]::after { display: block; top: -8px; border-right: none; border-bottom: none; }
+    .tour-card[data-side="above"]::after { display: block; bottom: -8px; border-left: none; border-top: none; }
+    html:not(.no-glass) .tour-card {
+      background: var(--glass-tint-strong); -webkit-backdrop-filter: blur(24px) saturate(190%); backdrop-filter: blur(24px) saturate(190%);
+      border-color: var(--glass-edge); box-shadow: inset 0 1px 0 var(--glass-rim), inset 0 -1px 0 var(--glass-rim-low), var(--glass-shadow);
+    }
+    html:not(.no-glass) .tour-card::after { background: var(--glass-tint-strong); }
+    .tour-top { display: flex; align-items: center; justify-content: space-between; }
+    .tour-step { font: 700 11px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent-blue); }
+    .tour-x { background: none; border: none; color: var(--text-secondary); font: 600 13px var(--font-sans); cursor: pointer; padding: 4px 2px; }
+    .tour-title { font-size: 18px; font-weight: 800; letter-spacing: -.02em; margin-top: 4px; }
+    .tour-text { font-size: 13.5px; color: var(--text-secondary); line-height: 1.5; margin-top: 4px; }
+    .tour-foot { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+    .tour-dots { flex: 1; display: flex; gap: 4px; flex-wrap: wrap; }
+    .tour-dots i { width: 6px; height: 6px; border-radius: 3px; background: var(--border-strong); transition: width .3s var(--ease-out), background .3s; }
+    .tour-dots i.done { background: var(--accent-blue-border); }
+    .tour-dots i.on { width: 16px; background: var(--accent-blue); }
+    .tour-foot .btn { padding: 8px 14px; font-size: 13.5px; border-radius: 12px; }
+    html.touring { overflow: hidden; }
+    @media (prefers-reduced-motion: reduce) { .tour-hole, .tour-card { transition: none; } }
+
     /* floating narration bar */
     .narr-bar {
       position: fixed; z-index: 60; left: 12px; right: 12px; margin: 0 auto; max-width: 480px;
@@ -3593,6 +3657,20 @@
         </div>
       </div>
 
+      <div class="settings-label">Help</div>
+      <div class="settings-group">
+        <button class="settings-row set-link" onclick="startTour()">
+          <span class="set-ic ic-orange" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span>
+          <span class="set-txt"><span class="settings-row-title">Guided tour</span><span class="settings-row-sub">A 1-minute walk through the app</span></span>
+          <span class="set-chev" aria-hidden="true">›</span>
+        </button>
+        <button class="settings-row set-link" onclick="openWelcome()">
+          <span class="set-ic ic-teal" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></span>
+          <span class="set-txt"><span class="settings-row-title">Features overview</span><span class="settings-row-sub">Everything the app includes, at a glance</span></span>
+          <span class="set-chev" aria-hidden="true">›</span>
+        </button>
+      </div>
+
       <div class="settings-label">Keyboard Shortcuts</div>
       <div class="settings-group kbd-list">
         <div class="settings-row"><span>Switch tabs</span><span><kbd>1</kbd> – <kbd>5</kbd></span></div>
@@ -3706,6 +3784,29 @@
   <button class="focus-exit hidden" id="focus-exit" onclick="peekChrome()">Show menus</button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <!-- FIRST-RUN WELCOME -->
+  <div class="modal-backdrop hidden" id="welcome-modal" onclick="if(event.target===this) closeWelcome(false)">
+    <div class="modal-sheet welcome-sheet" role="dialog" aria-modal="true" aria-labelledby="wel-title">
+      <div class="sheet-grabber"></div>
+      <div id="welcome-body"></div>
+    </div>
+  </div>
+
+  <!-- GUIDED TOUR -->
+  <div class="tour hidden" id="tour" role="dialog" aria-modal="true" aria-labelledby="tour-title">
+    <div class="tour-hole" id="tour-hole"></div>
+    <div class="tour-card" id="tour-card">
+      <div class="tour-top"><span class="tour-step" id="tour-step"></span><button class="tour-x" onclick="endTour(false)" aria-label="Skip tour">Skip</button></div>
+      <div class="tour-title" id="tour-title"></div>
+      <div class="tour-text" id="tour-text"></div>
+      <div class="tour-foot">
+        <div class="tour-dots" id="tour-dots"></div>
+        <button class="btn tour-back" id="tour-back" onclick="tourGo(-1)">Back</button>
+        <button class="btn btn-blue tour-next" id="tour-next" onclick="tourGo(1)">Next</button>
+      </div>
+    </div>
+  </div>
+
   <!-- FLOATING NARRATION CONTROLS -->
   <div class="narr-bar hidden" id="narr-bar" role="region" aria-label="Narration controls">
     <div class="nb-opts hidden" id="nb-opts">
@@ -3752,8 +3853,12 @@
        VERSION & CHANGELOG — bump APP_VERSION and add an entry on EVERY update.
        Returning users see the newest entry once, in a "What's New" sheet.
        ========================================================================== */
-    const APP_VERSION = '2.12';
+    const APP_VERSION = '2.13';
     const CHANGELOG = [
+      { v: '2.13', date: '2026-12-09', title: 'Welcome & guided tour', items: [
+        { ic: 'people', t: 'First-run welcome', d: 'New users get a one-time overview of everything the app includes.', tag: 'New' },
+        { ic: 'magnify', t: 'Guided tour', d: 'An 11-step spotlight tour of the plan, lessons, exams, exercises and review tools. Replay it from Settings → Help.', tag: 'New' }
+      ] },
       { v: '2.12', date: '2026-12-09', title: 'Glass narration bar', items: [
         { ic: 'headset', t: 'Narration bar matches the dock', d: 'The floating narration controls now use the same Liquid Glass material: a frosted capsule with a sheen, glossy play button and glass speed and voice controls.', tag: 'Improved' }
       ] },
@@ -3824,6 +3929,143 @@
     }
     function closeWhatsNew() { document.getElementById('whatsnew-modal').classList.add('hidden'); }
 
+    /* ==========================================================================
+       FIRST-RUN WELCOME + GUIDED TOUR
+       ========================================================================== */
+    const WELCOME_FEATURES = [
+      { ic: 'calendar', c: 'b', t: '90-day plan', d: '12 weeks of daily tasks, a journey map and an up-next card that always knows your next step.' },
+      { ic: 'notebook', c: 'g', t: '16 illustrated lessons', d: 'Plain-language lessons with diagrams, narration and a 10-question Knowledge Check.' },
+      { ic: 'verify', c: 'b', t: '345 exam questions', d: 'Quick mocks, full 90-minute simulations and practice by domain or objective.' },
+      { ic: 'wrench', c: 'a', t: '12 hands-on PBQs', d: 'Performance-based labs, a subnet drill, a CIDR calculator and a port drill.' },
+      { ic: 'card', c: 'g', t: 'Flashcards & review', d: 'Paper-style flashcards with spaced repetition, cram sheets and a mistake notebook.' },
+      { ic: 'chart', c: 'a', t: 'Predicted score', d: 'A live 100–900 estimate, domain accuracy and badges as you progress.' }
+    ];
+    function openWelcome(firstRun) {
+      const icon = (n) => `<svg class="art" viewBox="0 0 24 24" aria-hidden="true">${PIC[n] || ''}</svg>`;
+      document.getElementById('welcome-body').innerHTML = `
+        <div class="wel-hero">
+          <div class="wel-logo" aria-hidden="true"><svg viewBox="0 0 64 64"><g stroke="currentColor" stroke-width="3.2" stroke-linecap="round" fill="none"><path d="M32 13 L13 45"/><path d="M32 13 L51 45"/><path d="M13 45 L51 45"/><path d="M32 13 L32 33"/><path d="M13 45 L32 33"/><path d="M51 45 L32 33"/></g><g fill="currentColor"><circle cx="32" cy="13" r="6"/><circle cx="13" cy="45" r="6"/><circle cx="51" cy="45" r="6"/><circle cx="32" cy="33" r="4.5"/></g></svg></div>
+          <div class="wel-k">Welcome to</div>
+          <div class="wel-title" id="wel-title">Net+ Zero-to-Pass</div>
+          <div class="wel-sub">Everything you need to go from zero to a passing CompTIA Network+ N10-009 score in 90 days.</div>
+        </div>
+        <div class="wel-grid">${WELCOME_FEATURES.map((f, i) => `<div class="wel-f" style="animation-delay:${120 + i * 60}ms"><span class="wel-ic">${icon(f.ic)}</span><b>${f.t}</b><span>${f.d}</span></div>`).join('')}</div>
+        <div class="wel-note">Everything saves on this device. Back up any time in Settings.</div>
+        <button class="btn btn-blue wel-go" onclick="closeWelcome(true)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Take the 1-minute tour</button>
+        <button class="btn wel-skip" onclick="closeWelcome(false)">${firstRun ? 'Skip — I\'ll explore myself' : 'Close'}</button>
+        ${firstRun ? '<div class="wel-foot">You can replay the tour from Settings → Help.</div>' : ''}`;
+      document.getElementById('welcome-modal').classList.remove('hidden');
+      if (!state.onboarded) { state.onboarded = true; saveState(); }
+    }
+    function closeWelcome(tour) {
+      document.getElementById('welcome-modal').classList.add('hidden');
+      if (tour) setTimeout(startTour, 250);
+    }
+    function maybeShowWelcome(hadSavedState) {
+      if (hadSavedState || state.onboarded) { if (!state.onboarded) { state.onboarded = true; saveState(); } return; }
+      const splash = document.getElementById('splash');
+      if (splash && !splash.classList.contains('out')) { setTimeout(() => maybeShowWelcome(false), 400); return; }
+      setTimeout(() => openWelcome(true), 450);
+    }
+
+    const TOUR_STEPS = [
+      { tab: 'plan', sel: '#up-next-card', t: 'Your next step', d: 'Up Next always points at the most useful thing to do today, whether that\'s a lesson, a review or an exam.' },
+      { tab: 'plan', sel: '#rd-body', t: 'Predicted exam score', d: 'Your estimated 100–900 score and accuracy for each of the 5 exam domains. It unlocks after about 30 answered questions.' },
+      { tab: 'plan', sel: '#journey-card', t: 'Your 12-week journey', d: 'Follow the map week by week. The full roadmap of daily tasks sits just below it.' },
+      { tab: 'plan', sel: '#badges-card', t: 'Earn badges', d: 'Milestones unlock as you finish lessons, ace exams and keep your streak going.' },
+      { tab: 'study', sel: '#lessons-container > *', t: '16 lessons', d: 'Each lesson has diagrams, narration and a Knowledge Check. Score 10/10 to complete it.' },
+      { tab: 'practice', sel: '#practice-launcher', t: 'Practice exams', d: 'Run a full timed simulation, a quick mock, or practice a single domain with instant explanations.' },
+      { tab: 'lab', sel: '#ex-home > *', t: 'Hands-on exercises', d: 'Performance-based questions, the subnet drill, a CIDR calculator and the port drill.' },
+      { tab: 'more', sel: '#view-more .ex-list', t: 'Review tools', d: 'Flashcards with spaced repetition, cram sheets and your mistake notebook live under More.' },
+      { tab: 'more', sel: '#more-tab-btn', t: 'Settings live here too', d: 'Themes, Liquid Glass, narration voice, backups and this tour are all on the More tab.' },
+      { tab: 'plan', sel: '#header-readiness-pill', t: 'Always in view', d: 'Your estimated score stays in the header on every tab. Tap it to jump back to your plan.' },
+      { tab: 'plan', sel: null, t: 'You\'re all set', d: 'Start with Week 1 on the Plan tab. Little and often beats cramming. Good luck!' }
+    ];
+    let tourIdx = -1, tourTimer = null;
+    function startTour() {
+      closeWhatsNew && closeWhatsNew();
+      document.getElementById('welcome-modal').classList.add('hidden');
+      if (typeof stopLessonAudio === 'function') stopLessonAudio();
+      if (state.activeTab === 'study' && isReaderOpen()) closeLessonReader();
+      const t = document.getElementById('tour');
+      t.classList.remove('hidden', 'out');
+      document.documentElement.classList.add('touring');
+      tourIdx = -1; tourGo(1);
+    }
+    function endTour(done) {
+      const t = document.getElementById('tour');
+      t.classList.add('out');
+      document.documentElement.classList.remove('touring');
+      setTimeout(() => t.classList.add('hidden'), prefersReducedMotion() ? 0 : 250);
+      tourIdx = -1;
+      if (done) { switchTab('plan'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+      else showToast('Replay the tour any time from Settings → Help.');
+    }
+    function tourGo(d) {
+      const next = tourIdx + d;
+      if (next >= TOUR_STEPS.length) { endTour(true); return; }
+      if (next < 0) return;
+      tourIdx = next;
+      const step = TOUR_STEPS[tourIdx];
+      const card = document.getElementById('tour-card');
+      card.classList.add('moving');
+      const needTab = state.activeTab !== step.tab;
+      if (needTab) switchTab(step.tab, { silent: true });
+      clearTimeout(tourTimer);
+      tourTimer = setTimeout(() => {
+        const el = step.sel ? [...document.querySelectorAll(step.sel)].find(e => e.offsetParent !== null || e.getClientRects().length) : null;
+        if (el && !el.closest('.bottom-tabbar') && !el.closest('.top-header')) {
+          const er = el.getBoundingClientRect(), hdr = document.querySelector('.top-header');
+          const hb = hdr ? hdr.getBoundingClientRect().bottom : 0;
+          if (er.height > window.innerHeight * 0.4) window.scrollBy({ top: er.top - hb - 18, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+          else el.scrollIntoView({ block: 'center', behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+        }
+        document.getElementById('tour-step').textContent = `${tourIdx + 1} of ${TOUR_STEPS.length}`;
+        document.getElementById('tour-title').textContent = step.t;
+        document.getElementById('tour-text').textContent = step.d;
+        document.getElementById('tour-dots').innerHTML = TOUR_STEPS.map((_, i) => `<i class="${i === tourIdx ? 'on' : i < tourIdx ? 'done' : ''}"></i>`).join('');
+        document.getElementById('tour-back').classList.toggle('hidden', tourIdx === 0);
+        document.getElementById('tour-next').textContent = tourIdx === TOUR_STEPS.length - 1 ? 'Start studying' : 'Next';
+        tourTimer = setTimeout(() => { placeTour(el); card.classList.remove('moving'); document.getElementById('tour-next').focus({ preventScroll: true }); }, el ? 380 : 40);
+      }, needTab ? 420 : 30);
+    }
+    function placeTour(el) {
+      const hole = document.getElementById('tour-hole'), card = document.getElementById('tour-card');
+      const vw = window.innerWidth, vh = window.innerHeight, pad = 8;
+      if (!el) {
+        hole.style.cssText = `left:${vw / 2}px;top:${vh / 2}px;width:0;height:0;opacity:0`;
+        card.style.left = Math.max(12, (vw - card.offsetWidth) / 2) + 'px';
+        card.style.top = Math.max(12, (vh - card.offsetHeight) / 2) + 'px';
+        card.dataset.side = 'none';
+        return;
+      }
+      const r = el.getBoundingClientRect();
+      const x = Math.max(6, r.left - pad), y = Math.max(6, r.top - pad);
+      const w = Math.min(vw - 12, r.width + pad * 2);
+      let h = Math.min(vh - 12 - y, r.height + pad * 2);
+      const ch0 = card.offsetHeight;
+      // Tall target that leaves no room for the card: show its top part and put the card below it
+      if (y + h + 14 + ch0 >= vh - 8 && y - 14 - ch0 <= 8) h = Math.max(96, vh - y - ch0 - 30);
+      const radius = el.matches('.tab-btn, #header-readiness-pill') ? 22 : 20;
+      hole.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${radius}px;opacity:1`;
+      const cw = card.offsetWidth, ch = card.offsetHeight;
+      const below = y + h + 14 + ch < vh - 8, above = y - 14 - ch > 8;
+      let top = below ? y + h + 14 : above ? y - 14 - ch : Math.max(8, vh - ch - 16);
+      if (!below && !above && y + h > vh - ch - 24) top = 12;  // tall target: pin the card to the top
+      const left = Math.min(vw - cw - 12, Math.max(12, x + w / 2 - cw / 2));
+      card.style.left = left + 'px'; card.style.top = top + 'px';
+      card.dataset.side = below ? 'below' : above ? 'above' : 'none';
+      card.style.setProperty('--arrow-x', Math.min(cw - 24, Math.max(24, x + w / 2 - left)) + 'px');
+    }
+    window.addEventListener('resize', () => { if (tourIdx >= 0) tourGo(0); });
+    document.addEventListener('keydown', e => {
+      if (tourIdx < 0) return;
+      if (e.key === 'Escape') { e.stopImmediatePropagation(); e.preventDefault(); endTour(false); }
+      else if (e.key === 'ArrowRight' || e.key === 'Enter') { e.stopImmediatePropagation(); e.preventDefault(); tourGo(1); }
+      else if (e.key === 'ArrowLeft') { e.stopImmediatePropagation(); e.preventDefault(); tourGo(-1); }
+      else if (/^[1-5]$/.test(e.key)) { e.stopImmediatePropagation(); }
+    }, true);
+
     /* Show once per version to returning users; brand-new users just get stamped */
     function maybeShowWhatsNew(hadSavedState) {
       if (state.seenVersion === APP_VERSION) return;
@@ -3880,7 +4122,8 @@
       backupReminders: true,
       backupSnoozeUntil: '',   // dayKey
       glass: true,             // Liquid Glass chrome
-      seenVersion: ''          // last APP_VERSION whose What's New sheet was shown
+      seenVersion: '',         // last APP_VERSION whose What's New sheet was shown
+      onboarded: false         // first-run welcome shown
       // progressTick (work units, never decreases) is initialized after load
     };
 
@@ -13755,6 +13998,7 @@ C  203.0.113.0/30 connected, Gi0/2`;
       initTabLens();
       initSplash();
       maybeShowWhatsNew(HAD_SAVED_STATE);
+      maybeShowWelcome(HAD_SAVED_STATE);
     });
   </script>
 </body>
