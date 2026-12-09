@@ -332,6 +332,7 @@
     .about-meta { font-size: 12px; color: var(--text-muted); margin-top: 10px; }
     .about-ver { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border-subtle); font-size: 13px; color: var(--text-secondary); }
     .about-ver .btn { padding: 7px 12px; font-size: 13px; }
+    .ex-pill.none, .ex-pill:empty { display: none; }
     /* What's New */
     .wn-hero { position: relative; display: flex; align-items: center; gap: 14px; padding: 4px 0 14px; }
     .wn-hero .wn-badge { width: 58px; height: 58px; flex: none; border-radius: 16px; display: grid; place-items: center; background: linear-gradient(140deg, var(--accent-blue), #7C5CFF); box-shadow: 0 8px 22px -8px var(--accent-blue); }
@@ -3529,7 +3530,7 @@
         <div class="text-secondary" style="font-size:12.5px;margin-bottom:10px;">Lessons, PBQs, exam simulation and spaced review for CompTIA Network+</div>
         <div class="dev-tag"><span class="dev-dot" aria-hidden="true"></span>Developed by <strong>Omighty AI</strong></div>
         <div class="about-meta">© <span id="about-year">2026</span> Omighty AI · Independent study tool, not affiliated with CompTIA</div>
-        <div class="about-ver"><span>Version <strong class="mono" id="about-version">—</strong></span><button class="btn" onclick="openWhatsNew(true)">What's new</button></div>
+        <div class="about-ver"><span>Version</span><strong class="mono" id="about-version">—</strong></div>
       </div>
       </section>
 
@@ -3618,8 +3619,11 @@
        VERSION & CHANGELOG — bump APP_VERSION and add an entry on EVERY update.
        Returning users see the newest entry once, in a "What's New" sheet.
        ========================================================================== */
-    const APP_VERSION = '2.9';
+    const APP_VERSION = '2.10';
     const CHANGELOG = [
+      { v: '2.10', date: '2026-12-09', title: 'Tidier More page', items: [
+        { ic: 'gear', t: 'Tidier More page', d: 'What\'s New now lives only in Settings, the App section is renamed System, and the Settings row no longer shows the theme.', tag: 'Improved' }
+      ] },
       { v: '2.9', date: '2026-12-09', title: 'More page & smoother navigation', items: [
         { ic: 'browser', t: 'More is now a full page', d: 'The side panel is gone. Review tools, Settings and What\'s New live on their own page with a back button.', tag: 'Improved' },
         { ic: 'gear', t: 'Liquid Glass Settings', d: 'Frosted grouped lists, iOS-style icons, glass switches and a sliding glass selector.', tag: 'New' },
@@ -3995,13 +3999,11 @@
             sub: all ? 'Every question you missed, by objective' : 'Fills up as you take exams and drills',
             pill: o ? `${o} open` : all ? 'All fixed' : 'Empty', tone: o ? 'mid' : all ? 'good' : 'tool', onclick: "moreGo('mist')" }, here('mist')); })()}
         </div>
-        <div class="section-label">App</div>
+        <div class="section-label">System</div>
         <div class="ex-list">
-          ${row({ icon: '<svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16l.8 1.9 1.9.8-1.9.8L19 21.4l-.8-1.9-1.9-.8 1.9-.8z"/></svg>', title: "What's New",
-            sub: CHANGELOG[0].title, pill: 'v' + APP_VERSION, tone: 'tool', onclick: 'openWhatsNew(true)' }, false)}
           ${(() => { const b = backupStatus(); return row({ icon: ICO.set, title: 'Settings',
             sub: b.show ? (b.lb ? `Backup: last one ${relDays(b.days)}` : 'Backup: none yet') : 'Appearance, sounds, backup & reset',
-            pill: b.show ? 'Back up' : resolveTheme(state.theme || 'system') === 'light' ? 'Light' : 'Dark', tone: b.show ? 'mid' : undefined, onclick: 'moreSettings()' }, false); })()}
+            pill: b.show ? 'Back up' : '', tone: b.show ? 'mid' : 'none', onclick: 'moreSettings()' }, false); })()}
         </div>
       `;
     }
