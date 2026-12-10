@@ -1729,7 +1729,7 @@
       color: var(--text-secondary);
       margin: 18px 0 8px 2px;
     }
-    .settings-label:first-of-type { margin-top: 4px; }
+    .settings-page > .settings-label:first-of-type { margin-top: 4px; }
 
     .settings-group {
       background: var(--bg-elevated);
@@ -2059,6 +2059,100 @@
     html:not(.no-glass) .sw-item { background: var(--glass-tint); border-color: var(--glass-rim-low); }
     html:not(.no-glass) .sw-item.on { background: var(--accent-blue-dim); border-color: var(--accent-blue); }
     @media (prefers-reduced-motion: reduce) { .sw-hl.on { animation: none; } .sw-more, .sw-fig { transition: none; } }
+
+
+    /* ==========================================================================
+       DESKTOP LAYOUT (≥1100px): use the width. Phones and tablets are untouched.
+       ========================================================================== */
+    .set-col, .more-sec { display: contents; }
+    .reader-aside { display: none; }
+    @media (min-width: 1100px) {
+      .app-shell { max-width: none; width: min(1280px, calc(100vw - 156px)); margin-left: max(124px, calc((100vw - 1280px) / 2 + 46px)); margin-right: auto; }
+      .main-content { padding: 18px 8px 32px; }
+      .top-header { padding-left: 8px; padding-right: 8px; }
+
+      /* Plan: dashboard */
+      #view-plan:not(.hidden) { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 20px; align-items: start; }
+      #view-plan > * { grid-column: 1 / -1; }
+      #view-plan > .card { margin-bottom: 16px; }
+      #view-plan > #up-next-card { grid-column: 1; grid-row: 2; }
+      #view-plan > #due-card { grid-column: 1; grid-row: 3; }
+      #view-plan > #activity-card { grid-column: 1; grid-row: 4; }
+      #view-plan > #readiness-card { grid-column: 2; grid-row: 2 / span 3; }
+      #view-plan > #backup-nudge { grid-row: 1; }
+      #view-plan > #badges-card { grid-column: 1; grid-row: 5; }
+      #view-plan > #week-card { grid-column: 2; grid-row: 5; }
+      #view-plan > #week-card.hidden + #badges-card { grid-column: 1 / -1; }
+      #view-plan > #roadmap-label { grid-row: 6; }
+      #view-plan > #journey-card { grid-row: 7; }
+      #view-plan > #phase-pills { grid-row: 8; }
+      #view-plan > #roadmap-list { grid-row: 9; }
+      #roadmap-list { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 16px; align-items: start; }
+      #roadmap-list .week-card { margin-bottom: 14px; }
+
+      /* Study: lesson grid */
+      #lessons-container { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
+      #lessons-container > * { margin: 0 !important; }
+      #study-list-view > div:first-child, #lesson-domain-pills { max-width: 760px; }
+
+      /* Lesson reader: reading column + sticky sidebar */
+      #study-reader-view:not(.hidden) { display: grid; grid-template-columns: minmax(0, 1fr) 300px; column-gap: 28px; align-items: start; }
+      #study-reader-view > * { grid-column: 1; }
+      #study-reader-view > .reader-aside { display: flex; flex-direction: column; gap: 14px; grid-column: 2; grid-row: 1 / span 40; position: sticky; top: calc(var(--hdr-h, 72px) + 12px); max-height: calc(100vh - var(--hdr-h, 72px) - 28px); overflow-y: auto; padding-bottom: 8px; scrollbar-width: thin; }
+      .reader-aside .media-chips { flex-direction: column; }
+      .reader-aside .media-chips > * { width: 100%; }
+      .reader-aside .card { margin: 0; }
+      .reader-aside .yt-panel { margin: 0; }
+      .lesson-article { font-size: 16px; }
+      .lesson-article h3, .lesson-article h2 { scroll-margin-top: calc(var(--hdr-h, 72px) + 16px); }
+      .rd-toc { padding: 14px 6px 10px; }
+      .rd-toc-h { font-size: 12px; font-weight: 600; color: var(--text-secondary); padding: 0 10px 6px; }
+      .rd-toc a { display: block; padding: 6px 10px; border-radius: 9px; font-size: 13.5px; line-height: 1.35; color: var(--text-secondary); text-decoration: none; border-left: 2px solid transparent; transition: background .15s, color .15s; }
+      .rd-toc a:hover { background: var(--seg-track); color: var(--text-primary); }
+      .rd-toc a.on { color: var(--accent-blue); border-left-color: var(--accent-blue); background: var(--accent-blue-dim); font-weight: 600; }
+      .rd-toc a.sub { padding-left: 20px; font-size: 13px; }
+
+      /* Practice */
+      #practice-launcher:not(.hidden) { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: 20px; align-items: start; }
+      #practice-launcher > * { grid-column: 2; }
+      #practice-launcher > .sim-card { grid-column: 1; grid-row: 1 / span 6; }
+      #practice-launcher > #exam-history-card, #practice-launcher > .ex-moved { grid-column: 1 / -1; }
+      #practice-runner, #exam-review, #practice-pbq-view, #sim-bar { max-width: 900px; margin-left: auto; margin-right: auto; }
+      #practice-results:not(.hidden) { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); column-gap: 20px; align-items: start; }
+      #practice-results > * { grid-column: 1 / -1; }
+      #practice-results > .card:nth-child(2) { grid-column: 1; }
+      #practice-results > .card:nth-child(3) { grid-column: 2; grid-row: 2; position: sticky; top: calc(var(--hdr-h, 72px) + 12px); }
+
+      /* Exercises */
+      #ex-home .ex-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #ex-home .ex-list > .ex-row { border-bottom: 1px solid var(--border-subtle); }
+      #ex-home .ex-list > .ex-row:nth-child(odd) { border-right: 1px solid var(--border-subtle); }
+      #ex-home .ex-list > .ex-row:last-child:nth-child(odd) { grid-column: 1 / -1; border-right: 0; }
+      #ex-home .ex-list > .ex-row:nth-last-child(-n+2):nth-child(odd):not(:last-child), #ex-home .ex-list > .ex-row:last-child { border-bottom: 0; }
+      #ex-pbq-view, #lab-drill-view, #lab-calc-view, #ex-ports-view { max-width: 960px; margin-left: auto; margin-right: auto; }
+
+      /* Review */
+      #view-review > .segmented-control { max-width: 620px; margin-left: auto; margin-right: auto; }
+      #review-fc-view { max-width: 760px; margin: 0 auto; }
+      .fc-stage { max-width: 620px; }
+      #review-cram-view { max-width: 1120px; margin: 0 auto; }
+      #review-mist-view:not(.hidden) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; align-items: start; }
+      #review-mist-view > :not(.mn-group) { grid-column: 1 / -1; }
+
+      /* More */
+      #more-body { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 20px; align-items: start; }
+      .more-sec { display: block; }
+
+      /* Settings: two columns */
+      .settings-page { max-width: 1040px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; align-items: start; }
+      .settings-page:not(.hidden) { display: grid; }
+      .set-col { display: block; }
+      .set-col > .settings-label:first-child { margin-top: 4px; }
+
+      /* Switch anatomy: wider drawing, two-column list */
+      .switch-page { max-width: 1120px; }
+      .sw-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+    }
 
     /* start-up recovery */
     .boot-recovery { position: fixed; inset: auto 12px calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 1000; max-width: 520px; margin: 0 auto; background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-strong); border-radius: 18px; padding: 16px; box-shadow: var(--float-shadow); display: flex; flex-direction: column; gap: 10px; font-family: var(--font-sans); }
@@ -2558,6 +2652,19 @@
     .bk-hint { font-size: 11.5px; color: var(--text-muted); margin-top: 8px; }
     .bk-status { font-size: 13px; color: var(--text-secondary); border: 1px solid var(--border-subtle); background: var(--bg-elevated); border-radius: var(--radius-md); padding: 10px 12px; margin-bottom: 12px; line-height: 1.45; }
     .bk-status:empty { display: none; }
+    .sync-code-box { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-top: 1px solid var(--border-subtle); }
+    .sync-code { flex: 1; min-width: 0; font-family: var(--font-mono); font-size: 15px; line-height: 1.5; color: var(--text-primary); overflow-wrap: normal; word-break: normal; user-select: all; -webkit-user-select: all; }
+    .sync-code.masked { color: var(--text-secondary); }
+    .sync-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .sync-restore { display: flex; gap: 8px; }
+    .sync-restore .input-field { flex: 1; min-width: 0; font-family: var(--font-mono); text-transform: uppercase; }
+    .sync-restore .input-field::placeholder { text-transform: none; font-family: var(--font-sans); }
+    .sync-note { font-size: 12px; color: var(--text-secondary); margin: 8px 2px 0; line-height: 1.45; }
+    .sync-link-btn { background: none; border: 0; padding: 0; color: var(--accent-blue, #0a84ff); font: inherit; cursor: pointer; text-decoration: underline; }
+    .sync-prompt { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 9000; width: min(420px, calc(100vw - 24px)); background: var(--bg-elevated); border: 1px solid var(--border-strong); border-radius: 18px; padding: 14px 16px; box-shadow: 0 18px 50px rgba(0,0,0,.35); }
+    .sync-prompt-t { font-weight: 650; font-size: 15px; margin-bottom: 4px; color: var(--text-primary); }
+    .sync-prompt-d { font-size: 13px; color: var(--text-secondary); line-height: 1.45; margin-bottom: 12px; }
+    .sync-prompt-b { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .bk-status b { color: var(--text-primary); }
     .bk-status.due, .bk-status.urgent { border-color: var(--accent-amber-border); background: var(--accent-amber-dim); }
     .bk-persist { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
@@ -3163,7 +3270,7 @@
         <div class="card up-next" id="up-next-card"></div>
         <div class="card" id="due-card"></div>
 
-        <div class="card">
+        <div class="card" id="readiness-card">
           <div id="rd-body"></div>
 
           <div class="rd-section">DOMAIN ACCURACY <span>target 80%+</span></div>
@@ -3211,7 +3318,7 @@
         <div class="card" id="badges-card"></div>
         <div class="card" id="activity-card"></div>
 
-        <div class="section-label">12-Week Roadmap</div>
+        <div class="section-label" id="roadmap-label">12-Week Roadmap</div>
         <div class="card jr-card" id="journey-card"></div>
         <div class="pill-strip" id="phase-pills">
           <button class="filter-pill active" data-phase="ALL" onclick="setPhaseFilter('ALL')">All Weeks (1–12)</button>
@@ -3602,6 +3709,7 @@
 
       <!-- SETTINGS (pushed from More) -->
       <section id="view-settings" class="hidden settings-page">
+        <div class="set-col">
         <div class="set-hero">
           <span class="set-hero-ic" aria-hidden="true"><svg viewBox="0 0 64 64"><g stroke="currentColor" stroke-width="3.2" stroke-linecap="round" fill="none"><path d="M32 13 L13 45"/><path d="M32 13 L51 45"/><path d="M13 45 L51 45"/><path d="M32 13 L32 33"/><path d="M13 45 L32 33"/><path d="M51 45 L32 33"/></g><g fill="currentColor"><circle cx="32" cy="13" r="6"/><circle cx="13" cy="45" r="6"/><circle cx="51" cy="45" r="6"/><circle cx="32" cy="33" r="4.5"/></g></svg></span>
           <div class="set-hero-txt"><b>Net+ N10-009</b><span>Zero-to-Pass · v<span class="set-hero-ver">—</span></span></div>
@@ -3673,6 +3781,42 @@
         <div class="settings-row"><span>Back / close</span><kbd>Esc</kbd></div>
       </div>
 
+      </div>
+      <div class="set-col">
+      <div class="settings-label">Online Backup</div>
+      <p class="text-secondary" style="font-size:13px;margin-bottom:12px;">
+        Your progress is saved online under a private code. Paste the code on another device to pick up where you left off.
+      </p>
+      <div id="sync-status" class="bk-status" role="status"></div>
+      <div id="sync-panel" class="hidden">
+        <div id="sync-linked" class="hidden">
+          <div class="settings-group" style="margin-bottom:12px;">
+            <div class="settings-row">
+              <span class="set-ic ic-cyan" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.6 1.5A3.8 3.8 0 0 1 17.5 18z"/><path d="M9.5 13.5l2 2 3.5-4"/></svg></span><div class="set-txt">
+                <div class="settings-row-title">Back up automatically</div>
+                <div class="settings-row-sub">Save to your code a little after you make progress</div>
+              </div>
+              <button class="switch" id="sync-auto-switch" role="switch" aria-checked="true" aria-label="Back up automatically" onclick="toggleSyncAuto()"><span></span></button>
+            </div>
+            <div class="sync-code-box">
+              <span class="sync-code masked" id="sync-code" aria-label="Your backup code">••••-••••-••••-••••</span>
+              <button class="btn btn-sm" id="sync-show-btn" onclick="toggleSyncCodeVisible()">Show</button>
+            </div>
+          </div>
+          <div class="sync-actions">
+            <button class="btn btn-blue" onclick="copySyncCode()">Copy code</button>
+            <button class="btn" id="sync-now-btn" onclick="syncPushNow()">Back up now</button>
+          </div>
+        </div>
+        <button class="btn btn-blue btn-full hidden" id="sync-enable-btn" style="margin-bottom:10px;" onclick="enableSync()">Get my backup code</button>
+        <div class="text-secondary" style="font-size:12.5px;margin:6px 2px;">Restore from a code</div>
+        <div class="sync-restore">
+          <input class="input-field" id="sync-code-input" placeholder="Paste a backup code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" aria-label="Backup code to restore" onkeydown="if (event.key === 'Enter') restoreFromSyncCode()" />
+          <button class="btn" id="sync-restore-btn" onclick="restoreFromSyncCode()">Restore</button>
+        </div>
+        <p class="sync-note">Treat the code like a password: anyone with it can load or overwrite this backup. <span id="sync-unlink-wrap" class="hidden"><button class="sync-link-btn" onclick="unlinkSync()">Stop backing up on this device</button></span></p>
+      </div>
+
       <div class="settings-label">Study Data &amp; Backup</div>
       <p class="text-secondary" style="font-size:13px;margin-bottom:12px;">
         All progress is saved locally on this device. Copy a backup before clearing browser history or switching devices.
@@ -3713,6 +3857,7 @@
         <div class="dev-tag"><span class="dev-dot" aria-hidden="true"></span>Developed by <strong>Omighty AI</strong></div>
         <div class="about-meta">© <span id="about-year">2026</span> Omighty AI · Independent study tool, not affiliated with CompTIA</div>
         <div class="about-ver"><span>Version</span><strong class="mono" id="about-version">—</strong></div>
+      </div>
       </div>
       </section>
 
@@ -3846,8 +3991,16 @@
        VERSION & CHANGELOG — bump APP_VERSION and add an entry on EVERY update.
        Returning users see the newest entry once, in a "What's New" sheet.
        ========================================================================== */
-    const APP_VERSION = '2.16';
+    const APP_VERSION = '2.18';
     const CHANGELOG = [
+      { v: '2.18', date: '2026-12-10', title: 'Online backup codes', items: [
+        { ic: 'cloud', t: 'Back up online', d: 'Settings → Online Backup gives this device a private code and saves your progress online as you study.', tag: 'New' },
+        { ic: 'key', t: 'Pick up on any device', d: 'Paste your code on another device, such as the desktop, to restore your progress and keep both in sync.', tag: 'New' }
+      ] },
+      { v: '2.17', date: '2026-12-10', title: 'Desktop layout', items: [
+        { ic: 'monitor', t: 'Made for big screens', d: 'On wide windows the plan becomes a dashboard, lessons and exercises sit in two columns, and More and Settings spread across the page.', tag: 'New' },
+        { ic: 'notebook', t: 'Lesson sidebar', d: 'Lessons get a pinned sidebar with an "On this page" outline that follows your reading, plus Listen, Videos and objectives.', tag: 'New' }
+      ] },
       { v: '2.16', date: '2026-12-09', title: 'Safer backups & stability', items: [
         { ic: 'verify', t: 'Safer backup restore', d: 'Backups are checked before they load, so a damaged or tampered file can\'t break the app or run code.', tag: 'Improved' },
         { ic: 'gear', t: 'Stability fixes', d: 'You now get a warning if progress can\'t be saved, a recovery screen if start-up fails, and the page header stays pinned on phones.', tag: 'Fixed' }
@@ -3970,6 +4123,85 @@
       if (splash && !splash.classList.contains('out')) { setTimeout(() => maybeShowWelcome(false), 400); return; }
       setTimeout(() => openWelcome(true), 450);
     }
+
+    /* ---------- Desktop lesson reader: sticky sidebar with contents, media and objectives ---------- */
+    const DESK_MQ = window.matchMedia('(min-width: 1100px)');
+    const READER_SIDE = ['.media-chips', '#yt-panel', '#lesson-objs'];
+    let tocSpy = null;
+    function readerLayout() {
+      const v = document.getElementById('study-reader-view');
+      if (!v) return;
+      let aside = v.querySelector(':scope > .reader-aside');
+      if (DESK_MQ.matches && !v.classList.contains('hidden')) {
+        if (!aside) {
+          aside = document.createElement('aside');
+          aside.className = 'reader-aside';
+          aside.setAttribute('aria-label', 'Lesson tools');
+          v.appendChild(aside);
+        }
+        const toc = buildReaderToc(v);
+        aside.replaceChildren(...[toc, ...READER_SIDE.map(sel => {
+          const el = v.querySelector(':scope > ' + sel) || aside.querySelector(':scope > ' + sel);
+          if (el && !el.previousSibling?.classList?.contains?.('rd-ph') && el.parentElement === v) {
+            const ph = document.createElement('span'); ph.className = 'rd-ph'; ph.hidden = true; ph.dataset.for = sel;
+            v.insertBefore(ph, el);
+          }
+          return el;
+        })].filter(Boolean));
+        startTocSpy(v, toc);
+      } else if (aside) {
+        // put each item back where it came from
+        v.querySelectorAll(':scope > .rd-ph').forEach(ph => {
+          const el = aside.querySelector(':scope > ' + ph.dataset.for);
+          if (el) v.insertBefore(el, ph);
+          ph.remove();
+        });
+        aside.remove();
+        stopTocSpy();
+      }
+    }
+    function buildReaderToc(v) {
+      const heads = [...v.querySelectorAll('.lesson-article h2, .lesson-article h3')];
+      const nav = document.createElement('nav');
+      nav.className = 'card rd-toc';
+      nav.setAttribute('aria-label', 'On this page');
+      const h = document.createElement('div'); h.className = 'rd-toc-h'; h.textContent = 'On this page';
+      nav.appendChild(h);
+      heads.forEach((hd, i) => {
+        if (!hd.id) hd.id = 'rd-sec-' + i;
+        const a = document.createElement('a');
+        a.href = '#' + hd.id;
+        a.textContent = hd.tagName === 'H2' ? 'Overview' : hd.textContent.trim();
+        if (hd.tagName === 'H3' && i > 0) a.className = '';
+        a.onclick = e => { e.preventDefault(); hd.scrollIntoView({ behavior: scrollMode(), block: 'start' }); };
+        nav.appendChild(a);
+      });
+      const kc = v.querySelector(':scope > .card:not(.lesson-article):not(#lesson-objs)');
+      if (kc) {
+        kc.id = kc.id || 'rd-kc';
+        kc.style.scrollMarginTop = 'calc(var(--hdr-h, 72px) + 16px)';
+        const a = document.createElement('a'); a.href = '#' + kc.id; a.textContent = 'Knowledge check';
+        a.onclick = e => { e.preventDefault(); kc.scrollIntoView({ behavior: scrollMode(), block: 'start' }); };
+        nav.appendChild(a);
+      }
+      return nav;
+    }
+    function startTocSpy(v, toc) {
+      stopTocSpy();
+      const links = [...toc.querySelectorAll('a')];
+      const targets = links.map(a => document.getElementById(a.getAttribute('href').slice(1)));
+      const mark = () => {
+        const line = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr-h')) || 72) + 40;
+        let cur = 0;
+        targets.forEach((t, i) => { if (t && t.getBoundingClientRect().top <= line) cur = i; });
+        links.forEach((a, i) => a.classList.toggle('on', i === cur));
+      };
+      tocSpy = () => { if (!tocSpy.raf) tocSpy.raf = requestAnimationFrame(() => { tocSpy.raf = 0; mark(); }); };
+      window.addEventListener('scroll', tocSpy, { passive: true });
+      mark();
+    }
+    function stopTocSpy() { if (tocSpy) { window.removeEventListener('scroll', tocSpy); tocSpy = null; } }
+    DESK_MQ.addEventListener?.('change', () => { readerLayout(); swSyncHeaderH(); });
 
     /* ---------- Switch anatomy reference (More → Reference) ---------- */
     const SW_ITEMS = [
@@ -4471,6 +4703,7 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         saveFailWarned = false;
+        if (typeof syncScheduleFromSave === 'function') syncScheduleFromSave();
       } catch (e) {
         // Storage full or blocked (e.g. some private-browsing modes): say so once instead of silently losing progress
         if (!saveFailWarned) {
@@ -4662,6 +4895,7 @@
       const bkSw = document.getElementById('backup-switch');
       if (bkSw) bkSw.setAttribute('aria-checked', state.backupReminders === false ? 'false' : 'true');
       renderBackupStatus();
+      if (typeof renderSyncUI === 'function') renderSyncUI();
       applyTheme(false);
     }
 
@@ -4693,6 +4927,7 @@
       const here = sub => state.activeTab === 'review' && state.reviewSubtab === sub;
       const row = (o, active) => exRow(o).replace('class="ex-row"', `class="ex-row${active ? ' current' : ''}"`);
       document.getElementById('more-body').innerHTML = `
+        <div class="more-sec">
         <div class="section-label" style="margin-top:4px;">Review</div>
         <div class="ex-list">
           ${row({ icon: ICO.fc, title: 'Flashcards', sub: `${FLASHCARDS_DATA.length} core + ${ACRONYM_CARDS.length} acronyms`,
@@ -4703,16 +4938,21 @@
             sub: all ? 'Every question you missed, by objective' : 'Fills up as you take exams and drills',
             pill: o ? `${o} open` : all ? 'All fixed' : 'Empty', tone: o ? 'mid' : all ? 'good' : 'tool', onclick: "moreGo('mist')" }, here('mist')); })()}
         </div>
+        </div>
+        <div class="more-sec">
         <div class="section-label">Reference</div>
         <div class="ex-list">
           ${row({ icon: ICO.sw, title: 'Switch Anatomy', sub: 'A modern Cisco access switch, port by port',
             pill: '14 parts', tone: 'tool', onclick: 'openSwitchRef()' }, false)}
         </div>
+        </div>
+        <div class="more-sec">
         <div class="section-label">System</div>
         <div class="ex-list">
           ${(() => { const b = backupStatus(); return row({ icon: ICO.set, title: 'Settings',
             sub: b.show ? (b.lb ? `Backup: last one ${relDays(b.days)}` : 'Backup: none yet') : 'Appearance, sounds, backup & reset',
             pill: b.show ? 'Back up' : '', tone: b.show ? 'mid' : 'none', onclick: 'moreSettings()' }, false); })()}
+        </div>
         </div>
       `;
     }
@@ -4782,10 +5022,11 @@
       state.showSplash = keepSplash;
       resetArmed = false;
       btn.textContent = 'Reset All Progress';
+      const hadSync = syncUnlinkForReset();
       saveState();
       refreshAllViews();
       closeSettings();
-      showToast('All progress reset.');
+      showToast(hadSync ? 'All progress reset. Online backup is paused on this device; your code can still restore it.' : 'All progress reset.');
     }
 
     /* ==========================================================================
@@ -9490,6 +9731,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
         </div>
       `;
       renderQuickCheck(lesson.id);
+      readerLayout();
       loadAvailableVoices();
       updateAudioPlayerUI();
       pageTransition(reader, 'pg-push');
@@ -9582,6 +9824,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       stopLessonAudio();
       state.activeLessonId = null;
       document.getElementById('study-reader-view').classList.add('hidden');
+      stopTocSpy();
       const list = document.getElementById('study-list-view');
       list.classList.remove('hidden');
       pageTransition(list, 'pg-pop');
@@ -12732,6 +12975,343 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       updateReadinessMetrics();
     }
 
+
+    /* ---------- Online backup codes ----------
+       The backup lives in the artifact's db at backups/<id>, where id is a hash of the code.
+       The body is gzip + AES-GCM encrypted with a key derived from the code, so the store never
+       sees the code or the progress itself. Restored data goes through sanitizeState like any import. */
+    const SYNC_KEY = STORAGE_KEY + '_sync';
+    const SYNC_ALPHA = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';   // Crockford base32: no I, L, O, U
+    const SYNC_LEN = 24;                                       // 120 random bits
+    const SYNC_DEBOUNCE = 25000, SYNC_MIN_GAP = 60000, SYNC_MAX_BYTES = 240000;
+    const sync = { db: null, avail: 'pending', busy: false, again: false, timer: 0, lastPushMs: 0, checked: false, showCode: false, err: '', armedRestore: '' };
+
+    function syncLoad() {
+      try {
+        const o = JSON.parse(localStorage.getItem(SYNC_KEY) || '{}');
+        const out = {};
+        if (typeof o.code === 'string' && syncNormalize(o.code) === o.code) out.code = o.code;
+        if (typeof o.prevCode === 'string' && syncNormalize(o.prevCode) === o.prevCode) out.prevCode = o.prevCode;
+        out.device = typeof o.device === 'string' && /^[a-z0-9]{8,24}$/.test(o.device) ? o.device : syncRandom(12).toLowerCase();
+        out.auto = o.auto !== false;
+        out.lastAt = Number.isFinite(o.lastAt) ? o.lastAt : 0;      // remote updatedAt this device last pushed or loaded
+        out.lastFp = typeof o.lastFp === 'string' ? o.lastFp.slice(0, 64) : '';
+        return out;
+      } catch (e) { return { device: syncRandom(12).toLowerCase(), auto: true, lastAt: 0, lastFp: '' }; }
+    }
+    let syncCfg = null;
+    function syncSave() { try { localStorage.setItem(SYNC_KEY, JSON.stringify(syncCfg)); } catch (e) {} }
+
+    function syncRandom(n) {
+      const b = new Uint8Array(n); crypto.getRandomValues(b);
+      let out = ''; for (let i = 0; i < n; i++) out += SYNC_ALPHA[b[i] & 31];
+      return out;
+    }
+    function syncNormalize(txt) {
+      const c = String(txt || '').toUpperCase().replace(/[O]/g, '0').replace(/[IL]/g, '1').replace(/[^0-9A-Z]/g, '');
+      return c.length === SYNC_LEN && [...c].every(ch => SYNC_ALPHA.includes(ch)) ? c : '';
+    }
+    function syncFormat(code) { return code.match(/.{1,4}/g).join('-'); }
+
+    async function syncDigest(label, code) {
+      return new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`netplus-n10-009|${label}|${code}`)));
+    }
+    async function syncDocId(code) {
+      return [...(await syncDigest('id', code)).slice(0, 20)].map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+    async function syncKey(code) {
+      return crypto.subtle.importKey('raw', await syncDigest('key', code), { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']);
+    }
+    function b64(bytes) { let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s); }
+    function unb64(str) { const s = atob(str); const b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b; }
+    async function streamBytes(bytes, Stream, kind) {
+      const out = await new Response(new Blob([bytes]).stream().pipeThrough(new Stream(kind))).arrayBuffer();
+      return new Uint8Array(out);
+    }
+
+    // What counts as "changed": everything except the backup bookkeeping itself
+    function syncFingerprintText() {
+      const { lastBackup, backupSnoozeUntil, ...rest } = state;
+      // Sorted keys: loading rebuilds the state in a different key order without changing it
+      const norm = v => Array.isArray(v) ? v.map(norm) : v && typeof v === 'object' ? Object.keys(v).sort().reduce((o, k) => { o[k] = norm(v[k]); return o; }, {}) : v;
+      return JSON.stringify(norm(rest));
+    }
+    function syncFingerprint() {
+      const t = syncFingerprintText(); let h = 2166136261;
+      for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return (h >>> 0).toString(36) + ':' + t.length;
+    }
+
+    async function syncEncode(code, obj) {
+      let json = JSON.stringify(obj);
+      let raw = new TextEncoder().encode(json), zip = 'none';
+      if (typeof CompressionStream === 'function') { raw = await streamBytes(raw, CompressionStream, 'gzip'); zip = 'gzip'; }
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await syncKey(code), raw));
+      return { zip, iv: b64(iv), ct: b64(ct) };
+    }
+    async function syncDecode(code, body) {
+      if (!body || typeof body.ct !== 'string' || typeof body.iv !== 'string') throw new Error('bad');
+      let raw = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(body.iv) }, await syncKey(code), unb64(body.ct)));
+      if (body.zip === 'gzip') {
+        if (typeof DecompressionStream !== 'function') throw new Error('This browser can\'t open compressed backups.');
+        raw = await streamBytes(raw, DecompressionStream, 'gzip');
+      }
+      if (raw.length > 5 * 1024 * 1024) throw new Error('too big');
+      return JSON.parse(new TextDecoder().decode(raw));
+    }
+
+    function withTimeout(promise, ms) {
+      let t; return Promise.race([promise, new Promise((_, rej) => { t = setTimeout(() => rej({ code: 'timeout' }), ms); })]).finally(() => clearTimeout(t));
+    }
+    function syncErrText(e) {
+      const c = e && e.code;
+      if (c === 'timeout' || c === 'unavailable') return 'The online store isn\'t answering right now. Your progress is still saved on this device.';
+      if (c === 'quota_exceeded') return 'Online storage for this app is full, so this backup couldn\'t be saved.';
+      if (c === 'invalid_argument') return 'This account can\'t save online backups on this link.';
+      if (c === 'revoked' || c === 'not_granted' || c === 'capability_disabled') return 'Online backup isn\'t available in this view.';
+      return 'Online backup didn\'t work this time. Your progress is still saved on this device.';
+    }
+    async function syncRef(code) { return sync.db.doc('backups/' + await syncDocId(code)); }
+
+    async function syncRead(code) {
+      const ref = await syncRef(code);
+      const snap = await withTimeout(ref.get(), 10000);
+      if (!snap.exists) return null;
+      const d = snap.data() || {};
+      return { body: d, updatedAt: Number.isFinite(d.updatedAt) ? d.updatedAt : 0, device: typeof d.device === 'string' ? d.device : '', fromCache: !!(snap.metadata && snap.metadata.fromCache) };
+    }
+
+    async function syncPush(force) {
+      if (!sync.db || !syncCfg.code) return;
+      if (sync.busy) { sync.again = true; return; }
+      ensureProgressTick();   // markBackedUp adds it, so add it first to keep the fingerprint stable
+      const fp = syncFingerprint();
+      if (!force && fp === syncCfg.lastFp) return;
+      sync.busy = true; sync.err = ''; renderSyncUI();
+      try {
+        let payload = { ...state };
+        let enc = await syncEncode(syncCfg.code, payload);
+        // Stay well under the store's per-document cap: drop the oldest answer history if needed
+        while (enc.ct.length > SYNC_MAX_BYTES && (payload.answerLog || []).length > 50) {
+          payload = { ...payload, answerLog: payload.answerLog.slice(-Math.floor(payload.answerLog.length / 2)) };
+          enc = await syncEncode(syncCfg.code, payload);
+        }
+        if (enc.ct.length > SYNC_MAX_BYTES) throw { code: 'too_big' };
+        const now = Date.now();
+        const ref = await syncRef(syncCfg.code);
+        await withTimeout(ref.set({ v: 1, app: 'netplus-n10-009', ...enc, updatedAt: now, device: syncCfg.device, appVersion: APP_VERSION }), 15000);
+        syncCfg.lastAt = now; syncCfg.lastFp = fp; syncSave();
+        sync.lastPushMs = now;
+        markBackedUp('online');
+        if (syncFingerprint() !== fp) { syncCfg.lastFp = syncFingerprint(); syncSave(); }   // e.g. the backup badge it just earned
+      } catch (e) {
+        sync.err = e && e.code === 'too_big' ? 'Your progress is too large to back up online. Use Copy backup below instead.' : syncErrText(e);
+        if (e && e.code === 'unavailable' && !force) setTimeout(() => syncPush(false), 4000 + Math.random() * 4000);
+      } finally {
+        sync.busy = false; renderSyncUI();
+        if (sync.again) { sync.again = false; syncScheduleFromSave(); }
+      }
+    }
+
+    // Called after every local save: coalesce bursts into one write per pause, at most once a minute
+    function syncScheduleFromSave() {
+      if (!syncCfg || !syncCfg.code || !syncCfg.auto || !sync.db || !sync.checked) return;
+      clearTimeout(sync.timer);
+      const wait = Math.max(SYNC_DEBOUNCE, SYNC_MIN_GAP - (Date.now() - sync.lastPushMs));
+      sync.timer = setTimeout(() => syncPush(false), wait);
+    }
+
+    // On open (and on coming back to the tab), see whether another device saved something newer
+    async function syncCheckRemote(atBoot) {
+      if (!sync.db || !syncCfg.code || sync.busy) return;
+      try {
+        const r = await syncRead(syncCfg.code);
+        if (r && r.device !== syncCfg.device && r.updatedAt > syncCfg.lastAt + 1000 && !r.fromCache) {
+          const localChanged = syncFingerprint() !== syncCfg.lastFp && syncCfg.lastFp !== '';
+          if (atBoot && !localChanged) await syncApplyRemote(r, 'Loaded your newer progress from another device.');
+          else showSyncPrompt(r);
+        }
+      } catch (e) { sync.err = syncErrText(e); }
+      sync.checked = true;
+      renderSyncUI();
+      if (syncCfg.auto && syncFingerprint() !== syncCfg.lastFp && !document.getElementById('sync-prompt')) syncScheduleFromSave();
+    }
+
+    async function syncApplyRemote(r, msg) {
+      const data = await syncDecode(syncCfg.code, r.body);
+      applyImportedState(data);   // validates, saves, refreshes and toasts
+      markBackedUp('online');
+      syncCfg.lastAt = r.updatedAt; syncCfg.lastFp = syncFingerprint(); syncSave();
+      if (msg) showToast(msg);
+      renderSyncUI();
+    }
+
+    function showSyncPrompt(r) {
+      if (document.getElementById('sync-prompt')) return;
+      const box = document.createElement('div');
+      box.className = 'sync-prompt'; box.id = 'sync-prompt'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Newer online backup');
+      const t = document.createElement('div'); t.className = 'sync-prompt-t'; t.textContent = 'Newer progress found online';
+      const d = document.createElement('div'); d.className = 'sync-prompt-d';
+      d.textContent = `Another device backed up ${syncAgo(r.updatedAt)}. Load it here, or keep this device's progress and save it over the online copy.`;
+      const b = document.createElement('div'); b.className = 'sync-prompt-b';
+      const keep = document.createElement('button'); keep.className = 'btn'; keep.textContent = 'Keep this device';
+      const load = document.createElement('button'); load.className = 'btn btn-blue'; load.textContent = 'Load newer';
+      keep.onclick = () => { box.remove(); syncPush(true); };
+      load.onclick = async () => {
+        load.disabled = true;
+        try { await syncApplyRemote(r, ''); box.remove(); }
+        catch (e) { box.remove(); showToast('That backup couldn\'t be opened.'); }
+      };
+      b.append(keep, load); box.append(t, d, b);
+      document.body.appendChild(box);
+    }
+
+    function syncAgo(ms) {
+      const m = Math.round((Date.now() - ms) / 60000);
+      if (m < 1) return 'just now';
+      if (m < 60) return `${m} min ago`;
+      const h = Math.round(m / 60);
+      if (h < 24) return `${h} hr ago`;
+      return relDays(Math.floor((Date.now() - ms) / 86400000));
+    }
+
+    async function enableSync() {
+      if (!sync.db) return;
+      syncCfg.code = syncRandom(SYNC_LEN); syncCfg.auto = true; syncCfg.lastAt = 0; syncCfg.lastFp = '';
+      syncSave(); sync.checked = true; sync.showCode = true;
+      renderSyncUI();
+      await syncPush(true);
+      if (!sync.err) showToast('Online backup is on. Copy your code to use it on another device.');
+    }
+
+    function toggleSyncAuto() {
+      syncCfg.auto = !syncCfg.auto; syncSave(); renderSyncUI();
+      if (syncCfg.auto) syncScheduleFromSave(); else clearTimeout(sync.timer);
+    }
+    function toggleSyncCodeVisible() { sync.showCode = !sync.showCode; renderSyncUI(); }
+
+    async function copySyncCode() {
+      if (!syncCfg.code) return;
+      const txt = syncFormat(syncCfg.code);
+      let ok = false;
+      try { await navigator.clipboard.writeText(txt); ok = true; } catch (e) {}
+      if (!ok) { sync.showCode = true; renderSyncUI(); const el = document.getElementById('sync-code'); if (el) { const rg = document.createRange(); rg.selectNodeContents(el); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(rg); } }
+      showToast(ok ? 'Backup code copied. Keep it somewhere private.' : 'Code selected: copy it from the box.');
+    }
+
+    async function syncPushNow() {
+      await syncPush(true);
+      if (!sync.err) showToast('Backed up online.');
+    }
+
+    async function restoreFromSyncCode() {
+      const input = document.getElementById('sync-code-input');
+      const btn = document.getElementById('sync-restore-btn');
+      const code = syncNormalize(input.value);
+      if (!code) { showToast(`Codes are ${SYNC_LEN} letters and numbers, like ABCD-EFGH-…`); input.focus(); return; }
+      if (!sync.db) return;
+      if (code === syncCfg.code) { showToast('That\'s this device\'s own code. It\'s already backing up here.'); return; }
+      // Second tap confirms: restoring replaces this device's progress
+      if (sync.armedRestore !== code && (progressDone() > 0 || (state.answerLog || []).length > 0)) {
+        sync.armedRestore = code; btn.textContent = 'Replace?';
+        showToast('Restoring replaces the progress on this device. Tap Replace? to continue.');
+        setTimeout(() => { if (sync.armedRestore === code) { sync.armedRestore = ''; renderSyncUI(); } }, 5000);
+        return;
+      }
+      sync.armedRestore = ''; btn.disabled = true; btn.textContent = 'Loading…';
+      try {
+        const r = await syncRead(code);
+        if (!r) { showToast('No backup was found for that code. Check it and try again.'); return; }
+        let data;
+        try { data = await syncDecode(code, r.body); } catch (e) { showToast('That backup couldn\'t be opened. Check the code.'); return; }
+        if (syncCfg.code && syncCfg.code !== code) syncCfg.prevCode = syncCfg.code;
+        syncCfg.code = code; syncCfg.auto = true; syncSave();
+        applyImportedState(data);
+        markBackedUp('online');
+        syncCfg.lastAt = r.updatedAt; syncCfg.lastFp = syncFingerprint(); syncSave();
+        sync.checked = true; input.value = '';
+        showToast('Progress restored. This device now backs up to the same code.');
+      } catch (e) { showToast(syncErrText(e)); }
+      finally { btn.disabled = false; renderSyncUI(); }
+    }
+
+    let unlinkArmed = false;
+    function unlinkSync() {
+      if (!unlinkArmed) { unlinkArmed = true; showToast('Tap again to stop backing up here. The online copy stays and the code still restores it.'); setTimeout(() => { unlinkArmed = false; }, 4000); return; }
+      unlinkArmed = false;
+      syncCfg.prevCode = syncCfg.code; delete syncCfg.code; syncCfg.lastAt = 0; syncCfg.lastFp = '';
+      clearTimeout(sync.timer); syncSave(); renderSyncUI();
+      showToast('Online backup stopped on this device.');
+    }
+    function syncUnlinkForReset() {
+      if (!syncCfg || !syncCfg.code) return false;
+      syncCfg.prevCode = syncCfg.code; delete syncCfg.code; syncCfg.lastAt = 0; syncCfg.lastFp = '';
+      clearTimeout(sync.timer); syncSave();
+      return true;
+    }
+
+    function renderSyncUI() {
+      const st = document.getElementById('sync-status');
+      if (!st || !syncCfg) return;
+      const panel = document.getElementById('sync-panel');
+      const linked = !!syncCfg.code;
+      st.className = 'bk-status';
+      if (sync.avail === 'pending') st.textContent = 'Connecting to online backup…';
+      else if (sync.avail === 'none') {
+        st.textContent = 'Online backup works when this app is opened from its claude.ai link while signed in. Here, use Copy backup below to move your progress.';
+      } else if (sync.err) { st.className = 'bk-status due'; st.textContent = sync.err; }
+      else if (!linked) st.textContent = 'Not backed up online yet on this device.';
+      else if (sync.busy) st.textContent = 'Backing up…';
+      else if (syncCfg.lastAt) {
+        st.textContent = '';
+        const b = document.createElement('b'); b.textContent = 'Backed up online ' + syncAgo(syncCfg.lastAt) + '.';
+        st.append(b, document.createTextNode(syncCfg.auto ? ' New progress is saved automatically.' : ' Automatic backup is off.'));
+      } else st.textContent = 'Waiting to back up…';
+      if (panel) panel.classList.toggle('hidden', sync.avail !== 'ready');
+      document.getElementById('sync-linked').classList.toggle('hidden', !linked);
+      document.getElementById('sync-enable-btn').classList.toggle('hidden', linked);
+      document.getElementById('sync-unlink-wrap').classList.toggle('hidden', !linked);
+      const sw = document.getElementById('sync-auto-switch');
+      if (sw) sw.setAttribute('aria-checked', syncCfg.auto ? 'true' : 'false');
+      const codeEl = document.getElementById('sync-code');
+      if (codeEl && linked) {
+        codeEl.textContent = sync.showCode ? syncFormat(syncCfg.code) : '••••-••••-••••-…-' + syncCfg.code.slice(-4);
+        codeEl.classList.toggle('masked', !sync.showCode);
+      }
+      const showBtn = document.getElementById('sync-show-btn');
+      if (showBtn) showBtn.textContent = sync.showCode ? 'Hide' : 'Show';
+      const nowBtn = document.getElementById('sync-now-btn');
+      if (nowBtn) { nowBtn.disabled = sync.busy; nowBtn.textContent = sync.busy ? 'Backing up…' : 'Back up now'; }
+      const rb = document.getElementById('sync-restore-btn');
+      if (rb && !rb.disabled) rb.textContent = sync.armedRestore ? 'Replace?' : 'Restore';
+      const inp = document.getElementById('sync-code-input');
+      if (inp && !linked && syncCfg.prevCode && !inp.value) inp.placeholder = 'Last code ends ' + syncCfg.prevCode.slice(-4);
+    }
+
+    function initOnlineSync() {
+      syncCfg = syncLoad(); syncSave();
+      renderSyncUI();
+      const hasApi = window.claude && typeof window.claude.use === 'function' && window.crypto && crypto.subtle;
+      if (!hasApi) { sync.avail = 'none'; renderSyncUI(); return; }
+      // use() can take a long time to say no: show the fallback after 12 s but light up if it answers later
+      const slow = setTimeout(() => { if (sync.avail === 'pending') { sync.avail = 'none'; renderSyncUI(); } }, 12000);
+      Promise.resolve().then(() => window.claude.use('db')).then(db => {
+        clearTimeout(slow);
+        if (!db) { sync.avail = 'none'; renderSyncUI(); return; }
+        sync.db = db; sync.avail = 'ready'; renderSyncUI();
+        if (syncCfg.code) syncCheckRemote(true); else sync.checked = true;
+        let lastVisCheck = Date.now();
+        document.addEventListener('visibilitychange', () => {
+          if (!syncCfg.code) return;
+          if (document.visibilityState === 'hidden') {
+            if (syncCfg.auto && sync.checked && syncFingerprint() !== syncCfg.lastFp) { clearTimeout(sync.timer); syncPush(false); }
+          } else if (Date.now() - lastVisCheck > 30000) { lastVisCheck = Date.now(); syncCheckRemote(false); }
+        });
+        setInterval(renderSyncUI, 60000);
+      }).catch(() => { clearTimeout(slow); sync.avail = 'none'; renderSyncUI(); });
+    }
+
     /* ---------- Backup reminders ---------- */
     function ensureProgressTick() {
       // Older saves have no counter: start it from recorded activity so they get reminded too
@@ -14368,6 +14948,7 @@ C  203.0.113.0/30 connected, Gi0/2`;
       initSplash();
       maybeShowWhatsNew(HAD_SAVED_STATE);
       maybeShowWelcome(HAD_SAVED_STATE);
+      try { initOnlineSync(); } catch (e) { console.warn('Online backup unavailable:', e); }
     }
   </script>
 </body>
