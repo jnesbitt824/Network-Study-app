@@ -45,6 +45,12 @@
       --text-strong-body: #E5E5EA;
       --text-secondary: #8E8E93;
       --text-muted: #636366;
+      /* Signature palette, used sparingly: plum #522B6E · grape #89277A · magenta #C12E89 · crimson #BE2D56 */
+      --brand: #DB6AB0;
+      --brand-dim: rgba(219, 106, 176, 0.16);
+      --brand-fill: #9A2E82;
+      --brand-grad: linear-gradient(150deg, #5E2C7A 0%, #89277A 45%, #C2314E 100%);
+      --brand-bar: linear-gradient(90deg, #C12E89 0%, #89277A 60%, #6A2E8C 100%);
       --accent-blue: #0A84FF;
       --accent-blue-hover: #0077ED;
       --accent-blue-dim: rgba(10, 132, 255, 0.14);
@@ -97,6 +103,10 @@
       --text-strong-body: #1C1C1E;
       --text-secondary: #6C6C70;
       --text-muted: #8A8A8E;
+      --brand: #8E2A7C;
+      --brand-dim: rgba(142, 42, 124, 0.10);
+      --brand-fill: #8E2A7C;
+      --brand-bar: linear-gradient(90deg, #C12E89 0%, #89277A 60%, #522B6E 100%);
       --accent-blue: #007AFF;
       --accent-blue-hover: #006AE0;
       --accent-blue-dim: rgba(0, 122, 255, 0.10);
@@ -188,8 +198,8 @@
       width: 96px;
       height: 96px;
       border-radius: 26px;
-      background: linear-gradient(145deg, #4BA3FF 0%, #0A6AE8 55%, #0050C8 100%);
-      box-shadow: 0 18px 40px rgba(10, 106, 232, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      background: var(--brand-grad);
+      box-shadow: 0 18px 40px rgba(137, 39, 122, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.3);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -230,7 +240,7 @@
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--accent-blue);
+      color: var(--brand);
       animation: fadeUp 0.5s var(--ease-out) 0.35s both;
     }
 
@@ -265,7 +275,7 @@
       height: 100%;
       width: 0;
       border-radius: 99px;
-      background: var(--accent-blue);
+      background: var(--brand-bar);
       animation: loadBar 1.4s var(--ease-out) 0.7s forwards;
     }
 
@@ -327,7 +337,7 @@
     .dev-tag strong { color: var(--text-primary); font-weight: 700; }
     .dev-dot {
       width: 8px; height: 8px; border-radius: 50%;
-      background: linear-gradient(145deg, #4BA3FF 0%, #0A6AE8 100%);
+      background: var(--brand-bar);
       box-shadow: 0 0 0 3px var(--accent-blue-dim);
     }
     .about-card { text-align: center; padding: 16px 12px; }
@@ -409,7 +419,7 @@
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 600;
-      color: var(--accent-blue);
+      color: var(--brand);
       letter-spacing: 0.04em;
       text-transform: uppercase;
     }
@@ -489,7 +499,7 @@
       display: block;
       height: 100%;
       width: 0;
-      background: var(--accent-blue);
+      background: var(--brand-bar);
       border-radius: 0 2px 2px 0;
     }
 
@@ -580,10 +590,10 @@
     .tab-btn:active .tab-ico { transform: scale(0.9); }
 
     .tab-btn.active {
-      color: var(--accent-blue);
+      color: var(--brand);
       font-weight: 600;
     }
-    .tab-btn.active .tab-ico { background: var(--accent-blue-dim); }
+    .tab-btn.active .tab-ico { background: var(--brand-dim); }
 
     .tab-badge {
       position: absolute;
@@ -622,7 +632,7 @@
         width: 40px;
         height: 40px;
         border-radius: 12px;
-        background: linear-gradient(145deg, #4BA3FF 0%, #0A6AE8 55%, #0050C8 100%);
+        background: var(--brand-grad);
         color: #FFF;
         display: flex;
         align-items: center;
@@ -809,11 +819,11 @@
     .btn:disabled { opacity: 0.4; cursor: default; transform: none; }
 
     .btn-blue {
-      background: var(--accent-blue);
-      border-color: var(--accent-blue);
+      background: var(--brand-fill);
+      border-color: var(--brand-fill);
       color: #FFFFFF;
     }
-    .btn-blue:hover { background: var(--accent-blue-hover); }
+    .btn-blue:hover { background: var(--brand-fill); filter: brightness(1.1); }
 
     .btn-green {
       background: var(--accent-green-dim);
@@ -975,8 +985,8 @@
     }
     .upnext-tile:hover { background: var(--btn-hover); }
     .upnext-tile:active { transform: scale(0.98); }
-    .upnext-tile.primary { background: var(--accent-blue); border-color: var(--accent-blue); color: #FFF; }
-    .upnext-tile.primary:hover { background: var(--accent-blue-hover); }
+    .upnext-tile.primary { background: var(--brand-fill); border-color: var(--brand-fill); color: #FFF; }
+    .upnext-tile.primary:hover { background: var(--brand-fill); filter: brightness(1.1); }
     .tile-k { font-size: 11px; font-weight: 600; opacity: 0.8; text-transform: uppercase; letter-spacing: 0.04em; }
     .tile-v { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
@@ -1047,7 +1057,7 @@
 
     .progress-fill {
       height: 100%;
-      background: var(--accent-blue);
+      background: var(--brand-bar);
       border-radius: 99px;
       transition: width 0.5s var(--ease-out);
     }
@@ -1756,7 +1766,7 @@
     .ic-green { background: linear-gradient(160deg, #4CD964, #28A745); }
     .settings-page { max-width: 620px; margin: 0 auto; }
     .set-hero { display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 22px; background: var(--bg-card); border: 1px solid var(--border-subtle); margin-bottom: 10px; }
-    .set-hero-ic { width: 54px; height: 54px; flex: none; border-radius: 14px; display: grid; place-items: center; color: #fff; background: linear-gradient(145deg, #4BA3FF 0%, #0A6AE8 55%, #0050C8 100%); box-shadow: 0 6px 18px -6px #0A6AE8; }
+    .set-hero-ic { width: 54px; height: 54px; flex: none; border-radius: 14px; display: grid; place-items: center; color: #fff; background: var(--brand-grad); box-shadow: 0 6px 18px -6px #89277A; }
     .set-hero-ic svg { width: 34px; height: 34px; }
     .set-hero-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
     .set-hero-txt b { font-size: 17px; letter-spacing: -.01em; }
@@ -1929,7 +1939,7 @@
     /* first-run welcome */
     .welcome-sheet { max-width: 520px; }
     .wel-hero { text-align: center; padding: 6px 4px 14px; }
-    .wel-logo { width: 68px; height: 68px; margin: 0 auto 12px; border-radius: 18px; display: grid; place-items: center; color: #fff; background: linear-gradient(145deg, #4BA3FF 0%, #0A6AE8 55%, #0050C8 100%); box-shadow: 0 10px 26px -10px #0A6AE8, inset 0 1px 0 rgba(255,255,255,.35); animation: popIn .5s var(--ease-out) both; }
+    .wel-logo { width: 68px; height: 68px; margin: 0 auto 12px; border-radius: 18px; display: grid; place-items: center; color: #fff; background: var(--brand-grad); box-shadow: 0 10px 26px -10px #89277A, inset 0 1px 0 rgba(255,255,255,.35); animation: popIn .5s var(--ease-out) both; }
     .wel-logo svg { width: 42px; height: 42px; }
     .wel-k { font: 700 11px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent-blue); }
     .wel-title { font-size: 25px; font-weight: 800; letter-spacing: -.025em; margin-top: 2px; }
@@ -3992,9 +4002,14 @@
        VERSION & CHANGELOG — bump APP_VERSION and add an entry on EVERY update.
        Returning users see the newest entry once, in a "What's New" sheet.
        ========================================================================== */
-    const APP_VERSION = '1.0';
+    const APP_VERSION = '1.2';
     // Newest first. Add each update at the top; the popup shows every entry above the one a user last saw.
     const CHANGELOG = [
+      { v: '1.2', date: '2026-12-10', title: 'A touch of color', items: [
+        { ic: 'monitor', t: 'New signature colors', d: 'Plum and magenta now mark the app icon, main buttons, progress bars, page labels and the selected tab. Everything else, illustrations included, looks just as before.', tag: 'New' },
+        { ic: 'cloud', t: 'Online backup on the web', d: 'Backup codes now work from the web version of the app, not only inside Claude.', tag: 'Improved' },
+        { ic: 'verify', t: 'Sturdier restores', d: 'Backups with unusual exam or answer dates no longer upset the predicted score.', tag: 'Fixed' }
+      ] },
       { v: '1.0', date: '2026-12-10', title: 'Full release', items: [
         { ic: 'calendar', t: 'A 90-day plan to exam day', d: '12 weeks of daily tasks, a journey map and an Up Next card that always knows your next step.' },
         { ic: 'notebook', t: '16 in-depth lessons', d: 'Plain-language lessons with diagrams, narration, video links and a 10-question Knowledge Check each.' },
@@ -4612,9 +4627,9 @@
       out.activity = Object.fromEntries(Object.entries(plainObj(out.activity))
         .filter(([k, v]) => DAY_RE.test(k) && typeOf(v) === 'object')
         .map(([k, v]) => [k, { ...v, q: num(v.q), m: num(v.m) }]));
-      out.answerLog = out.answerLog.filter(e => typeOf(e) === 'object').slice(-1500);
+      out.answerLog = out.answerLog.filter(e => typeOf(e) === 'object' && typeof e.t === 'string' && DAY_RE.test(e.t)).slice(-1500);
       out.examHistory = out.examHistory.filter(e => typeOf(e) === 'object').slice(0, 15)
-        .map(e => ({ ...e, raw: typeof e.raw === 'string' ? e.raw : '', scaled: num(e.scaled), passed: !!e.passed }));
+        .map(e => ({ ...e, day: typeof e.day === 'string' && DAY_RE.test(e.day) ? e.day : '', raw: typeof e.raw === 'string' ? e.raw : '', scaled: num(e.scaled), passed: !!e.passed }));
       if (out.mistakes) out.mistakes = Object.fromEntries(Object.entries(out.mistakes).filter(([, v]) => typeOf(v) === 'object')
         .map(([k, v]) => { const m = { ...v, n: num(v.n, 1) }; if ('note' in v) m.note = typeof v.note === 'string' ? v.note.slice(0, 500) : ''; return [k, m]; }));
       if (out.lastBackup && !Number.isFinite(out.lastBackup.at)) out.lastBackup = null;
@@ -7552,7 +7567,8 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
     ];
 
     function daysAgo(key, ref) {
-      if (!key) return 999;
+      if (typeof key !== 'string' || !key) return 999;
+      if (typeof ref !== 'string') ref = '';
       const [y, m, d] = key.split('-').map(Number);
       const then = new Date(y, m - 1, d);
       let now = new Date(); now.setHours(0, 0, 0, 0);
