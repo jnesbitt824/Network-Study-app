@@ -12940,14 +12940,16 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
 
 
     /* ---------- Online backup codes ----------
-       The backup lives in the artifact's db at backups/<id>, where id is a hash of the code.
-       The body is gzip + AES-GCM encrypted with a key derived from the code, so the store never
-       sees the code or the progress itself. Restored data goes through sanitizeState like any import. */
+       Backups live in a small Cloudflare Worker (see cloudflare/backup-worker.js) at /b/<id>, where id
+       is a hash of the code. The body is gzip + AES-GCM encrypted with a key derived from the code, and
+       saves carry a write key derived from it too, so the store never sees the code or the progress.
+       Restored data goes through sanitizeState like any import. */
+    const SYNC_URL = '';   // the worker's address, e.g. 'https://netplus-backup.yourname.workers.dev'
     const SYNC_KEY = STORAGE_KEY + '_sync';
     const SYNC_ALPHA = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';   // Crockford base32: no I, L, O, U
     const SYNC_LEN = 24;                                       // 120 random bits
-    const SYNC_DEBOUNCE = 25000, SYNC_MIN_GAP = 60000, SYNC_MAX_BYTES = 240000;
-    const sync = { db: null, avail: 'pending', busy: false, again: false, timer: 0, lastPushMs: 0, checked: false, showCode: false, err: '', armedRestore: '' };
+    const SYNC_DEBOUNCE = 30000, SYNC_MIN_GAP = 120000, SYNC_MAX_BYTES = 240000;   // at most one save every 2 min (KV free tier: 1,000 saves/day)
+    const sync = { avail: 'pending', busy: false, again: false, timer: 0, lastPushMs: 0, checked: false, showCode: false, err: '', armedRestore: '' };
 
     function syncLoad() {
       try {
@@ -13024,29 +13026,53 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       return JSON.parse(new TextDecoder().decode(raw));
     }
 
-    function withTimeout(promise, ms) {
-      let t; return Promise.race([promise, new Promise((_, rej) => { t = setTimeout(() => rej({ code: 'timeout' }), ms); })]).finally(() => clearTimeout(t));
-    }
     function syncErrText(e) {
       const c = e && e.code;
-      if (c === 'timeout' || c === 'unavailable') return 'The online store isn\'t answering right now. Your progress is still saved on this device.';
-      if (c === 'quota_exceeded') return 'Online storage for this app is full, so this backup couldn\'t be saved.';
-      if (c === 'invalid_argument') return 'This account can\'t save online backups on this link.';
-      if (c === 'revoked' || c === 'not_granted' || c === 'capability_disabled') return 'Online backup isn\'t available in this view.';
+      if (c === 'offline') return 'You\'re offline. Progress is saved on this device and will back up when you reconnect.';
+      if (c === 'timeout' || c === 'unavailable') return 'The backup server isn\'t answering right now. Your progress is still saved on this device.';
+      if (c === 'locked') return 'This backup is locked to a different key, so it wasn\'t changed.';
+      if (c === 'too_big') return 'Your progress is too large to back up online. Use Copy backup below instead.';
       return 'Online backup didn\'t work this time. Your progress is still saved on this device.';
     }
-    async function syncRef(code) { return sync.db.doc('backups/' + await syncDocId(code)); }
+    async function syncFetch(path, opts, ms) {
+      if (navigator.onLine === false) throw { code: 'offline' };
+      const ac = new AbortController();
+      const t = setTimeout(() => ac.abort(), ms);
+      try {
+        return await fetch(SYNC_URL.replace(/\/+$/, '') + path, { ...opts, signal: ac.signal, cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' });
+      } catch (e) {
+        throw { code: e && e.name === 'AbortError' ? 'timeout' : (navigator.onLine === false ? 'offline' : 'unavailable') };
+      } finally { clearTimeout(t); }
+    }
+    function syncHttpErr(status) {
+      return { code: status === 403 ? 'locked' : status === 413 ? 'too_big' : status === 429 || status >= 500 ? 'unavailable' : 'bad' };
+    }
+    async function syncWriteKey(code) {
+      return [...(await syncDigest('write', code))].map(b => b.toString(16).padStart(2, '0')).join('');
+    }
 
     async function syncRead(code) {
-      const ref = await syncRef(code);
-      const snap = await withTimeout(ref.get(), 10000);
-      if (!snap.exists) return null;
-      const d = snap.data() || {};
-      return { body: d, updatedAt: Number.isFinite(d.updatedAt) ? d.updatedAt : 0, device: typeof d.device === 'string' ? d.device : '', fromCache: !!(snap.metadata && snap.metadata.fromCache) };
+      const res = await syncFetch('/b/' + await syncDocId(code), { method: 'GET' }, 10000);
+      if (res.status === 404) return null;
+      if (!res.ok) throw syncHttpErr(res.status);
+      let d;
+      try { d = await res.json(); } catch (e) { throw { code: 'bad' }; }
+      if (!d || typeof d !== 'object') throw { code: 'bad' };
+      return { body: d, updatedAt: Number.isFinite(d.updatedAt) ? d.updatedAt : 0, device: typeof d.device === 'string' ? d.device : '' };
+    }
+    async function syncWrite(code, enc) {
+      const res = await syncFetch('/b/' + await syncDocId(code), {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', 'X-Write-Key': await syncWriteKey(code) },
+        body: JSON.stringify({ v: 1, ...enc, device: syncCfg.device, appVersion: APP_VERSION })
+      }, 15000);
+      if (!res.ok) throw syncHttpErr(res.status);
+      const d = await res.json().catch(() => ({}));
+      return Number.isFinite(d.updatedAt) ? d.updatedAt : Date.now();
     }
 
     async function syncPush(force) {
-      if (!sync.db || !syncCfg.code) return;
+      if (sync.avail !== 'ready' || !syncCfg.code) return;
       if (sync.busy) { sync.again = true; return; }
       ensureProgressTick();   // markBackedUp adds it, so add it first to keep the fingerprint stable
       const fp = syncFingerprint();
@@ -13061,15 +13087,13 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
           enc = await syncEncode(syncCfg.code, payload);
         }
         if (enc.ct.length > SYNC_MAX_BYTES) throw { code: 'too_big' };
-        const now = Date.now();
-        const ref = await syncRef(syncCfg.code);
-        await withTimeout(ref.set({ v: 1, app: 'netplus-n10-009', ...enc, updatedAt: now, device: syncCfg.device, appVersion: APP_VERSION }), 15000);
-        syncCfg.lastAt = now; syncCfg.lastFp = fp; syncSave();
-        sync.lastPushMs = now;
+        const at = await syncWrite(syncCfg.code, enc);   // the server's clock, so devices compare fairly
+        syncCfg.lastAt = at; syncCfg.lastFp = fp; syncSave();
+        sync.lastPushMs = Date.now();
         markBackedUp('online');
         if (syncFingerprint() !== fp) { syncCfg.lastFp = syncFingerprint(); syncSave(); }   // e.g. the backup badge it just earned
       } catch (e) {
-        sync.err = e && e.code === 'too_big' ? 'Your progress is too large to back up online. Use Copy backup below instead.' : syncErrText(e);
+        sync.err = syncErrText(e);
         if (e && e.code === 'unavailable' && !force) setTimeout(() => syncPush(false), 4000 + Math.random() * 4000);
       } finally {
         sync.busy = false; renderSyncUI();
@@ -13079,7 +13103,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
 
     // Called after every local save: coalesce bursts into one write per pause, at most once a minute
     function syncScheduleFromSave() {
-      if (!syncCfg || !syncCfg.code || !syncCfg.auto || !sync.db || !sync.checked) return;
+      if (!syncCfg || !syncCfg.code || !syncCfg.auto || sync.avail !== 'ready' || !sync.checked) return;
       clearTimeout(sync.timer);
       const wait = Math.max(SYNC_DEBOUNCE, SYNC_MIN_GAP - (Date.now() - sync.lastPushMs));
       sync.timer = setTimeout(() => syncPush(false), wait);
@@ -13087,10 +13111,11 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
 
     // On open (and on coming back to the tab), see whether another device saved something newer
     async function syncCheckRemote(atBoot) {
-      if (!sync.db || !syncCfg.code || sync.busy) return;
+      if (sync.avail !== 'ready' || !syncCfg.code || sync.busy) return;
       try {
         const r = await syncRead(syncCfg.code);
-        if (r && r.device !== syncCfg.device && r.updatedAt > syncCfg.lastAt + 1000 && !r.fromCache) {
+        sync.err = '';
+        if (r && r.device !== syncCfg.device && r.updatedAt > syncCfg.lastAt + 1000) {
           const localChanged = syncFingerprint() !== syncCfg.lastFp && syncCfg.lastFp !== '';
           if (atBoot && !localChanged) await syncApplyRemote(r, 'Loaded your newer progress from another device.');
           else showSyncPrompt(r);
@@ -13140,7 +13165,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
     }
 
     async function enableSync() {
-      if (!sync.db) return;
+      if (sync.avail !== 'ready') return;
       syncCfg.code = syncRandom(SYNC_LEN); syncCfg.auto = true; syncCfg.lastAt = 0; syncCfg.lastFp = '';
       syncSave(); sync.checked = true; sync.showCode = true;
       renderSyncUI();
@@ -13173,7 +13198,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       const btn = document.getElementById('sync-restore-btn');
       const code = syncNormalize(input.value);
       if (!code) { showToast(`Codes are ${SYNC_LEN} letters and numbers, like ABCD-EFGH-…`); input.focus(); return; }
-      if (!sync.db) return;
+      if (sync.avail !== 'ready') return;
       if (code === syncCfg.code) { showToast('That\'s this device\'s own code. It\'s already backing up here.'); return; }
       // Second tap confirms: restoring replaces this device's progress
       if (sync.armedRestore !== code && (progressDone() > 0 || (state.answerLog || []).length > 0)) {
@@ -13221,8 +13246,9 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       const linked = !!syncCfg.code;
       st.className = 'bk-status';
       if (sync.avail === 'pending') st.textContent = 'Connecting to online backup…';
+      else if (sync.avail === 'ready' && navigator.onLine === false) { st.className = 'bk-status due'; st.textContent = syncErrText({ code: 'offline' }); }
       else if (sync.avail === 'none') {
-        st.textContent = 'Online backup works when this app is opened from its claude.ai link while signed in. Here, use Copy backup below to move your progress.';
+        st.textContent = 'Online backup isn\'t available in this copy of the app. Use Copy backup below to move your progress.';
       } else if (sync.err) { st.className = 'bk-status due'; st.textContent = sync.err; }
       else if (!linked) st.textContent = 'Not backed up online yet on this device.';
       else if (sync.busy) st.textContent = 'Backing up…';
@@ -13254,25 +13280,21 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
 
     function initOnlineSync() {
       syncCfg = syncLoad(); syncSave();
-      renderSyncUI();
-      const hasApi = window.claude && typeof window.claude.use === 'function' && window.crypto && crypto.subtle;
-      if (!hasApi) { sync.avail = 'none'; renderSyncUI(); return; }
-      // use() can take a long time to say no: show the fallback after 12 s but light up if it answers later
-      const slow = setTimeout(() => { if (sync.avail === 'pending') { sync.avail = 'none'; renderSyncUI(); } }, 12000);
-      Promise.resolve().then(() => window.claude.use('db')).then(db => {
-        clearTimeout(slow);
-        if (!db) { sync.avail = 'none'; renderSyncUI(); return; }
-        sync.db = db; sync.avail = 'ready'; renderSyncUI();
-        if (syncCfg.code) syncCheckRemote(true); else sync.checked = true;
-        let lastVisCheck = Date.now();
-        document.addEventListener('visibilitychange', () => {
-          if (!syncCfg.code) return;
-          if (document.visibilityState === 'hidden') {
-            if (syncCfg.auto && sync.checked && syncFingerprint() !== syncCfg.lastFp) { clearTimeout(sync.timer); syncPush(false); }
-          } else if (Date.now() - lastVisCheck > 30000) { lastVisCheck = Date.now(); syncCheckRemote(false); }
-        });
-        setInterval(renderSyncUI, 60000);
-      }).catch(() => { clearTimeout(slow); sync.avail = 'none'; renderSyncUI(); });
+      const ok = /^https:\/\/[^\s/]+/.test(SYNC_URL) || /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?/.test(SYNC_URL);
+      if (!ok || !window.crypto || !crypto.subtle || typeof fetch !== 'function') { sync.avail = 'none'; renderSyncUI(); return; }
+      sync.avail = 'ready'; renderSyncUI();
+      if (syncCfg.code) syncCheckRemote(true); else sync.checked = true;
+      let lastVisCheck = Date.now();
+      document.addEventListener('visibilitychange', () => {
+        if (!syncCfg.code) return;
+        if (document.visibilityState === 'hidden') {
+          if (syncCfg.auto && sync.checked && syncFingerprint() !== syncCfg.lastFp) { clearTimeout(sync.timer); syncPush(false); }
+        } else if (Date.now() - lastVisCheck > 30000) { lastVisCheck = Date.now(); syncCheckRemote(false); }
+      });
+      // Back online: clear the offline note, look for newer progress, then save anything pending
+      window.addEventListener('online', () => { sync.err = ''; renderSyncUI(); if (syncCfg.code) syncCheckRemote(false); });
+      window.addEventListener('offline', renderSyncUI);
+      setInterval(renderSyncUI, 60000);
     }
 
     /* ---------- Backup reminders ---------- */
