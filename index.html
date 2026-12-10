@@ -374,6 +374,55 @@
     @keyframes wnIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
     @media (prefers-reduced-motion: reduce) { .wn-item { animation: none; } }
 
+    /* ---- Splash in the style of the Home Screen icon (same in light and dark) ---- */
+    .splash {
+      color: #fff;
+      background:
+        radial-gradient(70vmax 60vmax at 88% 4%, rgba(255, 255, 255, 0.16), transparent 60%),
+        linear-gradient(150deg, #5E2C7A 0%, #89277A 46%, #C2314E 100%);
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 110px);
+    }
+    .splash .splash-mesh { opacity: .5; }
+    .splash .splash-mesh line { stroke: rgba(255, 255, 255, 0.16); }
+    .splash .splash-mesh circle { fill: rgba(255, 255, 255, 0.22); }
+    .splash .splash-mesh .sm-pulse { fill: rgba(255, 210, 235, 0.75); }
+    .splash .splash-logo {
+      position: absolute; top: calc(env(safe-area-inset-top, 0px) - 30px); right: -50px;
+      width: min(62vw, 330px); height: min(62vw, 330px); margin: 0; border-radius: 0;
+      background: none; box-shadow: none; color: #fff; z-index: -1;
+    }
+    .splash .splash-logo svg { width: 100%; height: 100%; opacity: .18; }
+    @media (max-height: 700px), (max-width: 360px) {
+      .splash .splash-logo { width: min(48vw, 240px); height: min(48vw, 240px); top: -46px; right: -64px; }
+    }
+    .splash .splash-packet { fill: #FFD3EA; }
+    .splash-mark {
+      font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Inter Display", Inter, system-ui, sans-serif;
+      font-size: clamp(120px, 34vw, 172px); font-weight: 900; line-height: .9; letter-spacing: -.045em;
+      color: #fff; text-shadow: 0 14px 40px rgba(40, 6, 40, 0.35); margin-bottom: 18px;
+      animation: logoIn 0.6s var(--ease-out) both;
+    }
+    .splash-mark b { font-weight: 900; color: #FFD3EA; margin-left: -.02em; }
+    .splash .splash-eyebrow { color: rgba(255, 255, 255, 0.78); }
+    .splash .splash-title { color: #fff; }
+    .splash .splash-sub { color: rgba(255, 255, 255, 0.78); }
+    .splash .splash-loader { background: rgba(255, 255, 255, 0.2); }
+    .splash .splash-loader span { background: linear-gradient(90deg, #FFD3EA, #fff); }
+    .splash .splash-welcome { color: #fff; }
+    .splash .splash-enter { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.4); color: #fff; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+    .splash .splash-enter::before { border-color: rgba(255, 255, 255, 0.8); }
+    .splash .splash-enter:hover { background: rgba(255, 255, 255, 0.24); color: #fff; }
+    .splash .splash-enter:focus-visible { outline-color: #fff; }
+    .splash .splash-hint { color: rgba(255, 255, 255, 0.6); }
+    .splash .splash-foot { left: 0; right: 0; bottom: 0; gap: 0; }
+    .splash-band {
+      width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 16px 0 calc(env(safe-area-inset-bottom, 0px) + 16px);
+      background: rgba(34, 10, 44, 0.62); border-top: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff; font: 700 14px var(--font-sans); letter-spacing: .16em;
+    }
+    .splash-band-dot { width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(135deg, #FF7BC2, #C12E89); box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.14); }
+
     @keyframes logoIn { from { opacity: 0; transform: scale(0.7) translateY(10px); } to { opacity: 1; transform: none; } }
     @keyframes drawLink { to { stroke-dashoffset: 0; } }
     @keyframes nodePop { 0% { transform: scale(0); } 70% { transform: scale(1.25); } 100% { transform: scale(1); } }
@@ -3107,11 +3156,11 @@
     /* Unlock pop-up */
     .badge-pop {
       position: fixed; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 12px); z-index: 300;
-      transform: translate(-50%, -140%); transition: transform .45s cubic-bezier(.3, 1.4, .5, 1);
+      transform: translate(-50%, -140%); visibility: hidden; transition: transform .45s cubic-bezier(.3, 1.4, .5, 1), visibility 0s linear .45s;
       display: flex; align-items: center; gap: 12px; width: min(380px, calc(100vw - 24px)); padding: 10px 14px 10px 10px;
       background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 18px; box-shadow: var(--float-shadow); cursor: pointer;
     }
-    .badge-pop.show { transform: translate(-50%, 0); }
+    .badge-pop.show { transform: translate(-50%, 0); visibility: visible; transition-delay: 0s; }
     .badge-pop .bp-art { flex: none; animation: bp-spin .9s ease-out .2s both; }
     @keyframes bp-spin { from { transform: rotateY(0); } to { transform: rotateY(360deg); } }
     .bp-txt { display: flex; flex-direction: column; min-width: 0; font-size: 12.5px; color: var(--text-secondary); }
@@ -3228,7 +3277,7 @@
       <circle cx="60" cy="690" r="3"/><circle cx="160" cy="760" r="4" class="sm-pulse" style="animation-delay:.5s"/><circle cx="270" cy="700" r="3"/><circle cx="350" cy="780" r="3"/><circle cx="120" cy="640" r="2.5"/><circle cx="320" cy="620" r="3"/>
     </svg>
     <div class="splash-logo" aria-hidden="true">
-      <svg viewBox="0 0 64 64">
+      <svg viewBox="0 0 64 64" preserveAspectRatio="xMidYMid meet">
         <g class="splash-links" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none">
           <path d="M32 13 L13 45"/><path d="M32 13 L51 45"/><path d="M13 45 L51 45"/>
           <path d="M32 13 L32 33"/><path d="M13 45 L32 33"/><path d="M51 45 L32 33"/>
@@ -3240,6 +3289,7 @@
         <circle r="1.6" class="splash-packet" opacity=".8"><animateMotion dur="1.4s" begin=".5s" repeatCount="indefinite" path="M13 45L32 33L51 45"/></circle>
       </svg>
     </div>
+    <div class="splash-mark" aria-hidden="true">N<b>+</b></div>
     <div class="splash-eyebrow">CompTIA Network+ · N10-009</div>
     <div class="splash-title">Zero-to-Pass</div>
     <div class="splash-sub">90-day plan · 16 lessons · 345 exam questions · 12 PBQs · 289 flashcards</div>
@@ -3251,7 +3301,7 @@
     </button>
     <div class="splash-hint">or press Enter</div>
     <div class="splash-foot">
-      <div class="dev-tag"><span class="dev-dot" aria-hidden="true"></span>Developed by <strong>Omighty AI</strong></div>
+      <div class="splash-band"><span class="splash-band-dot" aria-hidden="true"></span>OMIGHTY AI</div>
     </div>
   </div>
 
@@ -4003,9 +4053,13 @@
        VERSION & CHANGELOG — bump APP_VERSION and add an entry on EVERY update.
        Returning users see the newest entry once, in a "What's New" sheet.
        ========================================================================== */
-    const APP_VERSION = '1.3';
+    const APP_VERSION = '1.4';
     // Newest first. Add each update at the top; the popup shows every entry above the one a user last saw.
     const CHANGELOG = [
+      { v: '1.4', date: '2026-12-10', title: 'New welcome screen', items: [
+        { ic: 'bulb', t: 'Splash screen to match the icon', d: 'The opening screen now has the Home Screen icon\'s look: the big N+, the plum-to-crimson gradient and the Omighty AI band.', tag: 'New' },
+        { ic: 'gear', t: 'Small fix', d: 'A sliver of the badge pop-up no longer peeks in at the top of the screen.', tag: 'Fixed' }
+      ] },
       { v: '1.3', date: '2026-12-10', title: 'Home Screen icon', items: [
         { ic: 'bulb', t: 'A proper app icon', d: 'Add the app to your iPhone or iPad Home Screen (Share → Add to Home Screen) and it gets its own N+ icon instead of a plain letter.', tag: 'New' }
       ] },
