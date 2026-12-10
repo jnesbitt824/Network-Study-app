@@ -24,6 +24,7 @@
     })();
   </script>
   <title>Net+ N10-009 — 90-Day Zero-to-Pass Prep</title>
+  <link rel="artifact-thumbnail" href="thumb.png">
   <meta name="claude:search" content="A 90-day study app for the CompTIA Network+ N10-009 exam. It has a 12-week plan, 16 lessons with 10-question knowledge checks, 345 exam questions, 12 illustrated performance-based labs and paper-style flashcards. It also tracks a predicted score, mistakes and achievement badges.">
   <meta name="author" content="Omighty AI" />
   <style>
@@ -3820,7 +3821,7 @@
       <div class="settings-label">Study Data &amp; Backup</div>
       <p class="text-secondary" style="font-size:13px;margin-bottom:12px;">
         All progress is saved locally on this device. Copy a backup before clearing browser history or switching devices.
-        Copy and paste work everywhere, including the shared page, where file downloads are blocked.
+        Copy, paste and file backups all work on the shared page too.
       </p>
       <div id="backup-status" class="bk-status"></div>
       <div class="settings-group" style="margin-bottom:12px;">
@@ -3991,83 +3992,25 @@
        VERSION & CHANGELOG — bump APP_VERSION and add an entry on EVERY update.
        Returning users see the newest entry once, in a "What's New" sheet.
        ========================================================================== */
-    const APP_VERSION = '2.18';
+    const APP_VERSION = '1.0';
+    // Newest first. Add each update at the top; the popup shows every entry above the one a user last saw.
     const CHANGELOG = [
-      { v: '2.18', date: '2026-12-10', title: 'Online backup codes', items: [
-        { ic: 'cloud', t: 'Back up online', d: 'Settings → Online Backup gives this device a private code and saves your progress online as you study.', tag: 'New' },
-        { ic: 'key', t: 'Pick up on any device', d: 'Paste your code on another device, such as the desktop, to restore your progress and keep both in sync.', tag: 'New' }
-      ] },
-      { v: '2.17', date: '2026-12-10', title: 'Desktop layout', items: [
-        { ic: 'monitor', t: 'Made for big screens', d: 'On wide windows the plan becomes a dashboard, lessons and exercises sit in two columns, and More and Settings spread across the page.', tag: 'New' },
-        { ic: 'notebook', t: 'Lesson sidebar', d: 'Lessons get a pinned sidebar with an "On this page" outline that follows your reading, plus Listen, Videos and objectives.', tag: 'New' }
-      ] },
-      { v: '2.16', date: '2026-12-09', title: 'Safer backups & stability', items: [
-        { ic: 'verify', t: 'Safer backup restore', d: 'Backups are checked before they load, so a damaged or tampered file can\'t break the app or run code.', tag: 'Improved' },
-        { ic: 'gear', t: 'Stability fixes', d: 'You now get a warning if progress can\'t be saved, a recovery screen if start-up fails, and the page header stays pinned on phones.', tag: 'Fixed' }
-      ] },
-      { v: '2.15', date: '2026-12-09', title: 'Switch anatomy', items: [
-        { ic: 'cable', t: 'Cisco switch diagram', d: 'More → Reference: front and rear panels of a modern 48-port access switch with 14 tappable callouts, from PoE+ ports and SFP+ uplinks to console, StackWise and redundant PSUs.', tag: 'New' }
-      ] },
-      { v: '2.14', date: '2026-12-09', title: 'Dock notification dots', items: [
-        { ic: 'bell', t: 'Due-today dots', d: 'A dot on a dock tab means something is waiting there: lessons this week, questions or ports due for review, flashcards due, or a streak to keep.', tag: 'New' }
-      ] },
-      { v: '2.13', date: '2026-12-09', title: 'Welcome & guided tour', items: [
-        { ic: 'people', t: 'First-run welcome', d: 'New users get a one-time overview of everything the app includes.', tag: 'New' },
-        { ic: 'magnify', t: 'Guided tour', d: 'An 11-step spotlight tour of the plan, lessons, exams, exercises and review tools. Replay it from Settings → Help.', tag: 'New' }
-      ] },
-      { v: '2.12', date: '2026-12-09', title: 'Glass narration bar', items: [
-        { ic: 'headset', t: 'Narration bar matches the dock', d: 'The floating narration controls now use the same Liquid Glass material: a frosted capsule with a sheen, glossy play button and glass speed and voice controls.', tag: 'Improved' }
-      ] },
-      { v: '2.11', date: '2026-12-09', title: 'Cleaner listening', items: [
-        { ic: 'headset', t: 'Floating narration controls', d: 'Once narration starts, a glass control bar floats above the dock: play/pause, skip paragraphs, speed, voice and time left.', tag: 'New' },
-        { ic: 'wave', t: 'Compact Listen & Videos', d: 'The two big panels at the top of each lesson are now a slim pair of buttons. Listen starts with one tap.', tag: 'Improved' }
-      ] },
-      { v: '2.10', date: '2026-12-09', title: 'Tidier More page', items: [
-        { ic: 'gear', t: 'Tidier More page', d: 'What\'s New now lives only in Settings, the App section is renamed System, and the Settings row no longer shows the theme.', tag: 'Improved' }
-      ] },
-      { v: '2.9', date: '2026-12-09', title: 'More page & smoother navigation', items: [
-        { ic: 'browser', t: 'More is now a full page', d: 'The side panel is gone. Review tools, Settings and What\'s New live on their own page with a back button.', tag: 'Improved' },
-        { ic: 'gear', t: 'Liquid Glass Settings', d: 'Frosted grouped lists, iOS-style icons, glass switches and a sliding glass selector.', tag: 'New' },
-        { ic: 'link', t: 'Page transitions', d: 'Tabs slide in from the direction you\'re heading; lessons and sub-pages push in and pop back like iOS.', tag: 'New' }
-      ] },
-      { v: '2.8', date: '2026-12-09', title: 'Liquid Glass', items: [
-        { ic: 'phone', t: 'Floating glass dock', d: 'The tab bar is now a translucent capsule that floats above your content, with a glass lens that springs to the active tab.', tag: 'New' },
-        { ic: 'monitor', t: 'Glass header, sheets and toasts', d: 'The header turns to frosted glass as you scroll; popups and notifications pick up the same look.', tag: 'Improved' },
-        { ic: 'gear', t: 'Your choice', d: 'Prefer solid surfaces? Turn it off in Settings → Appearance → Liquid Glass.', tag: 'New' }
-      ] },
-      { v: '2.7', date: '2026-12-09', title: 'Tap to enter', items: [
-        { ic: 'verify', t: 'Splash screen waits for you', d: 'The welcome screen no longer closes by itself. Tap anywhere, or press Enter, when you\'re ready to study.', tag: 'Improved' }
-      ] },
-      { v: '2.6', date: '2026-12-09', title: 'Deeper lessons, new diagrams', items: [
-        { ic: 'notebook', t: 'Lessons rewritten with more context', d: 'All 16 lessons are 4–6× longer, with plain-language explanations, worked examples, pitfalls and exam tips.', tag: 'Improved' },
-        { ic: 'monitor', t: '34 new lesson diagrams', d: 'Encapsulation, subnet blocks, VLAN tags, Spanning Tree, PAT, Wi-Fi channels, Zero Trust zones and more.', tag: 'New' },
-        { ic: 'headset', t: 'Better narration', d: 'Listen to this lesson reads the new text, skips diagrams and says exponents properly.', tag: 'Improved' },
-        { ic: 'bulb', t: 'What\'s New screen', d: 'You\'re looking at it. It appears once after each update; reopen it any time from Settings → About.', tag: 'New' }
-      ] },
-      { v: '2.5', date: '2026-12-08', title: 'Knowledge Check', items: [
-        { t: 'Each lesson ends with a 10-question Knowledge Check' },
-        { t: '10/10 required to complete a lesson; collapses automatically once passed' }
-      ] },
-      { v: '2.4', date: '2026-12-08', title: 'Illustrated exercises', items: [
-        { t: 'Custom scenes and per-item pictures inside every PBQ exercise' }
-      ] },
-      { v: '2.3', date: '2026-12-07', title: 'Badges & journey map', items: [
-        { t: 'Achievement badges, a 12-week journey map and illustrated PBQ tiles' }
-      ] },
-      { v: '2.2', date: '2026-12-07', title: 'Paper flashcards', items: [
-        { t: 'Flashcards redesigned to look and flip like real index cards' }
-      ] },
-      { v: '2.1', date: '2026-12-06', title: 'Illustrations', items: [
-        { t: 'Custom illustrations, score gauge and UI artwork throughout the app' }
+      { v: '1.0', date: '2026-12-10', title: 'Full release', items: [
+        { ic: 'calendar', t: 'A 90-day plan to exam day', d: '12 weeks of daily tasks, a journey map and an Up Next card that always knows your next step.' },
+        { ic: 'notebook', t: '16 in-depth lessons', d: 'Plain-language lessons with diagrams, narration, video links and a 10-question Knowledge Check each.' },
+        { ic: 'verify', t: '345 questions and full exam simulations', d: 'Quick mocks, timed 90-minute sims and practice by domain or objective, with a live predicted score.' },
+        { ic: 'wrench', t: '12 hands-on PBQs', d: 'Illustrated performance-based labs plus a subnet drill, CIDR calculator, port drill and switch anatomy.' },
+        { ic: 'card', t: 'Review that sticks', d: 'Paper-style flashcards with spaced repetition, cram sheets, a mistake notebook and badges.' },
+        { ic: 'cloud', t: 'Your progress, on any device', d: 'Online backup codes keep phone and desktop in sync, with copy and file backups as well.' }
       ] }
     ];
     const wnDate = (d) => new Date(d + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
 
     function openWhatsNew(manual) {
       const cur = CHANGELOG[0];
-      const vnum = v => (v || '0').split('.').reduce((a, x) => a * 1000 + (+x || 0), 0);
-      // show every version the user hasn't seen yet (the popup itself began at 2.6)
-      const fresh = manual ? [cur] : CHANGELOG.filter(e => vnum(e.v) > vnum(state.seenVersion) && vnum(e.v) >= vnum('2.6'));
+      // Every entry newer than the last one this user saw, by position (version numbers restarted at 1.0)
+      const seenIdx = CHANGELOG.findIndex(e => e.v === state.seenVersion);
+      const fresh = manual ? [cur] : CHANGELOG.slice(0, seenIdx > 0 ? seenIdx : 1);
       const items = (fresh.length ? fresh : [cur]).flatMap(e => e.items);
       const span = fresh.length > 1 ? `v${fresh[fresh.length - 1].v} → v${cur.v}` : `v${cur.v}`;
       const icon = (n) => `<svg class="art" viewBox="0 0 24 24" aria-hidden="true">${(typeof PIC !== 'undefined' && PIC[n]) || ''}</svg>`;
@@ -4075,7 +4018,7 @@
       document.getElementById('whatsnew-body').innerHTML = `
         <div class="wn-hero">
           <div class="wn-badge"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z" opacity=".75"/></svg></div>
-          <div><div class="wn-k">What's new · ${span}</div><div class="wn-title" id="wn-title">${cur.title}</div><div class="wn-date">Updated ${wnDate(cur.date)}</div></div>
+          <div><div class="wn-k">What's new · ${span}</div><div class="wn-title" id="wn-title">${cur.title}</div><div class="wn-date">${cur.v === '1.0' ? 'Released' : 'Updated'} ${wnDate(cur.date)}</div></div>
         </div>
         <ul class="wn-list">${items.map((it, i) => `<li class="wn-item" style="animation-delay:${80 + i * 70}ms"><div class="wn-ic">${icon(it.ic)}</div><div><b>${it.t}${it.tag ? `<em class="wn-tag ${it.tag === 'New' ? '' : 'imp'}">${it.tag.toUpperCase()}</em>` : ''}</b><span>${it.d || ''}</span></div></li>`).join('')}</ul>
         ${past.length ? `<details class="wn-older"><summary>Earlier updates</summary><div class="wn-past">${past.map(e => `<h4>v${e.v} · ${e.title}<small>${wnDate(e.date)}</small></h4><ul>${e.items.map(it => `<li>${it.t}</li>`).join('')}</ul>`).join('')}</div></details>` : ''}
@@ -4971,13 +4914,33 @@
       return state.activeTab === 'settings';
     }
 
-    function exportBackupJson() {
+    // On the claude.ai link, files go through the viewer's downloads capability; elsewhere a normal download link
+    let downloadsNs = null;
+    try { if (window.claude && typeof window.claude.use === 'function') Promise.resolve(window.claude.use('downloads')).then(ns => { downloadsNs = ns; }, () => {}); } catch (e) {}
+
+    async function exportBackupJson() {
+      const filename = `netplus-n10-009-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      ensureProgressTick();
+      const text = JSON.stringify({ ...state, lastBackup: { at: Date.now(), tick: state.progressTick, done: progressDone(), method: 'file' } }, null, 2);
+      if (downloadsNs) {
+        try {
+          await downloadsNs.save({ filename, data: text });
+          markBackedUp('file');
+          showToast('Backup file saved. Keep it somewhere outside this browser.');
+        } catch (e) {
+          const c = e && e.code;
+          if (c === 'declined') showToast('Download cancelled.');
+          else if (c === 'rate_limited') showToast('A download is already waiting for you. Try again in a moment.');
+          else showToast('Files can\'t be saved here. Use Copy backup or Online Backup instead.');
+        }
+        return;
+      }
       markBackedUp('file');
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const blob = new Blob([text], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `netplus-n10-009-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = filename;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -12950,7 +12913,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       scrollToEl('res-review');
     }
 
-    /* ---------- Backup: copy / paste works even where downloads are blocked ---------- */
+    /* ---------- Backup: copy / paste, files and import ---------- */
     function applyImportedState(parsed) {
       if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('bad backup');
       const known = Object.keys(DEFAULT_STATE).filter(k => k in parsed).length;
@@ -13451,7 +13414,7 @@ Usable Hosts Formula = 2^(host_bits) - 2</div>
       const el = document.getElementById('backup-status');
       if (!el) return;
       const b = backupStatus();
-      const how = { copy: 'copied', file: 'downloaded' };
+      const how = { copy: 'copied', file: 'downloaded', online: 'online' };
       const line = b.lb
         ? `Last backup: <b>${new Date(b.lb.at).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</b> (${relDays(b.days)}, ${how[b.lb.method] || 'saved'})${b.unsaved ? ` · ${b.unsaved} changes since` : ' · up to date'}`
         : (b.units ? '<b>No backup yet.</b> Your progress exists only on this device.' : 'No backup yet.');
